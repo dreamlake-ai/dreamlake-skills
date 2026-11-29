@@ -90,6 +90,7 @@
   "external": {
     "approved": false,
     "approvedBy": null,
+    "candidateStatuses": ["verified", "unverified", "not_found"],
     "candidates": []
   }
 }
