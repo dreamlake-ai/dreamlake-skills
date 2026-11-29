@@ -21,7 +21,8 @@
     {
       "bundle": "example-org/kitchen-props",
       "version": 4,
-      "authorizedBy": "user message naming the bundle and the version"
+      "namedBy": "user message",
+      "versionSource": "user (or: serving index, when the user gave no version)"
     }
   ],
   "searches": [

@@ -13,14 +13,20 @@ Python           DreamLakeClient().bundles.search(namespace, bundle, q, version=
 TypeScript       dl.bundles(namespace).searchAssetPages(bundle, req)
 ```
 
-Parameters, response fields, errors and paging are product facts. Read them
-from the tool's own input schema and from the owning docs:
-[Built-in agent tools](../reference/docs-bundles-reference.md#built-in-agent-tools),
-[Python SDK](../reference/docs-bundles-reference.md#python-sdk) and
-[REST API](../reference/docs-bundles-reference.md#rest-api); the TypeScript
-client is documented on docs.dreamlake.ai. The field names used below
-(`version`, `indexedRef`, `physicalEvidence`, `native`, `generated`) are the
-ones in development; where the docs differ, the docs win.
+Parameters, response fields, errors and paging are product facts of the
+surface you use. Read them from the tool's own input schema and from
+https://docs.dreamlake.ai/bundles/reference; where this page and the docs
+differ, the docs win.
+
+The same facts have different names on each surface. Read the fields the
+surface actually returned; do not expect another surface's names.
+
+| This page says | Built-in tool | SDK (raw response) |
+|---|---|---|
+| pinned ref | `hits[].locked.ref` | `indexedRef` (TypeScript), `indexed_ref` (Python) |
+| effective hash | `hits[].locked.effectiveHash` | the effective hash field of the hit |
+| ranking channels | under `ranking` | the channel fields of the response |
+| indexed version | `indexed.version` | `indexed.version` |
 
 The result is a selection manifest shaped like
 [the example](../assets/selection-manifest.example.json).
@@ -29,13 +35,15 @@ The result is a selection manifest shaped like
 
 The three surfaces above are in development together with this action.
 
-- **Released** means: the fetched reference sections above list the scoped
-  search, and the surface you use has it (the tool is in the offered tools;
-  the installed SDK has the method). Then follow this action as written.
+- **Released** behaviour is what https://docs.dreamlake.ai/bundles/reference
+  describes. Until that page describes the scoped search, treat it as
+  unreleased.
 - **Local, unreleased** means: it works only against a local build of the
-  server and the SDKs. Installing this skill does not enable it anywhere. If
-  the tool is not offered and the installed SDK has no such method, say that
-  the capability is not available in this environment and stop.
+  server and the SDKs. Installing this skill does not enable it anywhere.
+- At run time the test is the surface itself, not this skill's copy of the
+  docs: if the tool is offered, or the installed SDK has the method, use it.
+  If neither is true, say that the capability is not available in this
+  environment and stop.
 
 In neither case replace it with the global keyword search of the search
 action: that search has no fixed version and no measurements. Do not call the
@@ -50,22 +58,29 @@ HTTP route by hand in place of a missing tool or method.
    one in `task.missing` by name. Do not fill a missing number from memory of
    a robot model or from a typical bin.
 2. **Fix the pool.** The pool is the list of bundles the user or the operator
-   named for this task, each with one version: `ns/bundle@N`. Record who
-   authorized each one. A bundle that nobody named is not in the pool, even
-   when you can read it. If the user gave no version, read the version list
-   with the search action, propose one, and wait for the answer. Do not look
-   for more bundles with the global search.
-3. **Search each pool bundle with its `version`.** Send the same `version` on
-   every page. Use the caller's own session; do not put a token, a share
-   token or a signed URL (a thumbnail URL is one) in a prompt, the manifest,
-   a Memo or a log.
+   named for this task. A bundle that nobody named is not in the pool, even
+   when you can read it; do not look for more bundles with the global
+   search. The user's existing read access is enough: do not ask for another
+   approval to search a named bundle.
+   - The user gave a version (`ns/bundle@N`): that is the pool version.
+   - The user gave no version: run the first search without one, take
+     `indexed.version` from the response as the pool version, and continue.
+     Do not stop to ask. Record in the manifest that the version came from
+     the serving index.
+3. **Search each pool bundle with its pool version.** Send that `version` on
+   every later request and every page, so that all hits come from one bundle
+   version. If a request with a version the user gave is refused, never
+   switch to another version on your own (see Exceptions). Use the caller's
+   own session; do not put a token, a share token or a signed URL (a
+   thumbnail URL is one) in a prompt, the manifest, a Memo or a log.
 4. **Read enough hits.** Page until you have the candidates you need or no
    page is left. For each search, record the indexed version the response
    reports, the total, the number read, and what the response says about the
    ranking channels. A search that stopped early does not prove that no other
    entry exists: set `exhausted` to `false` and say so.
 5. **Record evidence for each candidate**, keeping the sources apart:
-   - identity: `indexedRef` and the effective hash, copied as returned;
+   - identity: the pinned ref and the effective hash, copied as the surface
+     returned them (see the table above);
    - `native`: what the owner authored. A license string here is the owner's
      statement, not a verified license;
    - `physicalEvidence`: copy every field, `null` included. A value without
@@ -87,17 +102,17 @@ HTTP route by hand in place of a missing tool or method.
 
    Mass against payload works the same way. Nothing else is checked: see
    "Not available" below.
-8. **Read back.** Read each selected entry at its `indexedRef` and confirm
+8. **Read back.** Read each selected entry at its pinned ref and confirm
    that its `effectiveHash` equals the one in the hit. Use the built-in
-   entry tool, `dl bundle info <indexedRef>`, or `dreamlake.bundles.resolve`
+   entry tool, `dl bundle info <pinned ref>`, or `dreamlake.bundles.resolve`
    ([Python SDK](../reference/docs-bundles-reference.md#python-sdk)); the
    field is in the entry row of
    [Read](../reference/docs-bundles-reference.md#read). If the surface you
    used does not show the hash, use another one; do not mark the entry
    verified without it. A difference stops the selection for that entry;
    report both hashes.
-9. **Write the manifest and report.** Give the pinned `indexedRef` of each
-   selected entry, the evidence, every `unknown` check and `task.missing`.
+9. **Write the manifest and report.** Give the pinned ref of each selected
+   entry (`indexedRef` in the manifest, whatever the surface called it), the evidence, every `unknown` check and `task.missing`.
    Lead with what could not be decided. To fetch the entries, use the pull
    action with the same refs.
 
@@ -141,9 +156,10 @@ not this one. These may come later; none is promised.
 
 | Symptom | Likely cause | Do |
 |---|---|---|
-| The search refuses the `version` (a conflict) | The index was built from another bundle version | Report the requested version and the indexed one if the answer gives it. Ask the user: use the indexed version as the pool version, or have a namespace Owner or Admin rebuild. Do not drop `version` and retry |
+| The search refuses a `version` the user gave (a conflict) | The index was built from another bundle version | Stop for that bundle. Report the requested version and the indexed one if the answer gives it. The user decides: use the indexed version, or have a namespace Owner or Admin rebuild. Do not drop `version` or change it and retry |
+| The search refuses a `version` you took from `indexed.version` | The index was replaced during the task | Report it. Hits from two index versions must not be mixed in one manifest: start the searches of that bundle again and say so |
 | No index, or the bundle is not searchable | Search is not turned on for this bundle or this server | Report it. Do not enable or rebuild an index yourself: that is the administrator's decision, and never part of this action on production |
-| A hit has no `indexedRef` or no `physicalEvidence` | The index was built before these fields existed | Treat both as unknown. Do not build the ref yourself for the manifest; report that a rebuild is needed |
+| A hit has no pinned ref or no `physicalEvidence` | The index was built before these fields existed | Treat both as unknown. Do not build the ref yourself for the manifest; report that a rebuild is needed |
 | The response says a newer bundle version exists | The pool version is not the latest | Keep the pool version. Tell the user that a newer version exists |
 | The response says a ranking channel did not take part | Vectors or labels were unavailable or not allowed | Record it. Search again with the asset's own words (name, source ID) before you conclude that nothing matches |
 | Fewer usable entries than the count | Too few measured candidates in the pool | Report the number found and why the others fail. Do not widen the pool yourself |
