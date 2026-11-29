@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.247 865b91c0f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.250 3834434ad; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -403,7 +403,11 @@ rendered at `dreamlake.ai/<you>/artifacts`.
 ## Version it
 
 Push the same `--id` again and you get a new version — nothing is overwritten,
-and the viewer has a version picker.
+and the viewer has a **version** picker. Namespace members can open it to see
+the artifact creator and each version’s author and time, newest first.
+The picker includes older versions automatically. Hover or keyboard-focus a row
+to see its author before the time.
+Selecting a version loads its content.
 
 ## Share it
 

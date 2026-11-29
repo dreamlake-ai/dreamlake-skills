@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.247 865b91c0f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.250 3834434ad; do not edit -->
 
 # Browse, create and organize
 
