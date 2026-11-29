@@ -67,7 +67,12 @@ HTTP route by hand in place of a missing tool or method.
      `indexed.version` from the response as the pool version, and continue.
      Do not stop to ask. Record in the manifest that the version came from
      the serving index.
-3. **Search each pool bundle with its pool version.** Send that `version` on
+3. **Search each pool bundle with its pool version, one query per role.**
+   Split a task with several roles (for example table, cups, bin) into one
+   short query per role, each with its own `kind` when it applies. Never put
+   several roles into one query: the ranking then blends them and returns
+   none well. After the searches, list every role that has no candidate and
+   report it as unfilled, with the queries tried. Send the pool `version` on
    every later request and every page, so that all hits come from one bundle
    version. If a request with a version the user gave is refused, never
    switch to another version on your own (see Exceptions). Use the caller's
@@ -84,7 +89,10 @@ HTTP route by hand in place of a missing tool or method.
    - `native`: what the owner authored. A license string here is the owner's
      statement, not a verified license;
    - `physicalEvidence`: copy every field, `null` included. A value without
-     a stated source is not evidence: record it as unknown;
+     a stated source is not evidence: record it as unknown. When you cite a
+     hit, name each of its unknown fields (for example "mass: unknown") and
+     state the bounds of what is known (measured extents, up axis, and the
+     `source`), so the reader sees what was and was not measured;
    - `generated` text helps to find candidates only. Do not copy a size, a
      mass, a material or a license from it.
 6. **Choose for the variation.** Compare only measured values. For "different
