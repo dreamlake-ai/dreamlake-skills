@@ -1,0 +1,95 @@
+{
+  "schema": "dreamlake.sim-asset-selection/local-0",
+  "status": "local-unreleased",
+  "task": {
+    "summary": "Three cups of different sizes for a pick-and-place evaluation",
+    "requirements": {
+      "objectClass": "cup",
+      "count": 3,
+      "variation": "different outer dimensions",
+      "robot": null,
+      "gripperMaxOpeningM": null,
+      "payloadKg": null,
+      "binOpeningM": null
+    },
+    "missing": [
+      "robot and gripper maximum opening: not given by the user",
+      "bin opening: not given by the user"
+    ]
+  },
+  "pool": [
+    {
+      "bundle": "example-org/kitchen-props",
+      "version": 4,
+      "authorizedBy": "user message naming the bundle and the version"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "example-org/kitchen-props",
+      "requestedVersion": 4,
+      "q": "cup",
+      "kind": "object",
+      "indexed": {
+        "version": 4,
+        "rootHash": "blake3:<from the response>",
+        "generation": "<from the response>"
+      },
+      "semantic": true,
+      "labels": true,
+      "notes": [],
+      "total": 7,
+      "hitsRead": 7,
+      "exhausted": true
+    }
+  ],
+  "selected": [
+    {
+      "indexedRef": "example-org/kitchen-props@4#cup-small-a01",
+      "effectiveHash": "blake3:<from the hit>",
+      "kind": "object",
+      "native": {
+        "title": "Small cup",
+        "sourceIds": ["cup_small_a01"],
+        "license": "<string as authored; not verified>"
+      },
+      "physicalEvidence": {
+        "dimensionsM": [0.07, 0.07, 0.09],
+        "massKg": 0.12,
+        "upAxis": "Z",
+        "rigidBodyCount": 1,
+        "source": "<from the hit>"
+      },
+      "generatedUsed": "recall only",
+      "checks": [
+        {
+          "name": "gripper opening",
+          "status": "unknown",
+          "reason": "robot and gripper maximum opening not given"
+        },
+        {
+          "name": "bin opening",
+          "status": "unknown",
+          "reason": "bin opening not given"
+        }
+      ],
+      "reason": "Smallest measured extents in the pool"
+    }
+  ],
+  "notSelected": [
+    {
+      "indexedRef": "example-org/kitchen-props@4#cup-tall-b02",
+      "reason": "dimensionsM is null: cannot be counted as a different size"
+    }
+  ],
+  "unknowns": [
+    "Gripper fit for every selected entry",
+    "Bin fit for every selected entry",
+    "License: authored strings only, not verified"
+  ],
+  "external": {
+    "approved": false,
+    "approvedBy": null,
+    "candidates": []
+  }
+}
