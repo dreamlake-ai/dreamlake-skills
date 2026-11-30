@@ -1,0 +1,126 @@
+{
+  "schema": "dreamlake.sim-asset-selection/local-0",
+  "status": "local-unreleased",
+  "task": {
+    "language": "en (or: zh; all selection, acquisition, validation and non-claim rules apply equally)",
+    "summary": "Three cups of different sizes for a pick-and-place evaluation",
+    "requirements": {
+      "objectClass": "cup",
+      "count": 3,
+      "variation": "different outer dimensions",
+      "robot": null,
+      "gripperMaxOpeningM": null,
+      "payloadKg": null,
+      "binOpeningM": null
+    },
+    "missing": [
+      "robot and gripper maximum opening: not given by the user",
+      "bin opening: not given by the user"
+    ]
+  },
+  "pool": [
+    {
+      "bundle": "example-org/kitchen-props",
+      "version": 4,
+      "namedBy": "user message",
+      "versionSource": "user (or: serving index, when the user gave no version)"
+    }
+  ],
+  "searches": [
+    {
+      "bundle": "example-org/kitchen-props",
+      "requestedVersion": 4,
+      "q": "cup",
+      "kind": "object",
+      "indexed": {
+        "version": 4,
+        "rootHash": "blake3:<from the response>",
+        "generation": "<from the response>"
+      },
+      "semantic": true,
+      "labels": false,
+      "notes": [
+        "v1 indexes pinned native entry metadata and multilingual embeddings only; no LLM labeling service"
+      ],
+      "total": 7,
+      "hitsRead": 7,
+      "exhausted": true
+    }
+  ],
+  "selected": [
+    {
+      "indexedRef": "example-org/kitchen-props@4#cup-small-a01",
+      "effectiveHash": "blake3:<from the hit>",
+      "kind": "object",
+      "native": {
+        "title": "Small cup",
+        "sourceIds": ["cup_small_a01"],
+        "license": "<string as authored; not verified>"
+      },
+      "physicalEvidence": {
+        "dimensionsM": [0.07, 0.07, 0.09],
+        "massKg": 0.12,
+        "upAxis": "Z",
+        "rigidBodyCount": 1,
+        "source": "<from the hit>"
+      },
+      "generatedUsed": "none (v1 has no LLM labeling service)",
+      "checks": [
+        {
+          "name": "gripper opening",
+          "status": "unknown",
+          "reason": "robot and gripper maximum opening not given"
+        },
+        {
+          "name": "bin opening",
+          "status": "unknown",
+          "reason": "bin opening not given"
+        }
+      ],
+      "acquisition": {
+        "status": "materialized",
+        "method": "dl bundle pull (or: dreamlake.bundles.fetch)",
+        "pinnedRef": "example-org/kitchen-props@4#cup-small-a01",
+        "displayedRef": "example-org/kitchen-props@4#cup-small-a01",
+        "effectiveHash": "blake3:<verified on read-back and pull>",
+        "localDir": "./acquired-assets/cup-small-a01",
+        "usdPath": "./acquired-assets/cup-small-a01/objects/cup-small-a01/model.usd",
+        "lockFile": "./dreamlake.lock"
+      },
+      "validation": {
+        "tool": "OpenUSD (pxr)",
+        "status": "passed",
+        "stageOpens": true,
+        "dependenciesResolved": true,
+        "missingDependencies": [],
+        "metersPerUnit": 1.0,
+        "upAxis": "Z",
+        "scope": "USD loadability and local dependency closure only; does not prove physics simulation, robot fit/execution, or training readiness"
+      },
+      "reason": "Smallest measured extents in the pool; materialized at pinned ref and validated with OpenUSD"
+    }
+  ],
+  "notSelected": [
+    {
+      "indexedRef": "example-org/kitchen-props@4#cup-tall-b02",
+      "reason": "dimensionsM is null: cannot be counted as a different size"
+    },
+    {
+      "indexedRef": "example-org/kitchen-props@4#cup-ceramic-c03",
+      "reason": "OpenUSD validation failed: missing referenced texture materials/ceramic_albedo.png in materialized closure"
+    }
+  ],
+  "unknowns": [
+    "Physics simulation validity (contact, collision, inertia, friction, solver stability): not verified by OpenUSD load check",
+    "Robot compatibility and execution (gripper fit, grasp success, reachability, articulation/controllers): unknown / not verified",
+    "Training readiness (RL/IL suitability, policy convergence, sim-to-real transfer): not verified",
+    "Bin interior fit for every selected entry: bin opening not given",
+    "License: authored strings only, not verified"
+  ],
+  "external": {
+    "approved": false,
+    "approvedBy": null,
+    "candidateStatuses": ["verified", "unverified", "not_found"],
+    "candidates": []
+  }
+}
