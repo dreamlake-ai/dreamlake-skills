@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.250 3834434ad; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.251 0e8e327b9; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -700,12 +700,12 @@ use the handle and cursor to read it again.
 
 ## Saved Thread order
 
-Opening panels or switching sessions inside a Thread keeps you in its layout.
-Opening another sidebar page, switching namespaces, or opening Source Settings
-leaves the Thread. Reopen the Thread to restore its saved layout. The + menu
-inside a Thread offers Codex and Claude on machines with browser launch enabled.
+The `thread` query parameter keeps a Thread active on its saved resource page.
+Choose Leave Thread to remove that context. The layout history records the
+browser's panel tree, including layouts that exceed the share-link size limit.
+Sync Thread saves the layout and refreshes the built-in agent's description.
 
-A Thread keeps its position when opened. The order is personal to the caller and the namespace. New browser-registered Threads are appended. The API carries IDs and names, while layout contents stay in the browser.
+A Thread keeps its position when opened. The order is personal to the caller and the namespace. New browser-registered Threads go to the top. Drag Threads in the list or use Move up and Move down in the row menu. The API carries IDs and names, while layout contents stay in the browser.
 
 Discover the `thread-order` family, then use `dreamlake_resource_api_read` for
 `GET /namespaces/:ns/thread-order`. It returns `{ revision, threads: [{ id, name }] }`.

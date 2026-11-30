@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.250 3834434ad; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.251 0e8e327b9; do not edit -->
 
 # Authoring agents
 
@@ -165,7 +165,15 @@ fields above, not a new storage format:
 | `README.md` | `metadata.readme` | Documentation for people. Never sent to the model. |
 | `PROMPT.md` | `content.instructionNoteId`, or inline `markdown` | The prompt entry: every run starts with this text. |
 | `skills/<name>/SKILL.md` | one memo per entry of `content.skills`; folders are expanded | Skill text, appended after the prompt entry in order. |
+| Other relative paths | `content.files` memo references | Supplementary documents kept out of the runtime prompt. |
 | `agent.json` | name, description, `metadata.agent`, channel, references | Configuration. |
+
+To link supplementary documents, set `content.files` to an array of entries
+such as `{"path":"docs/guide.md","memoId":"<memo ID>"}` alongside
+`instructionNoteId`. Paths are relative, may include folders, and cannot
+overlap the generated README, prompt, configuration, or skill paths. The
+agent and the referenced Memos retain their own permissions. A release captures
+the text, revision, and hash for each file, so later Memo edits leave it intact.
 
 Agents created in the UI start with a README that names the agent. The prompt
 entry is its own file so that skills can change without the prompt changing.

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.250 3834434ad; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.251 0e8e327b9; do not edit -->
 
 # Bundles Reference
 
@@ -93,6 +93,7 @@ and ignore them.
 | `model` | string | Path in the bundle of the entry file of an authored robot, part, object or scene (for example an MJCF or URDF file). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
+| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](docs-bundles.md#find-simulation-assets). |
 
 ### Kind fields
 
@@ -485,10 +486,35 @@ The [CLI reference](https://cli.dreamlake.ai/bundles) gives all flags. Summary:
 ## Built-in agent tools
 
 The built-in agent has read-only bundle tools: `dreamlake_bundles_list`,
-`dreamlake_bundle_search`, `dreamlake_bundle_get`,
-`dreamlake_bundle_get_entry`, `dreamlake_bundle_tree` and
-`dreamlake_bundle_view_images` (views the preview images). The agent cannot
-write bundles. Writes go through `dl bundle push`.
+`dreamlake_bundle_search`, `dreamlake_bundle_search_assets`,
+`dreamlake_bundle_get`, `dreamlake_bundle_get_entry`, `dreamlake_bundle_tree`
+and `dreamlake_bundle_view_images` (views the preview images). The agent
+cannot write bundles. Writes go through `dl bundle push`.
+
+`dreamlake_bundle_get_entry` returns `entryUrl` (the authenticated pinned entry
+page carrying browser `.zip` download for self-contained model entries) and
+`delivery` (`{entryUrl, cli}` with `dl bundle pull`). `dreamlake_bundle_search`
+and `GET /bundle-search` are unchanged.
+
+`dreamlake_bundle_search_assets` is not released on dreamlake.ai. It reads
+the search index of one bundle, on an instance where the operator turned on
+search in one bundle (in v1, default index policy enables in-domain
+multilingual embeddings over pinned native entry metadata with `labels: false`
+and `previewsToLabeler: false`; no LLM labeling service is provided in v1):
+
+`POST /namespaces/:ns/bundles/:name/search`, body
+`{q?, kind?, mode?, limit?, cursor?, version?}`. `version` is a bundle
+version number. When the published index is pinned to a different version,
+the answer is `409` with `{error: "indexed_version_mismatch",
+requestedVersion, indexedVersion}`. The read check comes first: a bundle that
+the caller cannot read answers `404`. Each result has the fields of the
+search in one bundle, plus `indexedRef` (`ns/bundle@indexedVersion#entry`)
+and `physicalEvidence`
+(`{dimensionsM, massKg, upAxis, rigidBodyCount, source}`, each field
+`null` when unknown). An index that was built before the evidence was
+recorded returns no `physicalEvidence`. The built-in tool projects each hit's
+`locked` identity with `ref`, `bundleVersion`, `displayedVersion`,
+`effectiveHash`, `directive`, `entryUrl` and `cli`.
 
 ## Python SDK
 
