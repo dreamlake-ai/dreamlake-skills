@@ -79,7 +79,7 @@
       ],
       "acquisition": {
         "status": "materialized",
-        "method": "dl bundle pull (or: dreamlake.bundles.fetch)",
+        "method": "dl bundle pull",
         "pinnedRef": "example-org/kitchen-props@4#cup-small-a01",
         "displayedRef": "example-org/kitchen-props@4#cup-small-a01",
         "effectiveHash": "blake3:<verified on read-back and pull>",
