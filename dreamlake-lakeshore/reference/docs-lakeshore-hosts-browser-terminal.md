@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.251 0e8e327b9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.255 c437ade13; do not edit -->
 
 # Browser terminal
 
@@ -13,6 +13,19 @@ A machine is listed only when its daemon is online, reports native SSH
 support, and is bound to an enrollment you own in that namespace or one
 shared with you. In an organization namespace, membership alone does not list
 anyone else's machines.
+
+## Paste a screenshot
+
+Choose **Screenshot** in the terminal footer and select a screen, window, or tab
+in the browser picker. Drag across the frozen preview to copy a region, or
+choose **Copy full image**. Press **Esc** to cancel. Screen sharing stops as
+soon as the frame is captured. Large captures are scaled to about 2 megapixels
+before cropping.
+
+Use the system paste shortcut in the connected terminal. With a gateway that
+supports image paste, the PNG (up to 8 MiB) is saved as a private temporary file
+on the connected host using Python 3. Its path is inserted at the cursor.
+Press Enter when your prompt is ready to send.
 
 ## Threads and native sessions
 

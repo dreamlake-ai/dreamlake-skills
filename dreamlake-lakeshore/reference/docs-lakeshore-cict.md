@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.251 0e8e327b9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.255 c437ade13; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -156,9 +156,9 @@ that it is enabled for your namespace.
 
 | Label | Per job: GPU | CPU | Memory | Time limit | Price |
 | --- | --- | --- | --- | --- | --- |
-| `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $1.20 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtx5090-8h-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $1.20 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $2.40 / GPU-hour |
+| `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $2.75 / GPU-hour |
+| `blacksmith-4vcpu-gpu-rtx5090-8h-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $2.75 / GPU-hour |
+| `blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $3.50 / GPU-hour |
 
 Machine names use `blacksmith-4vcpu-{machine-type}-ubuntu-2404`. Copy the exact
 label from Setup. This is a naming change: the provider's per-job specification
@@ -198,7 +198,7 @@ These labels route to DreamLake's existing GPU providers. The ordinary
 - **Paying for a job.** Every DreamLake GPU job is paid from the namespace's
   prepaid credit (Settings → Billing). Before Slurm is asked for a node, the
   most the job can cost — its machine type's time limit, on every GPU it
-  holds, at its price — is held from the credit (for example $2.40 for a
+  holds, at its price — is held from the credit (for example $5.50 for a
   2-hour RTX 5090 job). When the job ends, the GPU time Slurm measured is
   charged (capped at the time limit; GitHub's job times if Slurm never
   reports) and the rest is returned. Not charged: a job that never got a node,

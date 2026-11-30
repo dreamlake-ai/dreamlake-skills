@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.251 0e8e327b9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.255 c437ade13; do not edit -->
 
 # Files and attachments
 
@@ -647,8 +647,11 @@ time guarantee.
 
 The initial renderer covers HTML attachments. It uses the existing isolated
 preview frame and produces a compressed static image for the attachment list.
-The compact attachment panel displays these images in its Documents rows, with
-pending and failed placeholders; opening a document still opens the original.
+The compact attachment panel shows generated HTML thumbnails under Documents,
+with a placeholder while generation is pending. SVG and common raster images
+appear as pictures under Images. Markdown, code, logs, data files and other
+attachments without a visual preview appear one per row under Files. Selecting
+a row opens the original attachment.
 Historical HTML attachments are included in background recovery, so a ready
 thumbnail is not limited to files uploaded after this feature was introduced.
 Markdown, CSV, JSON, PDF and archives do not currently receive generated

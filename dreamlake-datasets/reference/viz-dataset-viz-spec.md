@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.35.7 bc55070d; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.35.10 2bb5207d; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -44,7 +44,7 @@ A line-chart entry accepts `label`, `color`, `dash`, `width`, `opacity`,
 ```yaml
 series:
   - { field: observation.state, label: Measured }
-  - { field: action, label: Command, dash: '3 2', ghost: true }
+  - { field: action, label: Command, dash: "3 2", ghost: true }
 ```
 
 Use distinct labels and a dashed reference trace to compare measured and
@@ -64,7 +64,7 @@ views:
     height: 280
     children:
       - view: videoStack
-        cameras: ['observation.images.*']
+        cameras: ["observation.images.*"]
       - view: lineChart
         series: [action]
         flex: 2
@@ -104,7 +104,7 @@ segment, not recursive `**`. Folder datasets need a glob.
 dataset:
   format: lerobot
   labels:
-    'observation.state[3]': Wrist flexion
+    "observation.state[3]": Wrist flexion
   annotations:
     subtasks: annotations/episode_{episode_index:06d}.vtt
 ```
@@ -135,6 +135,34 @@ Credentials belong in the host's authorized driver, not in the config.
 This folder dataset combines camera overlays, object motion, and task intervals.
 Scrub the timeline to compare all three at one moment:
 
+```yaml file=".dreamrc.yaml"
+version: 1
+name: Hand-object 3D recon (TACO)
+storage: { driver: hf, repo: live9080/dreamlake-hand-object }
+dataset:
+  format: folder
+  episodes: "episodes/*/"
+views:
+  - split: row               # ONE fixed height for the pair - the video takes
+    height: 170              # its aspect width, the 3D scene fills the rest
+    children:
+      - view: videoStack
+        cameras: ["*"]
+        overlays:                                    # the one slot that draws
+          - { field: hand_keypoints, as: keypoints } # two different things,
+          - { field: subtasks, as: segments }        # so each entry says which
+      - view: recon3d
+        geometry: ["scene"]
+        up: [0, 0, -1]       # near-top-down ego capture: the camera looks
+                             # down at the table, so up is back along -z
+        tracks:                                     # …moved by these
+          - { field: "*_pose", as: transform3d }    # kettle_pose -> node kettle
+          - { field: "hand_verts_*", as: vertices3d }
+          - { field: "hand_joints_*", as: pose3d }
+  - view: timeline
+    tracks: [subtasks]
+```
+
 ## USD scene collections
 
 Use one USD file per episode with `format: usd` and an explicit file glob.
@@ -147,7 +175,7 @@ name: Simulation scenes
 dataset:
   format: usd
   episodes:
-    glob: '*/*.usdz'
+    glob: "*/*.usdz"
     limit: 10000
 views:
   - view: metaPanel
@@ -186,18 +214,98 @@ browser:
 ```
 
 Pass this config to `DatasetBrowser`. Absent `browser` (or `mode: list`) keeps
-the existing paged `EpisodeBrowser`. `collection` starts with a responsive thumbnail grid and no selected episode.
-Selecting an item narrows the grid while retaining multiple columns and opens one preview. Closing the preview
-restores the grid and releases its rendering resources. It displays one selected episode
+the existing paged `EpisodeBrowser`. `collection` starts with the authored index layout and no selected episode. The default is a responsive thumbnail grid.
+Selecting an item narrows the index and opens one preview. Closing the preview
+restores the chosen index layout and releases its rendering resources. It displays one selected episode
 at a time using **any** configured views. `groupBy` is `directory` by default,
 or `none`; `pageSize` defaults to 50 and must be an integer from 1 to 200.
 Since 0.31.2, scrolling within 400px of the browser's bottom automatically reveals
 another page of metadata, until every matching scene is shown. `pageSize` is the
 append size, not a total scene limit. Load more remains a keyboard-accessible
 fallback. Search, task selection and clearing filters reset the displayed page.
-Counts show displayed versus matching scenes and the end of the collection.
+The compact list/grid control changes the **episode index**, independently of
+`browser.layout`, which arranges charts inside each episode. List rows retain a
+single thumbnail, identity, task and filename. Switching presentation preserves
+search, task filtering and selection; it does not load every episode.
+
+An explicit `dataset.episodes` declaration labels this index **Episodes** even
+when each episode is a USD asset. The authored `name` remains the index heading.
+Collections without an episode declaration retain **Scenes** terminology. Counts
+show displayed versus matching entries and the end of the collection.
+
+A USD scene is not necessarily a recording. The current USD adapter and viewer
+render its initial scene and support orbit/zoom; they do not expose authored USD
+time samples as playback. A collection of settled initial states has no recorded
+time sequence to play. Use a recording adapter with a real timeline for playback;
+adding a `timeline` view cannot create missing frames.
 Only visible/nearby thumbnails resolve URLs; distant thumbnail images unmount.
 Appending metadata never downloads USD or creates additional renderers.
+
+### Folder clicks and initial index layout
+
+Set `browser.folderClick: preview` to open a folder's configured view on the right.
+Keep the current Source folder visible on the left.
+Use **Browse folder** in the folder menu to enter that folder.
+A folder without a matching configured view keeps normal folder navigation.
+
+Set `browser.indexLayout` to `grid` or `list`.
+It sets the initial presentation of both the Source file/folder index and the
+collection episode index. The default is `grid`.
+A reader's explicit layout choice takes precedence.
+Search, folder preview selection, and episode selection preserve that choice.
+Defaults apply before explicit reader or saved layout choices.
+The setting does not change global browser preferences.
+
+These examples use sample metadata and schematic posters.
+The Source shell illustrates host navigation. The right panel runs `DatasetBrowser`.
+The YAML uses the current folder's authorized storage.
+
+**Preview a folder. Start both indexes as grids.**
+
+```yaml file=".dreamrc.yaml"
+version: 1
+name: Task episodes
+dataset:
+  format: folder
+  episodes: "tasks/*/*/"
+browser:
+  mode: collection
+  folderClick: preview
+  indexLayout: grid
+  groupBy: directory
+views:
+  - view: metaPanel
+```
+
+**Browse into a folder. Start both indexes as lists.**
+
+```yaml file=".dreamrc.yaml"
+version: 1
+name: Task episodes
+dataset:
+  format: folder
+  episodes: "tasks/*/*/"
+browser:
+  mode: collection
+  folderClick: browse
+  indexLayout: list
+  groupBy: directory
+views:
+  - view: metaPanel
+```
+
+`folderClick` defaults to `browse`. The host app implements this action;
+`DatasetBrowser` does not navigate Source folders.
+`DatasetBrowser` applies `indexLayout` when `browser.mode` is `collection`.
+The continuous `browser.mode: list` episode view has no separate thumbnail index.
+`browser.layout` still arranges charts inside an episode as `grid` or `row`.
+Custom HTML tabs keep their authored layout.
+
+For a host that supplies filtered dataset handles, retain the index choice in
+host state. Pass `indexLayout` and `onIndexLayoutChange` to `DatasetBrowser`.
+Scope that state to the original Source and authored default.
+Without these props, a new dataset handle or a changed default resets the index.
+Recreating the config object alone does not reset it.
 
 ### Interactive episode cards
 
@@ -221,10 +329,12 @@ views:
   - view: timeline
 ```
 
-<a href="/examples/interactive-episodes/dreamrc.yaml" download=".dreamrc">Download a complete runnable PushT <code>.dreamrc</code></a>.
-Save it as `.dreamrc`; if your browser removes the leading dot, rename the download.
-In a Source, omit `storage` to use the current folder's authorized storage.
-Keep the field names appropriate to the actual dataset format.
+<a href="/examples/interactive-episodes/dreamrc.yaml" download=".dreamrc">
+  Download a complete runnable PushT <code>.dreamrc</code>
+</a>
+. Save it as `.dreamrc`; if your browser removes the leading dot, rename the
+download. In a Source, omit `storage` to use the current folder's authorized
+storage. Keep the field names appropriate to the actual dataset format.
 
 Cards start as cheap posters. Press a poster to open its configured views inline;
 the active episode occupies the grid's full width so a chart row or a tall USD
@@ -271,7 +381,7 @@ An episode without a thumbnail can use an ordinary file icon as its poster.
   onOpen={() => openFile(info.path)}
 >
   <EpisodePoster info={info} />
-</InteractivePreview>
+</InteractivePreview>;
 ```
 
 Enumeration supplies membership; rendering supplies visualization. A host must
