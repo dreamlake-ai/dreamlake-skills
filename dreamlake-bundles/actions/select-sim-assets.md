@@ -166,6 +166,14 @@ applies equally to English (EN), Chinese (ZH), and mixed EN/ZH tasks.
      [Delivery by prefix](../reference/docs-bundles.md#delivery-by-prefix)).
    - Python SDK: `dreamlake.bundles.fetch(ref, dest=..., lazy=False)`
      ([Python SDK](../reference/docs-bundles-reference.md#python-sdk)).
+   - Browser-only caller (no local CLI/SDK): give each verified pinned entry
+     link (`/:ns/bundles/:name/v/:v/entries/:entry`, see
+     [Browse in the app](../reference/docs-bundles.md#browse-in-the-app)) so
+     the user can use **Download asset (`.zip`)** for bounded self-contained
+     models (including SimReady object models); otherwise use the CLI or
+     Python SDK. Offering a link does **not** download or validate the asset:
+     keep `acquisition.status: "not_run"` and `validation.status: "not_run"`
+     until downloaded, unpacked, and OpenUSD-validated locally.
    - Write a lock file for the acquired set when producing a reproducible
      workspace: `dl bundle lock <pinned refs...>` or
      `dreamlake.bundles.lock(refs, path)`
@@ -287,6 +295,6 @@ These may come later; none is promised.
 | Materialized USD has missing textures, sublayers, references, or payloads | The entry's `uses` declaration is incomplete or the asset has broken paths | Mark the entry `failed` (not usable) and report the missing paths and pinned ref. Do not use `--full` to hide it; try another measured candidate from the same pinned pool or report the shortfall |
 | `dl bundle pull` or `dl bundle lock` returns an earlier version `@W#e` | `@W` is the [Displayed version](../reference/docs-bundles.md#displayed-version) where `effectiveHash` last changed | Expected when `effectiveHash` equals the read-back hash; stop if `effectiveHash` differs |
 | OpenUSD (`pxr` / `usdchecker`) is not installed | The local runtime lacks OpenUSD | Record `validation.status: "not_run"` with the reason. Do not claim USD validation passed or that the asset is OpenUSD-verified |
-| Runtime cannot run `dl bundle pull` or `dreamlake.bundles.fetch` (e.g. read-only built-in chat) | No local CLI/SDK or filesystem write access | Record `acquisition.status: "not_run"` and `validation.status: "not_run"`, provide the verified pinned refs and exact pull commands, and state that assets are selected only, not yet acquired or validated |
+| Caller has a browser only or runtime cannot run `dl bundle pull` / `dreamlake.bundles.fetch` (e.g. read-only built-in chat) | No local CLI/SDK or filesystem write access | Give each verified pinned entry link (`/:ns/bundles/:name/v/:v/entries/:entry`) for **Download asset (`.zip`)** on bounded self-contained models (otherwise CLI/SDK pull commands). Keep `acquisition.status: "not_run"` and `validation.status: "not_run"` — never mark an entry downloaded or validated just from offering a link |
 | The user asks whether the cup fits the gripper and no robot is given | A missing input | Answer `unknown` and name the missing number |
 | The user asks for the Python or TypeScript form and the installed SDK lacks the method | The SDK release does not include it yet | Report the gap. Do not switch to HTTP |
