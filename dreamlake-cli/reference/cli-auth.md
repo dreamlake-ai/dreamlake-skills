@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/auth.md at 0.154.0 26bfe3f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/auth.md at 0.155.0 2972975; do not edit -->
 
 # Authentication and namespaces
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.255 c437ade13; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.260 35bf62ab5; do not edit -->
 
 # Browser terminal
 
@@ -42,9 +42,46 @@ Thread does not start a terminal. Archive and restore use the three-dot
 menu on the Thread. Open **Session list options → Archived threads** to find
 archived work.
 
-Threads open in the browser and account where they were saved. The CLI, SDKs,
-and local MCP adapter can build a link to a known Thread. They do not read
-or change the browser's stored layouts.
+Saved Threads are backed up to the signed-in account. Open the original Thread
+ID in another browser signed in to the same account to resume the workspace.
+Existing browser-only Threads upload when you next open DreamLake in that
+browser while signed in. The CLI, SDKs and local MCP adapter can build a link to
+a known Thread.
+
+In the Thread menu, choose **Copy share link** just below **Mark stale** to publish an immutable snapshot at
+`/threads/shared/<id>`. Anyone with the link can see its panel arrangement.
+The public response contains layout structure and supported resource references.
+Opening the link while signed in opens the layout in the regular workspace without
+adding a saved Thread. Its Memo catalog, Memo editors, Artifact panels and Session history
+use the same controls and access checks as opening those resources directly.
+Readers can rearrange the panels and use the usual **New Thread** action to save
+their current layout as a separate Thread. Opening the original link again restores the
+shared arrangement. Signed-out readers see placeholders in the saved positions.
+Opening the link does not connect a terminal. Select the terminal action in the
+Session panel to connect with your own permissions.
+
+Older fragment links still open their original public layout. To include the
+private restoration data for a legacy Thread, copy a new link from the browser
+holding the original.
+
+### What opens from the Sessions list
+
+**Yours** shows your registered sessions and your machine Sources in the selected namespace.
+**All accessible** also lists registered sessions you can read across namespaces and machine Sources
+you can read in the selected namespace. Opening a result uses the namespace that owns it.
+Organization membership alone does not expose another member’s private registered sessions.
+An organization administrator with access to a machine Source can inspect its catalog under the
+Source’s access policy. Access to that catalog does not grant a shell on the machine.
+
+| Origin | What DreamLake stores | Primary action |
+| --- | --- | --- |
+| Codex or Claude discovered by Lakeshore | Machine Source observation and registered session identity. The native session stays on the machine. A verified terminal binding and an uploaded history are independent. | **Continue session** when terminal access is available. Reattach to the original terminal or resume the native session using its original machine account and client configuration. |
+| Machine session with readable saved history and no terminal access | Uploaded conversation or readable machine archive | **View history** |
+| Machine session with metadata access only | Discovery or registration metadata | **View metadata** |
+| Built-in DreamLake agent | Server-side agent session and messages | **Open conversation** |
+
+A verified association combines the machine catalog entry and registered session into one row.
+A matching title, native session ID, or machine name alone does not establish that association.
 
 ## Create a named tmux session and copy its reference
 
@@ -742,6 +779,32 @@ the same saved descriptors through the companion
 [`dl sessions` commands](https://cli.dreamlake.ai/sessions).
 Updating the CLI does not deploy those server capabilities. Existing terminal
 access and connection limits below still apply.
+
+### Share saved session history with a person
+
+Open your saved Codex or Claude session. Select **Share session**, enter the
+recipient's DreamLake username, and select **Grant access**. Select **Copy
+session link** to give the recipient the link. They can also find the session
+under **Available** in Sessions after they sign in.
+
+The recipient can read the title and the session's user and assistant
+messages: the uploaded conversation or, when there is none, the messages of
+the archive bound to that exact session. Tool and system records are never
+included. A session with neither has only a title and basic session
+information. This grant gives no access to the terminal, host files, the
+archive Source or its other sessions, or linked resources; the Source stays
+private to its owner and administrators.
+
+`GET /namespaces/:namespace/terminal-sessions/:id/shared-history?limit=100&cursor=…`
+returns `{sessionId, available, format, messages, nextCursor, projection}` to
+the owner and to current named recipients. `available: false` means the
+session has no readable bound archive. A page may hold fewer messages than
+`limit`, or none, while `nextCursor` is set; continue until it is `null`. For a session in an organization,
+both people must be current members of that organization.
+
+Only the session owner can see or change the people on the access list. Select
+**Remove** to revoke one person's direct access. Public or organization access
+continues to follow its own settings. See [CLI session history sharing](https://cli.dreamlake.ai/sessions#share-saved-session-history).
 
 ### Share a session with a team
 

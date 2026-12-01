@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.154.0 26bfe3f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.155.0 2972975; do not edit -->
 
 # Terminal sessions
 
@@ -104,6 +104,13 @@ concurrency check. `upload-conversation` takes a saved ID and never creates a ne
 session. To update an older session after changing your default, pass its original
 `--namespace`. Explicit saved-session environment context remains pinned to its
 existing namespace.
+
+A Codex or Claude JSONL upload (`upload-conversation`, the `dl codex`/`dl claude`
+upload on exit and runner `sync`) also sends the transcript's token usage records:
+call ids, model names, timestamps and token counts, never message text. The
+server counts each model call once, so re-uploading or resuming a session does not
+count it twice. A server that does not accept usage records receives the
+conversation alone.
 
 The TypeScript `client.sessions(namespace).register(...)` also uses that scope,
 including `dl claude`/`dl codex` and runner-created registrations. The SDK's optional

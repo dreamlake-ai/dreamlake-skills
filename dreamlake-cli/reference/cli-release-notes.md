@@ -1,6 +1,25 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.154.0 26bfe3f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.155.0 2972975; do not edit -->
 
 # Release notes
+
+## 0.155.0 — Token usage with transcript uploads
+
+Codex and Claude transcript uploads (`dl sessions upload-conversation`, the
+`dl codex`/`dl claude` upload on exit and runner `sync`) now also send the
+transcript's token usage records: call ids, model names, timestamps and token
+counts, never message text. DreamLake counts each model call once, so the saved
+session shows its input, cached, output and reasoning tokens; re-uploads and
+resumed sessions are not counted twice. A server that does not accept usage
+records receives the conversation alone. See [sessions](cli-sessions.md).
+
+## 0.154.1 — Clean SSH relay close
+
+`dl hosts ssh`, `dl hosts exec` and `dl hosts tmux` now end the Nymph relay
+connection with a FIN and a clean close when the session ends normally,
+including on `--timeout` and Ctrl-C. Lakeshore therefore records why the
+session ended (`client_closed`/`completed`) instead of `relay_disconnected`.
+A broken relay connection still counts as a disconnect. Command behavior and
+exit codes are unchanged.
 
 ## 0.152.0 — Machine service account unbind
 
