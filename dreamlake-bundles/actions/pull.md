@@ -12,6 +12,19 @@ Flags: `dl bundle pull --help`,
 [Delivery by prefix](../reference/docs-bundles.md#delivery-by-prefix) and
 [Lock file](../reference/docs-bundles-reference.md#lock-file).
 
+## Project setup
+
+When the user wants reproducible project dependencies, use the [bundle
+lifecycle guide](https://cli.dreamlake.ai/bundles/lifecycle). Check the
+installed CLI help for project bundle support first. Use exact pinned
+versions and retain both manifest and lock in Git. To compare versions,
+record both pins and keep their distinct version directories. Leave the
+shared blob directory in place while files link to it.
+
+For edits, work in a separate authoring checkout. Pull the full bundle,
+edit the declared files, run the focused entry check, then dry-run the full
+push before publishing.
+
 ## Steps
 
 1. Choose the scope.
@@ -27,8 +40,8 @@ Flags: `dl bundle pull --help`,
    `dl bundle lock` and commit `dreamlake.lock` with the user's code. Read the
    `resolved` field of each item to tell the user the pinned version
    ([Lock file](../reference/docs-bundles-reference.md#lock-file)).
-3. From Python, use `dreamlake.bundles.fetch(ref)` with the same ref. It
-   materializes the declared prefixes only and caches by effective hash.
+3. For Python project setup, use the wrapper described in the lifecycle
+   guide once the installed package and CLI support it.
 4. In a scene stack, use `bundle:ns/name@v#entry` as a `src`.
 
 ## Exceptions
