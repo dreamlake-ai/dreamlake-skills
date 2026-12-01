@@ -15,6 +15,8 @@ work has its own skill (second table) and this skill does not repeat its steps.
 | Request | Action |
 | --- | --- |
 | Install, log in, switch saved profiles, choose an environment or repository/global default namespace; machine identity, telemetry, Nymph | [setup](actions/setup.md) |
+| Add, upgrade, restore, or install a bundle dependency | [bundle-project](actions/bundle-project.md) |
+| Author and publish a bundle or prepare entry thumbnails | [bundle-publish](actions/bundle-publish.md) |
 | Upload or download episode data; browse, upload or edit managed text in a Source | [data](actions/data.md) |
 | Manage Project permissions or restrict its audience; grant or revoke access; attach or detach a resource, including filing a host | [project-access](actions/project-access.md) |
 | Rename a Project or correct its URL slug | [project-address](actions/project-address.md) |

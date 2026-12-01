@@ -237,6 +237,13 @@
         "sha256": "141b0d770538f7e7aa50da7749746879a20b6b46589e7dc1265e90e84517ea09"
       },
       {
+        "url": "https://cli.dreamlake.ai/bundles",
+        "file": "reference/cli-bundles.md",
+        "version": "0.155.0 2972975",
+        "source_sha256": "85b45d50c918640888c3145efe7bc33163193ad24edcfc8d66eac1b4ee555eba",
+        "sha256": "7a4c27dc776e08b6721a3ab258b917ed6097335c41e8a55c214a2d22d607af88"
+      },
+      {
         "url": "https://cli.dreamlake.ai/collections",
         "file": "reference/cli-collections.md",
         "version": "0.155.0 2972975",
@@ -613,6 +620,13 @@
         "version": "0.1.260 35bf62ab5",
         "source_sha256": "0b82edd7a7eedc28ba01a231c15a9b9724beea918b1775c3f72b48c7e46c6d01",
         "sha256": "630ca720fad808335eaf1f0d4885da33c69fd6b560124a759fc5abcc2aedffb0"
+      },
+      {
+        "url": "https://docs.dreamlake.ai/bundles",
+        "file": "reference/docs-bundles.md",
+        "version": "0.1.260 35bf62ab5",
+        "source_sha256": "f5315bbb2bf4afa775b0ba3d89cb600ded50f12bedec5bc39e4710d05b7319d8",
+        "sha256": "12b5e32d966b268c8bfbbda27e09117bbe1e14ccb5c8c4e5b961957c42c18729"
       },
       {
         "url": "https://docs.dreamlake.ai/workspaces/project-access",
