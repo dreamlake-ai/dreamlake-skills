@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.260 35bf62ab5; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.262 78397c67; do not edit -->
 
 # Migrate to Bundles
 
@@ -132,7 +132,7 @@ is always a shadow import. Send
 cutover as usual. Refer to
 [Server-side import](docs-bundles-reference.md#server-side-import).
 
-The [CLI reference](https://cli.dreamlake.ai/bundles) gives all flags.
+The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 
 ## After the import
 

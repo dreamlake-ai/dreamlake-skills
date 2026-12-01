@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/providers.md at 0.155.0 2972975; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/providers.md at 0.157.0 abd7b2dc; do not edit -->
 
 # Provider registrations
 

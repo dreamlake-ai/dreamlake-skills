@@ -1,6 +1,16 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.155.0 2972975; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.157.0 abd7b2dc; do not edit -->
 
 # Release notes
+
+## 0.157.0 — Bundle project dependencies and Python backends
+
+Use `dl bundle add` to record, lock, and download a dependency. Restore a
+checkout with `dl bundle sync`. Use `dl bundle update` with an exact
+release, `--latest`, or `--stable`. A task ref can select a backend such as
+`#pick-block:mjlab`. The lock records the selected components, and
+`dl bundle diff --lockfile` gives Git a readable view of the changes.
+Run `dl bundle install` to install a locked local project explicitly.
+See [bundle lifecycle](https://cli.dreamlake.ai/bundles/lifecycle).
 
 ## 0.155.0 — Token usage with transcript uploads
 

@@ -1,16 +1,16 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.260 35bf62ab5; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.262 78397c67; do not edit -->
 
 # Bundles Reference
 
   The machine contract of [Bundles](docs-bundles.md). This page gives the manifest
   fields, the hashing algorithm and the REST API.
 
-**Status:** Released (CLI 0.143 and later, and the production `/bundles` API).
+Use DreamLake CLI 0.157.0 or later for the project workflow and backend selectors.
 
 ## Layout of a bundle version
 
 ```text
-bundle.json              bundle metadata
+bundle.json              bundle metadata and inline backend entries
 entries/<name>.json      one manifest for each entry
 <other paths>            files, for example shared/ and objects/<category>-<id>/
 ```
@@ -70,30 +70,31 @@ Tools for source manifests:
 | `tags` | string[] | Search tags. |
 | `license` | string | License of the bundle content. |
 | `attribution` | string | Attribution text. |
+| `entries` | object | Inline entry definitions by slug. Use this map to point backend entries to Python files. |
 | `name` | string | Optional bundle name for `dl bundle push`. Default: the directory name. |
 | `old_name` | string | Written by an import that gives the bundle a new name. References to the old name continue to resolve. |
 
 ## Entry manifest
 
-`entries/<name>.json`. Only `kind` is required. The tools keep unknown fields
-and ignore them.
+Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.json`. Use one definition per slug. Use inline definitions for Python backends.
 
 ### Common fields
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | string, required | `robot`, `part`, `object`, `scene`, `env` or `env-set`. |
+| `kind` | string, required | `robot`, `part`, `object`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, or `solver`. |
 | `title` | string | Display title. |
 | `description` | string | Description. Search reads it. |
 | `tags` | string[] | Search tags. |
 | `license` | string | License of the entry, when it is not the bundle license. |
 | `attribution` | string | Attribution text. |
 | `uses` | string[] | Path prefixes that the entry uses. Default `["/"]`. `[]` means no files. Refer to [Uses grammar](#uses-grammar). |
-| `refs` | string[] | Other entries: `#entry` for an entry of the same bundle version, `ns/bundle@N#entry` for an entry of another bundle. `@latest` is permitted only in source manifests; push pins it. |
+| `deps` | object | Dependencies keyed by entry ref. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. |
+| `refs` | string[] | Legacy dependency field. Existing entries can use this form. Declare only one of `deps` or `refs`. |
 | `model` | string | Path in the bundle of the entry file of an authored robot, part, object or scene (for example an MJCF or URDF file). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
-| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](docs-bundles.md#find-simulation-assets). |
+| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](https://docs.dreamlake.ai/bundles/find-assets#find-simulation-assets). |
 
 ### Kind fields
 
@@ -106,13 +107,89 @@ and ignore them.
 | `env` | `describe` | Description of the task and of its spaces. |
 | `env` | `reset` | Reset specification. |
 | `env` | `limits` | Time limits, in seconds. |
-| `env` | `code` | Env code: `runnable://ns/name@hash` or `git+url@commit`. Bundles do not contain code. |
+| `env` | `code` | Env code: `runnable://ns/name@hash` or `git+url@commit`. Register code that DreamLake runs separately from the bundle. |
 | `env` | `pair` | The paired entry (for example the real or the simulated counterpart). |
 | `env-set` | `generator` | `{env, objects, distribution, count, seed}`: `env` is the env entry; `objects` is `{prefix, ref?}`, an object prefix and, for objects of another bundle, a bundle ref (`ns/bundle@N`); `distribution` is the variation distribution. An env-set has `generator` or `envs`, not both. |
 | `env-set` | `envs` | A list of fixed envs. Use it to freeze an evaluation set. |
 
 The server validates manifests against the JSON Schema only. It does not
 parse MJCF, URDF or USD files.
+
+## Python backends
+
+A task, simulation, environment, scene or model entry can choose from the backends it declares. Add a backend entry to `bundle.json` and point its `path` at the Python file that composes its components. List component refs in the manifest so the CLI can resolve them while it reads data.
+
+```json
+{
+  "name": "tabletop",
+  "entries": {
+    "mjlab": {
+      "kind": "backend",
+      "path": "backends/mjlab.py",
+      "uses": ["backends/mjlab.py*"],
+      "components": {
+        "physics": "#mujoco-physics",
+        "render": "your-team/renderers@2#rgb"
+      }
+    }
+  }
+}
+```
+
+The task entry points to the backend. Its common model and sensor dependencies stay with the task. A backend’s `physics` and `render` refs must target entries of the corresponding kinds. The Python file must be inside the paths declared in `uses`.
+
+```json
+{
+  "kind": "task",
+  "uses": ["tasks/pick-block/"],
+  "deps": {
+    "#block": {},
+    "#overhead-rgb": {}
+  },
+  "backends": {
+    "mjlab": "#mjlab"
+  },
+  "defaultBackend": "mjlab",
+  "install": {
+    "directory": "tasks/pick-block",
+    "command": ["uv", "sync", "--locked"]
+  }
+}
+```
+
+`#pick-block:mjlab` selects the task and backend together. A bare task ref uses `defaultBackend` when present. The backend's physics and render entries can be reused or versioned independently. A mixed pairing needs a renderer that can consume the selected physics state, or a declared bridge that provides that interface.
+
+DreamLake resolves and locks refs from the manifest. The consuming integration uses the resolved files to compose the backend and launch the task in the native framework. Select CPU or CUDA when you launch. An optional `install.preInstall` argument array runs before `install.command`. The selected backend can provide its own install declaration.
+
+## Env-set generators
+
+Large variation sets do not store each variation. An `env-set` entry declares
+a generator:
+
+```json
+{
+  "generator": {
+    "count": 10000,
+    "distribution": { "...": "the pose distribution" },
+    "env": "pick-mug-v1",
+    "objects": { "prefix": "objects/mug-*", "ref": "fortyfive/objects@3" },
+    "seed": 0
+  },
+  "kind": "env-set",
+  "title": "Pick a mug, 10 000 variations"
+}
+```
+
+`env` is the env entry. `objects` selects objects: a `prefix`, and a `ref` when
+the objects are in another bundle. `distribution` is the pose distribution.
+The lock file records the pinned object bundle, so the selection is
+reproducible.
+
+The client makes variation `i` from the generator, the index and the seed.
+The server does not store the variations.
+
+To fix an evaluation set, freeze the selected variations: write them as an
+`env-set` with an `envs` list and push a new bundle version.
 
 ## Uses grammar
 
@@ -462,10 +539,15 @@ from storage. Downloads use presigned URLs.
 
 ## CLI
 
-The [CLI reference](https://cli.dreamlake.ai/bundles) gives all flags. Summary:
+The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags. Summary:
 
 | Command | Use |
 |---|---|
+| `dl bundle init <name>` | Scaffold an authoring workspace. |
+| `dl bundle add <refs...>` | Record, lock, and materialize project dependencies. |
+| `dl bundle sync` | Restore the saved dependency pins. |
+| `dl bundle update <ref>` | Change one dependency's pin. |
+| `dl bundle install <ref>` | Run the selected task's declared local install steps. |
 | `dl bundle push <dir> [-m] [--dry-run] [--no-previews]` | Convert manifests to the stored form and push a new version. `--dry-run` shows the effective hashes and uploads nothing. A push without a change prints `unchanged @N`. |
 | `dl bundle fmt <dir> [--check]` | Normalize source manifest whitespace. Keeps comments and key order. |
 | `dl bundle cat <ref\|dir#entry\|dir\|file> [--strip-comments]` | Print a manifest: the source as written for a local path, the stored form for a remote reference. `--strip-comments` prints plain JSON. |
@@ -516,16 +598,43 @@ recorded returns no `physicalEvidence`. The built-in tool projects each hit's
 `locked` identity with `ref`, `bundleVersion`, `displayedVersion`,
 `effectiveHash`, `directive`, `entryUrl` and `cli`.
 
-## Python SDK
+## Lazy Loading
 
-| Function | Use |
-|---|---|
-| `dreamlake.bundles.resolve(ref)` | Returns `Resolved(bundle, version, entry, effective_hash, displayed_version, root_hash)`. |
-| `dreamlake.bundles.lock(refs, path)` | Writes a lock file. |
-| `dreamlake.bundles.fetch(ref, dest=None, lazy=False)` | Materializes the declared prefixes only. Returns a `Path`. |
-| `dreamlake.bundles.check(ref)` | Does the same check as `dl bundle check`. |
+Use a lazy checkout when you need only some files from an entry. The first
+step gets the manifests and index. The second step gets and verifies one
+indexed file.
 
-`fetch` keeps a content-addressed cache in
-`~/.cache/dreamlake/bundles/blobs/blake3/` (or under `$XDG_CACHE_HOME`;
-`DREAMLAKE_BUNDLE_CACHE` changes it) and one materialized view for each
-effective hash. The CLI uses the same cache. `dreamlake.envlayer` accepts `bundle:` sources.
+Use a CLI that includes `dl bundle fetch`. The Python example also needs
+`dreamlake.bundles`. The TypeScript example uses the Node.js bundle file API.
+
+**Python**
+
+```python
+from dreamlake import bundles
+
+view = bundles.fetch("fortyfive/kitchen@5#mug", "scratch/mug", lazy=True)
+with bundles.open_file(view, "models/mug.xml") as file:
+    xml = file.read()
+```
+
+**TypeScript**
+
+```ts
+import { openBundleFile, prepareBundle } from "@dreamlake/dreamlake-cli/bundle-files";
+
+const view = await prepareBundle("fortyfive/kitchen@5#mug", "scratch/mug", {
+  lazy: true,
+});
+const stream = await openBundleFile(view, "models/mug.xml");
+for await (const chunk of stream) process.stdout.write(chunk);
+```
+
+**CLI**
+
+```bash
+dl bundle pull 'fortyfive/kitchen@5#mug' --lazy -o scratch/mug
+dl bundle fetch scratch/mug models/mug.xml
+```
+
+Use a full entry pull for a simulator that opens its meshes and textures
+directly.
