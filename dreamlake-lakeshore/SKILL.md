@@ -32,6 +32,7 @@ evidence standard are in [machines](actions/machines.md).
 | SSH usage/limits, Nymph capacity configuration and command permission boundaries | [SSH capacity and permissions](actions/ssh-capacity.md) |
 | Share, list or revoke a teammate's or a team's connection access to one host enrollment (Unix account) | [host access](actions/host-access.md) |
 | Move a personally owned host between namespaces, keeping it private (CLI or documented SDK fallback) | [move a host](actions/host-move.md) |
+| Transfer a Computer to a different account and verify new session discovery | [transfer an enrolled Computer](actions/host-transfer.md) |
 | Read Slurm scheduler jobs; register and report externally launched work | [jobs](actions/jobs.md) |
 | CI/CT: run GitHub Actions jobs on DreamLake GPU or own runner pools, inspect runs and their evidence, administer DreamLake GPU | [cict](actions/cict.md) |
 | Machine identities, service accounts, launch-server binding, provisioning and EC2 launches | [machines](actions/machines.md) |
