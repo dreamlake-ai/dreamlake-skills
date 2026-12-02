@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.11.28.2-11-g8fcd432f",
+  "version": "v2026.12.02.1-1-g5de8543e",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, and run authorized remote commands or interactive shells through the built-in agent.",
@@ -69,7 +69,7 @@
         "dreamlake-ripple"
       ],
       "tools": null,
-      "files": 15
+      "files": 16
     },
     "dreamlake-libraries": {
       "description": "Publish, curate, search and pull DreamLake asset libraries: push a directory of 3D assets zero-config, curate it with dreamlake.yml, add thumbnails and semantic search, search per asset across libraries, inspect without downloading, pull one asset or the whole tree, add or remove single assets.",
