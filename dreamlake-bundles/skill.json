@@ -1,13 +1,20 @@
 {
   "name": "dreamlake-bundles",
-  "description": "Publish, pull, check and search DreamLake bundles: versioned sets of robot, part, object, scene, env and env-set entries. Push, pull an entry with its closure, lock, check declarations, import libraries and scenes, select and acquire simulation assets. Not for code (dl runnable).",
+  "description": "Initialize, author, remix, validate and publish DreamLake bundles for models, scenes, sensors, backends and tasks. Find and pin entries, restore locked projects, and test Python authoring source and staged releases.",
   "requires": [
     "dreamlake-cli"
   ],
   "docs": [
     "https://docs.dreamlake.ai/bundles",
+    "https://docs.dreamlake.ai/bundles/publish",
+    "https://docs.dreamlake.ai/bundles/develop",
+    "https://docs.dreamlake.ai/bundles/learning-tasks",
+    "https://docs.dreamlake.ai/bundles/use",
+    "https://docs.dreamlake.ai/bundles/find-assets",
     "https://docs.dreamlake.ai/bundles/reference",
-    "https://docs.dreamlake.ai/bundles/migration"
+    "https://docs.dreamlake.ai/bundles/migration",
+    "https://cli.dreamlake.ai/bundles/lifecycle",
+    "https://cli.dreamlake.ai/bundles/reference"
   ],
   "tools": null
 }

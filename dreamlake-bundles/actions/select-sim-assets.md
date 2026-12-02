@@ -163,12 +163,12 @@ applies equally to English (EN), Chinese (ZH), and mixed EN/ZH tasks.
    materials, textures) are materialized on disk with verified BLAKE3 hashes:
    - CLI (and Python workflows): `dl bundle pull <pinned ref> -o <dest>` (see
      [pull](pull.md) and
-     [Delivery by prefix](../reference/docs-bundles.md#delivery-by-prefix)).
+     [Delivery by prefix](../reference/cli-bundles-reference.md#pull)).
      From Python, run the installed `dl bundle pull` CLI with hash read-back
      via `dl bundle info <pinned ref>`.
    - Browser-only caller (no local `dl` CLI): give each verified pinned entry
      link (`/:ns/bundles/:name/v/:v/entries/:entry`, see
-     [Browse in the app](../reference/docs-bundles.md#browse-in-the-app)) so
+     [Browse in the app](../reference/docs-bundles-find-assets.md#browse-in-the-app)) so
      the user can use **Download asset (`.zip`)** for bounded self-contained
      models (including SimReady object models); otherwise use
      `dl bundle pull`. Offering a link does **not** download or validate the
@@ -183,7 +183,7 @@ applies equally to English (EN), Chinese (ZH), and mixed EN/ZH tasks.
    and dependencies must be materialized on disk before validation. Do **not**
    use `--full` to hide missing `uses` declarations. A pull or lock may
    normalize `@V#e` to its
-   [Displayed version](../reference/docs-bundles.md#displayed-version) `@W#e`;
+   [Displayed version](../reference/docs-bundles-reference.md#displayed-version) `@W#e`;
    this is expected only when `effectiveHash` is identical to step 8 — any
    hash mismatch stops acquisition for that entry. Locate each entry's USD
    file(s) from the materialized manifest (`model` or entry paths) and record
@@ -293,7 +293,7 @@ These may come later; none is promised.
 | The response says a newer bundle version exists | The pool version is not the latest | Keep the pool version. Tell the user that a newer version exists |
 | Fewer usable entries than the count | Too few measured or OpenUSD-valid candidates in the pool | Report the number found and why the others failed. Do not widen the pool yourself |
 | Materialized USD has missing textures, sublayers, references, or payloads | The entry's `uses` declaration is incomplete or the asset has broken paths | Mark the entry `failed` (not usable) and report the missing paths and pinned ref. Do not use `--full` to hide it; try another measured candidate from the same pinned pool or report the shortfall |
-| `dl bundle pull` or `dl bundle lock` returns an earlier version `@W#e` | `@W` is the [Displayed version](../reference/docs-bundles.md#displayed-version) where `effectiveHash` last changed | Expected when `effectiveHash` equals the read-back hash; stop if `effectiveHash` differs |
+| `dl bundle pull` or `dl bundle lock` returns an earlier version `@W#e` | `@W` is the [Displayed version](../reference/docs-bundles-reference.md#displayed-version) where `effectiveHash` last changed | Expected when `effectiveHash` equals the read-back hash; stop if `effectiveHash` differs |
 | OpenUSD (`pxr` / `usdchecker`) is not installed | The local runtime lacks OpenUSD | Record `validation.status: "not_run"` with the reason. Do not claim USD validation passed or that the asset is OpenUSD-verified |
 | Caller has a browser only or runtime cannot run `dl bundle pull` (e.g. read-only built-in chat) | No local `dl` CLI or filesystem write access | Give each verified pinned entry link (`/:ns/bundles/:name/v/:v/entries/:entry`) for **Download asset (`.zip`)** on bounded self-contained models (otherwise `dl bundle pull` commands). Keep `acquisition.status: "not_run"` and `validation.status: "not_run"` — never mark an entry downloaded or validated just from offering a link |
 | The user asks whether the cup fits the gripper and no robot is given | A missing input | Answer `unknown` and name the missing number |

@@ -1,0 +1,268 @@
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.159.0 14d050e0; do not edit -->
+
+# Bundle lifecycle
+
+A publisher maintains an editable bundle directory. A consuming project pins
+published entries and materializes the files it needs. See the
+[Bundle CLI reference](cli-bundles-reference.md) for manifest fields and command flags.
+
+## Commands for a workspace
+
+| Step | Command | Result |
+| --- | --- | --- |
+| Start authoring | `dl bundle init` | Create `bundle.json` with an inline entries map. |
+| Add a dependency | `dl bundle add` | Add an exact pin to the project and update its lock. |
+| Restore project files | `dl bundle sync` | Get the files for the saved pins. |
+| Try local files | `dl bundle link` | Point an existing pin’s local path at an authoring checkout. |
+| Restore published files | `dl bundle unlink` | Restore the linked pin’s verified release. |
+| Install a task | `dl bundle install` | Run its declared local install steps. |
+| Find a dependency path | `dl bundle why` | Find the direct pins or scene references that need an entry. |
+| Change a pin | `dl bundle update` | Replace one pin with an exact version. |
+| Remove a pin | `dl bundle remove` | Remove a pin from the manifest and lock. |
+
+## Author and validate
+
+```bash cli-help="bundle init"
+dl bundle init tabletop --namespace your-team
+dl bundle init tabletop --prefix bundle-authoring --namespace your-team
+dl bundle init --root
+dl bundle init tabletop --python --namespace your-team
+```
+
+Scaffold an editable bundle. In a terminal, choose the standard bundle or a
+bundle with a Python project. The Python scaffold adds a root
+`pyproject.toml` and an importable package under `src/`. Use `--python` or
+`--no-python` to choose explicitly. Without a terminal or either flag, init
+uses the standard scaffold.
+The prefix comes from `--prefix`, then the project’s `bundles.json` `directory`, then `bundles/`. `--root` scaffolds directly at the project root. The command creates the scoped Git ignore file if it is absent.
+
+```text
+bundles/tabletop/
+  bundle.json
+  models/mug.xml
+  models/meshes/mug.obj
+```
+
+Define entries by slug in `bundle.json`:
+
+```json
+{
+  "name": "tabletop",
+  "entries": {
+    "mug": {
+      "kind": "object",
+      "model": "models/mug.xml",
+      "uses": ["models/"]
+    }
+  }
+}
+```
+
+Keep paths relative to the bundle root. For a shared dependency in another
+bundle, declare its pinned reference in `deps`, such as
+`"deps": {"your-team/shared-meshes@3#handle": {}}`. Entry pulls follow the
+declared dependency closure and record its parts in the pull index.
+Test the entry independently so it can run with only its declared files.
+
+```bash
+dl bundle check './bundles/tabletop#mug'
+dl bundle push bundles/tabletop --namespace your-team --name tabletop --dry-run
+dl bundle push bundles/tabletop --namespace your-team --name tabletop -m 'Publish mug'
+```
+
+To update selected entries, stage their definitions and files. Use the
+current numeric snapshot as the base. Review the dry run before publishing.
+
+```bash
+dl bundle push ./dist/updates --namespace fortyfive --name kitchen --partial --base 4 --dry-run
+dl bundle push ./dist/updates --namespace fortyfive --name kitchen --partial --base 4
+```
+
+Use a full checkout when you need to edit the bundle as a whole.
+
+```bash
+dl bundle pull 'fortyfive/kitchen@4' -o bundle-authoring/kitchen-v5
+# Edit files and entry manifests, then check and dry-run the full checkout.
+dl bundle push bundle-authoring/kitchen-v5 --namespace fortyfive --name kitchen --dry-run
+```
+
+## Compare and publish an edit
+
+Compare your source files with the version you pulled.
+
+```bash cli-help="bundle diff"
+dl bundle diff bundle-authoring/kitchen-v5
+dl bundle diff 'fortyfive/kitchen@4' 'fortyfive/kitchen@5'
+```
+
+The first command uses the checkout's recorded base. The second shows
+changes between published versions. The output marks each path as added,
+modified, or deleted.
+
+Push checks that the base is still the latest version. If the checkout is
+stale, pull the full latest version into a new directory. Apply your changes
+to it. Compare the paths again. For an authoring directory without pull
+metadata, use `dl bundle push ... --base 4` to require an exact parent.
+
+## Add
+
+```bash cli-help="bundle add"
+dl bundle add 'your-team/tabletop@1#block'
+dl bundle add 'your-team/tabletop@v1.0.0#pick-block:mjlab' 'your-team/tabletop@1#block'
+dl bundle add 'your-team/tabletop@1#block' --prefix assets
+```
+
+From the consumer project root, add one or more entry refs. The command resolves the refs, downloads their files, and records the manifest and lockfile. The default download root is `bundles/`. Choose a prefix with `--prefix` when adding the first dependency. The manifest stores that choice in `directory`.
+
+Generated targets use `<directory>/<namespace>/<bundle>/v<snapshot>/<entry>[/<backend>]`. An explicit project target can set its own relative path. The command prints the resolved local path.
+
+Commit the manifest and lockfile, and ignore the downloaded directory. Project files can share local content by BLAKE3 hash. Use a full authoring checkout to edit bundle files.
+
+## Sync
+
+```bash cli-help="bundle sync"
+dl bundle sync
+```
+
+Restore all saved dependencies. A locked sync requires the manifest and lockfile to agree. Commit both files to make the setup reproducible.
+
+## Link a local checkout
+
+From the consumer project root, add or sync the entry before linking it.
+Prepare a local directory with its `bundle.json`, generated files, and any
+cross-bundle dependencies at their locked `.dreamlake/refs/` paths.
+
+```bash cli-help="bundle link"
+dl bundle link 'your-team/tabletop@v1.0.0#pick-block:mjlab' ../tabletop
+```
+
+The consumer entry path points directly at the prepared directory so edits
+appear immediately and relative simulator paths work. The published copy stays
+available locally. Linking leaves `bundles.json` and `bundles.lock.json`
+intact, so other checkouts restore the published files. Sync preserves and
+validates the local link. For an editable Python install, prepare the checkout
+and use `uv pip install -e ../tabletop` in the consumer environment.
+
+```bash cli-help="bundle unlink"
+dl bundle unlink 'your-team/tabletop@v1.0.0#pick-block:mjlab'
+```
+
+Unlink before installing with the pinned entry’s hooks, updating the pin, or
+removing it. Unlink restores the published copy without downloading it again.
+
+## Update
+
+```bash cli-help="bundle update"
+dl bundle update 'your-team/tabletop@v1.1.0#pick-block:mjlab'
+dl bundle update 'your-team/tabletop@v1.0.0#pick-block:mjlab' --to v1.1.0
+dl bundle update 'your-team/tabletop#pick-block:mjlab' --latest
+dl bundle update 'your-team/tabletop#pick-block:mjlab' --stable
+```
+
+Choose one form. `--to` lets you identify the old pin in the ref and name the target separately. `--latest` follows the latest alias. `--stable` chooses the highest published semantic release without a prerelease suffix. The lock records the resolved snapshot.
+
+## Review lockfile changes in Git
+
+```bash
+dl bundle diff --lockfile bundles.lock.json
+```
+
+This command prints the lockfile as readable text. To see that text in Git diffs, add this line to the repository’s `.gitattributes`:
+
+```gitattributes
+bundles.lock.json diff=dreamlake-bundles
+```
+
+Enable the driver in your local checkout:
+
+```bash
+git config --local diff.dreamlake-bundles.textconv 'dl bundle diff --lockfile'
+git diff -- bundles.lock.json
+```
+
+Commit the attributes rule so teammates can enable the same driver in their checkouts.
+
+## Install
+
+```bash cli-help="bundle install"
+dl bundle install 'your-team/tabletop@v1.0.0#pick-block:mjlab'
+```
+
+Install a task already added to the project. The selected backend can provide an install declaration. Otherwise the command uses the task’s declaration. Each hook is an argument array, executed in the specified bundled project directory. The optional `preInstall` array runs before `command`.
+
+```json
+{
+  "install": {
+    "directory": "tasks/pick-block",
+    "command": ["uv", "sync", "--locked"]
+  }
+}
+```
+
+For the manifest fields for physics and render component refs, see [Python backends](https://docs.dreamlake.ai/bundles/reference#python-backends).
+
+## Inspect or remove a pin
+
+```bash cli-help="bundle why"
+dl bundle why 'your-team/tabletop#block'
+```
+
+```bash cli-help="bundle remove"
+dl bundle remove 'your-team/tabletop@1#block'
+```
+
+Removing a pin updates the manifest and lockfile. Existing downloaded files remain on disk.
+
+## Pull a one-off copy or automate setup
+
+An explicit ref downloads one bundle or entry directly and leaves the
+project manifest and lock alone.
+
+```bash
+dl bundle pull 'fortyfive/kitchen@5#mug' -o scratch/mug
+```
+
+The Python wrapper uses the installed CLI. Call it in setup automation when
+the CLI supports project bundles.
+
+```python
+from dreamlake import bundles
+
+bundles.add("fortyfive/kitchen@5#mug", required=["models/mug.xml"])
+bundles.pull()  # Restore the saved project pins.
+```
+
+## Lazy Loading
+
+Use a lazy checkout when you need only some files from an entry. The first
+step gets the manifests and index. The second step gets and verifies one
+indexed file.
+
+Use a CLI that includes `dl bundle fetch`. The Python example also needs
+`dreamlake.bundles`. The TypeScript example uses the Node.js bundle file API.
+
+```python
+from dreamlake import bundles
+
+view = bundles.fetch("fortyfive/kitchen@5#mug", "scratch/mug", lazy=True)
+with bundles.open_file(view, "models/mug.xml") as file:
+    xml = file.read()
+```
+
+```ts
+import { openBundleFile, prepareBundle } from "@dreamlake/dreamlake-cli/bundle-files";
+
+const view = await prepareBundle("fortyfive/kitchen@5#mug", "scratch/mug", {
+  lazy: true,
+});
+const stream = await openBundleFile(view, "models/mug.xml");
+for await (const chunk of stream) process.stdout.write(chunk);
+```
+
+```bash cli-help="bundle fetch"
+dl bundle pull 'fortyfive/kitchen@5#mug' --lazy -o scratch/mug
+dl bundle fetch scratch/mug models/mug.xml
+```
+
+Use a full entry pull for a simulator that opens its meshes and textures
+directly.

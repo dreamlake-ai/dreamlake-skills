@@ -1,42 +1,20 @@
-# Pull an entry and pin it with a lock file
+# Download an entry or release
 
 ```bash
-dl bundle pull <ns>/<bundle>@<v>#<entry> -o ./work      # the entry and its uses + refs closure
-dl bundle pull <ns>/<bundle>@<v> -o ./work              # the full bundle version
-dl bundle pull <ns>/<bundle>@<v>#<entry> --full -o ./work
-dl bundle pull <ns>/<bundle>@<v>#<entry> --lazy -o ./work
-dl bundle lock <ns>/<bundle>@latest#<entry> [more refs...]   # writes dreamlake.lock
+dl bundle pull 'example-lab/tabletop@v1.0.0#arm' -o ./inspection/arm
+dl bundle pull 'example-lab/tabletop@v1.0.0' -o ./inspection/tabletop
 ```
 
-Flags: `dl bundle pull --help`,
-[Delivery by prefix](../reference/docs-bundles.md#delivery-by-prefix) and
-[Lock file](../reference/docs-bundles-reference.md#lock-file).
+Choose the first form for an entry and its declared files and dependencies.
+Choose the second for the complete release. Read the destination and paths
+reported by the command. A lazy pull leaves files to materialize on demand,
+so use a normal full pull for an authoring checkout.
 
-## Steps
+Use [add](use.md) to pin an entry in a consumer project. For workflows that
+explicitly need a standalone `dreamlake.lock`, use `dl bundle lock` and read
+back its resolved ref. For Python-only integrations, use the documented
+bundle SDK for the installed version.
 
-1. Choose the scope.
-   - A program, an eval or CI needs one entry: pull with `#<entry>`. The
-     client gets only the manifest, the `uses` prefixes and the `refs`
-     closure.
-   - The user wants to edit the bundle: pull the full version (no `#entry`,
-     or `--full`).
-   - The entry is large and the program reads only part of it: add
-     `--lazy`. Only the manifests and the file index are written; files load
-     on first use.
-2. Pin the version. Give a version number. If the user wrote `@latest`, run
-   `dl bundle lock` and commit `dreamlake.lock` with the user's code. Read the
-   `resolved` field of each item to tell the user the pinned version
-   ([Lock file](../reference/docs-bundles-reference.md#lock-file)).
-3. From Python, use `dreamlake.bundles.fetch(ref)` with the same ref. It
-   materializes the declared prefixes only and caches by effective hash.
-4. In a scene stack, use `bundle:ns/name@v#entry` as a `src`.
-
-## Exceptions
-
-| Symptom | Likely cause | Do |
-|---|---|---|
-| "file not found" at the first load after an entry pull | The entry `uses` does not declare a file | Do not switch to a full pull to hide it. Tell the bundle owner, or fix `uses` with the check-and-deps action |
-| A ref to `@8` returns `@7` | `@7` is the displayed version: the entry did not change in `@8` | Expected; see [Displayed version](../reference/docs-bundles.md#displayed-version) |
-| Lock hash differs from a new pull | The ref floats (`@latest`) and the entry changed | Keep the locked version, or run `dl bundle lock` again on purpose |
-| A pulled file fails its BLAKE3 check | The download or a cache file is damaged | The client downloads it again; if it fails again, report the bundle ref and the path to the owner |
-| 404 on a private bundle | No access, or wrong environment | `dl login`; ask the owner for access |
+A missing file in an entry pull can indicate an incomplete declaration. Use
+[check](check-and-deps.md) to identify it. For path, lazy pull and standalone
+lock details, see the [CLI reference](../reference/cli-bundles-reference.md#pull).
