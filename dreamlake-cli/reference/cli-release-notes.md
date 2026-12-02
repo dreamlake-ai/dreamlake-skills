@@ -1,6 +1,58 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.149.0 587adf6; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.157.0 abd7b2dc; do not edit -->
 
 # Release notes
+
+## 0.157.0 — Bundle project dependencies and Python backends
+
+Use `dl bundle add` to record, lock, and download a dependency. Restore a
+checkout with `dl bundle sync`. Use `dl bundle update` with an exact
+release, `--latest`, or `--stable`. A task ref can select a backend such as
+`#pick-block:mjlab`. The lock records the selected components, and
+`dl bundle diff --lockfile` gives Git a readable view of the changes.
+Run `dl bundle install` to install a locked local project explicitly.
+See [bundle lifecycle](https://cli.dreamlake.ai/bundles/lifecycle).
+
+## 0.155.0 — Token usage with transcript uploads
+
+Codex and Claude transcript uploads (`dl sessions upload-conversation`, the
+`dl codex`/`dl claude` upload on exit and runner `sync`) now also send the
+transcript's token usage records: call ids, model names, timestamps and token
+counts, never message text. DreamLake counts each model call once, so the saved
+session shows its input, cached, output and reasoning tokens; re-uploads and
+resumed sessions are not counted twice. A server that does not accept usage
+records receives the conversation alone. See [sessions](cli-sessions.md).
+
+## 0.154.1 — Clean SSH relay close
+
+`dl hosts ssh`, `dl hosts exec` and `dl hosts tmux` now end the Nymph relay
+connection with a FIN and a clean close when the session ends normally,
+including on `--timeout` and Ctrl-C. Lakeshore therefore records why the
+session ended (`client_closed`/`completed`) instead of `relay_disconnected`.
+A broken relay connection still counts as a disconnect. Command behavior and
+exit codes are unchanged.
+
+## 0.152.0 — Machine service account unbind
+
+Use `dl service-accounts show` to review the binding and its grants, then
+`dl service-accounts unbind` to detach that binding and remove its own-host
+grant. The enrollment and machine key remain available for personal connections.
+See [service accounts](https://cli.dreamlake.ai/service-accounts#detach-a-machine-account).
+
+## 0.151.1 — Remote execution skill propagation
+
+Embeds the CLI skill and catalog from `v2026.11.27.1`, with references refreshed
+from the released remote execution documentation. The matching agent skill
+includes exec/SSH selection, streaming and async recovery, permissions and limits.
+
+## 0.151.0 — Built-in agent remote execution
+
+`dl agents chat --host-execution` opts into authorized remote command and SSH
+shell tools on a deployment that provides them. Text mode streams exact UTF-8
+output to stdout/stderr; JSON mode retains the structured events. Execution
+handles support streaming yields and asynchronous continuation through the
+built-in agent. Existing host access and agent-definition tool permissions apply.
+
+See [agent remote execution](cli-agents.md#remote-execution) for recovery and limits.
 
 ## 0.146.5 — Unlisted Projects and CI/CT dispatch
 

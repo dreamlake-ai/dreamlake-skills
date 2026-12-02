@@ -9,6 +9,7 @@
     "https://cli.dreamlake.ai/artifacts",
     "https://cli.dreamlake.ai/auth",
     "https://cli.dreamlake.ai/bound-execution",
+    "https://cli.dreamlake.ai/bundles",
     "https://cli.dreamlake.ai/collections",
     "https://cli.dreamlake.ai/command-reference",
     "https://cli.dreamlake.ai/downloading",
@@ -63,6 +64,7 @@
     "https://cli.dreamlake.ai/vault-write-recovery",
     "https://cli.dreamlake.ai/workflows",
     "https://docs.dreamlake.ai/agents/workspace-files",
+    "https://docs.dreamlake.ai/bundles",
     "https://docs.dreamlake.ai/workspaces/project-access",
     "https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage"
   ],

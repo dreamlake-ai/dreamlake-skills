@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.33.13 f324fe18; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.10 2bb5207d; do not edit -->
 
 <span id="view-components" />
 
@@ -19,11 +19,37 @@ Compare camera streams at the same episode time. Bind video or image fields to
 and interval captions through `overlays`. `as` selects the annotation type,
 and `on` associates an overlay with a particular camera.
 
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: live9080/dreamlake-ceramics }
+dataset: { format: folder, episodes: "episodes/*/" }
+views:
+  - view: videoStack
+    cameras: ["*"]
+    columns: 1
+    overlays:                              # this slot draws two different
+      - { field: hand_keypoints, as: keypoints }   # things, so each entry
+      - { field: subtasks, as: segments }          # says which one it is
+```
+
 ## frameStack
 
 Use `frameStack` when each camera is stored as encoded frames. The cursor selects
 a frame to load, with nearby frames prefetched. The recording's fps maps frame
 indices to seconds. Check image-codec support in the browser used to view it.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: omarrayyann/mv-umi }
+dataset:
+  format: umi
+  path: bottles_rack_data.zarr.zip
+  fps: 59.94
+views:
+  - view: frameStack
+    cameras: ["camera0_rgb", "camera1_rgb"]
+    columns: 2
+```
 
 ## lineChart
 
@@ -39,6 +65,30 @@ active traces use 1.65 times that base. These options pass through to
 [`EpisodeLineChart`](https://viz.dreamlake.ai/components/episode-line-chart#line-width-and-active-emphasis),
 including `highlightOnHover: true` when pointer identification is wanted.
 Keep reference traces readable with `dash` and `opacity` instead of hairline widths.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: lerobot/pusht }
+dataset: { format: lerobot }
+views:
+  - view: lineChart
+    series: [{ field: action }]
+    lineWidth: 2             # CSS pixels; a series.width can override this
+    activeLineWidth: 4
+    highlightOnHover: true
+    title: Action - target x / y
+    # pusht's action is a target position in the env's 512x512 pixel space.
+    # A .dreamrc cannot pass a formatter, so the ticks read raw and 'unit' is
+    # the only way to say what they are - without it the axis shows a bare
+    # 467.90. (The pointCloud example above leaves it off on purpose: gym-xarm
+    # actions are normalised, so there is no unit to name.)
+    unit: px
+    height: 220
+```
+
+For target-versus-measured XYZ positions, see the runnable
+[position tracking guide](https://viz.dreamlake.ai/dataset-viz/position-tracking): one time axis, matched
+axis colors, thin solid targets, and dashed measurements.
 
 ## trajectory2d
 
@@ -68,17 +118,55 @@ scale with the SVG viewBox. Zero hides both the base and trail strokes but keeps
 the cursor marker and recorded data. Negative or non-finite values use the same
 fallback rules as the [line chart](https://viz.dreamlake.ai/components/episode-line-chart#line-width-and-active-emphasis).
 
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: lerobot/pusht }
+dataset: { format: lerobot }
+views:
+  - view: trajectory2d
+    lineWidth: 2             # CSS pixels, independent of coordinate scale
+    activeLineWidth: 4       # recent trail; never thinner than the base path
+    series: [{ field: action, width: 2.5 }]  # override this path only
+    height: 260
+```
+
 ## timeline
 
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode
 duration still gives you a ruler. `controls: false` hides the playback bar.
 
+The playback bar's speed menu offers 0.25× to 2× in quarter steps, then 2.5×,
+3× and 4×. A speed applies to the whole episode: cameras, charts and 3D views
+all follow the same clock. An expanded camera or plot covers the playback bar,
+so its header carries the same speed menu; choosing a speed there changes the
+episode's speed, not only that view's.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: live9080/dreamlake-ceramics }
+dataset: { format: folder, episodes: "episodes/*/" }
+views:
+  - view: timeline
+    tracks: [subtasks]
+```
+
 ## bandTrack
 
 Use bands for flags and categorical states, such as an open/closed gripper.
 Each column becomes a row of contiguous equal-value runs. `maxLevels` defaults
 to 12; a column with more values shows a note suggesting a line chart instead.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: live9080/dreamlake-cognition-v2 }
+dataset: { format: lerobot }
+views:
+  - view: bandTrack
+    series:
+      - { field: [sub_task_index, sub_task_start] }   # continuous here -> renders the "use lineChart" note
+      - { field: [cartesian_so3_dict.cartesian_pose_state, torso_state_8], label: torso_8 }
+```
 
 ## depthStack
 
@@ -87,12 +175,41 @@ readings are transparent. Set `min` and `max` to compare frames on the same
 color scale. Otherwise, each frame uses its own valid range. `colormap` accepts
 `turbo` or `gray`.
 
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: juyil/libero_spatial_lerobot_depth }
+dataset: { format: lerobot }
+views:
+  - view: depthStack
+    # Both are float32 [256,256,1]; naming them is what says "depth maps" -
+    # the catalog only ever said "numbers of this shape".
+    cameras: ["depth_primary", "depth_wrist"]
+    columns: 2
+```
+
 ## pointCloud
 
 Bind one xyz or xyz/rgb field to `cloud`. The scene fits its camera to the first
 frame and follows the shared cursor. Set `up` to match your coordinate system;
 the default is z-up. Use the adjacent chart to scrub while the scene pointer
 remains available for orbiting.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: rishabhrj11/gym-xarm-pointcloud }
+dataset: { format: lerobot }
+views:
+  - view: pointCloud
+    cloud: ["observation.environment_state"]    # float32 [512,6] - xyz + rgb
+    height: 360
+  - view: lineChart          # the pointer orbits the scene - scrub here
+    series: [{ field: action }]
+    # Titled so the strip says what it is; no 'unit' because gym-xarm
+    # actions are normalised - there is no unit to name, and the title
+    # is what carries that.
+    title: Action - normalised
+    height: 140
+```
 
 <span id="app-playback-views" />
 
@@ -103,17 +220,52 @@ deforming mesh, and point set use `as: transform3d`, `vertices3d`, and `pose3d`
 respectively. Object tracks join named geometry nodes. Set `up` for the data
 frame; `trail` controls how much motion appears around the cursor.
 
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: live9080/dreamlake-hand-object }
+dataset: { format: folder, episodes: "episodes/*/" }
+views:
+  - view: recon3d
+    geometry: ["scene"]                            # the glTF file; node names join tracks
+    up: [0, 0, -1]                                 # near-top-down ego capture: the camera looks
+                                                   # down at the table, so up is back along -z
+    tracks:                                        # per-frame motion, all parquet tables of
+      - { field: "*_pose", as: transform3d }       # numbers, so each says what it is; the
+      - { field: "hand_verts_*", as: vertices3d }  # track's name (kettle_pose) is also the
+      - { field: "hand_joints_*", as: pose3d }     # glTF node it drives
+    height: 360
+  - view: timeline           # the pointer orbits the scene - scrub here
+    tracks: [subtasks]
+```
+
 ## metaPanel
 
 Show the episode name, duration, frame rate, and task text supplied by its
 reader. Use `note` for a short explanation of the recording and `showTasks: false`
 when repeated task text adds little to an episode list.
 
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: lerobot/pusht }
+dataset: { format: lerobot }
+views:
+  - view: metaPanel
+    note: any free text rides along here
+```
+
 ## fields
 
 Inspect field addresses, types, and shapes before writing bindings. The field
 name is what goes into `cameras`, `series`, or another slot. Display labels can
 be changed without changing that address.
+
+```yaml file=".dreamrc.yaml"
+version: 1
+storage: { driver: hf, repo: live9080/dreamlake-lerobot-annotated }
+dataset: { format: lerobot, episodes: auto }
+views:
+  - view: fields
+```
 
 For a camera and chart in one row, see [layout](viz-dataset-viz-spec.md#layout).
 For a URDF driven by tf or joint states, see [robot motion](viz-dataset-viz-robots.md).
@@ -125,6 +277,19 @@ API; they cannot be supplied by YAML.
 Render one static `.usd`, `.usda`, `.usdc` or `.usdz` scene. Bind exactly one
 file field with `scene: [scene]`. The package includes the real renderer,
 worker and WASM; no DreamLake application registration is needed.
+
+``` file=".dreamrc"
+version: 1
+name: USD robot preview
+storage: { driver: http, url: /examples/usd }
+dataset: { format: usd, index: scene-index.json }
+browser: { mode: collection, groupBy: none, pageSize: 50 }
+views:
+  - view: usd
+    scene: [scene]
+    height: 480
+    cameraDirection: [1.6, 1, 2]
+```
 
 This live example composes an authored robot from a sibling USDA layer and
 renders its geometry and colors. Download the [config](https://viz.dreamlake.ai/examples/usd/.dreamrc),
@@ -173,3 +338,11 @@ with the keyboard. It opens the shared media viewer while the episode's clock
 continues to synchronize the expanded visualization with its siblings. The
 control fades after 1.8 seconds without pointer activity; focused controls remain
 visible. Escape returns to the inline view without resetting the playhead.
+
+In a list of several episodes, the chevron beside maximize (and beside Close in
+the expanded view) is **Next episode with _topic_**: it moves to the same
+camera or plot in the episode directly after this one, keeping it inline or
+expanded as it was. "Same" means the exact fields the view bound. If the next
+episode did not record them, nothing moves and the control says so; it never
+skips ahead or shows a different topic. The last episode's control reads "Last
+episode". It is separate from the timeline's **Next frame** stepper.

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.238 95a35de02; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.267 e49ddc63; do not edit -->
 
 # Asset Libraries
 
@@ -7,8 +7,8 @@
   them and searchable per asset. Find a model, preview it in 3D, download just
   its files, and drop them into your own scene.
 
-**For new work, use [bundles](https://docs.dreamlake.ai/bundles).** Libraries and scenes continue to
-operate. Refer to [Migrate to bundles](https://docs.dreamlake.ai/bundles/migration).
+This guide is for existing asset libraries. Use [Bundles](https://docs.dreamlake.ai/bundles) for new
+work, or [import an existing library](https://docs.dreamlake.ai/bundles/migration).
 
 Libraries exist for the *"I need a mug for this scene"* problem: scene
 generation feeds on big open asset repos (Google Scanned Objects is 1,030

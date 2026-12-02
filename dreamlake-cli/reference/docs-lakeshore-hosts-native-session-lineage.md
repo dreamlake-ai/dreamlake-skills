@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage.md at 0.1.238 95a35de02; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage.md at 0.1.267 e49ddc63; do not edit -->
 
 # Native session relationships
 
@@ -129,6 +129,65 @@ capabilities remain false. DeepSeek’s default `.jsonl.zstd` format decodes onl
 header frame, with 512 KiB compressed-input, 256 KiB decoded-header and 8 MiB
 decoder-window limits. Later conversation frames are not decoded. DeepSeek
 SQLite persistence is not yet readable by this adapter. Unsupported evidence remains absent rather than inferred.
+
+## Recorded handoffs
+
+A handoff records that one saved session passed its task to a saved session of a
+**different provider**, for example a Codex session that started a Claude
+session. It is separate from native ancestry: the collector never reports it,
+nothing derives it from a transcript, title, prompt or native ID, and it exists
+only after its owner records that exact pair.
+
+Recording a handoff changes no session. It does not write `parentSessionId`,
+canonical `parentId`/`rootId`, a native lineage edge, a runner binding,
+visibility or a history share, and it grants no read, terminal or control
+access. A pair with the same provider is refused (`422
+session_handoff_same_provider`) so it cannot stand in for a native fork or
+spawn. Each recorded pair is independent; no ordering or single-origin rule is
+implied or enforced.
+
+```http
+PUT /namespaces/:ns/terminal-sessions/:sourceId/handoffs/:targetId
+Content-Type: application/json
+
+{}
+```
+
+`:sourceId` is the session that handed the task off and `:targetId` the session
+that received it; both are saved session IDs. Add
+`{"targetNamespaceSlug":"other-namespace"}` when the target is filed in another
+namespace. The caller must own both sessions and be able to read each one; a
+named history reader cannot write. The request is idempotent: the response is
+`{recorded:true,created,handoff}` with `created:false` on a repeat, and
+`handoff` holds `relation:"handoff"`, both session IDs, both providers and
+`recordedAt`.
+
+To repair a wrong record, remove that exact pair and record the right one.
+`DELETE` on the same path returns `{recorded:false,...}` whether or not the pair
+existed, needs only ownership of `:sourceId`, and removes nothing else.
+
+```http
+GET /namespaces/:ns/terminal-sessions/:id/handoffs
+GET /namespaces/:ns/session-archive-sources/:sourceId/sessions/:archiveSessionId/handoffs
+```
+
+Both return `{handoffs:[{relation:"handoff",direction,recordedAt,session}]}`.
+`direction` is `outgoing` when the addressed session handed off to `session`
+and `incoming` when it received from it. The archive form resolves a read-only
+source entry to its saved session through the existing authorized association
+and returns an empty list unless exactly one saved session is associated.
+
+Each side is authorized on its own. A counterpart is listed only when the
+caller can open that session independently, with the same projection that
+access gives (a named history reader sees no host, path or binding); otherwise
+it is omitted with no count or placeholder. An absent, foreign or unreadable
+addressed session, and an unreadable source, all return the same `404
+session_handoff_not_found`. At most 50 pairs are read per direction.
+
+In Sessions, open **Session relationships** on either session to follow the
+link; a session without native lineage offers the same disclosure. Following a
+link reads the target's metadata again before opening it, and a metadata-only
+session opens as metadata.
 
 ## Personal session presentation
 

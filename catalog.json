@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "version": "v2026.11.25-7-g2c224a6a",
+  "version": "v2026.11.27-12-g0457f18",
   "skills": {
     "dreamlake-agents": {
-      "description": "Create and maintain DreamLake agent definitions, and use the built-in agent's discovered resource APIs while preserving resource permissions and recovery.",
+      "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, and run authorized remote commands or interactive shells through the built-in agent.",
       "requires": [
         "dreamlake-cli",
         "dreamlake-links"
       ],
       "tools": null,
-      "files": 5
+      "files": 7
     },
     "dreamlake-annotations": {
       "description": "Create, extend, revise and read DreamLake annotations with the Python SDK; manage titles, URL slugs, visibility and signed-in sharing through the metadata API or CLI while preserving resource identity.",
@@ -24,7 +24,7 @@
       "files": 7
     },
     "dreamlake-artifacts": {
-      "description": "Author, publish, version and manage DreamLake artifacts, including static sites; use UIKit for internal team interfaces. Excludes Source-owned visualizations, hosted-page generation and Memo editing.",
+      "description": "Author, publish, version and manage DreamLake artifacts, including static sites; design interactive interfaces with Vike, React, TypeScript and DreamLake UIKit by default. Excludes Source-owned visualizations, hosted-page generation and Memo editing.",
       "requires": [
         "dreamlake-cli"
       ],
@@ -32,18 +32,18 @@
       "files": 17
     },
     "dreamlake-bundles": {
-      "description": "Publish, pull, check and search DreamLake bundles: versioned sets of robot, part, object, scene, env and env-set entries. Push a bundle, pull one entry with its uses and refs closure, write lock files, check declarations, import libraries and scenes. Not for code (dl runnable).",
+      "description": "Publish, pull, check and search DreamLake bundles: versioned sets of robot, part, object, scene, env and env-set entries. Push, pull an entry with its closure, lock, check declarations, import libraries and scenes, select and acquire simulation assets. Not for code (dl runnable).",
       "requires": [
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 7
+      "files": 9
     },
     "dreamlake-cli": {
       "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",
       "requires": [],
       "tools": null,
-      "files": 16
+      "files": 18
     },
     "dreamlake-datasets": {
       "description": "Visualize data on DreamLake: inspect and upload or link a Source, verify workflow paths, configure preset .dreamrc views, or publish custom Source-owned static applications with the CLI or SDK.",

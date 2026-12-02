@@ -1,6 +1,6 @@
 ---
 name: dreamlake-bundles
-description: Publish, pull, check and search DreamLake bundles — versioned sets of robot, part, object, scene, env and env-set entries with shared files. Push a bundle, pull one entry with its uses and refs closure, write a lock file, check uses declarations, and import asset libraries and scenes. Use for all new simulation content. Not for code (dl runnable) or recordings (dreamlake-datasets).
+description: Publish, pull, check and search DreamLake bundles — versioned sets of robot, part, object, scene, env and env-set entries with shared files. Push a bundle, pull one entry with its uses and refs closure, write a lock file, check uses declarations, import asset libraries and scenes, and select, materialize and OpenUSD-validate simulation assets for a task from named bundles with pinned refs and measured evidence. Use for all new simulation content. Not for code (dl runnable) or recordings (dreamlake-datasets).
 ---
 
 # DreamLake Bundles
@@ -39,6 +39,7 @@ Commands need the `dl` CLI logged in (`dreamlake-cli` skill).
 | prove `uses` declarations are complete, find suggested `uses`, set up CI | [check-and-deps](actions/check-and-deps.md) |
 | import an asset library or a scene into a bundle, cut it over or undo the cutover | [migrate](actions/migrate.md) |
 | find an entry ("find me a mug"), list versions or entries, inspect one entry, cite it in a Memo or Chat (`:bundle[...]`) | [search](actions/search.md) |
+| choose, materialize and OpenUSD-validate assets against task requirements (sizes, robot, bin) from named bundles, with pinned refs and a selection manifest; local and unreleased | [select-sim-assets](actions/select-sim-assets.md) |
 
 A new bundle runs: publish (with `"uses": ["/"]`) → check-and-deps (narrow
 `uses`) → publish again → pull/lock in consumers.
@@ -50,6 +51,10 @@ A new bundle runs: publish (with `"uses": ["/"]`) → check-and-deps (narrow
 - Do not put code in a bundle. Refer to it with the env `code` field.
 - Run CI with declared prefixes only (`dl bundle check`), never on a full pull.
 - Write bundles only with `dl bundle`. The built-in agent tools for bundles are read-only.
+- Report a size, a mass, a fit or a license only from returned evidence. A
+  missing value is unknown; name it, do not estimate it.
+- OpenUSD load and dependency validation confirms USD usability only — never
+  physics accuracy, robot fit/execution, or training readiness.
 
 ## Canonical source
 

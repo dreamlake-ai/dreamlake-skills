@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.149.0 587adf6; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.157.0 abd7b2dc; do not edit -->
 
 # Terminal sessions
 
@@ -18,6 +18,27 @@ Codex state, the requested directory, and `codex` installed. Persistent terminal
 use `tmux`; CLI **0.81.0+** with a matching gateway can connect directly when
 tmux is unavailable. A session
 UUID does not move a conversation between computers or users.
+
+## Open Threads in the browser
+
+Use the **Threads** sidebar entry for the selected organization. The **Sessions**
+entry at the bottom opens native sessions. A Thread restores the saved layout
+in the browser and account where it was saved.
+
+```bash cli-help="threads"
+dl threads --namespace example-org
+dl threads 1ad5a956-c5fa-47c0-a9dc-9d29d2612c42 --session saved-session
+```
+
+In the browser command palette, use `/new thread Launch review` to save the current panels and `/thread Launch review` to reopen them.
+
+These commands print links. Create, edit, archive, and restore saved Threads
+in the signed-in browser. A link preserves the existing resource permissions
+and opens the layout without starting a runtime.
+
+The TypeScript SDK exports `threadsUrl(namespace)` and
+`threadUrl(id, { session })` from
+`@dreamlake/dreamlake-cli/api`. Both return strings without making API calls.
 
 ## Registration and visibility (0.82.0+)
 
@@ -83,6 +104,13 @@ concurrency check. `upload-conversation` takes a saved ID and never creates a ne
 session. To update an older session after changing your default, pass its original
 `--namespace`. Explicit saved-session environment context remains pinned to its
 existing namespace.
+
+A Codex or Claude JSONL upload (`upload-conversation`, the `dl codex`/`dl claude`
+upload on exit and runner `sync`) also sends the transcript's token usage records:
+call ids, model names, timestamps and token counts, never message text. The
+server counts each model call once, so re-uploading or resuming a session does not
+count it twice. A server that does not accept usage records receives the
+conversation alone.
 
 The TypeScript `client.sessions(namespace).register(...)` also uses that scope,
 including `dl claude`/`dl codex` and runner-created registrations. The SDK's optional
@@ -766,3 +794,52 @@ This is unreleased integration work, not a live acceptance claim.
 Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
+
+## Saved Thread order
+
+Threads keep a personal order in each namespace. Use these commands with IDs
+from the order response. The browser registers saved Thread IDs and names.
+Layouts remain in that browser.
+
+```bash cli-help="threads order"
+dl threads order --namespace fortyfive --json
+```
+
+```bash cli-help="threads reorder"
+dl threads reorder --namespace fortyfive --expected-revision "$revision" "$second" "$first"
+```
+
+Provide every returned ID once. After a revision conflict, read the order again
+before retrying. These commands require a client and server that support Thread
+order.
+
+TypeScript exports the same operations from `@dreamlake/dreamlake-cli/api`:
+
+```ts
+const threads = client.threads("fortyfive");
+const order = await threads.order();
+await threads.reorder(order.revision, order.threads.map((thread) => thread.id).reverse());
+```
+
+## Delete from my list
+
+Read the personal list revision, then use it to delete or restore the row. The
+operation hides the row in both active and archived lists for the caller and
+preserves the saved descriptor, transcript and runtime.
+
+```bash
+dl sessions presentation "$SESSION_ID" --namespace fortyfive --json
+dl sessions delete-from-list "$SESSION_ID" --namespace fortyfive --expected-revision "$REVISION"
+```
+
+To restore, reread the preference and use the current revision with `--undo`.
+The CLI also accepts the exact native identity as a JSON argument for uploaded sessions.
+
+```ts
+const sessions = client.sessions('fortyfive')
+const identity = { kind: 'registered', sessionId } as const
+const [entry] = await sessions.presentation([identity])
+await sessions.deleteFromList(identity, entry.revision)
+```
+
+Pass `false` as the third argument with the current revision to restore.

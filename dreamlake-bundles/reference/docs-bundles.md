@@ -1,497 +1,293 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.238 95a35de02; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.267 e49ddc63; do not edit -->
 
 # Bundles
 
-  A **bundle** is a versioned set of files and named **entries**. An entry is
-  a robot, a part, an object, a scene, an env or an env-set. Use bundles for
-  all new simulation content. Bundles replace libraries and scenes for new
-  work.
+If you build robot simulations or train policies, you’ll often want to reuse the same setup in another project. Say you share a workcell scene with a teammate. They need the robot model, meshes, and camera calibration that go with it. A bundle gives you one versioned release to share.
 
-**Status:** Released. The `dl bundle` commands (CLI 0.143 and later), the
-`/bundles` REST API and the bundle pages on dreamlake.ai are in production.
-Libraries and scenes continue to operate until they are cut over to bundles.
-Refer to [Migrate to bundles](docs-bundles-migration.md).
+<a id="bundle-and-entry"></a>
+<a id="a-bundle-is-a-unit-of-release"></a>
 
-## Bundle and entry
+You can add just the part you need. A bundle gives each model, scene, or task a name called an **entry**. Add the workcell scene and DreamLake downloads the scene and its dependencies, keeps their file paths intact, and saves the exact versions in a lockfile. Your teammate can use that lockfile to get the same setup.
 
-A **bundle** is the unit of storage and of versioning. It holds files and
-entries. Each bundle version (`@1`, `@2`, ...) is immutable. DreamLake keeps
-all versions.
+- [Use an existing bundle](#add-an-entry-to-your-project) in your project.
+- [Follow the bundle lifecycle](#bundle-lifecycle) from source checkout to installed release.
+- [Author a bundle](#author-a-bundle) so others can use your assets or tasks.
 
-An **entry** is a named member of a bundle. Each entry has one JSON manifest file,
-`entries/<name>.json`. The address of an entry is:
+Use bundles for new work, including when you want to share a complete scene.
+A scene can be one entry, and the robots and objects it uses can be entries
+too. If you already published to the standalone Scene or Library tools,
+you can [import that work into a bundle](docs-bundles-migration.md).
+
+## Add an entry to your project
+
+Copy the entry ref from the Bundle Registry or find it with `dl bundle entries`. Run `add` from your project root. In this example, replace `your-namespace` with a namespace you can read.
+
+```bash
+NS=your-namespace
+dl bundle add "$NS/workcell@1#bench"
+```
 
 ```text
-ns/bundle@N#entry
+project/
+├── bundles/
+│   └── your-namespace/workcell/v1/bench/
+│       ├── robots/arm/
+│       ├── scenes/bench/
+│       ├── entries/
+│       │   ├── bench.json
+│       │   └── arm.json
+│       └── bundle.json
+├── bundles.json                        # The entries your project uses
+└── bundles.lock.json                   # Resolved versions and hashes
 ```
 
-Example: `fortyfive/astribot-s1@7#s1-dual-wuji` is the entry `s1-dual-wuji`
-in version 7 of the bundle `astribot-s1` in the namespace `fortyfive`.
+`add` records the dependency, locks it, and downloads the selected entry with its dependencies. Open the scene at the path the command reports. Here, the bench scene brings its arm model with it.
 
-One bundle can hold entries of one kind (for example, a set of objects) or of
-many kinds (for example, a task with a scene, an env and an env-set).
+Commit `bundles.json` and `bundles.lock.json`. Ignore the downloaded directory in Git. The consumer manifest can set `directory` to change the default `bundles/` path.
+
+### Read an entry ref
 
 ```text
-fortyfive/astribot-s1@7
-├── bundle.json                title, description, tags, license, attribution
-├── entries/
-│   ├── s1-base.json           kind: robot
-│   ├── s1-dual-wuji.json      kind: robot   (s1-base + 2 x wuji-right)
-│   └── wuji-right.json        kind: part
-└── shared/s1-meshes/ ...      large files, stored one time in the bundle
+your-team/tabletop@v1.0.0#pick-block:mjlab
+└───────┘ └──────┘ └────┘ └────────┘ └───┘
+Namespace Bundle  Release Entry      Backend
 ```
 
-### A bundle is a unit of release
+A release can be a snapshot number such as `@1` or a published release tag. The backend suffix selects how a task runs. Quote refs that contain `#`.
 
-Put entries in one bundle when they must change together. Example: a robot
-base and its variants, which share meshes. Put each product that has its own
-releases in its own bundle. Example: each robot, each hand, each object set.
-
-Use pinned refs between bundles. Then a new release of one product goes into
-another product only when you change its pin.
-
-Bundles for one physical unit (calibration) or for one task (scene and env)
-refer to the product bundles. Example:
-
-| Bundle | Holds |
-|---|---|
-| `fortyfive/astribot-s1` | The S1 base and its grippers. |
-| `fortyfive/wuji` | The hands. |
-| `fortyfive/flexiv` | The Rizon 4s arm and the claw. |
-| `fortyfive/rizon4s-bench` | The calibrated units of the lab. It refers to `fortyfive/flexiv`. |
-
-### Storage
-
-Each bundle has its own storage. DreamLake stores each file one time in a
-bundle, across all versions of that bundle. Files are not shared across
-bundles or namespaces. Hashes are BLAKE3-256, written `blake3:<hex>`.
-
-### Code
-
-Bundles do not contain code. Register UDF and env code with `dl runnable`
-(kind `udf`). An env entry refers to its code with a `code` field. Keep LLM
-agent definitions in `dl agents`.
-
-## Kinds
-
-The `kind` field of the manifest gives the kind of the entry. Each entry has
-one kind.
-
-| Kind | Use |
-|---|---|
-| `robot` | A robot model. A robot can declare `slots` where parts attach. |
-| `part` | A part that attaches to a robot slot, for example a hand or a gripper. A part declares a `mount`. |
-| `object` | One object, for example a mug. |
-| `scene` | A world. A scene can contain robots or not contain robots. |
-| `env` | A scene plus a task contract: rate, modes, reset, limits and a reference to code. |
-| `env-set` | A set of env variations, from a generator or from a list of envs. |
-
-Robots and parts are separate entries. Composition occurs when an entry is
-used: a manifest lists `ops` (`Merge`, `Attach`, `Update`, `Remove`,
-`Replace`, `Vary`) that combine entries. The [manifest
-reference](docs-bundles-reference.md#entry-manifest) gives all fields.
-
-## Manifests are JSON
-
-`bundle.json` and each `entries/<name>.json` are JSON files. DreamLake does
-not accept YAML manifests. In your source files you can write `//` line
-comments and `/* */` block comments, like `tsconfig.json`. Trailing commas
-are not permitted.
-
-```jsonc
-{
-  // Robot with two hands. Hands come from the wuji-hands bundle.
-  "kind": "robot",
-  "title": "Astribot S1 with two Wuji hands",
-  "uses": [
-    "shared/s1-meshes/",
-    "robots/s1-dual-wuji/"
-  ],
-  "refs": [
-    "fortyfive/wuji-hands@3#wuji-right"
-  ]
-}
-```
-
-Comments are permitted only in your **source** manifests: the files in
-your local directory or code repository. `dl bundle push` converts each
-source manifest to the **stored form** before upload: plain JSON without
-comments, object keys sorted, 2-space indent, UTF-8, LF line endings, one
-final newline. Arrays keep their order. A bundle version stores only the stored form. Pulled
-bundles and lock files are plain JSON.
-
-To normalize the whitespace of your source manifests, run:
+### Restore a checkout
 
 ```bash
-dl bundle fmt ./my-bundle
+dl bundle sync
 ```
 
-`fmt` changes only whitespace. It keeps comments and key order. It does not
-change the stored form, thus it does not change entry versions.
+Run this from a fresh checkout or in CI. Sync restores the saved pins. It reports an error if the project manifest needs a lock change.
 
-`dl bundle cat` prints a manifest. For a local `dir#entry`, a bundle
-directory or a manifest file, it prints the source as written. For a remote
-reference, it prints the stored form. To give a local source manifest to a
-tool that reads only plain JSON, such as `jq`, remove the comments:
+<a id="add-an-existing-bundle-to-a-workspace"></a>
+<a id="refs-and-the-lock-file"></a>
+<a id="lock"></a>
+<a id="delivery-by-prefix"></a>
+<a id="pull"></a>
+
+### Upgrade an entry
 
 ```bash
-dl bundle cat ./my-bundle#s1-dual-wuji --strip-comments | jq .uses
-dl bundle cat fortyfive/astribot-s1@7#s1-dual-wuji | jq .uses
+dl bundle update "$NS/workcell@2#bench"
+dl bundle update "$NS/workcell#bench" --latest
+dl bundle update "$NS/workcell#bench" --stable
 ```
 
-## Versions
+Choose one command. An exact version selects that release. `--latest` follows the latest alias. `--stable` selects the highest stable semantic release. The lockfile stores the resolved snapshot. Review the manifest and lockfile diff, test the new entry, then commit both files. Use the optional [Git diff driver](https://cli.dreamlake.ai/bundles/lifecycle#review-lockfile-changes-in-git) to show the changed pins. To roll back, revert those files and sync again.
 
-Each push makes a new bundle version. A new version changes only the paths
-that you changed, but each entry gets a new **effective hash** only when its
-inputs change.
+| Command | Use it to | Result |
+| --- | --- | --- |
+| `dl bundle add` | Start using an entry | Record the dependency, lock it, and get its files. |
+| `dl bundle sync` | Set up a checkout | Restore the exact versions in the lockfile. |
+| `dl bundle update` | Change a dependency's release | Resolve and lock the selected entry again. |
+| `dl bundle install` | Prepare a task to run | Run its declared local install steps. |
+| `dl bundle pull` | Download files to an explicit directory | Materialize the requested entry or full bundle. |
+| `dl bundle init` | Start authoring | Create a bundle workspace. |
 
-The **effective hash** of an entry is the hash of:
+## Bundle lifecycle
 
-1. the bytes of its stored manifest,
-2. the file content under each of its `uses` prefixes,
-3. the effective hashes of its `refs`.
+| Phase | Sequence | What runs |
+| --- | --- | --- |
+| Develop from source | Prepare assets → `uv pip install -e <checkout>` → import | Python imports from your checkout. The bundle lock stays pinned. |
+| Build and publish | Prepare assets → `uv build --wheel` → stage the wheel and bundle files → `dl bundle push <payload>` | uv invokes the build backend in `pyproject.toml`. DreamLake publishes the staged files. |
+| Add or restore a release | `dl bundle add <ref>` on first use → `dl bundle sync` in a fresh checkout | Add records the pin and gets the files. Sync restores the lock. Both leave installation to an explicit step. |
+| Install and use | `uv pip install <wheel>` or `dl bundle install <ref>` → import → explicitly register tasks when needed | If the entry declares an installer, DreamLake verifies the downloaded files and runs its commands in `install.directory`. |
 
-The server calculates the effective hash when it writes a version. The server
-does not read MJCF, URDF or USD content. The [hashing
-algorithm](docs-bundles-reference.md#hashing) gives the exact bytes.
+**Choose the hook by when it runs.** Generate release assets before building
+the wheel. For example, Dyna generates the calibrated MJCF before packaging
+so consumers get a ready-to-use model. For a declared consumer installer, use
+`install.preInstall` when `install.command` needs a local preparation step.
+A failed step stops the install.
 
-### Displayed version
+<a id="keep-assets-and-tasks-in-a-bundle"></a>
 
-The **displayed version** of an entry is the bundle version where its
-effective hash last changed.
+## Author a bundle
 
-Example: the bundle `astribot-s1` has versions `@1` to `@9`. The entry
-`s1-dual-wuji` changes at `@5`, `@7` and `@9`. Its displayed versions are
-`@5`, `@7` and `@9`. A reference to `@8#s1-dual-wuji` resolves to
-`@7#s1-dual-wuji`, because the entry did not change between `@7` and `@8`.
+Release entries together when they change together. If another team releases the arm independently, keep it in its own bundle and pin the arm release in the workcell scene.
 
-The effective hash uses the bytes of the stored manifest. Thus these changes
-in a source manifest do not give the entry a new version: comments,
-whitespace, key order and number spelling (`1.0` or `1`). Only a change of a
-value gives a new version. The order of items in an array is part of the
-value: for example, the order of `uses` and of `ops`. To see
-the effective hashes before you push, use `dl bundle push --dry-run`.
+Commit the editable sources you author. Keep downloaded dependencies, virtual environments, and generated runs out of Git. If the repo authors and consumes bundles, use different directories for those two jobs.
 
-Caches, evaluation results and lock files use the effective hash. Thus a new
-bundle version that does not change an entry does not invalidate the caches
-of that entry.
+Run `dl bundle init workcell --namespace "$NS"` in your authoring project. It scaffolds `bundles/workcell/` by default. Run the authoring example in a separate workspace from the consumer example. Give each entry its own path.
 
-### Incompatible changes
-
-Do not make an incompatible change to an entry contract (task, observation
-and action spaces, reward) under the same name. Make a new entry with a new
-name, for example `pick-mug-v1` and then `pick-mug-v2`.
-
-## Uses prefixes
-
-An entry declares the paths that it uses in the `uses` field:
-
-```json
-"uses": ["shared/s1-meshes/", "objects/mug-*"]
+```text
+bundles/workcell/
+  robots/arm/sim/arm.xml
+  scenes/bench/sim/bench.xml
+  bundle.json
 ```
 
-`shared/s1-meshes/` is a directory prefix. `objects/mug-*` is a name prefix
-in one directory. Each item must be a JSON string.
+<a id="manifests-are-json"></a>
+<a id="manifests"></a>
+<a id="uses-prefixes"></a>
 
-Each item is one of these:
+### Declare the files and dependencies
 
-- A **directory prefix**: a path that ends in `/`. It includes all files
-  under that directory.
-- A **name prefix**: a path whose last segment ends in one `*`. It includes
-  all children of that directory whose names start with the text before the
-  `*`.
-- `/`: the full bundle. This is the default.
+Put entry definitions in the `entries` map of `bundle.json`, keyed by slug.
+If a script generates the whole catalog, have it write that same map.
+Use separate `entries/<slug>.json` files when definitions are generated or
+reviewed one at a time. Define each slug once.
 
-An empty list, `"uses": []`, means no files: only the manifest and the refs.
+The authoring workspace is the directory that contains `bundle.json`.
+It can be the Git repo root or a subdirectory. If you build a release
+candidate elsewhere, pass that output directory to `dl bundle push`.
 
-These forms are not permitted: `**`, a `*` that is not at the end, `?`, `[`,
-an absolute path and `..`. For recursive or suffix patterns, change the
-directory layout instead.
-
-A manifest refers to files by path in the bundle, not by hash. When you change
-one file, all entries whose `uses` include that file get a new effective hash
-in the next version.
-
-## Refs and the lock file
-
-Inside one bundle, an entry refers to another entry of the same bundle
-version as `#entry`, for example `"refs": ["#table"]`. One push changes all
-entries of the bundle together.
-
-Across bundles, an entry refers to another entry with a pinned reference in
-`refs`:
-
-```json
-"refs": ["fortyfive/wuji-hands@3#wuji-right"]
-```
-
-You can write `@latest` while you author a manifest. `dl bundle push` resolves
-each `@latest` to a version number before it stores the version. A stored
-manifest always has pinned references.
-
-To pin the entries that a program uses, write a **lock file**:
-
-```bash
-dl bundle lock fortyfive/astribot-s1@latest#s1-dual-wuji fortyfive/kitchen@4#pick-mug-v1
-```
-
-The command writes `dreamlake.lock`, a JSON file. For each reference, the
-lock file records the reference, the normalized (displayed) version, the
-effective hash of the entry and the root hash of the bundle version. Refer to
-[Lock file](docs-bundles-reference.md#lock-file) for the format. Commit the lock file
-with your code.
-
-## Delivery by prefix
-
-The client does the tree shaking. When you pull one entry, the client gets
-only:
-
-- the entry manifest,
-- the files under its `uses` prefixes,
-- the same closure for each entry in its `refs`.
-
-The client does not read file content to find dependencies.
-
-```bash
-# Get one entry and its closure
-dl bundle pull fortyfive/astribot-s1@7#s1-dual-wuji -o ./s1
-
-# Get the full bundle version
-dl bundle pull fortyfive/astribot-s1@7 -o ./astribot-s1
-
-# Get the full bundle version plus the refs of the entry
-dl bundle pull fortyfive/astribot-s1@7#s1-dual-wuji --full -o ./astribot-s1
-
-# Write only the manifests and the file index; get files on first use
-dl bundle pull fortyfive/astribot-s1@7#s1-dual-wuji --lazy -o ./s1
-```
-
-With `--lazy`, `pull` writes only `bundle.json`, `entries/*.json` and
-`.dreamlake/bundle-index.json` (path, hash and size of each file). Files load
-on first use.
-
-The client verifies each file that it puts on disk by its BLAKE3 hash. This
-includes files from the local cache. The client downloads a damaged cache
-file again.
-
-From Python, use `dreamlake.bundles.fetch(ref, dest=None, lazy=False)`. It
-uses the same content-addressed cache as the CLI and returns the path of the
-materialized entry.
-
-Because the client gets only the declared prefixes, a missing declaration
-causes a "file not found" error at the first load. A missing declaration
-cannot cause the program to read a wrong file without an error.
-
-## Env-set generators
-
-Large variation sets do not store each variation. An `env-set` entry declares
-a generator:
+Set `model` to the file the simulator loads and `uses` to the files or
+directories the entry needs.
 
 ```json
 {
-  "generator": {
-    "count": 10000,
-    "distribution": { "...": "the pose distribution" },
-    "env": "pick-mug-v1",
-    "objects": { "prefix": "objects/mug-*", "ref": "fortyfive/objects@3" },
-    "seed": 0
-  },
-  "kind": "env-set",
-  "title": "Pick a mug, 10 000 variations"
+  "title": "Sample workcell",
+  "entries": {
+    "arm": {
+      "kind": "robot",
+      "model": "robots/arm/sim/arm.xml",
+      "uses": ["robots/arm/sim/"]
+    },
+    "bench": {
+      "kind": "scene",
+      "model": "scenes/bench/sim/bench.xml",
+      "uses": ["scenes/bench/sim/"],
+      "deps": {"#arm": {}}
+    }
+  }
 }
 ```
 
-`env` is the env entry. `objects` selects objects: a `prefix`, and a `ref` when
-the objects are in another bundle. `distribution` is the pose distribution.
-The lock file records the pinned object bundle, so the selection is
-reproducible.
+<a id="compose-with-bundle-entries"></a>
+<a id="use-an-entry-in-a-scene-stack"></a>
 
-The client makes variation `i` from the generator, the index and the seed.
-The server does not store the variations.
+### Compose the scene
 
-To fix an evaluation set, freeze the selected variations: write them as an
-`env-set` with an `envs` list and push a new bundle version.
+A reference in `deps` tells the CLI which files to get. The scene tells the
+simulator how to use them. Save this small model in `robots/arm/sim/arm.xml`.
 
-## Check declarations
-
-The server and the client do not validate `uses` declarations. Use tools and
-a process to make them correct.
-
-### `dl bundle check`
-
-`check` materializes only the declared prefixes of an entry in a temporary
-directory. Then it does a smoke load: it compiles the MJCF or opens the USD
-stage when the libraries are available. It reports each missing file.
-
-```bash
-dl bundle check ./my-bundle#s1-dual-wuji
-dl bundle check fortyfive/astribot-s1@7#s1-dual-wuji
+```xml
+<mujoco model="arm">
+  <worldbody>
+    <body name="arm" pos="0 0 .15">
+      <joint name="shoulder" type="hinge" axis="0 1 0"/>
+      <geom name="link" type="capsule" fromto="0 0 0 0 0 .35" size=".035"/>
+    </body>
+  </worldbody>
+</mujoco>
 ```
 
-To run your own smoke test in the materialized directory, put the command
-after `--`:
+Save the scene in `scenes/bench/sim/bench.xml`. The include joins the robot
+model and the scene floor.
 
-```bash
-dl bundle check ./my-bundle#pick-mug-v1 -- python smoke.py
+```xml
+<mujoco model="bench">
+  <include file="../../../robots/arm/sim/arm.xml"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="1 1 .1"/>
+  </worldbody>
+</mujoco>
 ```
 
-### `dl bundle deps --suggest`
+A reference that starts with `#` uses an entry in the same bundle version.
+The CLI puts the files in the same download tree. Keep distinct paths for
+each entry. The CLI preserves those paths.
 
-`deps --suggest` runs a command, records the files that the process opens
-(with `strace` when it is available), and prints suggested `uses` prefixes.
-It needs no hook in the simulator.
+To get an arm from a different bundle, change `refs` to a pinned reference
+such as `lab/arms@4#arm`. The CLI puts those files under
+`.dreamlake/refs/lab/arms@4/` in the download. Update the scene or assembly
+script to use that location. For a DreamLake scene stack, use a
+[scene layer](https://docs.dreamlake.ai/scenes/layers) with a pinned source
+such as `bundle:lab/arms@4#arm`. Set the layer operation and pose as needed.
+
+<a id="push-and-inspect"></a>
+<a id="push"></a>
+<a id="check-declarations"></a>
+
+### Check and publish
+
+Check the arm entry in the authoring directory. Load the scene with MuJoCo
+to test the include. Use a Python environment that has `mujoco` installed.
 
 ```bash
-dl bundle deps --suggest ./my-bundle#pick-mug-v1 -- python smoke.py
+dl bundle check './bundles/workcell#arm'
+python -c 'import mujoco; mujoco.MjModel.from_xml_path("bundles/workcell/scenes/bench/sim/bench.xml")'
 ```
 
-The result is only a suggestion. Read it, edit the manifest, then run `check`
-again.
+Look at the changes that the push will make. Publish when the tests and the
+dry run pass.
 
-### Too wide or too narrow
+```bash
+dl bundle push bundles/workcell --namespace "$NS" --name workcell --dry-run
+dl bundle push bundles/workcell --namespace "$NS" --name workcell --release v1.0.0 -m 'Add bench scene'
+```
 
-- A declaration that is too wide makes the effective hash change too
-  frequently. Caches then become invalid more frequently than necessary.
-- A declaration that is too narrow fails at `check` or at the first run.
+The release tag is immutable. After the push, run `dl bundle versions "$NS/workcell"`. Use the version
+that the CLI returns when you update your project.
 
-The server marks entries with `"uses": ["/"]` as coarse. This is only a hint.
+<a id="versions"></a>
+<a id="displayed-version"></a>
 
-## Layout guidelines
+## Bundle a learning task
 
-Use this layout for a new bundle:
+Keep the task project, its lockfile, and native launch code in the bundle. The directories below are an illustrative task layout.
 
 ```text
-my-bundle/
-├── bundle.json
-├── entries/
-│   ├── s1-base.json
-│   └── mug-0001.json
-├── shared/                   files that many entries use
-│   └── s1-meshes/
-├── robots/s1-base/           one directory per entry
-└── objects/
-    ├── mug-0001/             objects/<category>-<id>/
-    └── mug-0002/
+tabletop/
+├── objects/block/
+├── sensors/overhead/calibration.json
+├── backends/mjlab.py
+├── tasks/pick-block/
+│   ├── pick_block/
+│   │   ├── __init__.py
+│   │   ├── env_cfgs.py
+│   │   ├── rl_cfg.py
+│   │   └── mdp/
+│   ├── pyproject.toml
+│   └── uv.lock
+├── entries/pick-block.json
+└── bundle.json                     # Lists backend entries and component refs
 ```
 
-1. Put the files of each entry in one directory.
-2. Put files that many entries use in `shared/`.
-3. Put objects in `objects/<category>-<id>/`. Then `objects/mug-*` selects
-   all mugs.
-4. When you are not sure, start with `"uses": ["/"]`. Make it narrower after
-   `check` passes.
-
-## CI rule: declared prefixes only
-
-Run CI with the declared prefixes only. Do not run CI on a full pull. A full
-pull hides a missing declaration, because all files are present.
+The task declares its supported backend and common dependencies. The backend entry in `bundle.json` points to a Python file and names the physics and render components. Multiple tasks can use the same backend. Keep measured camera intrinsics and the mount-relative transform with the reusable sensor. The task chooses how to read that sensor.
 
 ```bash
-dl bundle check ./my-bundle#pick-mug-v1 -- python -m pytest tests/smoke
+dl bundle add "$NS/tabletop@v1.0.0#pick-block:mjlab"
+dl bundle install "$NS/tabletop@v1.0.0#pick-block:mjlab"
 ```
 
-## Push and inspect
+Open the task directory that `add` reports. Follow the entry's native launch command. For example, an mjlab integration can register `Tabletop-PickBlock-v0` and launch it through mjlab's training command. Test one reset and step before training. Syncing a project downloads files. Use the explicit install command to run the local installation steps.
+
+See [Python backends](docs-bundles-reference.md#python-backends) for the manifest.
+
+## Publish an update
+
+Pull the full current version into a new authoring directory. A full copy
+keeps the other entries in the next release.
 
 ```bash
-dl bundle fmt ./my-bundle
-dl bundle push ./my-bundle --message "Add mug-0002"
-dl bundle push ./my-bundle --dry-run          # show effective hashes, upload nothing
-dl bundle versions fortyfive/my-bundle
-dl bundle entries fortyfive/my-bundle@7
-dl bundle info fortyfive/my-bundle@7#mug-0002
-dl bundle entry fortyfive/my-bundle#mug-0002 --versions
-dl bundle search "red mug" --kind object
+dl bundle pull "$NS/workcell@1" -o bundle-authoring/workcell-next
 ```
 
-A push whose tree is equal to the latest version makes no version. It prints
-`unchanged @N`.
+Edit the source files. Check the changed entries. Check the latest version
+with `dl bundle versions`. If it changed, pull the latest version and apply
+your edits to it. Run a dry-run push. Publish with a message that describes
+the change. The earlier version stays available.
 
-Visibility, sharing, delete and restore operate as for
-[scenes](https://docs.dreamlake.ai/scenes). The [CLI reference](https://cli.dreamlake.ai/bundles) gives
-all commands and flags.
-
-## Previews
-
-An entry can have a thumbnail, gallery images (PNG, JPEG or WebP) and a
-turntable video (MP4). A bundle can have a preview too.
-
-- DreamLake keys an entry preview by the effective hash of the entry, and a
-  bundle preview by the root hash of the bundle version.
-- Previews are not part of the version tree or of a hash. Thus a new or a
-  changed preview never makes a new version. All displayed versions of an
-  entry with the same effective hash show the same preview.
-- After a new version, `dl bundle push` renders a thumbnail for each changed
-  entry that has a `model`, when a renderer is available. If no renderer is
-  available, the push shows a note and continues. Use `--no-previews` to skip
-  this step.
-- Imports copy the thumbnails of libraries and scenes.
-
-Add or change a preview later:
+Upgrade the entry from your consumer project. Run the same test against the new version, then commit the updated manifest and lockfile.
 
 ```bash
-dl bundle preview fortyfive/kitchen#mug-red --render          # render the model
-dl bundle preview fortyfive/kitchen#mug-red --file mug.png    # use an image as the thumbnail
-dl bundle preview fortyfive/kitchen#mug-red --file side.webp --gallery --video turntable.mp4
-dl bundle preview fortyfive/kitchen --file cover.png          # the bundle preview
+dl bundle update "$NS/workcell@2#bench"
 ```
 
-## Browse in the app
+<a id="browse-in-the-app"></a>
+<a id="search-in-one-bundle"></a>
+<a id="built-in-agent"></a>
+<a id="find-simulation-assets"></a>
+<a id="refer-to-a-bundle-in-memos-and-chats"></a>
 
-| Page | Route |
-|---|---|
-| Bundle, latest version | `/:ns/bundles/:name` |
-| Bundle version | `/:ns/bundles/:name/v/:v` |
-| Entry, latest version | `/:ns/bundles/:name/entries/:entry` |
-| Entry at a bundle version | `/:ns/bundles/:name/v/:v/entries/:entry` |
+## More information
 
-## Built-in agent
-
-The built-in agent can read bundles. It cannot change them.
-
-| Tool | Use |
-|---|---|
-| `dreamlake_bundles_list` | List the bundles of a namespace. |
-| `dreamlake_bundle_search` | Search entries. |
-| `dreamlake_bundle_get` | Read a bundle or a bundle version. |
-| `dreamlake_bundle_get_entry` | Read one entry. |
-| `dreamlake_bundle_tree` | List the files of a bundle version. |
-| `dreamlake_bundle_view_images` | View the preview images of a bundle or an entry. |
-
-To make a new version, use `dl bundle push`.
-
-## Refer to a bundle in Memos and Chats
-
-Write the `:bundle` directive in a Memo or a Chat message. It uses the same
-address as `refs` and the lock file:
-
-```markdown
-The robot is :bundle[fortyfive/astribot-s1@7#s1-dual-wuji].
-The mugs are in :bundle[fortyfive/kitchen@4].
-```
-
-The directive shows an inline card with the thumbnail (or an icon for the
-kind), the kind, the title and the displayed version. Click the card to open
-the bundle or entry page. Type `:bundle[` in the editor to search bundles and
-entries, or use **⌘K** → `/bundle`. Refer to
-[Linked memo items](https://docs.dreamlake.ai/notes/linked-items#bundles) for the full syntax.
-
-## Use an entry in a scene stack
-
-`dl scene compose` accepts a bundle entry as a layer source:
-
-```json
-{ "tag": "Merge", "src": "bundle:fortyfive/kitchen@4#kitchen-base" }
-```
-
-Refer to [Scene layers](https://docs.dreamlake.ai/scenes/layers) for the stack format.
-
-## Next steps
-
-    Manifest fields, the hashing algorithm and the REST API.
-
-    Import libraries and scenes into bundles. What stays the same.
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.
+- [Find and share bundle assets](https://docs.dreamlake.ai/bundles/find-assets) in the app, Memos, and Chats.
+- [Bundle reference](docs-bundles-reference.md) for manifests, env-set generators, hashes, and API details.
+- [Bundle CLI reference](https://cli.dreamlake.ai/bundles/reference) for command flags.
+- [Migrate to bundles](docs-bundles-migration.md) to bring existing libraries and scenes into a bundle.

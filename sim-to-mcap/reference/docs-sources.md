@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.238 95a35de02; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.267 e49ddc63; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -601,15 +601,24 @@ directory.
 In the Project column, select a row marked **Source** to browse its directories
 and preview files in a tab on the right. Selecting the same Source again brings
 its existing tab forward, with the selected directory and file still open.
-Projects with a top-level folder named `sources` also show their bound Sources
-inside that folder. These rows represent Project-wide bindings.
+Open any Project folder or Bindr and choose **Add file → Mount Source…**.
+Search for an existing Source in the workspace, select it, and choose
+**Mount Source**. The Source appears in that location. You can mount the same
+Source in multiple folders and Bindrs. Selecting it from any of those locations
+opens the same tab.
+
+The Project root lists all Sources bound to the Project. A top-level folder
+named `sources` also shows that list. Other folders and Bindrs show the Sources
+mounted directly in them.
 
 ## Project reference access
 
-A Source reference attaches the **whole Source**, using its existing reference
-`ProjectSourceBinding` relation and existing Bindr references. This release does
-not migrate Source mounts or create another association table. Unifying them
-with ordinary resource Nodes is a separate future optimization. Explicit user/team
+A mount references the whole Source and reads its current contents from the
+original storage. In the API, pass a folder's Node ID as `folderId` on
+`PUT /namespaces/:namespace/projects/:project/sources/:sourceId` to mount the
+Source there, or on the Project Sources list to read that folder's mounts.
+A Bindr mount uses the Source's Project binding and the Bindr's Source reference.
+Explicit user/team
 Project READ grants Source USE; WRITE and ADMIN grant Source EDIT for supported managed content on namespace-mode Sources. Restricted `owner_admin` Sources keep their independent audience and receive no Project-derived access. These grants do not confer
 Source ADMIN, settings/sharing management, Source deletion, or Connection/Vault
 credentials, and do not bypass Source lifecycle restrictions.

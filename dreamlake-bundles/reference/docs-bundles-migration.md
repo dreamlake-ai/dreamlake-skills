@@ -1,10 +1,11 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.238 95a35de02; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.267 e49ddc63; do not edit -->
 
 # Migrate to Bundles
 
-  Use bundles for new work. Existing libraries and scenes continue to
-  operate. Import them into bundles when you need entry versions, pinned
-  references or delivery by prefix.
+  If you already have an asset library or a standalone scene in DreamLake,
+  you can bring it into the bundle workflow. Import a library to get a
+  bundle with an entry for each asset. Import a standalone scene to get
+  a scene entry in a bundle.
 
 **Status:** Released. The import commands and `dl bundle cutover` are in
 CLI 0.143 and later. The server supports them in production. After the cutover, the share links of the old library or
@@ -132,7 +133,7 @@ is always a shadow import. Send
 cutover as usual. Refer to
 [Server-side import](docs-bundles-reference.md#server-side-import).
 
-The [CLI reference](https://cli.dreamlake.ai/bundles) gives all flags.
+The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 
 ## After the import
 
