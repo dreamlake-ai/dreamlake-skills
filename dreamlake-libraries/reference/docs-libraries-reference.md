@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/libraries/reference.md at 0.1.262 78397c67; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/libraries/reference.md at 0.1.267 e49ddc63; do not edit -->
 
 # Libraries Reference
 
@@ -7,8 +7,8 @@
   and response shapes, the wire manifest, and how the calls compose into
   survey → search → inspect → verify → pull.
 
-**For new work, use [bundles](https://docs.dreamlake.ai/bundles).** Libraries and scenes continue to
-operate. Refer to [Migrate to bundles](https://docs.dreamlake.ai/bundles/migration).
+This guide is for existing asset libraries. Use [Bundles](https://docs.dreamlake.ai/bundles) for new
+work, or [import an existing library](https://docs.dreamlake.ai/bundles/migration).
 
 Base URL: `https://api.dreamlake.ai` in production, `http://localhost:3001`
 in local dev.

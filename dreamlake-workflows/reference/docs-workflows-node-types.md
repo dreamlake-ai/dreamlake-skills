@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/node-types.md at 0.1.262 78397c67; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/node-types.md at 0.1.267 e49ddc63; do not edit -->
 
 # Workflow Node Types
 

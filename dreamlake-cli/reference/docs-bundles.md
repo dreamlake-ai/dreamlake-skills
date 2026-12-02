@@ -1,10 +1,26 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.262 78397c67; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.267 e49ddc63; do not edit -->
 
-# Managing environment assets with bundles
+# Bundles
+
+If you build robot simulations or train policies, you’ll often want to reuse the same setup in another project. Say you share a workcell scene with a teammate. They need the robot model, meshes, and camera calibration that go with it. A bundle gives you one versioned release to share.
+
+<a id="bundle-and-entry"></a>
+<a id="a-bundle-is-a-unit-of-release"></a>
+
+You can add just the part you need. A bundle gives each model, scene, or task a name called an **entry**. Add the workcell scene and DreamLake downloads the scene and its dependencies, keeps their file paths intact, and saves the exact versions in a lockfile. Your teammate can use that lockfile to get the same setup.
+
+- [Use an existing bundle](#add-an-entry-to-your-project) in your project.
+- [Follow the bundle lifecycle](#bundle-lifecycle) from source checkout to installed release.
+- [Author a bundle](#author-a-bundle) so others can use your assets or tasks.
+
+Use bundles for new work, including when you want to share a complete scene.
+A scene can be one entry, and the robots and objects it uses can be entries
+too. If you already published to the standalone Scene or Library tools,
+you can [import that work into a bundle](https://docs.dreamlake.ai/bundles/migration).
 
 ## Add an entry to your project
 
-From your project root, add the entry you want. Copy its ref from the Bundle Registry or get it with `dl bundle entries`. Replace `your-namespace` with a namespace you can read.
+Copy the entry ref from the Bundle Registry or find it with `dl bundle entries`. Run `add` from your project root. In this example, replace `your-namespace` with a namespace you can read.
 
 ```bash
 NS=your-namespace
@@ -13,30 +29,31 @@ dl bundle add "$NS/workcell@1#bench"
 
 ```text
 project/
+├── bundles/
+│   └── your-namespace/workcell/v1/bench/
+│       ├── robots/arm/
+│       ├── scenes/bench/
+│       ├── entries/
+│       │   ├── bench.json
+│       │   └── arm.json
+│       └── bundle.json
 ├── bundles.json                        # The entries your project uses
-├── bundles.lock.json                   # Resolved versions and hashes
-└── bundles/
-    └── your-namespace/workcell/v1/bench/
-        ├── bundle.json
-        ├── entries/
-        │   ├── bench.json
-        │   └── arm.json
-        ├── robots/arm/
-        └── scenes/bench/
+└── bundles.lock.json                   # Resolved versions and hashes
 ```
 
-`add` records the dependency, locks it, and downloads the selected entry with its dependencies. Open the scene at the path the command reports. The tree shows a scene that depends on an arm. The CLI keeps their authored paths so their includes can resolve.
+`add` records the dependency, locks it, and downloads the selected entry with its dependencies. Open the scene at the path the command reports. Here, the bench scene brings its arm model with it.
 
 Commit `bundles.json` and `bundles.lock.json`. Ignore the downloaded directory in Git. The consumer manifest can set `directory` to change the default `bundles/` path.
 
 ### Read an entry ref
 
 ```text
-your-team / tabletop @ v1.0.0 # pick-block : mjlab
-namespace   bundle      release    entry       backend
+your-team/tabletop@v1.0.0#pick-block:mjlab
+└───────┘ └──────┘ └────┘ └────────┘ └───┘
+Namespace Bundle  Release Entry      Backend
 ```
 
-Write the ref without spaces, as in `your-team/tabletop@v1.0.0#pick-block:mjlab`. A release can be a snapshot number such as `@1` or a published release tag. The backend suffix selects how a task runs. Quote refs that contain `#`.
+A release can be a snapshot number such as `@1` or a published release tag. The backend suffix selects how a task runs. Quote refs that contain `#`.
 
 ### Restore a checkout
 
@@ -71,27 +88,36 @@ Choose one command. An exact version selects that release. `--latest` follows th
 | `dl bundle pull` | Download files to an explicit directory | Materialize the requested entry or full bundle. |
 | `dl bundle init` | Start authoring | Create a bundle workspace. |
 
-<a id="bundle-and-entry"></a>
-<a id="a-bundle-is-a-unit-of-release"></a>
+## Bundle lifecycle
 
-## Keep assets and tasks in a bundle
+| Phase | Sequence | What runs |
+| --- | --- | --- |
+| Develop from source | Prepare assets → `uv pip install -e <checkout>` → import | Python imports from your checkout. The bundle lock stays pinned. |
+| Build and publish | Prepare assets → `uv build --wheel` → stage the wheel and bundle files → `dl bundle push <payload>` | uv invokes the build backend in `pyproject.toml`. DreamLake publishes the staged files. |
+| Add or restore a release | `dl bundle add <ref>` on first use → `dl bundle sync` in a fresh checkout | Add records the pin and gets the files. Sync restores the lock. Both leave installation to an explicit step. |
+| Install and use | `uv pip install <wheel>` or `dl bundle install <ref>` → import → explicitly register tasks when needed | If the entry declares an installer, DreamLake verifies the downloaded files and runs its commands in `install.directory`. |
 
-A bundle releases related entries together. An entry names one model, scene, task, or reusable component. Keep entries in separate bundles when their owners release them independently. For example, a workcell scene can pin a published arm. It keeps using that exact arm until its owner changes the pin.
+**Choose the hook by when it runs.** Generate release assets before building
+the wheel. For example, Dyna generates the calibrated MJCF before packaging
+so consumers get a ready-to-use model. For a declared consumer installer, use
+`install.preInstall` when `install.command` needs a local preparation step.
+A failed step stops the install.
 
-Commit the editable sources you author. Keep downloaded dependencies, virtual environments, and generated runs out of Git. If the repo authors and consumes bundles, use different directories for those two jobs.
+<a id="keep-assets-and-tasks-in-a-bundle"></a>
 
 ## Author a bundle
+
+Release entries together when they change together. If another team releases the arm independently, keep it in its own bundle and pin the arm release in the workcell scene.
+
+Commit the editable sources you author. Keep downloaded dependencies, virtual environments, and generated runs out of Git. If the repo authors and consumes bundles, use different directories for those two jobs.
 
 Run `dl bundle init workcell --namespace "$NS"` in your authoring project. It scaffolds `bundles/workcell/` by default. Run the authoring example in a separate workspace from the consumer example. Give each entry its own path.
 
 ```text
 bundles/workcell/
-  bundle.json
-  entries/
-    arm.json
-    bench.json
   robots/arm/sim/arm.xml
   scenes/bench/sim/bench.xml
+  bundle.json
 ```
 
 <a id="manifests-are-json"></a>
@@ -100,34 +126,34 @@ bundles/workcell/
 
 ### Declare the files and dependencies
 
-Put one JSON manifest for each entry in `entries/`. Set `uses` to the
-directories that contain its files, such as meshes and textures. Set `model`
-to the model file that the simulator loads.
+Put entry definitions in the `entries` map of `bundle.json`, keyed by slug.
+If a script generates the whole catalog, have it write that same map.
+Use separate `entries/<slug>.json` files when definitions are generated or
+reviewed one at a time. Define each slug once.
 
-**`bundle.json`**
+The authoring workspace is the directory that contains `bundle.json`.
+It can be the Git repo root or a subdirectory. If you build a release
+candidate elsewhere, pass that output directory to `dl bundle push`.
 
-```json
-{"title": "Sample workcell"}
-```
-
-**`entries/arm.json`**
-
-```json
-{
-  "kind": "robot",
-  "model": "robots/arm/sim/arm.xml",
-  "uses": ["robots/arm/sim/"]
-}
-```
-
-**`entries/bench.json`**
+Set `model` to the file the simulator loads and `uses` to the files or
+directories the entry needs.
 
 ```json
 {
-  "kind": "scene",
-  "model": "scenes/bench/sim/bench.xml",
-  "uses": ["scenes/bench/sim/"],
-  "deps": {"#arm": {}}
+  "title": "Sample workcell",
+  "entries": {
+    "arm": {
+      "kind": "robot",
+      "model": "robots/arm/sim/arm.xml",
+      "uses": ["robots/arm/sim/"]
+    },
+    "bench": {
+      "kind": "scene",
+      "model": "scenes/bench/sim/bench.xml",
+      "uses": ["scenes/bench/sim/"],
+      "deps": {"#arm": {}}
+    }
+  }
 }
 ```
 
@@ -207,19 +233,19 @@ Keep the task project, its lockfile, and native launch code in the bundle. The d
 
 ```text
 tabletop/
-├── bundle.json                     # Lists backend entries and component refs
-├── entries/pick-block.json
 ├── objects/block/
 ├── sensors/overhead/calibration.json
 ├── backends/mjlab.py
-└── tasks/pick-block/
-    ├── pyproject.toml
-    ├── uv.lock
-    └── pick_block/
-        ├── __init__.py
-        ├── env_cfgs.py
-        ├── rl_cfg.py
-        └── mdp/
+├── tasks/pick-block/
+│   ├── pick_block/
+│   │   ├── __init__.py
+│   │   ├── env_cfgs.py
+│   │   ├── rl_cfg.py
+│   │   └── mdp/
+│   ├── pyproject.toml
+│   └── uv.lock
+├── entries/pick-block.json
+└── bundle.json                     # Lists backend entries and component refs
 ```
 
 The task declares its supported backend and common dependencies. The backend entry in `bundle.json` points to a Python file and names the physics and render components. Multiple tasks can use the same backend. Keep measured camera intrinsics and the mount-relative transform with the reusable sensor. The task chooses how to read that sensor.

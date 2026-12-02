@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.262 78397c67; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.267 e49ddc63; do not edit -->
 
 # Bundles Reference
 
@@ -10,9 +10,9 @@ Use DreamLake CLI 0.157.0 or later for the project workflow and backend selector
 ## Layout of a bundle version
 
 ```text
-bundle.json              bundle metadata and inline backend entries
-entries/<name>.json      one manifest for each entry
 <other paths>            files, for example shared/ and objects/<category>-<id>/
+entries/<name>.json      one manifest for each entry
+bundle.json              bundle metadata and inline backend entries
 ```
 
 The entry name is the file name without `.json`.
@@ -76,7 +76,7 @@ Tools for source manifests:
 
 ## Entry manifest
 
-Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.json`. Use one definition per slug. Use inline definitions for Python backends.
+Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.json`. Use one definition per slug. Use the inline map for authored entries and for generators that write a complete catalog. Split entries into files when they are generated or reviewed independently. Use inline definitions for Python backends.
 
 ### Common fields
 
@@ -159,7 +159,12 @@ The task entry points to the backend. Its common model and sensor dependencies s
 
 `#pick-block:mjlab` selects the task and backend together. A bare task ref uses `defaultBackend` when present. The backend's physics and render entries can be reused or versioned independently. A mixed pairing needs a renderer that can consume the selected physics state, or a declared bridge that provides that interface.
 
-DreamLake resolves and locks refs from the manifest. The consuming integration uses the resolved files to compose the backend and launch the task in the native framework. Select CPU or CUDA when you launch. An optional `install.preInstall` argument array runs before `install.command`. The selected backend can provide its own install declaration.
+DreamLake resolves and locks refs from the manifest. The consuming integration uses the resolved files to compose the backend and launch the task in the native framework. Select CPU or CUDA when you launch. The selected backend can provide its own install declaration.
+
+See the [bundle lifecycle](docs-bundles.md#bundle-lifecycle) for build and install
+sequences. An install declaration uses argument arrays. During explicit
+installation, DreamLake runs the optional `install.preInstall` before
+`install.command` in `install.directory`.
 
 ## Env-set generators
 
