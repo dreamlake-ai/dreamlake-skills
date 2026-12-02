@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.274 0e60d313; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.275 f087defb; do not edit -->
 
 # Author and publish a bundle
 
@@ -35,6 +35,40 @@ bundles/workcell/
   scenes/bench/sim/bench.xml
   bundle.json
 ```
+
+### Flatten an asset zoo into the bundle root
+
+Lift the category directories out of `asset_zoo/` when you stage the payload.
+Keep each asset's subtree so meshes, textures, and layers stay together.
+
+```text
+source/                              dist/workcell/
+└── asset_zoo/                       ├── robots/
+    ├── robots/arm/arm.usda           │   └── arm/arm.usda
+    ├── entities/bin/bin.usda         ├── entities/
+    ├── scenes/bench/bench.usda       │   └── bin/bin.usda
+    └── layers/materials.usda         ├── scenes/
+                                     │   └── bench/bench.usda
+                                     ├── layers/materials.usda
+                                     └── bundle.json
+```
+
+Use `robots/` for robot models, `entities/` for other reusable objects and
+parts, and `scenes/` for composed worlds. Add siblings such as `sensors/` or
+`tasks/` as needed. Declare the entry's `kind` in `bundle.json`. A bin in
+`entities/` can be an `object`. Keep a layer used by several entries in
+`layers/` once.
+
+In `bundle.json`, name files from the payload root, for example
+`robots/arm/arm.usda`. In `scenes/bench/bench.usda`, the same arm is
+`../../robots/arm/arm.usda`. If a relative target moves to a different
+location, update the path in the file that refers to it. Apply the same
+check to MJCF includes and mesh paths. The CLI preserves the staged tree.
+
+A Python authoring repo can keep its source under `src/<module>/` and
+stage this layout during the build. Update `model`, `uses`, and backend
+paths for the staged tree. Add `deps` for the entries the scene needs,
+then run `dl bundle check './dist/workcell#bench'` and load the staged scene.
 
 ### Declare the files and dependencies
 

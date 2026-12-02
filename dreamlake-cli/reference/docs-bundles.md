@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.274 0e60d313; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.275 f087defb; do not edit -->
 
 # Bundles
 
@@ -49,7 +49,7 @@ entries it depends on.
 <a id="publish-an-update"></a>
 <a id="update-entries-in-a-shared-bundle"></a>
 
-[Author and publish a bundle](https://docs.dreamlake.ai/bundles/publish) · Lay out your files, declare entries, and release them.
+[Author and publish a bundle](https://docs.dreamlake.ai/bundles/publish) · Stage your files, declare entries, and release them. For an existing collection, start with [Flatten an asset zoo](https://docs.dreamlake.ai/bundles/publish#flatten-an-asset-zoo-into-the-bundle-root).
 
 <a id="test-a-local-bundle-without-changing-the-lock"></a>
 
