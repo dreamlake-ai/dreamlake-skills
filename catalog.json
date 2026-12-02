@@ -88,12 +88,12 @@
       "files": 4
     },
     "dreamlake-memos": {
-      "description": "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, link resources and transfer ownership.",
+      "description": "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership.",
       "requires": [
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 15
+      "files": 16
     },
     "dreamlake-ripple": {
       "description": "Install the Ripple CPU and memory collector (formerly lakeshore-host-metrics) on Linux or macOS by hand, read local samples without an account, report an enrolled host through the manual operator-token service, and check or remove it. Not for enrolling hosts or Ripple set up by dl hosts enroll.",

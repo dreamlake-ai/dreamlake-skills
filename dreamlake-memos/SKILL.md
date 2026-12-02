@@ -1,6 +1,6 @@
 ---
 name: dreamlake-memos
-description: "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, link resources and transfer ownership. Use the Python SDK only for explicit SDK integration or a documented CLI gap."
+description: "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership. Use the Python SDK only for explicit SDK integration or a documented CLI gap."
 ---
 
 # DreamLake Memos
@@ -25,6 +25,7 @@ an edit made while creating, linking or filing resources:
 | Read or set the catalog summary | [summary](actions/summary.md) |
 | File into a Project, change its folder, inspect filing | [move](actions/move.md) |
 | Related resources, tmux references and explicit action directives, sessions, activity history, new Memo references, saved legacy references, `:artifact[...]`, `:dashboard`/`:experiment`/`:project`/`:folder`/`:task` references, `:bundle[...]` references, extraction, side panel, placeholders | [references](actions/references.md) |
+| Share: invite people by email, signed-in links with an end date, who has access, remove, reset | [share](actions/share.md) |
 | Transfer a standalone Memo to another namespace | [transfer](actions/transfer.md) |
 
 Moving a whole Project with its Memos is the `projects` action of `dreamlake-cli`;
