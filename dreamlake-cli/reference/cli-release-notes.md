@@ -1,6 +1,27 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.157.0 abd7b2dc; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.159.0 14d050e0; do not edit -->
 
 # Release notes
+
+## 0.159.0 — Find bundles from the terminal
+
+Use `dl bundle search --robots arm` or `--scenes` to narrow the keyword
+results. Search shows a short summary with each entry. Use
+`dl bundle browse --robots arm` to pick a result and print its exact ref.
+Semantic search across bundles is under construction.
+
+## 0.158.0 — Local bundle development and shared releases
+
+Use `dl bundle init` to create a Python bundle project. Put entry definitions
+in the `entries` map of `bundle.json`. Run `dl bundle build` to prepare assets
+with the optional author hook and stage a wheel built by uv.
+
+Use `dl bundle push --partial --base <version>` to update selected entries
+in a shared bundle. The dry run reports file changes and rejects updates
+that would change an untouched entry's effective hash.
+
+Use `dl bundle link <ref> <directory>` to work against a prepared local copy
+while keeping the published pin. Run `dl bundle unlink <ref>` to restore the
+published files. See the [bundle lifecycle](https://cli.dreamlake.ai/bundles/lifecycle).
 
 ## 0.157.0 — Bundle project dependencies and Python backends
 

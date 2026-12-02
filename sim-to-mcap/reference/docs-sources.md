@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.274 0e60d313; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -18,6 +18,31 @@ To design how users browse and inspect your content, start with
 file previews, logical episodes, and custom tabs, with supported and proposed
 capabilities identified separately.
 
+## Google Drive
+
+Manage the Google account under **Connections** in your personal namespace
+(`/:namespace/connections`). Your built-in assistant uses the same personal Source.
+To choose the files it can read, create a Source, add a Google Drive data layer,
+sign in through the Connection picker, and paste the link or ID of one file or
+folder. You can select a folder someone shared with your Google account. Open
+the Source to browse its contents. Your built-in assistant can list your Drive
+Sources and read a document by name after listing its folder.
+
+Opening a Drive Internet Shortcut (`.url`) in a Source, Project or Bindr checks
+your own active Drive Sources. A matching Source opens the item inside DreamLake.
+Otherwise the link can open in Google Drive. To read it inside DreamLake, create
+a personal Source covering that item. A Project grant or shared shortcut grants
+no access to another person’s Google credentials.
+
+The server requests only `https://www.googleapis.com/auth/drive.readonly`.
+Google grants account-wide read access under this scope. DreamLake checks the
+selected root and live parent chain on reads, including shortcut targets.
+PDFs and Google Docs, Sheets, Slides and Drawings have extracted-text previews.
+The reader also displays text, JSON, XML, JPEG, PNG, GIF and WebP. Other binary
+files can be downloaded when Google permits it. Reads are limited to 16 MiB.
+PDF extraction covers up to 40 pages and returns text in pages of up to 8,000 characters.
+Google’s Workspace export size limit also applies.
+
 ## Visibility and sharing
 
 | Setting | Direct link | Public profile and source listings |
@@ -28,8 +53,8 @@ capabilities identified separately.
 
 Changing visibility requires Source settings permission. It does not change
 signed-in share links, editors, or Project grants. Link readers cannot upload,
-edit settings, or delete data. Sharing covers the whole Source, including its
-external read layer; connection settings and credentials remain restricted.
+edit settings, or delete data. Sharing covers managed files and ordinary external layers. Google Drive reads
+also require the viewer’s personal Connection and selected scope.
 Disabled Sources cannot be read by public or unlisted links. Previously
 created Sources remain Private.
 

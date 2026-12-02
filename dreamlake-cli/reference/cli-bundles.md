@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.157.0 abd7b2dc; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.159.0 14d050e0; do not edit -->
 
 # Managing environment assets with bundles
 
@@ -75,12 +75,9 @@ special behavior. You can use it under each entry’s path.
 
 ```text
 bundle-authoring/workcell/
-  bundle.json
-  entries/
-    arm.json
-    bench.json
   robots/arm/sim/arm.xml
   scenes/bench/sim/bench.xml
+  bundle.json
 ```
 
 <a id="manifests-are-json"></a>
@@ -89,34 +86,28 @@ bundle-authoring/workcell/
 
 ### Declare the files and dependencies
 
-Put one JSON manifest for each entry in `entries/`. Set `uses` to the
-directories that contain its files, such as meshes and textures. Set `model`
-to the model file that the simulator loads.
-
-**`bundle.json`**
-
-```json
-{"title": "Sample workcell"}
-```
-
-**`entries/arm.json`**
+Put authored entries and generated catalogs in the `entries` map of
+`bundle.json`, keyed by slug. Separate files under `entries/` are supported
+for entries that are generated or reviewed independently. Define each slug
+once. Set `model` to the file the simulator loads and `uses` to the file and
+directory prefixes the entry needs.
 
 ```json
 {
-  "kind": "robot",
-  "model": "robots/arm/sim/arm.xml",
-  "uses": ["robots/arm/sim/"]
-}
-```
-
-**`entries/bench.json`**
-
-```json
-{
-  "kind": "scene",
-  "model": "scenes/bench/sim/bench.xml",
-  "uses": ["scenes/bench/sim/"],
-  "deps": {"#arm": {}}
+  "title": "Sample workcell",
+  "entries": {
+    "arm": {
+      "kind": "robot",
+      "model": "robots/arm/sim/arm.xml",
+      "uses": ["robots/arm/sim/"]
+    },
+    "bench": {
+      "kind": "scene",
+      "model": "scenes/bench/sim/bench.xml",
+      "uses": ["scenes/bench/sim/"],
+      "deps": {"#arm": {}}
+    }
+  }
 }
 ```
 
