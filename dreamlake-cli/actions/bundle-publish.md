@@ -18,6 +18,13 @@ Start with entry definitions in the root `bundle.json` under `entries`, keyed by
 
 Keep prepared payloads and consumer downloads out of Git. Keep source, entry definitions, and build inputs in Git. For a Python entry, test both the local source install and the prepared distribution with the same imports.
 
+For a Python release, check `dl bundle build --help` before using the CLI
+build step. Review any authored pre-build command before running it. Keep
+asset generation before the wheel build and leave consumer installation to
+the consumer workflow. For a shared bundle, check whether push supports
+partial updates. Dry-run against the exact parent with the owned entries
+and files, review deletions, and verify that sibling entries are preserved.
+
 1. Inspect the entry's declared files and dependencies. Keep relative model and layer paths intact. For a task, inspect its bundled source and backend entry. Check that any Python backend path and component refs resolve.
 2. Test the entry in isolation with the simulator or framework it uses. For a runnable task, exercise registration, reset, and a step through the native launch path.
 3. Review the staged file list, intended namespace, and dry-run changes. With authorization to publish, run `dl bundle push` using the reviewed workspace.
