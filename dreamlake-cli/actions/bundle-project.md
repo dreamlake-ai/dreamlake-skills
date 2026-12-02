@@ -12,6 +12,8 @@ git diff -- bundles.json bundles.lock.json
 4. To restore a checkout, run `dl bundle sync`. To change a pin, use `dl bundle update --help` and run the selected update. Review the manifest and lock diff before reporting the new version.
 5. For a task the user wants to install, inspect the selected implementation's local installation steps. Run `dl bundle install "$entry_ref"` explicitly, then follow the native launch instructions. Report installation and a successful framework smoke check separately.
 
-Use `dl bundle pull "$entry_ref" -o "$destination"` when the user only wants a download. Use the [bundle-publish action](bundle-publish.md) to change authored source. If a project command is absent, check the executable and version via [setup](setup.md). Use the Python SDK only for explicit SDK integration or a documented capability gap.
+For installable Python code, follow the entry's documented install method. If it ships a wheel, install the wheel from the downloaded entry into the consumer environment. During source development, use the source repo's build step and an editable install when supported. Smoke-test the same import from both environments. For a clean consumption check, start with an empty directory and let `dl bundle add` or `dl bundle sync` materialize the entry.
+
+Use `dl bundle pull "$entry_ref" -o "$destination"` when the user only wants a download. Use the [bundle-publish action](bundle-publish.md) to change authored source. If a project command is absent, check the executable and version via [setup](setup.md). Use the CLI for routine bundle operations. If the user explicitly requests an SDK integration, use the documented API for their SDK version. The SDK can also fill a documented CLI gap.
 
 Read the [bundle guide](../reference/docs-bundles.md) for the product workflow and the [CLI bundle guide](../reference/cli-bundles.md) for commands and flags.
