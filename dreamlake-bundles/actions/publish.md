@@ -23,6 +23,12 @@ dist/tabletop/
 └── bundle.json
 ```
 
+For an existing `asset_zoo/`, stage `robots/`, `entities/`, and `scenes/`
+as siblings at the payload root. Move whole asset subtrees. Put shared
+layers in one root `layers/` directory and keep the entry kinds in
+`bundle.json`. Check the native relative references after staging.
+See [Flatten an asset zoo](../reference/docs-bundles-publish.md#flatten-an-asset-zoo-into-the-bundle-root).
+
 Use staged paths in the manifest. Preserve each simulator file's relative
 dependencies and include the files that the published entry needs to run.
 The bundle resolves the dependency files. The simulator still needs its native
