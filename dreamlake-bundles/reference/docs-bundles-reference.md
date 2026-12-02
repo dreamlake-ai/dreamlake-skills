@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.274 0e60d313; do not edit -->
 
 # Bundles Reference
 
@@ -94,7 +94,7 @@ Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.jso
 | `model` | string | Path in the bundle of the entry file of an authored robot, part, object or scene (for example an MJCF or URDF file). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
-| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](https://docs.dreamlake.ai/bundles/find-assets#find-simulation-assets). |
+| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](docs-bundles-find-assets.md#find-simulation-assets). |
 
 ### Kind fields
 

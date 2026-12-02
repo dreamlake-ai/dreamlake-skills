@@ -6,7 +6,8 @@ dl bundle check "$workspace#$entry"
 dl bundle push "$workspace" --namespace "$namespace" --dry-run
 ```
 
-Choose the authoring route that matches the project:
+Use the `dreamlake-bundles` skill for the full authoring repo convention and
+remix procedure. Choose a starting point for publishing.
 
 | Starting point | Prepare the release |
 | --- | --- |
