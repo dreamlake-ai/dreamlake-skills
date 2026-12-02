@@ -52,8 +52,8 @@ asks for it.
 7. Push the result (the publish action). With CLI 0.143.3 and later the push
    keeps dot paths and `node_modules/` too. With an older CLI, update it
    first (`dl self-update`), or the push removes them from the new version.
-8. Change consumers to pinned refs (`ns/bundle@N#entry`) and write
-   `dreamlake.lock` (the pull action).
+8. Move consumers to exact refs (`ns/bundle@N#entry`) and commit the project
+   manifest and lock. See [Use a bundle](use.md).
 9. Prepare access before the cutover. After the cutover the old item uses the
    bundle's access: members, public, or the bundle's share token. **Old scene
    and library share links stop working.** Set the bundle visibility or make
