@@ -21,4 +21,4 @@ Keep prepared payloads and consumer downloads out of Git. Keep source, entry def
 3. Review the staged file list, intended namespace, and dry-run changes. With authorization to publish, run `dl bundle push` using the reviewed workspace.
 4. In an empty consumer directory, add the published ref. Restore the resulting manifest and lock in another clean directory with `dl bundle sync`, then verify the requested files and imports. For an entry with a renderable model, include a thumbnail in the release workflow and use `dl bundle preview --help` for a missing preview. Report any preview still pending.
 
-Use the [bundle-project action](bundle-project.md) to add the published pin to a consumer project. Use the Python SDK only for explicit SDK integration or a documented capability gap.
+Use the [bundle-project action](bundle-project.md) to add the published pin to a consumer project. Use the CLI for routine bundle operations. If the user explicitly requests an SDK integration, use the documented API for their SDK version. The SDK can also fill a documented CLI gap.
