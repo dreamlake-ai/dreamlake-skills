@@ -10,10 +10,12 @@
    archive namespace independently against the recipient.
    Check both owners, every enrollment and the recipient's permission on each
    execution connection. A connection grant to the Host is a separate permission.
-4. Apply the exact reviewed plan after all blockers are resolved. Reuse the
-   reviewed inputs and request ID after an uncertain response. Preserve the
-   host and enrollment identities when reconciling. Report a permission refusal
-   without substituting another connection or altering access.
+4. Send the reviewed offer as the current owner. Record its ID. A recipient
+   who lacks access to the source connection may still receive an offer.
+   As the intended recipient, list and preview incoming offers. Check that
+   each selected connection reaches the exact enrolled worker. If several
+   qualify, select the intended connection and preview again. Accept the
+   reviewed hash. If none qualifies, leave the offer pending and report why.
 5. As the recipient, read back the same Host ID and enrollment identities and
    confirm Nymph has acknowledged the new configuration revision. When live
    discovery verification is requested, create a fresh native session on the
