@@ -14,6 +14,8 @@ Choose the authoring route that matches the project:
 | Existing source repo | Build from its reviewed Git checkout and pinned inputs. Use the repo's build command if it has one, and stage into its generated output directory. |
 | Update to a shared bundle | Stage against the latest full snapshot so other entries remain present. Use the source repo's staging workflow when available. |
 
+Start with entry definitions in the root `bundle.json` under `entries`, keyed by slug. Use separate `entries/<slug>.json` files when definitions are generated or reviewed independently. Define each slug once. The bundle workspace is the directory containing `bundle.json`, which can be the repo root.
+
 Keep prepared payloads and consumer downloads out of Git. Keep source, entry definitions, and build inputs in Git. For a Python entry, test both the local source install and the prepared distribution with the same imports.
 
 1. Inspect the entry's declared files and dependencies. Keep relative model and layer paths intact. For a task, inspect its bundled source and backend entry. Check that any Python backend path and component refs resolve.
