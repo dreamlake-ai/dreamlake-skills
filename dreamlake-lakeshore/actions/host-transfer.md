@@ -6,8 +6,8 @@
    confirmation operations. Verify that the installed SDK and server support them.
 2. As the current owner, resolve the full Computer name to exactly one Host ID.
    Record its owner, namespace, enrollment IDs, machine IDs and Unix users.
-3. Preview the transfer to the recipient's personal namespace slug. Choose the
-   Host destination that gives the requested new-session archive namespace.
+3. Preview the transfer to the recipient's personal namespace slug. Keep the Host in its current group unless a move was requested. Verify the
+   archive namespace independently against the recipient.
    Check both owners, every enrollment and the recipient's permission on each
    execution connection. A connection grant to the Host is a separate permission.
 4. Apply the exact reviewed plan after all blockers are resolved. Reuse the
