@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.275 f087defb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.280 d879149f6; do not edit -->
 
 # Enroll a host
 
@@ -528,3 +528,20 @@ never overrides explicit local `enabled=false` or a local/managed
 `session_metadata` denial. In that case the desired configuration may remain
 enabled while providers report disabled and `applied` is false. Collection and
 this toggle grant no archive upload, terminal connection, or execution rights.
+
+## Transfer owner
+
+In Compute, open the owned Computer and select **Transfer owner**. Enter the
+recipient's personal namespace and choose whether to move the Computer there.
+The preview shows both owners, the resulting Host and new-session namespaces,
+and the execution connection for each enrolled Unix account. The owner sends the reviewed offer. It stays pending for up to 24 hours.
+In Compute the recipient reviews incoming offers and accepts with their own execution connection.
+Both connections must reach the same enrolled worker in the same control-plane namespace.
+DreamLake checks the worker binding and SSH grant and preserves tracked dispatch permission.
+A unique eligible connection is preselected. Multiple eligible connections can be selected per enrollment.
+
+Confirming updates the Host and enrollments together. Previously registered
+sessions retain their owner, namespace and conversation IDs. The machine keeps
+its Host ID, enrollment key, machine ID and Unix user. New discoveries use the
+recipient's personal namespace even when the Computer stays in its original group. The Host status reports ownership configuration as
+pending until Nymph acknowledges the revision from its local configuration.

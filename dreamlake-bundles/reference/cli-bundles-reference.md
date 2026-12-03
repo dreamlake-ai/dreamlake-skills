@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.159.0 14d050e0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.160.0 7ccb0885; do not edit -->
 
 # Bundle CLI reference
 
@@ -142,6 +142,8 @@ explicit. The parent must still be the latest snapshot when you publish.
   them, the push prints a note and continues. `--no-previews` skips this.
 
 `--release v1.0.0` binds the published snapshot to an immutable semantic release tag. Use a `v` prefix.
+
+A full push, including a dry run, warns when the payload appears to include local build directories or a consumer lockfile, or contains a Python project without a wheel. Review the staged files before publishing. A pulled checkout published under a different bundle identity also prompts you to review redistribution terms and credit the upstream release. The warnings leave the file list and exit status unchanged.
 
 ## Previews
 
@@ -304,7 +306,7 @@ dl bundle check ./kitchen#pick-mug -- python -c "import mujoco, os; mujoco.MjMod
    when the bundle does not have it;
 2. compiles an MJCF or URDF model with MuJoCo, or opens a USD stage, when the
    Python package is available (else the step shows `skip`);
-3. warns when a `uses` prefix matches no file;
+3. warns when a `uses` prefix matches no file. Local checks also suggest the standard layout when the checkout uses separate entry files, legacy `refs`, or a Python package outside the usual `src/` layout. These suggestions are advisory;
 4. runs the smoke command after `--` in the temporary directory, with
    `DREAMLAKE_BUNDLE_DIR` and `DREAMLAKE_BUNDLE_MODEL` set. Its exit code counts.
 

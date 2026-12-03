@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.275 f087defb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.280 d879149f6; do not edit -->
 
 # Browser terminal
 
@@ -1569,6 +1569,25 @@ precedence applies. Unreachable or invalid remote policy responses fail closed.
 Unmanaged clients retain the existing local selection behavior. The default grants
 no additional permissions, and every destination operation checks its authority.
 See the [CLI documentation](https://cli.dreamlake.ai) for the managed-mode commands.
+
+## Browser terminal usage measurements
+
+With product analytics enabled, clients supporting terminal usage schema 1
+record a terminal opening, periodic usage summaries and a final summary on
+close. A terminal keeps its identifier through reconnects and tab switches.
+Each connection attempt has its own identifier. Team usage is attributable to
+the signed-in viewer, including when the viewer connects to a shared machine.
+
+Connected time starts when SSH is ready. Foreground time also requires a visible
+terminal in a focused window. Estimated active time counts up to 60 seconds after
+a keyboard, paste or pointer interaction while the terminal is in the foreground.
+Losing focus or disconnecting ends that active interval. The browser aggregates
+input seconds, paste actions and pointer presses without recording the keystrokes,
+clipboard contents, commands or terminal output in these events.
+
+Connected clients send a summary about once a minute and on connection changes.
+A missing close leaves only the last observed usage. Overlapping terminals each
+accumulate connected time. Older clients and disabled analytics can leave gaps.
 
 ## Browse computer files
 

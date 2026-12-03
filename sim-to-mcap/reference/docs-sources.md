@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.275 f087defb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.280 d879149f6; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -20,23 +20,31 @@ capabilities identified separately.
 
 ## Google Drive
 
-Manage the Google account under **Connections** in your personal namespace
-(`/:namespace/connections`). Your built-in assistant uses the same personal Source.
-To choose the files it can read, create a Source, add a Google Drive data layer,
-sign in through the Connection picker, and paste the link or ID of one file or
-folder. You can select a folder someone shared with your Google account. Open
-the Source to browse its contents. Your built-in assistant can list your Drive
-Sources and read a document by name after listing its folder.
+Open **Assistant → Connections** in your personal namespace to connect Google Drive.
+Your account and personal built-in assistant can open Drive links, browse folders
+and search file names using your own read-only Google authorization, including
+files shared with your Google account. Ordinary Drive Internet Shortcuts in
+Projects, Sources and Bindrs open with the viewer’s connection. Connecting requests
+`https://www.googleapis.com/auth/drive.readonly`.
 
-Opening a Drive Internet Shortcut (`.url`) in a Source, Project or Bindr checks
-your own active Drive Sources. A matching Source opens the item inside DreamLake.
-Otherwise the link can open in Google Drive. To read it inside DreamLake, create
-a personal Source covering that item. A Project grant or shared shortcut grants
-no access to another person’s Google credentials.
+In Assistant Connections, open the Drive account to browse files, check the connection
+and inspect the read tools discovered from Google’s Drive MCP server. The built-in
+assistant can use MCP for personal search, file metadata, revisions and document
+content. Folder previews, PDF text extraction and shared Source reads use the
+Drive API. Google requires an agent-enabled OAuth client for its MCP service.
+[Google Drive MCP configuration](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server)
 
-The server requests only `https://www.googleapis.com/auth/drive.readonly`.
-Google grants account-wide read access under this scope. DreamLake checks the
-selected root and live parent chain on reads, including shortcut targets.
+To give others read access to a folder, bind it as a Google Drive data layer and
+share the Source. Signed-in people with Source USE, including their personal
+assistant when explicitly given the Source, can read that folder through the
+owner’s connection. The same Drive link opened independently uses the viewer’s
+Google account. The server checks the Source permission, folder ancestry,
+shortcut targets and Google access on reads. Removing a reader’s access, moving
+the file outside the folder, disabling folder access or disconnecting Google
+ends the corresponding access. Existing Drive Sources keep their original
+owner-only binding until the owner enables **Drive folder access** in the
+Source sharing panel.
+
 PDFs and Google Docs, Sheets, Slides and Drawings have extracted-text previews.
 The reader also displays text, JSON, XML, JPEG, PNG, GIF and WebP. Other binary
 files can be downloaded when Google permits it. Reads are limited to 16 MiB.
@@ -53,8 +61,7 @@ Google’s Workspace export size limit also applies.
 
 Changing visibility requires Source settings permission. It does not change
 signed-in share links, editors, or Project grants. Link readers cannot upload,
-edit settings, or delete data. Sharing covers managed files and ordinary external layers. Google Drive reads
-also require the viewer’s personal Connection and selected scope.
+edit settings, or delete data. Drive folder sharing requires a signed-in reader and an explicitly shared folder binding.
 Disabled Sources cannot be read by public or unlisted links. Previously
 created Sources remain Private.
 

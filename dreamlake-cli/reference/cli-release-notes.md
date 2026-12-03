@@ -1,6 +1,13 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.159.0 14d050e0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.160.0 7ccb0885; do not edit -->
 
 # Release notes
+
+## 0.160.0 — Bundle layout guidance
+
+Local bundle checks and push dry runs flag common authoring and staging
+mistakes. A full checkout published under a new identity prompts you to credit
+the upstream release. The TypeScript SDK documents the staged root-relative
+paths for a [flat asset zoo](https://docs.dreamlake.ai/bundles/publish#flatten-an-asset-zoo-into-the-bundle-root).
 
 ## 0.159.0 — Find bundles from the terminal
 

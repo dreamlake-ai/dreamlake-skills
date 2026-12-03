@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/infrastructure.md at 0.159.0 14d050e0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/infrastructure.md at 0.160.0 7ccb0885; do not edit -->
 
 # Infrastructure stacks
 
