@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.167.0 e934f7b4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.169.0 3c6d8118; do not edit -->
 
 # Bundle CLI reference
 
@@ -306,21 +306,36 @@ entry with a `model`, `viewerDirective` (`:viewer[ns/bundle@N#entry]`, its live
 dl bundle search "small arm"
 dl bundle search --robots "arm"
 dl bundle search --scenes "workcell"
+dl bundle search "red mug" --bundle 'your-team/kitchen@4' --objects --json
 ```
 
 ```bash cli-help="bundle browse"
 dl bundle browse
 dl bundle browse --robots arm
+dl bundle browse "red mug" --bundle 'your-team/kitchen@4' --objects
 ```
 
 Use `dl bundle info <package>` to inspect a known bundle. Search matches
 keywords and shows each entry’s ref, kind, and summary. Choose one filter
 with `--kind` or a shortcut such as `--robots`, `--scenes`, or `--tasks`.
 In an interactive terminal, `browse` shows the same matches and prints the
-selected ref. Semantic search across bundles is under construction. Search
-inside one bundle's published index, with pinned references and physical
-evidence, is in the TypeScript API:
-[Bundle asset search](https://cli.dreamlake.ai/dev/typescript-api#bundle-asset-search).
+selected ref.
+
+CLI 0.168.0 adds `--bundle namespace/name` to query a Bundle's published asset index.
+Append `@N` to require a specific numeric snapshot. If the index is missing or
+serves a different snapshot, the command exits with an error. Use
+`--namespace` for catalog search, or `--bundle` for the indexed search.
+
+The text results and picker give the ref at the indexed snapshot. With
+`--json`, read `hits[].indexedRef` for `dl bundle pull` or `dl bundle add`,
+and compare `indexed.version` with `latestVersion` if the index is behind.
+To continue a JSON result, pass its `nextCursor` to `--cursor` with the same
+query, bundle, kind and mode. Use `--mode keyword-native` for authored text
+only. The default mode searches keywords and meaning.
+
+See [Find and share bundle assets](https://docs.dreamlake.ai/bundles/find-assets)
+to enable an index. The same indexed search is available in the
+[TypeScript API](https://cli.dreamlake.ai/dev/typescript-api#bundle-asset-search).
 
 ```bash cli-help="bundle list"
 dl bundle list --namespace fortyfive

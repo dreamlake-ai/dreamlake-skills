@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.297 43814cec9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.300 3bd3f6764; do not edit -->
 
 # Find and share bundle assets
 
@@ -45,11 +45,10 @@ Semantic search across bundles is under construction.
 
 ## Search in one bundle
 
-**Availability:** This feature is not released on dreamlake.ai. It applies
-only to an instance whose operator turned it on with the server setting
-`BUNDLE_SEARCH_ENABLED=1`. On other instances the bundle page has no search
-field and no **Search index** tab. `dl bundle search` and the search across
-bundles do not change.
+**Availability:** The server must support indexed search, and the Bundle must
+have a published search index. On a self-hosted instance, an operator can
+enable the feature with `BUNDLE_SEARCH_ENABLED=1`. The global keyword catalog
+is also available for discovery across Bundles.
 
 Search in one bundle finds the 3D entries of that bundle: robots, parts,
 objects and scenes that have a model file. You can search by entry ID or in
@@ -71,10 +70,12 @@ tab.
    **@N is searchable**, with the number of indexed entries, vectors, entries
    without a preview and failed entries.
 
-The index is pinned to one bundle version. A push does not update it. After a
-push, the tab shows the indexed version and the latest version. Click
-**Rebuild at @M** to index the latest version. The published index stays
-searchable until the new one is published, and is preserved if a rebuild fails.
+The index is pinned to one bundle version. Turn on **Follow new releases** to
+queue a build when a new version publishes. If several versions publish while
+the index is busy, the next build targets the newest queued version. The tab
+shows the serving version and any queued update. Use **Rebuild at @M** to
+refresh manually. The published index stays searchable until a replacement
+publishes. A failed build can be retried from the tab.
 
 In v1 there is no LLM labeling service: **Generated labels** and **Show
 previews to the labeling model** are off by default (`labels: false`,
@@ -118,6 +119,26 @@ bundle, and holders of a valid share link. The search field is on the
 An entry without a preview is still found by its text. Its card shows
 `no preview`.
 
+### Search and pull from the terminal
+
+Pass a Bundle to `dl bundle search --bundle`. Append a numeric snapshot to
+require that version. Use an indexed Bundle you can read in these examples.
+
+```bash
+dl bundle search "red mug" --bundle 'your-team/kitchen@4' --objects
+dl bundle search "red mug" --bundle 'your-team/kitchen@4' --objects --json
+dl bundle pull 'your-team/kitchen@4#mug-red' -o ./mug
+```
+
+Replace the example pull ref with the ref printed by search or the
+`hits[].indexedRef` field in JSON. Use the same ref with
+[`dl bundle add`](docs-bundles-use.md) to save the dependency in a workspace.
+Compare `indexed.version` and `latestVersion` before choosing a release.
+If the requested snapshot and the serving snapshot differ, ask an Owner or
+Admin to rebuild at the desired version. See the
+[CLI search reference](https://cli.dreamlake.ai/bundles/reference#read) for
+pagination and ranking modes.
+
 ### Failures
 
 - If a build fails, the index that was searchable stays searchable. The tab
@@ -158,10 +179,8 @@ To make a new version, use `dl bundle push`.
 
 ### Find simulation assets
 
-**Availability:** not released on dreamlake.ai. The tool needs
-[search in one bundle](#search-in-one-bundle), which the operator turns on
-and an Owner or Admin enables for each bundle. No bundle is indexed by
-default.
+The tool needs a published [index for the Bundle](#search-in-one-bundle) and
+runs with the signed-in caller's read access.
 
 `dreamlake_bundle_search_assets` searches the 3D entries of one bundle and
 returns, for each result, what a task needs to select an asset and to pin it.
@@ -215,9 +234,11 @@ Each result has four parts. Keep them apart when you report a selection.
 | `generated` | A model | `null` in v1 (no LLM labeling service). When labeling is configured in a future release, a summary and search terms — never evidence of a physical property. |
 | `physicalEvidence` | The bundle | `dimensionsM`, `massKg`, `upAxis`, `rigidBodyCount` and `source`. |
 
-`dreamlake_bundle_get_entry` also returns `entryUrl` and `delivery`
-(`{entryUrl, cli}`) for the pinned entry. `dreamlake_bundle_search` (the
-keyword search across bundles) is unchanged.
+`dreamlake_bundle_get_entry` returns the directive, `entryUrl`, and the CLI
+command for the snapshot you specify. For a download request, the agent
+provides the pinned entry page and the exact pull command. The page offers
+a ZIP for self-contained model entries. Use the CLI for an entry with
+referenced dependencies.
 
 `physicalEvidence` holds only values that the bundle states with a unit:
 

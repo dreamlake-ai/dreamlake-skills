@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.17 56905185; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.22 f23dab1d; do not edit -->
 
 <span id="view-components" />
 
@@ -118,6 +118,26 @@ scale with the SVG viewBox. Zero hides both the base and trail strokes but keeps
 the cursor marker and recorded data. Negative or non-finite values use the same
 fallback rules as the [line chart](https://viz.dreamlake.ai/components/episode-line-chart#line-width-and-active-emphasis).
 
+A calibrated map can sit behind trajectories recorded in the map frame.
+The map loads when the panel has a path to draw. The view fits the recorded
+path and preserves the scale of the map. Set `extent: [minX, minY, maxX, maxY]`
+on the trajectory view to include a shared area in world coordinates across episodes.
+Samples outside this area also stay in view.
+
+```yaml
+background:
+  image: replay/obstacles.png
+  relativeTo: source
+  metersPerPixel: 0.075
+  originXY: [-46.3, -24.8]
+  originCorner: bottomLeft
+```
+
+Paths default to the dataset directory. A DreamLake Source can resolve paths
+from its root with `relativeTo: source`. An HTTPS image URL is also supported
+when `relativeTo` is omitted. Use `bottomLeft` for maps with upward-positive Y
+or `topLeft` for image coordinates. Set `invertY` to override that orientation.
+
 ```yaml file=".dreamrc.yaml"
 version: 1
 storage: { driver: hf, repo: lerobot/pusht }
@@ -132,6 +152,8 @@ views:
 
 ## timeline
 
+Omit `tracks` to discover interval fields, or use `tracks: []` for the ruler and transport alone.
+The ruler appears when duration is available while interval data loads.
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode
 duration still gives you a ruler. `controls: false` hides the playback bar.
@@ -141,6 +163,26 @@ The playback bar's speed menu offers 0.25× to 2× in quarter steps, then 2.5×,
 all follow the same clock. An expanded camera or plot covers the playback bar,
 so its header carries the same speed menu; choosing a speed there changes the
 episode's speed, not only that view's.
+
+Use `trackFiles` to load a small dataset-relative JSON asset for a specific episode
+path. Unlisted episodes skip the read. Each file contains an array of tracks with
+an `id`, optional `name`, and `blocks`. Times are seconds from the start of that
+recording. Leave unobserved time empty. A point uses equal endpoints and
+`marker: true`. Zoom in to separate nearby events. Click a marker to seek to its timestamp or a state interval to inspect its details.
+
+```yaml
+view: timeline
+tracks: []
+trackFiles:
+  run.mcap: timeline/run.json
+```
+
+```json
+[{"id":"safety","name":"Safety","blocks":[
+  {"start":1,"end":3,"label":"E-stop active","color":"#fa8a7e"},
+  {"start":4,"end":4,"marker":true,"label":"Reset","detail":"Operator reset"}
+]}]
+```
 
 ```yaml file=".dreamrc.yaml"
 version: 1

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.167.0 e934f7b4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.169.0 3c6d8118; do not edit -->
 
 # Terminal sessions
 
@@ -107,7 +107,9 @@ existing namespace.
 
 A Codex or Claude JSONL upload (`upload-conversation`, the `dl codex`/`dl claude`
 upload on exit and runner `sync`) also sends the transcript's token usage records:
-call ids, model names, timestamps and token counts, never message text. The
+call ids, model names, timestamps, token counts and whether a call finished or was
+interrupted, never message text. An interrupted call's usage shows as partial or
+unknown, not as complete. The
 server counts each model call once, so re-uploading or resuming a session does not
 count it twice. A server that does not accept usage records receives the
 conversation alone.

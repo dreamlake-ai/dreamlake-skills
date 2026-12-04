@@ -1,6 +1,32 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.167.0 e934f7b4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.169.0 3c6d8118; do not edit -->
 
 # Release notes
+
+## 0.169.0 — Memo invitations that end
+
+Give an invited person access until a date with
+`dl memos share invite <memo> <email> --access-expires 30d` (also `never`, or
+an ISO date up to one year away). The invitation cannot be accepted after that
+date. Change or remove an accepted invitee's end date with
+`dl memos share access-expires <memo> <user-id> <when>`; `never` removes it.
+`share access` shows `INVITE ENDS` and `share invitations` shows `ACCESS ENDS`.
+Only the invited access ends: access through the link is not affected. The SDK
+adds `share().invite(email, {accessExpiresAt})` and
+`share().inviteExpires(userId, date | null)`. See
+[Sharing](cli-notes-sharing.md#invite-people-by-email).
+
+## 0.168.0 — Search a pinned Bundle index
+
+Use `dl bundle search --bundle namespace/name@N` to search one published asset
+index at snapshot `N`. The terminal picker accepts the same scope. Copy the
+returned ref, or `hits[].indexedRef` from JSON, into `dl bundle pull` or
+`dl bundle add`. See [Bundle search](https://cli.dreamlake.ai/bundles/reference#read).
+
+Codex and Claude transcript uploads also send what marks an interrupted model
+call: Claude's `stop_reason` and its "request interrupted" marker (as a flag,
+without text), and Codex's aborted-turn event. DreamLake then shows such a
+call's usage as partial or unknown instead of counting short or missing numbers
+as complete. No message text is sent. See [sessions](cli-sessions.md).
 
 ## 0.167.0 — Enrollment prerequisites and local Nymph status
 

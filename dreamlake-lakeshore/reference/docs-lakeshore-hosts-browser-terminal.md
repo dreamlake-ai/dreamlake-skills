@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.297 43814cec9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.300 3bd3f6764; do not edit -->
 
 # Browser terminal
 
@@ -13,6 +13,15 @@ A machine is available as an SSH target when its daemon is online, reports nativ
 support, and is bound to an enrollment you own in that namespace or one
 shared with you. In an organization namespace, membership alone does not list
 anyone else's machines.
+
+## Use the terminal on a phone
+
+In a connected terminal, tap the double chevron immediately after **Tab** to show
+the additional keys. Tap it again to collapse them. Tap an arrow to navigate shell history, move the
+cursor, or navigate a terminal app. For a shortcut, tap **Ctrl** or **Alt**,
+then tap a letter in the on-screen grid or one of the four arrows. For example,
+tap **Ctrl**, then **R** to search Bash history. The modifier clears after one
+shortcut. Tap the selected modifier again to cancel it.
 
 ## Host status and refresh
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.297 43814cec9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.300 3bd3f6764; do not edit -->
 
 # Author and publish a bundle
 
@@ -78,6 +78,13 @@ Use separate `entries/<slug>.json` files when definitions are generated or
 reviewed one at a time. Define each slug once. Set optional `sourceRepo` to
 an HTTP(S) repository URL you are comfortable exposing to the bundle's
 readers.
+
+To make a release reproducible, have the release build write the full Git
+commit ID into `sourceCommit`. Add `sourceTag` if a tag pointed to that commit
+when you built the release. Write these fields into the staged manifest from
+the authoring checkout used to build it. Each Bundle snapshot preserves the
+source fields in `meta` on the [version endpoint](docs-bundles-reference.md#read).
+Use the commit ID to recover the exact source if a tag later moves.
 
 The authoring workspace is the directory that contains `bundles.json`.
 It can be the Git repo root or a subdirectory. Checkouts with a legacy

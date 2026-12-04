@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.167.0 e934f7b4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.169.0 3c6d8118; do not edit -->
 
 # Sharing and visibility
 
@@ -139,14 +139,19 @@ Requires a server with memo invitations; check `dl memos share --help` for insta
 MEMO="release-plan" # Your existing memo id or slug.
 # Prints the invitation link. DreamLake sends no email: send it yourself.
 dl memos share invite "$MEMO" alex@example.com --role write --days 3
+# Access that ends: they lose invited access 30 days from now.
+dl memos share invite "$MEMO" sam@example.com --access-expires 30d
 dl memos share invitations "$MEMO"
 ```
 
 Each invitation is for one address, and only an account whose current, verified
 email is that address can accept it, so a forwarded link does not work for
-anyone else. `--days` (1-30, default 7) is how long it can be accepted. Inviting
-an address that already has an open invitation updates its role and end date
-and keeps the same link. The recipient opens the link, signs in if needed, and
+anyone else. `--days` (1-30, default 7) is how long it can be accepted.
+`--access-expires` is when the access it grants ends: `never` (the default), a
+duration such as `30d` or `12h`, or an ISO date, at most one year away. An
+invitation cannot be accepted after its access would end, so its acceptance
+window is cut to that date. Inviting an address that already has an open
+invitation updates its role and both dates and keeps the same link. The recipient opens the link, signs in if needed, and
 accepts.
 
 ```bash cli-help="memos share invitations"
@@ -156,6 +161,7 @@ dl memos share invitations "$MEMO" --status all --json
 
 `invitations` lists open invitations by default; `--status` also takes
 `accepted`, `revoked`, `expired` or `all`. Only open invitations show a link.
+`ACCESS ENDS` is the access end date each one carries.
 
 ```bash cli-help="memos share withdraw"
 MEMO="release-plan" # Your existing memo id or slug.
@@ -169,12 +175,24 @@ USER_ID="user-id-from-access-list"
 dl memos share role "$MEMO" "$USER_ID" write
 ```
 
+```bash cli-help="memos share access-expires"
+MEMO="release-plan" # Your existing memo id or slug.
+USER_ID="user-id-from-access-list"
+# Extend, shorten or end it; never removes the end date.
+dl memos share access-expires "$MEMO" "$USER_ID" 2027-03-31
+dl memos share access-expires "$MEMO" "$USER_ID" never
+```
+
 Access from an accepted invitation does not depend on the link. Turning the link
 off, letting it expire or rotating it leaves invited people in place, and so do
 `--revoke-accepted` and `--remove-link-accepted`. `share access` shows each
-person's `SOURCE` (`invited`, `link` or both) and `INVITE ROLE`; someone with both
-gets the stronger role. `share role` changes an invited person's role and fails
-for anyone else. Removing a person ends their invited access too.
+person's `SOURCE` (`invited`, `link` or both), `INVITE ROLE` and `INVITE ENDS`
+(`never`, a date, or `expired`); someone with both gets the stronger role.
+`share role` changes an invited person's role, and `share access-expires` changes
+when their invited access ends; both fail for anyone who was not invited. When
+invited access ends, the person keeps any access through the link, and otherwise
+gets "your access to this memo has expired" until a manager extends it. Removing
+a person ends their invited access too.
 
 ## Public article URLs
 
