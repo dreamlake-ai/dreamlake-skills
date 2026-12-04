@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.166.0 8635758b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.167.0 e934f7b4; do not edit -->
 
 # Host enrollment
 
@@ -369,12 +369,15 @@ backend to confirm that exact enrollment online.
 Provider registration is not required. It requires the new authenticated Hosts
 API and a control plane supporting identity-bound grants and signed reconnect;
 these changes must be deployed together. `--dry-run` only validates inputs and
-does not contact the server or target.
+does not contact the server or target. In CLI 0.167.0 and later, add
+`--check-target` to a dry run to also read the target's prerequisites; see
+[Check the target first](#check-the-target-first).
 
 The target needs Python 3 and OpenSSL with Ed25519 support. Linux additionally
 needs an accessible systemd user manager and user linger for persistence after
 logout. macOS uses the logged-in user’s launchd GUI domain (see below).
-Enrollment never uses sudo.
+Enrollment never uses sudo, with one exception that you choose: turning on
+user lingering with `--enable-linger` (see below).
 It reuses an installed `nymph`, or downloads the official installer into the
 user-local binary directory. `--nymph-version` selects an installer version when
 the binary is absent. The target generates and retains its nymph private key;
@@ -397,6 +400,74 @@ ssh bos14-ctrl 'loginctl enable-linger "$(id -un)"'
 If local policy denies this operation, ask the host administrator to enable it.
 Enrollment checks these prerequisites before creating an identity or requesting
 a grant.
+
+### Check the target first
+
+The following requires CLI 0.167.0 or later, and applies to `--ssh` and
+`--local` alike.
+
+A plain `--dry-run` contacts nothing, so it cannot see that lingering is off.
+Add `--check-target` to read the target's prerequisites. It changes nothing on
+the target and does not contact the server:
+
+```shell
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+```
+
+```text
+Target prerequisites, read from the target (nothing was changed there):
+  Target: linux, Unix user lucid
+    OpenSSL with Ed25519: ok
+    User lingering: missing - rerun without --dry-run and with --enable-linger (runs "sudo -n loginctl enable-linger lucid"), or run it there yourself
+    systemd user manager: ok
+    sshd for web terminal: ok
+    /run/sshd for web terminal: ok
+    Nymph: not installed (enrollment installs it)
+    DreamLake CLI: not present (enrollment installs it only with --install-cli)
+```
+
+The dry run's own `DreamLake CLI on the target:` line describes what the run
+would do. With `--check-target` it reports what was read instead: a CLI that is
+already there is shown as `present (version X); kept as it is`.
+
+`--check-target` without `--dry-run` is refused, because a real enrollment
+always makes these checks first. With `--json` the result is the `target` field.
+
+### Enable lingering during enrollment
+
+When lingering is off, enrollment stops before it creates anything and names the
+account. What it says depends on whether `sudo -n true` works for that account,
+which is the only thing it runs to find out:
+
+| On the target | Enrollment says |
+| --- | --- |
+| Passwordless sudo works | Rerun with `--enable-linger`, or run the command yourself. |
+| Passwordless sudo does not work | The exact command for an administrator: `sudo loginctl enable-linger <user>`. |
+
+`--enable-linger` first runs `loginctl enable-linger <user>` as the account
+itself, which some systems allow. If that does not turn lingering on, it runs
+`sudo -n loginctl enable-linger <user>`. `sudo -n` never asks for a password. If
+neither works, enrollment fails with the command to run by hand and changes
+nothing else.
+
+Enrollment runs sudo only after `--enable-linger`, or after you answer Yes when
+an interactive run asks (the default is No). A run with `--json`, or without a
+terminal, never asks: it fails with the message above. `dl nymph setup` accepts
+`--enable-linger` as well.
+
+With `--enable-linger`, the receipt always says what happened, so a sudo call
+on the target is on record. The JSON receipt carries the same as
+`linger: { user, changed, sudo }`.
+
+```text
+User lingering: turned on for lucid on the target by this run (sudo -n loginctl enable-linger lucid)
+User lingering: turned on for lucid on the target by this run (loginctl enable-linger, without sudo)
+User lingering: already on for lucid; --enable-linger ran nothing
+```
+
+```shell
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+```
 
 Use `--lakeshore-id` when your namespace has multiple control-plane connections.
 Select an execution connection owned by the same DreamLake namespace as the
@@ -457,6 +528,17 @@ Web terminal setup requires Nymph 0.1.11 or newer and an installed OpenSSH serve
 On Linux, the host administrator must provide OpenSSH's root-owned `/run/sshd`
 directory. Enrollment reports terminal setup separately from Nymph's online
 status and gives a retry action if terminal readiness is still pending.
+
+CLI 0.167.0 and later states the setting in every receipt and dry run, with
+the flag that changes it. The defaults are unchanged.
+
+```text
+Web terminal: on (ready). People with terminal access to this host can open a shell on it from DreamLake. To turn it off, rerun this enrollment with --no-web-terminal
+Web terminal: off (the default for a managed enrollment). To turn it on, rerun this enrollment with --web-terminal
+```
+
+The JSON receipt is unchanged: read `webTerminal.status` (`ready`, `pending` or
+`disabled`).
 
 ```bash
 dl hosts enroll --local --name geyang/dev/my-mac --web-terminal
@@ -770,6 +852,14 @@ dl hosts enroll --local --name geyang/dev/my-mac --no-ripple
 dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --allow upload,command-execution --yes
 # Read the target and show what converting its standard enrollment would act on.
 dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+# Read the target's prerequisites without changing anything.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+# Turn on user lingering with passwordless sudo if it is off, then enroll.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+# Also install this CLI's version on the target.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --install-cli
+# An IPv6 link-local target needs its zone ID.
+dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
 ```
 
 A successful default summary starts with:
@@ -902,6 +992,72 @@ with a letter or digit. The optional final user is a Unix account name and must 
 the account reported by the enrolled daemon; it permits dots and a trailing `$`. A namespace in a name does not grant access to it.
 The control-plane namespace comes from the selected connection and can differ
 from the DreamLake namespace.
+
+### IPv6 targets
+
+CLI 0.167.0 and later accepts an IPv6 literal as the `--ssh` destination,
+including a zone ID, which a link-local address (`fe80::…`) needs. Brackets are
+optional and are removed before the address is passed to `ssh`:
+
+```shell
+dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
+dl hosts enroll --ssh 'lucid@[fe80::a236:9fff:feb3:53f9%en7]' --name acme/lab/node-051
+dl hosts enroll --ssh '-p 2222 lucid@[2001:db8::10]' --name acme/lab/node-051
+```
+
+The zone ID is 1 to 32 letters, digits, dots, underscores or hyphens. The
+address is passed to `ssh` as one argument, never through a shell. Use `-p` for
+a port; `[address]:port` is not a destination. Earlier CLIs reject a zone ID
+with `SSH destination must be an alias, hostname, or user@host`; for those,
+define a `Host` alias in `~/.ssh/config`. The supported `-o` options are
+unchanged.
+
+### The CLI on the target
+
+Enrollment installs Nymph on the target, not the `dl` CLI. The host does not
+need the CLI to stay online or to run jobs. You need it there only to type `dl`
+commands on that computer, for example `dl nymph access grant`.
+
+CLI 0.167.0 and later says so in the receipt of an `--ssh` enrollment, with
+the command that installs it:
+
+```text
+DreamLake CLI on the target: not checked or installed by this run (the host does not need it; dl commands typed on the target do). To install it if it is missing, rerun with --install-cli (an existing one is kept), or run there: curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s <version>
+```
+
+A real run without `--install-cli` does not look for a CLI on the target, so
+this line describes the run, not the target. To see whether one is there, use
+`--dry-run --check-target`.
+
+`--install-cli` runs that same public installer on the target after the
+enrollment is online, for the exact version of the CLI you are running. The
+installer verifies the download against its published checksum.
+
+| Situation | Result |
+| --- | --- |
+| No `dl` on the target | Installed at `~/.local/bin/dl`. |
+| A `dl` is already there, any version | Left as it is; the receipt reports its version. |
+| The installer fails | The command exits non-zero. The host stays enrolled and online; see below. |
+| `--local` | Refused: this computer already runs the CLI. |
+
+A failed `--install-cli` does not undo the enrollment. The receipt still starts
+with `Registered ... Nymph is online.`, then says that only the CLI install
+failed and gives the command to run on the target. The exit status is non-zero
+because the run did not do everything it was asked to. In JSON, `status` stays
+`online` and `enrolled` stays `true`; the failure is `cliInstallFailed: true`
+with `cli.status: "failed"` and `cli.command`. Rerunning the printed retry
+command repeats only the remaining steps.
+
+```text
+DreamLake CLI on the target: INSTALLATION FAILED. The enrollment itself succeeded and is unchanged; only --install-cli failed, so this command exits non-zero. Install the CLI there with: curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s <version>
+```
+
+The installer adds `~/.local/bin` to the account's shell startup files, as it
+does for any install. A non-interactive SSH command such as `ssh host dl ...`
+does not read those files on most systems, so `dl` is not found there. Call
+`~/.local/bin/dl`, or see
+[SSH commands and other noninteractive shells](https://cli.dreamlake.ai/installation#ssh-commands-and-other-noninteractive-shells).
+Enrollment does not edit any other shell file to work around this.
 
 ## JSON input
 
@@ -1261,7 +1417,18 @@ dl hosts exec geyang/dev/worker -- python3 -c 'print("hello")'
 ```
 
 Place the remote command after `--`. Arguments are passed literally; invoke
-`sh -c` explicitly when shell expansion or pipelines are wanted. Output streams
+`sh -c` explicitly when shell expansion or pipelines are wanted. Two mistakes
+are common, and CLI 0.167.0 and later explains each:
+
+| Command | What happens |
+| --- | --- |
+| `dl exec host 'a; b'` | The whole text is run as one program name and the remote shell reports it as not found (exit 127). The CLI adds a hint with the `-- sh -c 'a; b'` form. |
+| `dl exec host bash -c 'a; b'` | Without `--`, `-c` is read as an option of `dl exec`. The error now points at `--`. |
+
+```shell
+dl exec geyang/dev/worker -- sh -c 'cd /tmp; ls | wc -l'
+```
+ Output streams
 to local stdout/stderr and the command returns the remote exit status. SSH
 transport failures return the native SSH error status. `--timeout` closes the
 session and returns 124; it does not guarantee termination of detached remote

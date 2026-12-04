@@ -1,6 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.166.0 8635758b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.167.0 e934f7b4; do not edit -->
 
 # Release notes
+
+## 0.167.0 — Enrollment prerequisites and local Nymph status
+
+Use `dl hosts enroll --dry-run --check-target` to read a target's
+prerequisites before enrolling. Add `--enable-linger` to turn on user
+lingering during enrollment and `--install-cli` to install the DreamLake CLI on
+an SSH target. A failed CLI installation keeps the enrollment and exits non-zero.
+
+`--ssh` accepts an IPv6 address with a zone ID, such as
+`user@fe80::1%en7`. Receipts and dry runs state whether web terminal is on.
+
+`dl nymph`, `dl nymph access show` and `dl nymph config` read local state
+without a saved login. Usage errors print one line, and `dl exec` points to
+`--` when a command's options are read as its own.
 
 ## 0.166.0 — Memo invitations and link end dates
 

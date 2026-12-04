@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.166.0 8635758b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.167.0 e934f7b4; do not edit -->
 
 # Environments
 
@@ -257,6 +257,26 @@ dl nymph
 dl nymph --json
 ```
 
+`dl nymph`, `dl nymph access show` and `dl nymph config` only read files on this
+computer. In CLI 0.167.0 and later they need no saved login, so they also
+work on a host that was enrolled from another computer with
+`dl hosts enroll --ssh --managed`. Without a login, the enrollment is chosen as
+follows:
+
+| On this computer | Result |
+| --- | --- |
+| `--name` is given | That enrollment. |
+| One managed enrollment is recorded | That enrollment. |
+| Several are recorded | They are listed, and the command asks for `--name`. |
+| None is recorded | The command asks for `--name` or a login. |
+
+With a login, the default stays `<personal namespace>/computers/<hostname>` when
+that enrollment exists here or nothing is recorded; otherwise the rules above
+apply. Commands that change something (`setup`, `access grant`, `access revoke`,
+`config set`, `restart`) still need the saved login, and without `--name` they
+act on that default name, so pass `--name` to change an enrollment the overview
+selected on its own.
+
 The overview keeps three things separate:
 
 | Area | Authority |
@@ -350,8 +370,10 @@ This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespac
 this computer and send no request. They work for an enrollment in any namespace
 once setup has completed for it here.
 
-Every `dl nymph` command still uses the saved personal login of the selected
-profile. A machine identity, another API origin or a token supplied through
+Every `dl nymph` command that changes something still uses the saved personal
+login of the selected profile. The read-only commands (`dl nymph`,
+`dl nymph access show`, `dl nymph config`) need no login in a CLI newer than
+0.164.0. A machine identity, another API origin or a token supplied through
 `DREAMLAKE_IDENTITY`, `DREAMLAKE_REMOTE` or `DREAMLAKE_API_KEY` is refused, and
 the message names those variables. Your login token is never copied into Nymph:
 the service receives its own enrollment grant from the server.
