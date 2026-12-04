@@ -35,6 +35,7 @@ surface actually returned; do not expect another surface's names.
 |---|---|---|
 | pinned ref | `hits[].locked.ref` | `indexedRef` (CLI JSON and TypeScript), `indexed_ref` (Python) |
 | effective hash | `hits[].locked.effectiveHash` | the effective hash field of the hit |
+| physical facts | `hits[].physicalEvidence` | `physicalEvidence` (CLI JSON and TypeScript), `physical_evidence` (Python) |
 | ranking channels | under `ranking` | the channel fields of the response |
 | indexed version | `indexed.version` | `indexed.version` |
 
@@ -54,6 +55,8 @@ surface actually returned; do not expect another surface's names.
 - If none of the supported surfaces is available, report the gap. Use only an
   indexed search for this procedure, since the later selection needs its fixed
   snapshot and physical evidence.
+- For an SDK-only request, use the installed SDK. If it cannot do a later
+  verification or acquisition step, report that step as pending.
 
 ## Language parity (EN / ZH)
 
