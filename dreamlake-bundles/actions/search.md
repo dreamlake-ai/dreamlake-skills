@@ -16,10 +16,14 @@ ref. The shortcuts and picker require CLI 0.159.0. On older releases, use
 `dl bundle search arm --kind robot`. In automation, read back the candidate with
 `dl bundle info "$ref"`. Inspect its kind, declared files and dependencies.
 
-Search across bundles currently matches keywords. [Search in one
-bundle](../reference/docs-bundles-find-assets.md#search-in-one-bundle) is
-available on instances that enable it. When the task needs measured sizes
-and verified USD files, use [select simulation assets](select-sim-assets.md).
+When the task names a Bundle and a snapshot, use the
+[single-Bundle CLI query](../reference/docs-bundles-find-assets.md#search-in-one-bundle)
+or the built-in asset search tool. Carry the same snapshot through the
+query and the entry read. Copy the indexed ref from the hit into the pull
+or add command. If the index is unavailable or pinned to another snapshot,
+report the condition and point an Owner or Admin to the index settings.
+For measured sizes and verified USD files, use
+[select simulation assets](select-sim-assets.md).
 
 To share an entry, run `dl bundle entry "$ref"` and use its returned
 `:bundle[...]` directive or app link. For a renderable model, its returned

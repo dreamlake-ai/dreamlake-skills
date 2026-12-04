@@ -18,6 +18,7 @@ that is offered:
 
 ```text
 built-in agent   dreamlake_bundle_search_assets
+CLI              dl bundle search "<query>" --bundle 'namespace/bundle@N' --json
 Python           DreamLakeClient().bundles.search(namespace, bundle, q, version=N)
 TypeScript       dl.bundles(namespace).searchAssetPages(bundle, req)
 ```
@@ -32,20 +33,18 @@ surface actually returned; do not expect another surface's names.
 
 | This page says | Built-in tool | SDK (raw response) |
 |---|---|---|
-| pinned ref | `hits[].locked.ref` | `indexedRef` (TypeScript), `indexed_ref` (Python) |
+| pinned ref | `hits[].locked.ref` | `indexedRef` (CLI JSON and TypeScript), `indexed_ref` (Python) |
 | effective hash | `hits[].locked.effectiveHash` | the effective hash field of the hit |
+| physical facts | `hits[].physicalEvidence` | `physicalEvidence` (CLI JSON and TypeScript), `physical_evidence` (Python) |
 | ranking channels | under `ranking` | the channel fields of the response |
 | indexed version | `indexed.version` | `indexed.version` |
 
 ## Search index model (v1) and status
 
-The three search surfaces above are in development together with this action.
-
-- **Released** behaviour is what https://docs.dreamlake.ai/bundles/reference
-  describes. Until that page describes the scoped search, treat it as
-  unreleased.
-- **Local, unreleased** means: it works only against a local build of the
-  server and the SDKs. Installing this skill does not enable it anywhere.
+- Check the installed client's help or offered tools, then check that the
+  Bundle has a published index. If its index is missing or serves a
+  different snapshot, report the condition and direct an Owner or Admin to
+  [Search index](../reference/docs-bundles-find-assets.md#search-in-one-bundle).
 - **v1 search index (no LLM labeling):** When an admin enables search on a
   bundle, v1 indexes **pinned native entry metadata** and **multilingual
   embeddings** only, and publishes the new generation atomically after
@@ -53,14 +52,11 @@ The three search surfaces above are in development together with this action.
   fails). **v1 provides no LLM labeling service** (LLM labeling is deferred to
   a later release). Do **not** request labels, pass label options, expect a
   labeler, or treat absent labels / `generated` text as an error or failure.
-- At run time the test is the surface itself, not this skill's copy of the
-  docs: if the tool is offered, or the installed SDK has the method, use it.
-  If neither is true, say that the capability is not available in this
-  environment and stop.
-
-In neither case replace it with the global keyword search of the search
-action: that search has no fixed version and no measurements. Do not call the
-HTTP route by hand in place of a missing tool or method.
+- If none of the supported surfaces is available, report the gap. Use only an
+  indexed search for this procedure, since the later selection needs its fixed
+  snapshot and physical evidence.
+- For an SDK-only request, use the installed SDK. If it cannot do a later
+  verification or acquisition step, report that step as pending.
 
 ## Language parity (EN / ZH)
 
