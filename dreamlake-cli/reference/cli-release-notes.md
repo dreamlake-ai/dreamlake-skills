@@ -1,6 +1,14 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.160.0 7ccb0885; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.162.2 fcfb40f0; do not edit -->
 
 # Release notes
+
+## 0.161.0 — Transfer an enrolled Computer
+
+Use `dl hosts transfer --dry-run` to review both owners, the Host and future
+session namespaces, and the execution connections used by each enrollment.
+Send the offer and use `dl hosts receive` as the new owner to review and accept it.
+Recipients can use their own authorized connection to the same enrolled worker.
+Sessions recorded before the handoff keep their original owner and namespace.
 
 ## 0.160.0 — Bundle layout guidance
 

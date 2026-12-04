@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.280 d879149f6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.295 73522e522; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -122,6 +122,34 @@ dl source download <path> --source <name> -o ./out # spot-check a file
 
 Public GitHub repository support is an [implementation preview](./github/),
 with commit-pinned reads and explicit pilot limits.
+
+### Foxglove recordings
+
+For CLI and browser setup, see [Add Foxglove recordings to DreamLake Sources](https://docs.dreamlake.ai/connections/foxglove).
+
+The Foxglove integration preview connects one device in one Foxglove project.
+In your personal DreamLake namespace, create a **Foxglove** Connection with a
+personal access token that can read that project. The token needs
+`recordings.list` and `data.stream`. In **Sources → New Source**, select
+**add a data layer**, choose **Foxglove** and then select the saved Connection. Choose a project from
+the list, then choose a device. With a recording-only token, projects appear
+by ID when Foxglove allows discovery from recordings. If the project or device list fails to load, enter the ID in that field or select **Retry**. This works with
+recording access even when your token cannot list projects. The device must have at least one
+recording with Foxglove import status `complete`.
+
+Browse shows completed recordings as `rec_….mcap`. Select a recording to play
+it in DreamLake. Drag the timeline to a later message and press **Play** to
+continue. On the first preview the server reads the uncompressed export and
+builds a temporary indexed copy. The browser reads time windows by byte range
+and renews playback access through the Source. Both the export and its indexed
+copy must fit within 2 GiB. The available views depend on the recording's schemas.
+
+**Download** requests a fresh
+MCAP export through Foxglove. The signed link expires after 15 seconds.
+Browse supports up to 5,000 completed recordings per device. The browser's
+inline download limit is 64 MiB and applies to the exported bytes as well as
+the size reported for the original recording. [Foxglove authentication](https://docs.foxglove.dev/api/section/authentication)
+and [MCAP export](https://docs.foxglove.dev/api/stream-data/download-data).
 
 ## Namespace, audience, and storage
 

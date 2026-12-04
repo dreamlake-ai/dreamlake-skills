@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.160.0 7ccb0885; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.162.2 fcfb40f0; do not edit -->
 
 # Host enrollment
 
@@ -1470,6 +1470,35 @@ that service override locally, preserving its enrollment config, then retry.
 If verification times out, the host may still have restarted correctly; run
 `hosts upgrade` again with the same version: a verified or running new binary is
 reported as `current`, and a still-due restart is verified rather than repeated.
+
+## Transfer a Computer to another account
+
+Preview with the current owner's login. The target is a personal namespace slug.
+By default the Host stays in its workspace. Newly discovered sessions are archived in the recipient's personal namespace.
+Use `--destination-namespace` only when also moving the Host.
+
+```bash cli-help="hosts transfer"
+dl hosts transfer HOST_ID --namespace acme --to bob --dry-run --json
+```
+
+Review the owners, Host namespace, future session namespace, enrollment identities,
+execution connection permissions and blockers. Confirm the exact preview with
+`--confirm --expected-revision REVISION --preview-hash HASH --request-id REQUEST_ID`.
+Reuse those inputs after an uncertain response. Existing session descriptors and
+conversation archives remain with their original owners. The receiving account
+accepts the offer with a connection authorized for the same enrolled worker. An offer
+remains pending for 24 hours. Use the receiving account to list offers, inspect
+the selected connection for each enrollment, then confirm the returned hash.
+
+```bash cli-help="hosts receive"
+dl hosts receive --namespace bob
+dl hosts receive OFFER_ID --namespace bob --json
+dl hosts receive OFFER_ID --namespace bob --confirm --preview-hash HASH
+```
+
+When multiple connections qualify, pass `--connection ENROLLMENT_ID=CONNECTION_ID`
+on preview and confirmation. Each connection must reach the same control plane,
+control-plane namespace and registered worker with its own execution permission.
 
 ## Move a private host between namespaces
 

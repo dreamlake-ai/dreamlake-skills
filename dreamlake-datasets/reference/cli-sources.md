@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.160.0 7ccb0885; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.162.2 fcfb40f0; do not edit -->
 
 # Sources
 
@@ -173,9 +173,13 @@ not a shell glob, and the shell will get there first if you leave it bare.
 ## Upload files into a Source
 
 ```bash file="terminal"
-dl source upload <path> --source <name> [--to <prefix>] [-r] \
+dl source upload <path> --source <name> [--to <prefix>] [-r] [--verbose] \
   [--namespace <slug>] [--idempotency-key <key>] [--json]
 ```
+
+The destination line shows the effective namespace, Source, prefix, file count and size. One live line covers preparation and transfer in an interactive terminal. During a slow preparation step it shows what is pending and the elapsed time. While checking existing files it reports the checked file count. During transfer the bar counts bytes and completed files among the files being uploaded. Redirected progress uses periodic plain-text lines on stderr.
+
+Recursive uploads can rule out missing directories with a listing on managed-only Sources. Same-size candidates are verified by hashing their contents. The success summary counts identical files skipped. Use `--verbose` to list their paths or `--json` for a machine-readable result. If all files match, the CLI prints `Up to date` and the destination URL. After a transfer error or Ctrl-C during transfer, the CLI prints the confirmed count, the first unfinished path and a command to retry. Incomplete files restart from byte zero.
 
 Writes into the source's **managed layer**. `--source` is required; `--to`
 defaults to the source root. Uploading to an episode is a different command —
@@ -187,9 +191,7 @@ see [Uploading](https://cli.dreamlake.ai/uploading).
   writes `datasets/run-01/<relative path>`.
 - At most **1,000 files and 10 GiB** per command, checked before anything is
   sent. Split a bigger tree into several commands with different `--to`.
-- An empty directory is refused. A symlink or special file — the argument or
-  anywhere inside the directory — refuses the **whole** command; nothing is
-  skipped silently.
+- An empty directory is refused. Recursive uploads skip symlinks and special files, report their count, and never follow their targets. Passing one directly is an error.
 - Paths follow server rules: no leading or trailing `/`, no backslash, no
   control characters, no empty, `.` or `..` segments, at most 1024 bytes in
   total and 255 bytes per segment. Nothing is normalized — a non-canonical
@@ -207,19 +209,18 @@ see [Uploading](https://cli.dreamlake.ai/uploading).
 
 If a transfer fails partway through, files that already completed stay
 written — there is no rollback — and in-progress multipart parts are abandoned.
-Re-running the command uploads every file again and replaces every destination
-path, including any change someone made there after the first attempt. Prefer
+A recursive retry compares each destination and uploads the missing or changed files. Prefer
 a fresh prefix, and `browse` before re-running into a shared one.
 
 If the authorization request never answers (timeout, network), the CLI prints
 the idempotency key it used and suggests retrying with
 `--idempotency-key <same key>`. The key only guards against duplicate
 concurrent submissions: it does not protect content and does not guarantee the
-same upload plan. Any rerun, with or without it, replaces every destination
-path again. An empty key is refused; the maximum is 255 characters.
+same upload plan. A rerun can replace files with different contents. An empty key is refused; the maximum is 255 characters.
 
-Output is each canonical path, then `Uploaded N file(s), B bytes`. With
-`--json`: `{uploaded, totalBytes, files: [{path, bytes}]}`.
+A successful upload prints the transfer total and a Source URL that opens the file browser at the destination folder. An entirely deduplicated batch also prints the URL. Single-file uploads include the canonical file path.
+
+With `--json`, progress is suppressed. The result contains `sourceUrl`, `uploaded`, `totalBytes` and `files` (each with `path` and `bytes`). Recursive uploads also include `destination`, the byte-identical paths in `skipped`, and symlinks or special files in `excluded`.
 
 ### Step by step
 

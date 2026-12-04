@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.160.0 7ccb0885; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.162.2 fcfb40f0; do not edit -->
 
 # Bundle lifecycle
 
@@ -69,6 +69,17 @@ dl bundle check './bundles/tabletop#mug'
 dl bundle push bundles/tabletop --namespace your-team --name tabletop --dry-run
 dl bundle push bundles/tabletop --namespace your-team --name tabletop -m 'Publish mug'
 ```
+
+The publication result includes the Bundle address for files and versions.
+Add `--preview-source <name>` when the interactive browser preview lives in a
+separate Source in the same namespace. For example:
+
+```bash
+dl bundle push ./tabletop --namespace your-team --name tabletop --preview-source tabletop-browser
+```
+
+Each address reports its own audience. Copying either address preserves its
+current access. Use the corresponding sharing menu to change access explicitly.
 
 To update selected entries, stage their definitions and files. Use the
 current numeric snapshot as the base. Review the dry run before publishing.
