@@ -18,8 +18,10 @@ dl memos share get "$MEMO"
 Run the mutating steps only when the user asked to grant, change or withdraw
 access, and read back with `share get` or `share access` afterwards.
 
-If `--help` does not list `invite` or `--expires`, the installed CLI or the
-server predates them: tell the user and stop. Do not substitute a plain share
+`invite`, `invitations`, `withdraw`, `role`, `rotate` and `--expires` need CLI
+0.166.0 or later. If `--help` does not list them, the installed CLI predates
+them: tell the user, offer to update it through the `setup` action of
+`dreamlake-cli`, and stop. Do not substitute a plain share
 link when they asked for specific people, because a link can be forwarded.
 
 ## Choose invitation or link
