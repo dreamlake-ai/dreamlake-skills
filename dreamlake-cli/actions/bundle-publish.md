@@ -15,8 +15,10 @@ remix procedure. Choose a starting point for publishing.
 | Existing source repo | Build from its reviewed Git checkout and pinned inputs. Use the repo's build command if it has one, and stage into its generated output directory. |
 | Update to a shared bundle | Stage against the latest full snapshot so other entries remain present. Use the source repo's staging workflow when available. |
 
-Start with entry definitions in the root `bundle.json` under `entries`, keyed by slug. Use separate `entries/<slug>.json` files when definitions are generated or reviewed independently. Define each slug once. The bundle workspace is the directory containing `bundle.json`, which can be the repo root.
+Start with entry definitions in the root `bundles.json` under `entries`, keyed by slug. Use separate `entries/<slug>.json` files when definitions are generated or reviewed independently. Define each slug once. The bundle workspace is the directory containing `bundles.json`, which can be the repo root.
 
+For an existing singular `bundle.json`, follow the bundle skill's migration
+procedure before changing its layout. The older filename still works.
 Keep prepared payloads and consumer downloads out of Git. Keep source, entry definitions, and build inputs in Git. For a Python entry, test both the local source install and the prepared distribution with the same imports.
 
 For a Python release, check `dl bundle build --help` before using the CLI

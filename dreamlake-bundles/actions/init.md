@@ -1,6 +1,9 @@
 # Initialize an authoring repo
 
-Use the repo root for a repository dedicated to one bundle. If a repo both authors and consumes bundles, choose a separate source prefix such as `bundle-authoring/`. Reserve the consuming project's configured download prefix for installed dependencies.
+Use the repo root for a repository dedicated to one bundle, including a
+checkout that also pins dependencies it needs to build or test. Use a separate
+source prefix such as `bundle-authoring/` for independently authored bundles.
+Reserve the project's configured download prefix for installed dependencies.
 
 ```bash
 mkdir tabletop
@@ -13,7 +16,7 @@ Use `--no-python` for an asset-only bundle. In an existing project, run `dl bund
 
 Keep entries together when they release together. Pin independently released
 assets in `deps`. For an asset-only repo, keep its model and resource paths
-beside `bundle.json`, such as `robots/arm/`. For a Python repo, use this layout.
+beside `bundles.json`, such as `robots/arm/`. For a Python repo, use this layout.
 
 ```text
 tabletop/
@@ -31,14 +34,30 @@ tabletop/
 ├── validation_example/
 │   └── load_arm.py
 ├── README.md
-├── bundle.json
+├── bundles.json
 ├── pyproject.toml
 └── .gitignore
 ```
 
 - Put the importable package, backend implementations, sensors, and package-owned assets under `src/<python_module>/`. Use a valid Python identifier derived from the bundle slug. Include package data in the wheel when Python loads it at runtime.
-- Put the entry definitions in the root `bundle.json` under `entries`, keyed by slug. Keep each slug defined once. Preserve separate entry manifests when an existing catalog generates or reviews them independently.
+- Put the entry definitions in the root `bundles.json` under `entries`, keyed by slug. Keep each slug defined once. Preserve separate entry manifests when an existing catalog generates or reviews them independently.
 - Declare the runtime files in `uses` and the entry dependencies in `deps`. Use `#entry` for an entry in the same release and a pinned ref for an external entry. Keep model, layer, and backend paths relative to the staged bundle root.
 - Commit the source, manifest, build inputs, and README. Keep `dist/`, virtual environments, downloaded bundle directories, and generated runs out of Git. Check the scoped ignore file after init so your source remains tracked.
 
 Next, [build and publish](publish.md) or [develop Python locally](develop.md).
+
+## Migrate an existing checkout
+
+Inspect `bundle.json`, `bundles.json`, and any lockfile before migrating. Review
+the publish settings, entry definitions and local dependency destinations.
+
+```bash
+dl bundle migrate-manifest --help
+dl bundle migrate-manifest
+git status --short
+git diff -- bundle.json bundles.json bundles.lock.json
+```
+
+Check that `bundles.json` now carries both sets of settings and that the existing
+pins still match `bundles.lock.json`. Review the Git diff, run `dl bundle sync`
+if the project has pins, and dry-run publishing if it authors a bundle.

@@ -9,8 +9,11 @@ git diff -- bundles.json bundles.lock.json
 ```
 
 Read the path printed by the CLI and verify the model or task files there.
-Commit `bundles.json` and `bundles.lock.json`. Ignore the materialized download
-directory. On a fresh checkout, run `dl bundle sync` to restore the lock.
+Commit `bundles.json` and `bundles.lock.json`. If this checkout also publishes
+entries, keep their settings in the same `bundles.json`. Ignore the
+materialized download directory. On a fresh checkout, run `dl bundle sync`
+to restore the lock. For an older two-manifest checkout, see
+[migration](init.md#migrate-an-existing-checkout).
 
 Install a shipped wheel into the consumer's Python environment. If the
 entry declares an installer, review its steps, then run

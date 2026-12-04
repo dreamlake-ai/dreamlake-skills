@@ -11,14 +11,29 @@ and carry the exact entry ref through validation and handoff. Use `dreamlake-dat
 recordings, and the library and scene skills for changes to existing standalone
 libraries or scenes. Use `dreamlake-cli` for CLI setup and login.
 
+## Project manifests
+
+Use `bundles.json` for publish settings, local dependency pins, or both.
+Authoring fields such as `name`, `namespace`, and `entries` share the root
+with the optional local dependency fields `refs`, `targets`, and `directory`.
+Keep the generated `bundles.lock.json` with the manifest when the project has
+pins. Use `dlb <command>` as shorthand for `dl bundle <command>` when installed.
+
+Older checkouts with `bundle.json` and a separate `bundles.json` still work.
+Use the [migration steps](actions/init.md#migrate-an-existing-checkout) to
+unify them. Published releases can still contain the legacy `bundle.json`.
+
 ## Authoring defaults
 
 - Scaffold new authoring work with `dl bundle init`. Keep a dedicated bundle at
   the repo root, and keep authored source separate from installed dependencies.
 - Put Python modules and their runtime assets under `src/<python_module>/`.
-  Define entry slugs in the root `bundle.json` and declare dependencies in `deps`.
-- Remix from upstream source or a full pinned release in a separate authoring
-  checkout. Carry forward the licensing and credit the exact source.
+  Define entry slugs in the root `bundles.json` and declare dependencies in `deps`.
+- For an existing bundle or codebase, look for its source repository first.
+  Follow the listing's source-repo link or search GitHub by the bundle name and
+  owner. Verify the match, then clone the source or pull updates in an existing
+  checkout. For release reproduction, check out the revision that built it.
+  See [Remix](actions/remix.md) when only the published payload is available.
 - Build from tracked source into a clean payload. Validate the declared entry
   closure, dry-run the push, and test the resulting release from a fresh
   consumer. Run reviewed build and install steps explicitly.
