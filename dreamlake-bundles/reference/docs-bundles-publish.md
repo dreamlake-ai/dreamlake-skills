@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.296 c78f52a68; do not edit -->
 
 # Author and publish a bundle
 
@@ -18,7 +18,7 @@ and verify the model and Python import.
 
 Release entries together when they change together. If another team releases the arm independently, keep it in its own bundle and pin the arm release in the workcell scene.
 
-Commit the editable sources you author. Keep downloaded dependencies, virtual environments, and generated runs out of Git. If the repo authors and consumes bundles, use different directories for those two jobs.
+Commit the editable sources you author. Keep downloaded dependencies, virtual environments, and generated runs out of Git. If the repo authors and consumes bundles, use different directories for the generated dependency files and staged release. One `bundles.json` can declare publisher entries and project dependency pins.
 
 From your authoring project, set `NS` to a namespace where you can publish.
 
@@ -33,7 +33,7 @@ This scaffolds `bundles/workcell/` by default. Run the authoring example in a se
 bundles/workcell/
   robots/arm/sim/arm.xml
   scenes/bench/sim/bench.xml
-  bundle.json
+  bundles.json
 ```
 
 ### Flatten an asset zoo into the bundle root
@@ -50,16 +50,16 @@ source/                              dist/workcell/
     └── layers/materials.usda         ├── scenes/
                                      │   └── bench/bench.usda
                                      ├── layers/materials.usda
-                                     └── bundle.json
+                                     └── bundles.json
 ```
 
 Use `robots/` for robot models, `entities/` for other reusable objects and
 parts, and `scenes/` for composed worlds. Add siblings such as `sensors/` or
-`tasks/` as needed. Declare the entry's `kind` in `bundle.json`. A bin in
+`tasks/` as needed. Declare the entry's `kind` in `bundles.json`. A bin in
 `entities/` can be an `object`. Keep a layer used by several entries in
 `layers/` once.
 
-In `bundle.json`, name files from the payload root, for example
+In `bundles.json`, name files from the payload root, for example
 `robots/arm/arm.usda`. In `scenes/bench/bench.usda`, the same arm is
 `../../robots/arm/arm.usda`. If a relative target moves to a different
 location, update the path in the file that refers to it. Apply the same
@@ -72,20 +72,26 @@ then run `dl bundle check './dist/workcell#bench'` and load the staged scene.
 
 ### Declare the files and dependencies
 
-Put entry definitions in the `entries` map of `bundle.json`, keyed by slug.
+Put entry definitions in the `entries` map of `bundles.json`, keyed by slug.
 If a script generates the whole catalog, have it write that same map.
 Use separate `entries/<slug>.json` files when definitions are generated or
-reviewed one at a time. Define each slug once.
+reviewed one at a time. Define each slug once. Set optional `sourceRepo` to
+an HTTP(S) repository URL you are comfortable exposing to the bundle's
+readers.
 
-The authoring workspace is the directory that contains `bundle.json`.
-It can be the Git repo root or a subdirectory. If you build a release
-candidate elsewhere, pass that output directory to `dl bundle push`.
+The authoring workspace is the directory that contains `bundles.json`.
+It can be the Git repo root or a subdirectory. Checkouts with a legacy
+`bundle.json` still work. When staging a release in a separate directory, pass
+that directory to `dl bundle push`. Its manifest should declare the published
+entries and metadata. Keep authoring-only code and downloaded assets outside
+the staged tree unless they are part of the intended release.
 
-In `bundle.json`, set `model` to the file the simulator loads and `uses` to the files or directories the entry needs.
+In `bundles.json`, set `model` to the file the simulator loads and `uses` to the files or directories the entry needs.
 
-```json file="bundle.json"
+```json file="bundles.json"
 {
   "title": "Sample workcell",
+  "sourceRepo": "https://github.com/your-team/workcell",
   "entries": {
     "arm": {
       "kind": "robot",
@@ -140,6 +146,68 @@ such as `lab/arms@4#arm`. The CLI puts those files under
 script to use that location. For a DreamLake scene stack, use a
 [scene layer](https://docs.dreamlake.ai/scenes/layers) with a pinned source
 such as `bundle:lab/arms@4#arm`. Set the layer operation and pose as needed.
+
+### Write release READMEs and add media
+
+With bundle README support, place a `README.md` at the root of the staged
+bundle. Start with what the bundle contains and which entry readers should
+open. Put entry-specific setup in a separate Markdown file and add
+`readme` to that entry's manifest. For example:
+
+```json
+{
+  "kind": "scene",
+  "model": "scenes/bench/sim/bench.xml",
+  "uses": ["scenes/bench/sim/", "docs/bench/"],
+  "readme": "docs/bench/README.md"
+}
+```
+
+The entry README and its media can live together:
+
+```text
+dist/workcell/
+├── README.md
+├── bundles.json
+├── docs/bench/
+│   ├── README.md
+│   ├── overview.webp
+│   └── walkthrough.mp4
+└── scenes/bench/sim/bench.xml
+```
+
+A root README might include:
+
+```md
+# {{bundle.title}}
+
+Use :bundle-entry[bench] to open the bench scene in snapshot {{bundle.version}}.
+```
+
+The entry README might include:
+
+```md
+# {{entry.name}}
+
+Check the floor and robot positions against this overview.
+
+:bundle-image[docs/bench/overview.webp]
+
+Watch the camera orientation and initial pose before opening the model.
+
+:bundle-video[docs/bench/walkthrough.mp4]
+```
+
+For the complete syntax and scope rules, see [Bundle READMEs](docs-bundles-reference.md#bundle-readmes).
+Check the README and media in the published snapshot before sharing it.
+Record the bundle address and qualified entry ref with an immutable version,
+so the handoff follows the released files even when titles change.
+Use the [CLI release readiness check](https://cli.dreamlake.ai/bundles/reference#bundle-readme-and-thumbnail-readiness)
+on the exact published snapshot to verify it has a root README and readable
+entry thumbnails. An embedded README image does not set the entry thumbnail.
+If automatic rendering is unavailable for an entry,
+[attach a thumbnail](https://cli.dreamlake.ai/bundles/reference#previews)
+after publishing.
 
 ### Check and publish
 

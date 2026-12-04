@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/learning-tasks.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/learning-tasks.md at 0.1.296 c78f52a68; do not edit -->
 
 # Bundle a learning task
 
@@ -30,10 +30,10 @@ tabletop/
 │   │   └── mdp/
 │   ├── pyproject.toml
 │   └── uv.lock
-└── bundle.json                     # Declares the task, backends, and component refs
+└── bundles.json                     # Declares the task, backends, and component refs
 ```
 
-The task declares its supported backend and common dependencies. The backend entry in `bundle.json` points to a Python file and names the physics and render components. Multiple tasks can use the same backend. Keep measured camera intrinsics and the mount-relative transform with the reusable sensor. The task chooses how to read that sensor.
+The task declares its supported backend and common dependencies. The backend entry in `bundles.json` points to a Python file and names the physics and render components. Multiple tasks can use the same backend. Keep measured camera intrinsics and the mount-relative transform with the reusable sensor. The task chooses how to read that sensor.
 
 The consuming app calls the backend’s registration function before looking
 up the task. For example, an mjlab backend can expose a function like this.

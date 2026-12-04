@@ -1,16 +1,22 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Bundle CLI reference
 
 Use the [environment asset guide](https://cli.dreamlake.ai/bundles) for the release cycle.
 This page lists the available commands and their options.
+`dlb <command>` is shorthand for `dl bundle <command>`.
 
 A **bundle** is a versioned set of files with named **entries**. Each bundle
-version `@N` is immutable, and the history is kept. An entry ref has the form `ns/bundle@version#entry`. Append `:backend` to select a named backend. A bundle can carry the code and lockfile for a task you install and run locally.
+version `@N` is immutable, and the history is kept. Identify the bundle by
+`namespace/bundle-slug`. Identify a specific entry with the fully qualified
+`namespace/bundle-slug@version#entry-slug`, using a snapshot number or an
+immutable release tag. Display titles can change independently of those
+identifiers. Append `:backend` to the entry ref to select a named backend.
+A bundle can carry the code and lockfile for a task you install and run locally.
 
 ```
 fortyfive/astribot-s1@7
-├── bundle.json             title, description, license
+├── bundle.json             stored release metadata
 ├── entries/
 │   ├── s1-base.json        robot
 │   ├── s1-dual-wuji.json   robot = #s1-base + 2 x wuji-right
@@ -20,9 +26,48 @@ fortyfive/astribot-s1@7
 
 ## Manifests
 
-`bundle.json` and `entries/<name>.json` are JSON. Source manifests can have
-`//` and `/* */` comments. Trailing commas are not allowed. The entry name is
-the file name without `.json` or the slug key in `bundle.json`’s inline `entries` map. A slug has one definition.
+Use `bundles.json` as the handwritten manifest in a project checkout. It can
+contain publisher fields such as `name`, `namespace`, and `entries`, consumer
+fields such as `refs`, `targets`, and `directory`, or both.
+`bundles.lock.json` records the resolved versions and hashes of project pins.
+
+The entry name is the slug key in the inline `entries` map or the name of an
+`entries/<name>.json` file without the extension. A slug has one definition.
+Source manifests can have `//` and `/* */` comments. Trailing commas are invalid.
+
+Existing publisher checkouts with `bundle.json` remain valid, including
+checkouts with a separate consumer `bundles.json`. The published tree uses
+`bundle.json` for stored release metadata so existing release readers can
+open it. Project dependency configuration stays in the checkout.
+To unify older files, see [Migrate a legacy manifest](cli-bundles-lifecycle.md#migrate-a-legacy-manifest).
+
+For example, a scene project can publish a scene and consume the same pinned
+arm entry in its local tools:
+
+```json
+{
+  "name": "workcell",
+  "namespace": "your-team",
+  "sourceRepo": "https://github.com/your-team/workcell",
+  "entries": {
+    "bench": {
+      "kind": "scene",
+      "model": "scenes/bench.xml",
+      "uses": ["scenes/"],
+      "deps": {"your-team/robot@1#arm": {}}
+    }
+  },
+  "refs": ["your-team/robot@1#arm"],
+  "targets": {
+    "your-team/robot@1#arm": {"directory": "your-team/robot/v1/arm", "required": []}
+  }
+}
+```
+
+The entry's `deps` declares what a release consumer needs to pull. The root
+`refs` and `targets` describe where local project commands materialize pins.
+Optional `sourceRepo` is an HTTP(S) source repository URL for release readers.
+Publish a URL whose visibility is appropriate for the release audience.
 
 ```jsonc
 // entries/mug-red.json
@@ -39,6 +84,12 @@ the file name without `.json` or the slug key in `bundle.json`’s inline `entri
   whole bundle, the default), a directory that ends with `/`, or a name prefix
   with one `*` at the end (`objects/mug-*`). `**`, `?`, `[`, absolute paths and
   `..` are not allowed. `uses: []` means no files (only the manifest and refs).
+- On CLI versions with bundle README support, optional `readme` points to an
+  entry's Markdown file. Use a portable path relative to the bundle root,
+  ending in `.md` (case-insensitive). The file must exist inside the entry's
+  declared `uses`, such as `docs/bench/` or `docs/bench/README.md*`. Publish
+  and check reject an invalid declaration, including a bare filename in
+  `uses`.
 - `deps` lists dependencies as keys. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. Existing entries can still use the `refs` array. Use one dependency field per entry.
 - An `env-set` has a `generator` or an `envs` list, not both.
   `generator.objects` can select objects of another bundle:
@@ -74,7 +125,7 @@ dl bundle build ./authoring --output ./dist/payload
 
 The command runs from the local project containing `pyproject.toml`. It
 runs the optional `build.preBuild` argument array from that directory's
-`bundle.json`, then runs `uv build --wheel` and copies the wheel to the
+`bundles.json`, then runs `uv build --wheel` and copies the wheel to the
 requested payload directory. Either step can stop the build. Use the hook to
 generate authoring assets before packaging. Run the command on source you trust.
 
@@ -92,7 +143,7 @@ consumer installation runs separately through `dl bundle install`.
 ## Push
 
 ```bash cli-help="bundle push"
-dl bundle push ./kitchen -m "add a red mug"     # name: bundle.json "name", else the directory name
+dl bundle push ./kitchen -m "add a red mug"     # name: manifest "name", else the directory name
 dl bundle push ./kitchen --name kitchen --namespace fortyfive
 dl bundle push ./kitchen --release v1.0.0
 dl bundle push ./kitchen --dry-run              # validate and show effective hashes; upload nothing
@@ -145,6 +196,40 @@ explicit. The parent must still be the latest snapshot when you publish.
 
 A full push, including a dry run, warns when the payload appears to include local build directories or a consumer lockfile, or contains a Python project without a wheel. Review the staged files before publishing. A pulled checkout published under a different bundle identity also prompts you to review redistribution terms and credit the upstream release. The warnings leave the file list and exit status unchanged.
 
+## Bundle README and thumbnail readiness
+
+On CLI versions with bundle README support, place `README.md` at the root
+of the staged payload. Use the exact filename. An optional entry README uses
+the entry's `readme` field. Put images and videos referenced by an entry
+README under its declared `uses` prefixes. For supported directives and
+variables, see [Bundle READMEs](https://docs.dreamlake.ai/bundles/reference#bundle-readmes).
+
+Push reports a missing root README as a warning. On a publish, it checks for
+entry thumbnails and points out entries that need one. A dry run shows
+preview guidance without uploading anything. Keep automatic previews enabled
+for supported models, or attach a thumbnail from a file when the model
+cannot be rendered automatically:
+
+```bash
+dl bundle preview 'your-team/workcell@4#bench' --file bench-thumbnail.webp
+```
+
+To make documentation and thumbnails a release gate, run the read-only
+readiness check against the exact published snapshot or release tag:
+
+```bash
+dlb check 'your-team/workcell@4' --release-readiness
+dl bundle check 'your-team/workcell@v1.0.0' --release-readiness --json
+```
+
+The command exits unsuccessfully if the root README is missing or empty,
+an entry has no readable thumbnail, or the release cannot be verified.
+Run the normal entry closure check separately to validate the model and
+declared dependencies.
+
+A README image or video is a file in the versioned payload. It does not set
+the card thumbnail. Preview uploads follow the separate rules below.
+
 ## Previews
 
 An entry can have a thumbnail, gallery images and a turntable video. A
@@ -171,9 +256,10 @@ dl bundle pull fortyfive/kitchen#mug-red --lazy     # manifests and the index on
 ```
 
 A pull of an entry writes only its **closure**: the files under its `uses`
-prefixes, its manifest, `bundle.json`, and recursively the closure of each
-ref. A ref into the same bundle version goes into the same directory. A ref
-into another bundle, and the objects of a generator in another bundle, go to
+prefixes, its manifest, the stored release's `bundle.json`, and recursively
+the closure of each ref. A ref into the same bundle version goes into the
+same directory. A ref into another bundle, and the objects of a generator
+in another bundle, go to
 `.dreamlake/refs/<ns>/<bundle>@<version>/`.
 
 Every pull writes `.dreamlake/bundle-index.json`: the ref, the root hash, the
@@ -242,7 +328,7 @@ dl bundle list --namespace fortyfive
 
 `dl bundle cat` prints one manifest. For a remote ref it prints the stored
 form. It also accepts a local `<dir>#<entry>`, a bundle directory (its
-`bundle.json`) or a manifest file, and prints the source as written;
+`bundles.json` or legacy `bundle.json`) or a manifest file, and prints the source as written;
 `--strip-comments` prints plain JSON for tools such as `jq`.
 
 ```bash cli-help="bundle cat"
@@ -295,6 +381,7 @@ to find such errors before CI does.
 ```bash cli-help="bundle check"
 dl bundle check ./kitchen#mug-red
 dl bundle check fortyfive/kitchen@4#mug-red
+dl bundle check fortyfive/kitchen@4 --release-readiness
 dl bundle check ./kitchen#pick-mug -- python -c "import mujoco, os; mujoco.MjModel.from_xml_path(os.environ['DREAMLAKE_BUNDLE_MODEL'])"
 ```
 

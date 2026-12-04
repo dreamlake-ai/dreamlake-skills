@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Host enrollment
 
@@ -464,6 +464,110 @@ dl hosts enroll --local --name geyang/dev/my-mac --web-terminal
 dl hosts enroll --local --name geyang/dev/my-mac --no-web-terminal
 ```
 
+A [managed enrollment](#managed-enrollment) is the exception: with `--managed`,
+web terminal is on only when you pass `--web-terminal`, and an existing
+enrollment keeps the setting it has.
+
+## Managed enrollment
+
+`--managed` requires CLI 0.163.0 or later and Nymph 0.1.32 or newer on the target.
+
+A standard enrollment has no local access policy. `--managed` creates the
+enrollment with one: a private `access.json` beside `nymph.toml` that denies
+upload and command execution until they are granted. It is the same result as
+running [`dl nymph setup`](https://cli.dreamlake.ai/environments#optional-nymph-setup-after-login) on
+the target, and it works with `--local` and `--ssh`.
+
+```bash
+# A new host over SSH: managed, with web terminal and both grants.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 \
+  --managed --web-terminal --allow upload,command-execution --yes
+# Read the target and show what a conversion would act on. Nothing is changed.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+# Convert an existing standard enrollment in place.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate \
+  --allow upload,command-execution --yes
+# A host that was moved or renamed on the server since it was enrolled.
+dl hosts enroll --ssh lucid@node-054 --name acme/lab/node-054 --from-name alice/lab/node-054 \
+  --managed --migrate --dry-run
+```
+
+| Option | Effect |
+| --- | --- |
+| `--managed` | Creates or updates a managed enrollment. |
+| `--allow <tools>` | Grants `upload`, `command-execution` or `file-metadata` (Nymph 0.1.71+) during enrollment. Separate tools with commas or repeat the option. |
+| `--yes` | Approves the `--allow` grants without a prompt. |
+| `--migrate` | Converts an existing standard enrollment in place. Only the access policy is added. |
+| `--from-name <name>` | With `--migrate`: the name the host was first enrolled under, when it was since moved or renamed on the server. |
+
+`--allow` and `--migrate` are refused without `--managed`. Enrollment asks once
+before it applies `--allow`, with a default of No; a run without a terminal
+needs `--yes`. The printed retry command repeats `--allow` but never `--yes`.
+
+With `--managed`:
+
+- Web terminal is off for a new enrollment unless you pass `--web-terminal`.
+  An existing enrollment keeps its setting unless you pass `--web-terminal` or
+  `--no-web-terminal`.
+- Ripple is handled as in a standard enrollment.
+- The target gets the record that `dl nymph access`, `dl nymph config` and
+  `dl nymph restart` read. Those commands then work on the target for a login
+  on the same DreamLake server.
+- Running the command again updates the managed enrollment. Consent already
+  granted is kept.
+
+Without `--migrate`, enrollment leaves an existing standard enrollment
+untouched and names the flag.
+
+`--managed --migrate` does not send an enrollment request. It reads the server
+to confirm the machine ID, then adds the access policy on the target and
+restarts the existing service. `nymph.toml` gains one line and is otherwise
+kept as written. The steps, the checks, the backup, the rollback and
+`--from-name` are described in
+[Convert a standard enrollment](https://cli.dreamlake.ai/environments#convert-a-standard-enrollment).
+`--web-terminal`, `--no-web-terminal`, `--ripple`, `--no-ripple`,
+`--lakeshore-id`, `--nymph-version` and `--request-id` are refused together
+with `--migrate`.
+
+With `--migrate`, `--dry-run` connects to the target and reads its state. It
+changes nothing and does not contact the server. Without `--migrate`,
+`--dry-run` still contacts nothing.
+
+```text
+Conversion of the existing standard enrollment, in place:
+  Local state: <state directory> (keyed to alice/lab/node-054; stays in place)
+  Service: dreamlake-host-<id>.service; restarted once, definition unchanged
+  Machine ID: <machine-id>; label alice/lab/node-054
+  Web terminal: on (unchanged)
+  nymph.toml: one access_file line is added; every table is kept as written, including [file_explorer], [file_explorer.roots]
+  Dropped tables: none
+```
+
+The receipt of a conversion reports the result:
+
+```text
+Managed access: converted from a standard enrollment; allowed: upload, command-execution
+Local state stays keyed to alice/lab/node-054: <state directory>
+Kept as written: [file_explorer], [file_explorer.roots]
+Previous configuration: <state directory>/backup-unmanaged-<time>
+```
+
+In JSON the same facts are in `managedAccess`: `migrated`, `stateName`,
+`stateDirectory`, `service`, `backup`, `preservedSections`, `webTerminal` and
+`permissions`.
+
+### Enrollment refusals
+
+CLI 0.163.0 and later names these refusals from the server instead of
+printing only `HTTP 409`:
+
+| Code | Meaning |
+| --- | --- |
+| `enrollment_busy`, `enrollment_in_progress` | An earlier request for this host is still being processed. `Retry after:` gives the time. |
+| `host_identity_conflict` | The host name is already enrolled by another account, Unix user or identity key. Re-enroll from the same account and computer, or choose another name. |
+| `key_identity_conflict` | This computer's identity key belongs to another enrollment in the namespace. |
+| `lakeshore_selection_required` | The namespace has more than one control-plane connection. Choose one with `--lakeshore-id`. |
+
 ## Ripple metrics collector
 
 **CLI 0.144.0+:** requires a server that accepts Ripple
@@ -491,7 +595,8 @@ enrollment's identity key. Without either flag:
   nothing installed until you pass `--ripple`.
 
 Listing, sharing, upgrading or inspecting a host never installs Ripple, and
-`dl nymph setup` does not install it. Choosing Ripple turns off Nymph's own
+`dl nymph setup` does not install it. `dl hosts enroll --managed` handles Ripple
+as a standard enrollment does. Choosing Ripple turns off Nymph's own
 `[metrics]` readings in this enrollment's generated `nymph.toml` only, and
 `--no-ripple` removes only the table enrollment added; see
 [Nymph's own metrics](#nymphs-own-metrics). When that file changes, only this
@@ -580,8 +685,9 @@ own until Ripple runs or you turn Ripple off.
 A `[metrics]` table that you wrote yourself, including `enabled = true` or an
 opt-out, is carried over unchanged. Enrollment stops without changing anything
 if it cannot carry the table over exactly. Turning Ripple off later removes
-only the table that enrollment added. Managed `dl nymph setup` configurations
-never get this table.
+only the table that enrollment added. `dl nymph setup` never adds this table.
+It keeps the table when it updates or converts an enrollment that already has
+Ripple on.
 
 Check later samples with `dl hosts metrics`.
 
@@ -627,8 +733,17 @@ duplicates or unknown keys. It then stops without changing anything; simplify
 Enrollment also stops, before changing anything, rather than replace a local
 access policy:
 
-- `dl hosts enroll` does not re-enroll a computer that has a policy from
-  `dl nymph setup`; use `dl nymph setup` for that enrollment.
+- `dl hosts enroll` without `--managed` does not re-enroll a computer that has
+  a local access policy; use `dl hosts enroll --managed` or `dl nymph setup`
+  for that enrollment.
+- Managed setup does not convert a standard enrollment unless you pass
+  `--migrate`.
+- CLI 0.163.0 and later carries a plain table that enrollment does not
+  render, such as `[poll]`, over to the new `nymph.toml` as written. It stops
+  and names the tables when the file has array tables (`[[name]]`) or dotted
+  tables (`[a.b]`) that enrollment does not render. Earlier releases removed
+  plain tables. Use `--managed --migrate` to add an access policy to such an
+  enrollment without rewriting its file.
 - `dl nymph setup` does not re-enroll a computer whose `nymph.toml` points
   `access_file` anywhere other than that enrollment's own `access.json`.
 
@@ -651,6 +766,10 @@ dl hosts enroll --local --name geyang/dev/my-mac
 dl hosts enroll --local --name geyang/dev/my-mac --json
 # Enroll without the Ripple metrics collector.
 dl hosts enroll --local --name geyang/dev/my-mac --no-ripple
+# Managed enrollment: a local access policy, with the named grants.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --allow upload,command-execution --yes
+# Read the target and show what converting its standard enrollment would act on.
+dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
 ```
 
 A successful default summary starts with:

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.296 c78f52a68; do not edit -->
 
 # Use a bundle
 
@@ -23,8 +23,10 @@ my-project/
 └── bundles.lock.json
 ```
 
-Commit the manifest and lock and ignore the downloaded `bundles/` tree.
-Use `--prefix` on the first add if your project uses a different directory.
+Commit `bundles.json` and `bundles.lock.json` and ignore the downloaded
+`bundles/` tree. Use `--prefix` on the first add if your project uses a
+different directory. A checkout that also publishes entries can put its
+publisher settings in the same `bundles.json`.
 
 <a id="reproduce-the-calibration-render"></a>
 

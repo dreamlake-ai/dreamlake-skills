@@ -1,6 +1,22 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Release notes
+
+## 0.163.0 — Managed enrollment in one step
+
+Use `dl hosts enroll --managed` to enroll a computer with a local access
+policy over `--ssh` or `--local`. Add `--allow upload,command-execution` to
+grant consent during enrollment and `--web-terminal` to enable web terminal.
+`dl nymph setup` accepts the same options on the host.
+
+Use `--migrate` to convert an existing standard enrollment in place. It keeps
+the identity key, Host ID, enrollment ID and every table in `nymph.toml`. Add
+`--from-name` for a Host that was moved after its local state was created.
+Preview the conversion with `--dry-run`.
+
+`dl nymph setup --name` accepts an enrollment in any namespace where your
+login can manage hosts. Enrollment conflicts name their cause and show the
+retry time when the server provides one.
 
 ## 0.161.0 — Transfer an enrolled Computer
 

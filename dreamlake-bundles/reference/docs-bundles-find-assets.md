@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.296 c78f52a68; do not edit -->
 
 # Find and share bundle assets
 
@@ -12,6 +12,22 @@ Use the [Use a bundle guide](docs-bundles-use.md) to pin and pull an entry once 
 | Bundle version | `/:ns/bundles/:name/v/:v` |
 | Entry, latest version | `/:ns/bundles/:name/entries/:entry` |
 | Entry at a bundle version | `/:ns/bundles/:name/v/:v/entries/:entry` |
+
+### Identify a bundle or an entry
+
+Use the displayed bundle address `namespace/bundle-slug` as its identifier.
+For an exact entry link or command, include the immutable version and entry
+slug, as in `namespace/bundle-slug@version#entry-slug`. Titles describe the
+content and can change. Copy the qualified ref when recording a release or
+sharing a pinned entry.
+
+### Read documentation for a snapshot
+
+On workspace versions with bundle README support, use the **README** tab
+on a bundle or entry page when the author has provided one. Set the version
+first. Entry links, downloadable files, images, and videos in the README
+stay with the selected snapshot and use your current access. See
+[Bundle READMEs](docs-bundles-reference.md#bundle-readmes) for supported content.
 
 ## Find an entry from the terminal
 
@@ -69,6 +85,12 @@ generated labels. The switches under **Models outside the domain** are off by
 default, also for a public bundle. Each one permits one type of input (entry
 text, previews, reader queries) to go to a model that the operator configured
 as external.
+
+### Find the source repository
+
+When the bundle author provides a **Source repository** link, use it to find
+the checkout that built the release. Compare the source manifest and the
+release revision with the entry you want to use before making edits.
 
 ### Search and open an entry (readers)
 

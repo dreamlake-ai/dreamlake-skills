@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Environments
 
@@ -248,7 +248,8 @@ Supports uploads, command execution and other tools; access permissions are mana
 Enter, No and cancellation leave service and access settings unchanged. Token
 login, noninteractive stdin/stdout and CI do not prompt. Use `login --no-nymph`
 to skip the offer. Existing local instances are shown for review; login does not
-register a second daemon or automatically migrate a legacy installation. Setup
+register a second daemon or automatically migrate a legacy installation. To
+convert one yourself, see [Convert a standard enrollment](#convert-a-standard-enrollment). Setup
 failure does not undo successful authentication.
 
 ```bash cli-help="nymph"
@@ -282,7 +283,176 @@ requested. Configure or upgrade Nymph first when that prerequisite is missing.
 
 ```bash cli-help="nymph setup"
 dl nymph setup --name alice/computers/laptop --lakeshore-id CONNECTION_ID
+# An organization enrollment, with web terminal and both grants, in one run.
+dl nymph setup --name acme/lab/node-051 --web-terminal --allow upload,command-execution --yes
+# Show what a conversion of the existing standard enrollment would act on.
+dl nymph setup --name acme/lab/node-051 --migrate --dry-run
+# Convert it in place and keep upload and command execution allowed.
+dl nymph setup --name acme/lab/node-051 --migrate --allow upload,command-execution --yes
+# A host that was moved or renamed on the server: name where it was first enrolled.
+dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate --dry-run
 ```
+
+### One-step managed setup
+
+The options in this section, and the namespace and migration behavior below,
+require CLI 0.163.0 or later.
+
+| Option | Effect |
+| --- | --- |
+| `--web-terminal` | Turns on web terminal for this enrollment. It has the same requirements as [`dl hosts enroll --web-terminal`](https://cli.dreamlake.ai/host-enrollment#web-terminal). |
+| `--no-web-terminal` | Turns web terminal off. |
+| `--allow <tools>` | Grants `upload`, `command-execution` or `file-metadata` during setup. Separate tools with commas or repeat the option. |
+| `--yes` | Approves the `--allow` grants without a prompt. |
+| `--migrate` | Converts an existing standard enrollment into a managed one. See [Convert a standard enrollment](#convert-a-standard-enrollment). |
+| `--from-name <name>` | With `--migrate`: the name the host was first enrolled under, when it was since moved or renamed on the server. |
+| `--wait-seconds <seconds>` | With `--migrate`: how long to wait for the restarted service to be confirmed online (default 60). |
+| `--dry-run` | Prints the plan as JSON. Nothing is contacted or changed. |
+
+Consent stays explicit. Without `--allow`, a new managed enrollment denies every
+tool. Without `--web-terminal`, a new enrollment has no web terminal. Setup asks
+once before it applies `--allow`, with a default of No. A run without a terminal,
+such as a script, needs `--yes`; otherwise setup stops before it changes anything.
+
+Setup writes the policy before it starts the service and restarts the service
+when the policy changed, so grants made with `--allow` need no separate
+`dl nymph restart`. A grant made later with `dl nymph access grant` still needs
+one.
+
+Running setup again keeps what the enrollment already has:
+
+- Consent already granted stays granted. Setup only adds the tools named in `--allow`.
+- Web terminal stays as it is unless you pass `--web-terminal` or
+  `--no-web-terminal`. An `[ssh]` table that enables it in `nymph.toml`,
+  including one added by hand, is kept. Earlier releases removed it.
+- A plain table that enrollment does not render, such as `[poll]`, is carried
+  over as written. Earlier releases removed it. Setup stops before changing
+  anything, and names the tables, when the file has array tables (`[[name]]`)
+  or dotted tables (`[a.b]`) that it cannot carry over exactly.
+
+### Enrollments in an organization namespace
+
+`--name` accepts any namespace in which your login may manage hosts, for example
+`acme/lab/node-051` while you are signed in as `alice`. You do not need to
+select the namespace first: `dl su` and `dl namespace use` neither grant nor
+restrict this. Without `--name`, the enrollment stays in your personal
+namespace as `<personal namespace>/computers/<hostname>`.
+
+For a namespace other than your personal one, setup asks the server whether
+your login may manage hosts there. It asks before it creates an identity key,
+a policy or a service. A refusal names the namespace and what to run:
+
+```text
+This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespaces it belongs to with dl namespace list and ask an owner of 'acme' for host access, or enroll under your own namespace: dl nymph setup --name alice/lab/node-051
+```
+
+`dl nymph access`, `dl nymph config` and `dl nymph restart` change only files on
+this computer and send no request. They work for an enrollment in any namespace
+once setup has completed for it here.
+
+Every `dl nymph` command still uses the saved personal login of the selected
+profile. A machine identity, another API origin or a token supplied through
+`DREAMLAKE_IDENTITY`, `DREAMLAKE_REMOTE` or `DREAMLAKE_API_KEY` is refused, and
+the message names those variables. Your login token is never copied into Nymph:
+the service receives its own enrollment grant from the server.
+
+### Convert a standard enrollment
+
+A computer enrolled with `dl hosts enroll` has a standard enrollment: no
+`access.json`, so `dl nymph access grant` has nothing to change. Without
+`--migrate`, setup leaves such an enrollment untouched and names the command to
+run. With `--migrate`, setup converts it in place.
+
+```bash
+# See what would be converted. This reads this computer only.
+dl nymph setup --name acme/lab/node-051 --migrate --dry-run
+# Convert, and keep upload and command execution allowed.
+dl nymph setup --name acme/lab/node-051 --migrate --allow upload,command-execution --yes
+```
+
+A conversion makes no enrollment request. It changes three things on this
+computer and nothing on the server:
+
+- It writes `access.json` beside `nymph.toml`.
+- It adds one first line to `nymph.toml`, `access_file = "<state directory>/access.json"`.
+  Every other byte of the file stays as written, including tables that
+  enrollment does not render, such as `[file_explorer]` or `[session_archives]`.
+- It restarts the enrollment's existing user service once. The service
+  definition is not rewritten.
+
+The identity key, other files in the state directory, the enrollment grant,
+relay SSH state, web terminal setting, Ripple choice, host ID, enrollment ID and
+machine ID are not touched. `--web-terminal`, `--no-web-terminal` and
+`--lakeshore-id` are refused together with `--migrate`.
+
+> **Warning:** A managed policy denies what it does not allow. Without
+> `--allow upload,command-execution`, the converted enrollment stops sending
+> session metadata and metrics and turns off web terminal and remote commands
+> until you grant them. Pass `--allow` to keep them on.
+
+Run the conversion from a local terminal or an ordinary SSH session. A web
+terminal, `dl ssh` or `dl hosts exec` session runs through the Nymph service
+that the conversion restarts, so the restart ends that session before the
+result is reported and before a failed restart can be rolled back.
+
+Before anything is changed, setup checks the following and stops if one fails:
+
+1. The server lists an enrollment under `--name` whose machine ID equals the
+   one in this computer's `nymph.toml`. The server is only read.
+2. The Nymph binary that the service runs accepts the converted file together
+   with the new policy.
+
+Setup then copies the previous `nymph.toml` to `backup-unmanaged-<time>` in the
+state directory. If writing the files or restarting the service fails, setup
+restores the previous `nymph.toml`, removes `access.json` and the new record,
+restarts the service again and reports that the previous configuration was
+restored. The backup directory stays for inspection.
+
+#### A host that was moved or renamed
+
+Moving or renaming a host on the server does not change the computer. Its state
+directory and service stay keyed to the name it was first enrolled under. Name
+the current server name with `--name` and the first name with `--from-name`:
+
+```bash
+dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate --dry-run
+dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate \
+  --allow upload,command-execution --yes
+```
+
+The state stays where it is. Setup does not move or rename the directory or the
+service, because the service definition, `nymph.toml` and other services refer
+to those paths. Instead, the record that `dl nymph` keeps for `--name` stores
+the first name, and `dl nymph access`, `dl nymph config` and `dl nymph restart`
+with the current `--name` follow it to that state. Use the current name from
+then on. `dl nymph setup` without `--migrate` does not re-enroll such a host.
+
+Without `--from-name`, setup looks only at the state keyed to `--name`. If that
+has no enrollment, setup changes nothing and lists the names of the enrollments
+it found on the computer. A directory keyed to `--name` that holds no
+enrollment, for example a leftover identity key, is reported by `--dry-run` and
+never used or changed.
+
+#### What the dry run shows
+
+`--migrate --dry-run` prints a JSON plan read from this computer. It contacts no
+server and changes nothing.
+
+| Field | Meaning |
+| --- | --- |
+| `stateName`, `stateDirectory` | The name the state is keyed to and its directory. |
+| `service`, `serviceInstalled` | The user service that would be restarted. |
+| `machineId`, `label` | Read from the existing `nymph.toml`. |
+| `config.preservedSections` | Tables that enrollment does not render. They are kept as written. |
+| `config.droppedSections` | Always empty. |
+| `files` | Names of the files in the state directory. |
+| `unusedState` | A directory keyed to `--name` that is not this enrollment. |
+| `wouldBeRefused` | Present when the conversion would stop, with the reason. |
+| `localEnrollments` | Labels and machine IDs of the enrollments found on this computer. |
+
+Expected failures print one or two plain lines and exit nonzero. When the
+server says a request must wait, such as `enrollment_busy`, the second line is
+`Retry after: <time>`.
 
 Configuration is managed independently of access:
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Managing environment assets with bundles
 
@@ -11,6 +11,9 @@ A bundle gives assets the same release cycle as a software package. An
 author publishes a version. A project records the version it needs. Another
 user can get the same files from that record. Use the same pins in local
 development and CI.
+
+Use `dlb` as shorthand for `dl bundle`. For example, `dlb add` and
+`dl bundle add` run the same command and accept the same arguments.
 
 ## Commands by step
 
@@ -45,7 +48,9 @@ and the scene separate bundles if different teams maintain them. The scene
 can pin a version of the arm. A new arm release then leaves the scene pin
 in place.
 
-Commit the consumer manifest and lockfile. Ignore downloaded assets. Commit editable bundle source you author. Use
+Commit `bundles.json` and `bundles.lock.json` when you pin dependencies.
+Ignore downloaded assets and commit the editable bundle source you author.
+The same `bundles.json` can declare entries to publish and entries to consume. Use
 `dl bundle versions` to see the history. Use `dl bundle entry --versions`
 to see which releases changed an entry. See the [storage reference](https://docs.dreamlake.ai/bundles/reference#storage)
 for details.
@@ -77,7 +82,7 @@ special behavior. You can use it under each entry’s path.
 bundle-authoring/workcell/
   robots/arm/sim/arm.xml
   scenes/bench/sim/bench.xml
-  bundle.json
+  bundles.json
 ```
 
 <a id="manifests-are-json"></a>
@@ -87,7 +92,7 @@ bundle-authoring/workcell/
 ### Declare the files and dependencies
 
 Put authored entries and generated catalogs in the `entries` map of
-`bundle.json`, keyed by slug. Separate files under `entries/` are supported
+`bundles.json`, keyed by slug. Separate files under `entries/` are supported
 for entries that are generated or reviewed independently. Define each slug
 once. Set `model` to the file the simulator loads and `uses` to the file and
 directory prefixes the entry needs.
@@ -180,6 +185,10 @@ that the CLI returns when you update your project.
 
 <a id="versions"></a>
 <a id="displayed-version"></a>
+
+For releases with browser README support, include a root `README.md` and
+check the entry thumbnails. See [Document the release](https://cli.dreamlake.ai/bundles/lifecycle#document-the-release)
+for the authoring and review steps.
 
 ## Publish an update
 

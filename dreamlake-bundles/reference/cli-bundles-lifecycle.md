@@ -1,16 +1,18 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.162.2 fcfb40f0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.164.0 b89ccf0e; do not edit -->
 
 # Bundle lifecycle
 
 A publisher maintains an editable bundle directory. A consuming project pins
 published entries and materializes the files it needs. See the
 [Bundle CLI reference](cli-bundles-reference.md) for manifest fields and command flags.
+Use `dlb <command>` anywhere this page shows `dl bundle <command>`.
 
 ## Commands for a workspace
 
 | Step | Command | Result |
 | --- | --- | --- |
-| Start authoring | `dl bundle init` | Create `bundle.json` with an inline entries map. |
+| Start authoring | `dl bundle init` | Create `bundles.json` with an inline entries map. |
+| Unify existing manifests | `dl bundle migrate-manifest` | Move publisher settings into the project manifest and preserve its lock. |
 | Add a dependency | `dl bundle add` | Add an exact pin to the project and update its lock. |
 | Restore project files | `dl bundle sync` | Get the files for the saved pins. |
 | Try local files | `dl bundle link` | Point an existing pin’s local path at an authoring checkout. |
@@ -38,12 +40,12 @@ The prefix comes from `--prefix`, then the project’s `bundles.json` `directory
 
 ```text
 bundles/tabletop/
-  bundle.json
+  bundles.json
   models/mug.xml
   models/meshes/mug.obj
 ```
 
-Define entries by slug in `bundle.json`:
+Define entries by slug in `bundles.json`:
 
 ```json
 {
@@ -97,6 +99,25 @@ dl bundle pull 'fortyfive/kitchen@4' -o bundle-authoring/kitchen-v5
 dl bundle push bundle-authoring/kitchen-v5 --namespace fortyfive --name kitchen --dry-run
 ```
 
+## Document the release
+
+On CLI and workspace versions with bundle README support, keep the root
+`README.md` in the staged payload. Describe what the bundle contains, which
+entry to start with, and how to use it. Add an entry README when that entry
+needs its own setup or interpretation. Declare its path in `readme` and
+include the README and its associated media in `uses`.
+
+Review the [bundle README and thumbnail guidance](cli-bundles-reference.md#bundle-readme-and-thumbnail-readiness)
+while checking the dry run. After publishing, attach any manual thumbnails,
+then run the readiness check against the published snapshot:
+
+```bash
+dl bundle check 'your-team/tabletop@4' --release-readiness
+```
+
+Open that snapshot and verify its README, entry links, and media with the
+audience's access.
+
 ## Compare and publish an edit
 
 Compare your source files with the version you pulled.
@@ -115,6 +136,22 @@ stale, pull the full latest version into a new directory. Apply your changes
 to it. Compare the paths again. For an authoring directory without pull
 metadata, use `dl bundle push ... --base 4` to require an exact parent.
 
+## Migrate a legacy manifest
+
+A checkout with a legacy publisher `bundle.json` and a separate consumer
+`bundles.json` can keep using both until it is ready to migrate. From the
+authoring project, run:
+
+```bash cli-help="bundle migrate-manifest"
+dl bundle migrate-manifest
+dl bundle migrate-manifest ./bundle-authoring/workcell
+```
+
+The command moves or merges the publisher metadata into `bundles.json`,
+removes the old `bundle.json`, and leaves `bundles.lock.json` unchanged. If
+both manifests give the same field different values, reconcile those values
+before retrying. Review the Git diff before committing the migration.
+
 ## Add
 
 ```bash cli-help="bundle add"
@@ -123,7 +160,9 @@ dl bundle add 'your-team/tabletop@v1.0.0#pick-block:mjlab' 'your-team/tabletop@1
 dl bundle add 'your-team/tabletop@1#block' --prefix assets
 ```
 
-From the consumer project root, add one or more entry refs. The command resolves the refs, downloads their files, and records the manifest and lockfile. The default download root is `bundles/`. Choose a prefix with `--prefix` when adding the first dependency. The manifest stores that choice in `directory`.
+From the consumer project root, add one or more entry refs. The command resolves the refs, downloads their files, and records the manifest and lockfile. The default download root is `bundles/`. Choose a prefix with `--prefix` when adding the first dependency. The manifest stores that choice in `directory`. If the checkout also
+publishes a bundle, these project settings share `bundles.json` with the
+publisher fields and `entries`.
 
 Generated targets use `<directory>/<namespace>/<bundle>/v<snapshot>/<entry>[/<backend>]`. An explicit project target can set its own relative path. The command prints the resolved local path.
 
@@ -140,7 +179,7 @@ Restore all saved dependencies. A locked sync requires the manifest and lockfile
 ## Link a local checkout
 
 From the consumer project root, add or sync the entry before linking it.
-Prepare a local directory with its `bundle.json`, generated files, and any
+Prepare a local directory with its `bundles.json`, generated files, and any
 cross-bundle dependencies at their locked `.dreamlake/refs/` paths.
 
 ```bash cli-help="bundle link"

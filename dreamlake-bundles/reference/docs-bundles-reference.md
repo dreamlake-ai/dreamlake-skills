@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.296 c78f52a68; do not edit -->
 
 # Bundles Reference
 
@@ -6,13 +6,15 @@
   fields, the hashing algorithm and the REST API.
 
 Use DreamLake CLI 0.157.0 or later for the project workflow and backend selectors.
+On CLI versions that support the bundle shortcut, `dlb <command>` is
+equivalent to `dl bundle <command>`.
 
 ## Layout of a bundle version
 
 ```text
 <other paths>            files, for example shared/ and objects/<category>-<id>/
 entries/<name>.json      one manifest for each entry
-bundle.json              bundle metadata and inline backend entries
+bundle.json              stored bundle metadata and inline entries
 ```
 
 The entry name is the file name without `.json`.
@@ -61,12 +63,25 @@ Tools for source manifests:
   source manifests, for example for `check` on a directory. Publish only
   with the CLI.
 
-## `bundle.json`
+## Project manifest and stored metadata
+
+In a project checkout, use `bundles.json` for authoring settings, project
+dependency pins, or both. Use `entries` for the assets you publish. Top-level
+`refs` and `targets` declare which published entries the project consumes
+and where to materialize them. Optional `directory` selects the local
+download root. The generated `bundles.lock.json` records the dependency
+resolutions and hashes. See the [CLI lifecycle guide](https://cli.dreamlake.ai/bundles/lifecycle)
+for compatibility and migration.
+
+Published versions continue to store publisher metadata as `bundle.json`.
+Project dependency settings are local to the checkout. Legacy authoring
+checkouts can still use the singular filename.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `title` | string | Display title of the bundle. |
 | `description` | string | Description of the bundle. |
+| `sourceRepo` | string | Optional HTTP(S) URL of the source repository. Readers of the bundle can see the link. Use a URL without credentials. |
 | `tags` | string[] | Search tags. |
 | `license` | string | License of the bundle content. |
 | `attribution` | string | Attribution text. |
@@ -76,7 +91,7 @@ Tools for source manifests:
 
 ## Entry manifest
 
-Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.json`. Use one definition per slug. Use the inline map for authored entries and for generators that write a complete catalog. Split entries into files when they are generated or reviewed independently. Use inline definitions for Python backends.
+Declare an entry in the `entries` map of the root manifest or as `entries/<name>.json`. Use one definition per slug. Use the inline map for authored entries and for generators that write a complete catalog. Split entries into files when they are generated or reviewed independently. Use inline definitions for Python backends.
 
 ### Common fields
 
@@ -92,6 +107,7 @@ Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.jso
 | `deps` | object | Dependencies keyed by entry ref. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. |
 | `refs` | string[] | Legacy dependency field. Existing entries can use this form. Declare only one of `deps` or `refs`. |
 | `model` | string | Path in the bundle of the entry file of an authored robot, part, object or scene (for example an MJCF or URDF file). |
+| `readme` | string | Optional bundle-root-relative Markdown path in the entry's declared `uses`. See [Bundle READMEs](#bundle-readmes). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
 | `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](docs-bundles-find-assets.md#find-simulation-assets). |
@@ -115,9 +131,47 @@ Declare an entry in the `entries` map of `bundle.json` or as `entries/<name>.jso
 The server validates manifests against the JSON Schema only. It does not
 parse MJCF, URDF or USD files.
 
+## Bundle READMEs
+
+On workspace versions with bundle README support, a release can have two
+levels of documentation. The bundle page opens the published `README.md`
+from the root of the selected snapshot. An entry page opens the file named
+in its manifest's optional `readme` field. Use a portable bundle-root-relative
+path ending in `.md` (case-insensitive). In `uses`, include its directory
+(e.g. `docs/bench/`) or a name prefix (e.g. `docs/bench/README.md*`).
+A bare filename is invalid in `uses`.
+
+In prose, `{{bundle.name}}` gives the bundle slug, `{{bundle.title}}` gives
+its display title, and `{{bundle.version}}` gives the selected snapshot
+number. `{{entry.name}}` gives the entry slug in an entry README. Code spans
+and fenced code preserve the literal text.
+
+| Directive | Result |
+| --- | --- |
+| `:bundle-entry[bench]` | Open the `bench` entry in the selected bundle snapshot. |
+| `:bundle-file[docs/setup.pdf]` | Open the published file at the given path. |
+| `:bundle-image[docs/media/bench.webp]` | Embed a published raster image. |
+| `:bundle-video[docs/media/bench.mp4]` | Embed a published video with playback controls. |
+
+Use paths relative to the bundle root in each file and media directive.
+In an entry README, those files must be in the entry's declared `uses`.
+The reader's existing access applies to the referenced entry or file.
+Directives resolve against the selected snapshot, so changes in a later
+release do not change what is displayed on a pinned page.
+
+Use AVIF, GIF, JPEG, PNG, or WebP for image embeds and MP4, OGV, or WebM
+for video embeds. Each README can display up to 256 KiB of Markdown and
+resolve up to 64 distinct file paths. A missing or disallowed file displays
+as a path.
+
+Raw HTML displays as text. Standard Markdown links and image syntax display
+their text labels. Use the bundle directives to open files and entries or
+embed media. Versioned README media and [card previews](#previews) follow
+different release lifecycles.
+
 ## Python backends
 
-A task, simulation, environment, scene or model entry can choose from the backends it declares. Add a backend entry to `bundle.json` and point its `path` at the Python file that composes its components. List component refs in the manifest so the CLI can resolve them while it reads data.
+A task, simulation, environment, scene or model entry can choose from the backends it declares. Add a backend entry to the `entries` map of `bundles.json` and point its `path` at the Python file that composes its components. List component refs in the manifest so the CLI can resolve them while it reads data.
 
 ```json
 {

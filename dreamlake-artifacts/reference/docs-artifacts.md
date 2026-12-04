@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.295 73522e522; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.296 c78f52a68; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -476,6 +476,50 @@ assert saved["shareLatestOnly"] is True
 The metadata endpoint accepts `shareLatestOnly: true` (or `false`) alongside
 `visibility` and `share`. Only namespace members may change this setting;
 omitting it on a subsequent push preserves the saved choice.
+
+### Share one version
+
+Each share link chooses which version it opens and whether recipients may
+switch versions. In **⋯ → Share → This link**, **Opens** defaults to the version
+you are viewing: **Latest · follows updates**, or a fixed version such as
+**v2 · fixed**. **Can switch versions** is on by default.
+
+| Opens | Can switch | Recipients see |
+|---|---|---|
+| Latest | on | The newest version first, and the history |
+| Latest | off | Only the newest version, following later pushes |
+| v2 | on | Version 2 first, and the history |
+| v2 | off | Only version 2, even after later pushes |
+
+A link that can switch is the artifact's share link with `?version=2` added;
+the parameter only chooses where it opens. A link that cannot switch is a
+separate, version-locked link with its own token. Sharing the same setting
+again returns the same link. **Manage links** lists the locked links, and
+revokes them one at a time.
+
+A locked link narrows only recipients it is the sole access for. Namespace
+members, Project readers, and anyone who can open a public or unlisted artifact
+keep the whole history, so locking applies to private artifacts. While
+**Most recent version only** is on, a link to an earlier version is always
+locked: you are sharing exactly that version. Recipients sign in, as with any
+share link. Opening the artifact later without the token keeps them on the
+version they were given; revoking the link ends that access too. Moving an
+artifact to Trash revokes all of its locked links. A locked link's card never
+shows a description or cover generated for a later version.
+
+The member API (bearer token):
+
+```http
+GET    /namespaces/{namespace}/artifacts/{artifactId}/share-links
+POST   /namespaces/{namespace}/artifacts/{artifactId}/share-links   {"version": 2}
+DELETE /namespaces/{namespace}/artifacts/{artifactId}/share-links/{linkId}
+```
+
+`POST` answers `201` for a new link and `200` with the existing link for a
+setting that is already shared; `{"version": null}` locks to the latest
+version. The recipient opens `https://dreamlake.ai/{namespace}/artifacts/{artifactId}?share={token}`.
+A recipient's catalog `GET` includes `versionLock` (`{"version": 2}`, or
+`{"version": null}` for latest only) when they may open a single version.
 
 ## Make the link card yours
 
