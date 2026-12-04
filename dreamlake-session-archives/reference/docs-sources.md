@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.297 43814cec9; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -18,6 +18,39 @@ To design how users browse and inspect your content, start with
 file previews, logical episodes, and custom tabs, with supported and proposed
 capabilities identified separately.
 
+## Google Drive
+
+Open **Assistant → Connections** in your personal namespace to connect Google Drive.
+Your account and personal built-in assistant can open Drive links, browse folders
+and search file names using your own read-only Google authorization, including
+files shared with your Google account. Ordinary Drive Internet Shortcuts in
+Projects, Sources and Bindrs open with the viewer’s connection. Connecting requests
+`https://www.googleapis.com/auth/drive.readonly`.
+
+In Assistant Connections, open the Drive account to browse files, check the connection
+and inspect the read tools discovered from Google’s Drive MCP server. The built-in
+assistant can use MCP for personal search, file metadata, revisions and document
+content. Folder previews, PDF text extraction and shared Source reads use the
+Drive API. Google requires an agent-enabled OAuth client for its MCP service.
+[Google Drive MCP configuration](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server)
+
+To give others read access to a folder, bind it as a Google Drive data layer and
+share the Source. Signed-in people with Source USE, including their personal
+assistant when explicitly given the Source, can read that folder through the
+owner’s connection. The same Drive link opened independently uses the viewer’s
+Google account. The server checks the Source permission, folder ancestry,
+shortcut targets and Google access on reads. Removing a reader’s access, moving
+the file outside the folder, disabling folder access or disconnecting Google
+ends the corresponding access. Existing Drive Sources keep their original
+owner-only binding until the owner enables **Drive folder access** in the
+Source sharing panel.
+
+PDFs and Google Docs, Sheets, Slides and Drawings have extracted-text previews.
+The reader also displays text, JSON, XML, JPEG, PNG, GIF and WebP. Other binary
+files can be downloaded when Google permits it. Reads are limited to 16 MiB.
+PDF extraction covers up to 40 pages and returns text in pages of up to 8,000 characters.
+Google’s Workspace export size limit also applies.
+
 ## Visibility and sharing
 
 | Setting | Direct link | Public profile and source listings |
@@ -28,8 +61,7 @@ capabilities identified separately.
 
 Changing visibility requires Source settings permission. It does not change
 signed-in share links, editors, or Project grants. Link readers cannot upload,
-edit settings, or delete data. Sharing covers the whole Source, including its
-external read layer; connection settings and credentials remain restricted.
+edit settings, or delete data. Drive folder sharing requires a signed-in reader and an explicitly shared folder binding.
 Disabled Sources cannot be read by public or unlisted links. Previously
 created Sources remain Private.
 
@@ -90,6 +122,34 @@ dl source download <path> --source <name> -o ./out # spot-check a file
 
 Public GitHub repository support is an [implementation preview](./github/),
 with commit-pinned reads and explicit pilot limits.
+
+### Foxglove recordings
+
+For CLI and browser setup, see [Add Foxglove recordings to DreamLake Sources](https://docs.dreamlake.ai/connections/foxglove).
+
+The Foxglove integration preview connects one device in one Foxglove project.
+In your personal DreamLake namespace, create a **Foxglove** Connection with a
+personal access token that can read that project. The token needs
+`recordings.list` and `data.stream`. In **Sources → New Source**, select
+**add a data layer**, choose **Foxglove** and then select the saved Connection. Choose a project from
+the list, then choose a device. With a recording-only token, projects appear
+by ID when Foxglove allows discovery from recordings. If the project or device list fails to load, enter the ID in that field or select **Retry**. This works with
+recording access even when your token cannot list projects. The device must have at least one
+recording with Foxglove import status `complete`.
+
+Browse shows completed recordings as `rec_….mcap`. Select a recording to play
+it in DreamLake. Drag the timeline to a later message and press **Play** to
+continue. On the first preview the server reads the uncompressed export and
+builds a temporary indexed copy. The browser reads time windows by byte range
+and renews playback access through the Source. Both the export and its indexed
+copy must fit within 2 GiB. The available views depend on the recording's schemas.
+
+**Download** requests a fresh
+MCAP export through Foxglove. The signed link expires after 15 seconds.
+Browse supports up to 5,000 completed recordings per device. The browser's
+inline download limit is 64 MiB and applies to the exported bytes as well as
+the size reported for the original recording. [Foxglove authentication](https://docs.foxglove.dev/api/section/authentication)
+and [MCAP export](https://docs.foxglove.dev/api/stream-data/download-data).
 
 ## Namespace, audience, and storage
 

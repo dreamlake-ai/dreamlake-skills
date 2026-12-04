@@ -1,6 +1,86 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.157.0 abd7b2dc; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.166.0 8635758b; do not edit -->
 
 # Release notes
+
+## 0.166.0 — Memo invitations and link end dates
+
+Invite one person to a memo with `dl memos share invite <memo> <email> --role read`.
+It prints an invitation link to send yourself; only that address, signed in and
+verified, can accept it. `share invitations`, `share withdraw` and `share role`
+manage invitations and invited people, and `share access` shows whether each
+person came through an invitation, the link, or both.
+
+Give a memo's signed-in link an end date with `share create --expires 3d`
+(`never`, a duration or an ISO-8601 date, at most a year away), and replace a
+leaked link with `share rotate`, optionally `--remove-link-accepted`. Removing
+a person now keeps them out even if they still hold the link. The SDK adds the
+matching `share()` methods. See [Invite people by email](cli-notes-sharing.md#invite-people-by-email)
+and [Link end date and reset](cli-notes-sharing.md#link-end-date-and-reset).
+
+## 0.165.0 — Share one artifact version
+
+Use `dl artifact share create <id> --version 2` to share a link that opens
+version 2 while recipients can still browse the history. Add `--no-switch` to
+lock recipients to that version, even after later pushes; without
+`--version`, a locked link follows the latest version. Sharing the same
+setting again returns the same link.
+
+`dl artifact share list` shows the artifact's link and every locked link, and
+`dl artifact share revoke <id> --link <link-id>` revokes one locked link.
+The SDK adds `artifacts(ns).share(id).links()`, `.lock(version)` and
+`.revokeLink(linkId)`. See [Share one version](cli-artifacts.md#share-one-version).
+
+## 0.163.0 — Managed enrollment in one step
+
+Use `dl hosts enroll --managed` to enroll a computer with a local access
+policy over `--ssh` or `--local`. Add `--allow upload,command-execution` to
+grant consent during enrollment and `--web-terminal` to enable web terminal.
+`dl nymph setup` accepts the same options on the host.
+
+Use `--migrate` to convert an existing standard enrollment in place. It keeps
+the identity key, Host ID, enrollment ID and every table in `nymph.toml`. Add
+`--from-name` for a Host that was moved after its local state was created.
+Preview the conversion with `--dry-run`.
+
+`dl nymph setup --name` accepts an enrollment in any namespace where your
+login can manage hosts. Enrollment conflicts name their cause and show the
+retry time when the server provides one.
+
+## 0.161.0 — Transfer an enrolled Computer
+
+Use `dl hosts transfer --dry-run` to review both owners, the Host and future
+session namespaces, and the execution connections used by each enrollment.
+Send the offer and use `dl hosts receive` as the new owner to review and accept it.
+Recipients can use their own authorized connection to the same enrolled worker.
+Sessions recorded before the handoff keep their original owner and namespace.
+
+## 0.160.0 — Bundle layout guidance
+
+Local bundle checks and push dry runs flag common authoring and staging
+mistakes. A full checkout published under a new identity prompts you to credit
+the upstream release. The TypeScript SDK documents the staged root-relative
+paths for a [flat asset zoo](https://docs.dreamlake.ai/bundles/publish#flatten-an-asset-zoo-into-the-bundle-root).
+
+## 0.159.0 — Find bundles from the terminal
+
+Use `dl bundle search --robots arm` or `--scenes` to narrow the keyword
+results. Search shows a short summary with each entry. Use
+`dl bundle browse --robots arm` to pick a result and print its exact ref.
+Semantic search across bundles is under construction.
+
+## 0.158.0 — Local bundle development and shared releases
+
+Use `dl bundle init` to create a Python bundle project. Put entry definitions
+in the `entries` map of `bundle.json`. Run `dl bundle build` to prepare assets
+with the optional author hook and stage a wheel built by uv.
+
+Use `dl bundle push --partial --base <version>` to update selected entries
+in a shared bundle. The dry run reports file changes and rejects updates
+that would change an untouched entry's effective hash.
+
+Use `dl bundle link <ref> <directory>` to work against a prepared local copy
+while keeping the published pin. Run `dl bundle unlink <ref>` to restore the
+published files. See the [bundle lifecycle](https://cli.dreamlake.ai/bundles/lifecycle).
 
 ## 0.157.0 — Bundle project dependencies and Python backends
 

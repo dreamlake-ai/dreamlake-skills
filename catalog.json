@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.11.28.2-5-g4d9301e0",
+  "version": "v2026.12.02.1-1-g5de8543e",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, and run authorized remote commands or interactive shells through the built-in agent.",
@@ -32,12 +32,12 @@
       "files": 17
     },
     "dreamlake-bundles": {
-      "description": "Publish, pull, check and search DreamLake bundles: versioned sets of robot, part, object, scene, env and env-set entries. Push, pull an entry with its closure, lock, check declarations, import libraries and scenes, select and acquire simulation assets. Not for code (dl runnable).",
+      "description": "Initialize, author, remix, validate and publish DreamLake bundles for models, scenes, sensors, backends and tasks. Find and pin entries, restore locked projects, and test Python authoring source and staged releases.",
       "requires": [
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 9
+      "files": 13
     },
     "dreamlake-cli": {
       "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",
@@ -69,7 +69,7 @@
         "dreamlake-ripple"
       ],
       "tools": null,
-      "files": 15
+      "files": 16
     },
     "dreamlake-libraries": {
       "description": "Publish, curate, search and pull DreamLake asset libraries: push a directory of 3D assets zero-config, curate it with dreamlake.yml, add thumbnails and semantic search, search per asset across libraries, inspect without downloading, pull one asset or the whole tree, add or remove single assets.",

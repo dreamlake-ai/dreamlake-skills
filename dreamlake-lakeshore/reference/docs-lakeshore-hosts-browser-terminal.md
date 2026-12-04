@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.297 43814cec9; do not edit -->
 
 # Browser terminal
 
@@ -9,10 +9,33 @@ Open **Compute**, select the machine, choose **Terminal**
 the enrolled Unix user. Keys stay on the server, and the browser never sends a
 host address or a key.
 
-A machine is listed only when its daemon is online, reports native SSH
+A machine is available as an SSH target when its daemon is online, reports native SSH
 support, and is bound to an enrollment you own in that namespace or one
 shared with you. In an organization namespace, membership alone does not list
 anyone else's machines.
+
+## Host status and refresh
+
+Use the panel icon to hide or show the machine list. The information icon opens
+cluster inventory details. The refresh button beside it reads the host,
+Slurm, and Kubernetes inventories immediately, including between scheduled
+updates. Repeated clicks during a manual refresh share the same request cycle.
+
+Compute opens with **all** active, accessible resources. A registered host stays
+in the list when its heartbeat goes offline or its status cannot be verified.
+Select **current** to filter by recent verified activity. **Offline** means
+the status check reported inactivity. **Status unavailable** means verification
+could not be completed. The machine overview shows the last observed heartbeat
+when available.
+
+Enable **Job activity** to display job activity on the topology, or open a
+machine’s **Jobs** tab to see its runs. An ordinary terminal view leaves job
+polling off. While Compute is in use, its host list refreshes about every 30
+seconds and its source and deleted-resource catalogs about once a minute.
+Background inventory reads pause when the Compute panel or browser tab is hidden,
+the browser is offline, or the page has had no input for five minutes.
+Returning to the page or interacting with it resumes reads. Pausing inventory
+refresh leaves an established terminal session open.
 
 ## Paste a screenshot
 
@@ -1569,6 +1592,25 @@ precedence applies. Unreachable or invalid remote policy responses fail closed.
 Unmanaged clients retain the existing local selection behavior. The default grants
 no additional permissions, and every destination operation checks its authority.
 See the [CLI documentation](https://cli.dreamlake.ai) for the managed-mode commands.
+
+## Browser terminal usage measurements
+
+With product analytics enabled, clients supporting terminal usage schema 1
+record a terminal opening, periodic usage summaries and a final summary on
+close. A terminal keeps its identifier through reconnects and tab switches.
+Each connection attempt has its own identifier. Team usage is attributable to
+the signed-in viewer, including when the viewer connects to a shared machine.
+
+Connected time starts when SSH is ready. Foreground time also requires a visible
+terminal in a focused window. Estimated active time counts up to 60 seconds after
+a keyboard, paste or pointer interaction while the terminal is in the foreground.
+Losing focus or disconnecting ends that active interval. The browser aggregates
+input seconds, paste actions and pointer presses without recording the keystrokes,
+clipboard contents, commands or terminal output in these events.
+
+Connected clients send a summary about once a minute and on connection changes.
+A missing close leaves only the last observed usage. Overlapping terminals each
+accumulate connected time. Older clients and disabled analytics can leave gaps.
 
 ## Browse computer files
 

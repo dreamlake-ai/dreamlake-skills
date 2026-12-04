@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.297 43814cec9; do not edit -->
 
 # Sharing, access and transfer
 
@@ -196,8 +196,89 @@ The access list defaults to a readable table; use `--json` for a structured
 integration. It returns stored roles, which may lag behind the live link role.
 Use `share get` to inspect the current link role.
 
-Removing an acceptance record does not invalidate a circulating link; that link can admit
-the user again. Membership and public access are unaffected.
+Removing a user ends their link-derived access and keeps it ended: the link
+they still hold no longer admits them, even after the link is rotated or its
+expiry is extended. Removing someone who never opened the link returns `404`,
+because there is nothing to remove. The removal is forgotten only when sharing is revoked with
+`--revoke-accepted`. Removed users are not listed. Membership, Project grants
+and public access are unaffected. A collaborator who already has the room
+address may keep editing until the room is rotated.
+
+### Link expiry and rotation
+
+`PUT /namespaces/:namespace/notes/:noteId/share` accepts an optional
+`expiresAt`: an ISO-8601 date in the future and at most one calendar year
+away. A calendar date means midnight UTC; a date with a time needs `Z` or an
+offset. `null` removes
+the expiry; omitting the field keeps the current expiry, and a link being turned
+on without it does not expire. An invalid date returns `400`. Once the date
+passes, the link admits no one and everyone it admitted loses link-derived
+access, as if the link were revoked. Their acceptance records remain, so setting
+a later date restores them with the same link. Revoking the link clears its
+expiry. `GET .../share` reports `shareExpiresAt` and `shareExpired`.
+
+Opening an expired link returns `410 share_link_expired`, signed in or not, to
+anyone presenting the token and to prior recipients who were not removed. Every
+other caller still receives `404`.
+
+`POST /namespaces/:namespace/notes/:noteId/share/rotate` replaces the token and
+keeps the role. It also takes an optional `expiresAt`, as above; without one
+the end date is kept. The old link stops admitting new users; people it
+already admitted keep access unless the body includes `"removeLinkAccepted": true`,
+which deletes their acceptance records. Removed users stay removed, and access
+retained by a completed ownership transfer is not affected. Rotating when
+sharing is off returns `409 share_link_off`; rotating a link whose end date has
+passed without a new `expiresAt` returns `409 share_link_expired`. Both endpoints require permission to manage the
+memo's sharing.
+
+### Invite people by email
+
+An invitation gives one person access without a link anyone else could use.
+DreamLake sends no email: create the invitation, then pass its link on yourself.
+
+`POST /namespaces/:namespace/notes/:noteId/invitations` takes
+`{"email": "...", "role": "read" | "write", "expiresInDays": 1-30}` (role
+defaults to `read`, the invitation to 7 days) and returns the invitation with an
+`acceptPath` such as `/invite/memo/<token>`. Inviting an address that already
+has an open invitation updates its role, expiry and sender, and keeps the same
+link. A
+memo can hold at most 200 open invitations, and one person can create at most
+300 invitations a day. `GET .../invitations?status=PENDING|ACCEPTED|REVOKED|EXPIRED|ALL`
+lists the 500 most recent; `truncated` says whether there were more, and
+`acceptPath` is returned only while an invitation is open.
+`DELETE .../invitations/:invitationId` withdraws an open invitation. All three
+require permission to manage the memo's sharing.
+
+Only a signed-in account whose current, verified email matches the invitation
+can accept it. The email is checked with the account service when the
+invitation is accepted, so a recipient who is already signed in does not need
+to sign in again, and a forwarded link does not work for anyone else.
+`GET /me/memo-invitations/:token` shows who sent the invitation and the masked
+address it was sent to; the memo's name appears only to the invited account.
+`POST /me/memo-invitations/:token/accept` accepts it and returns the memo's
+`path`. Accepting returns:
+
+- `403 invitation_email_mismatch` or `403 email_unverified`, with the masked
+  `invitedEmail`
+- `410 invitation_revoked`, `invitation_expired` or `invitation_used`
+- `503 identity_unavailable` when the email cannot be checked
+
+An invitation is accepted only while its sender can still manage the memo's
+sharing. Otherwise accepting withdraws it. Opening an accepted invitation again grants
+nothing new, except to someone who accepted it as a namespace member and has
+since left; that works only until the invitation's own expiry. Deleting the memo withdraws its open
+invitations.
+
+Access from an accepted invitation does not depend on the share link. Turning
+the link off, letting it expire or rotating it, including with
+`--revoke-accepted` or `removeLinkAccepted`, leaves invited people in place.
+`share access` shows each person's `viaLink` and `inviteRole`; someone with
+both gets the stronger role.
+`PATCH .../share/access/:userId` with `{"inviteRole": "read" | "write"}` changes
+an invited person's role (`409 not_invited` for anyone else). Removing a person
+ends their invited access too. Their old invitation cannot bring them back, but
+a new invitation can, with that invitation's role only: their earlier link
+access stays ended.
 
 ## Project attachment access
 

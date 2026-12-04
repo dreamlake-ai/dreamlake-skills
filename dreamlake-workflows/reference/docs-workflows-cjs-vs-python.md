@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/cjs-vs-python.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/cjs-vs-python.md at 0.1.297 43814cec9; do not edit -->
 
 # CJS Workflows vs Python Pipelines
 

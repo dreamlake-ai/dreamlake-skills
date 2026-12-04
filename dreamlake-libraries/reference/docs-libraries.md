@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.297 43814cec9; do not edit -->
 
 # Asset Libraries
 
@@ -447,6 +447,17 @@ layers and textures in a worker, shows missing-resource and unsupported-content
 warnings, and releases resources when the scene closes. The scene catalog
 configuration is documented in the
 [USD collection reference](https://viz.dreamlake.ai/dataset-viz/spec#usd-scene-collections).
+
+The **Joints** panel lists the model’s movable hinges and slides with a slider
+and live value for each. Hinge angles are in degrees and slide distances are in
+millimeters. Check **Show all joints** to see the position of every movable
+joint at once. A small ring marks a hinge and a short rail marks a slide.
+The checkbox starts off for each model. Hover a link to reveal its drag handle.
+Move a slider to pose the model, or select its row and drag the
+rotation ring or slide handle in the scene. You can also grab a movable link
+directly. The selected link highlights and its row tracks the motion, including
+at the joint’s limits. Drag the background to orbit. **Reset pose** restores the
+authored pose and keeps the current camera view.
 
 ### 3D Gaussian splats
 

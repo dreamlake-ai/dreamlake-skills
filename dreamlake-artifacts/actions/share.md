@@ -37,6 +37,35 @@ shared logs. If the user requested SDK integration, use the documented
 [TypeScript or Python setter](../reference/docs-artifacts.md#share-it) and read
 back metadata with that SDK.
 
+## One version, with or without switching
+
+```bash
+dl artifact share create <id> --version 2               # opens v2; recipients may browse versions
+dl artifact share create <id> --version 2 --no-switch   # recipients see only v2, even after pushes
+dl artifact share list <id>                             # the artifact link plus every locked link
+dl artifact share revoke <id> --link <link-id>          # revoke one locked link
+```
+
+For "send them version N" or "they must not see other versions", ask which
+of the two the user means when the request does not say, then create that
+link and read it back with `share list`. Check the installed CLI's
+`artifact share create --help` first; flags, defaults and version limits:
+[Share one version](../reference/cli-artifacts.md#share-one-version).
+
+- A locked link narrows only recipients it is the sole access for. On a
+  public or unlisted artifact it narrows nothing; say so instead of
+  presenting the link as a restriction, and change visibility only if asked.
+- While **Most recent version only** is on, only `--no-switch` can share an
+  earlier version. Do not turn the policy off to make a switchable link work.
+- Revoke the one link the user names; plain `share revoke` disables the
+  artifact's own link and is a different request.
+- An older server answers that version-locked links are unsupported; report
+  it rather than falling back to another link type.
+
+Verify as for latest-only: a recipient opens the link and sees only the
+expected version. The behavior is described under
+[Share one version](../reference/docs-artifacts.md#share-one-version).
+
 ## Visibility and sharing are independent
 
 Artifacts are **private by default** — only members of the owning namespace

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources/custom-visualization.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources/custom-visualization.md at 0.1.297 43814cec9; do not edit -->
 
 # Custom Source visualization
 
@@ -22,6 +22,13 @@ ACL, public URL or share settings. Keep a valid `dataset` and `views` configurat
 to retain a separate episode browser alongside this application. With only custom HTML configured, no episode
 list is implied. The HTML application controls its own layout; episode chart
 row/grid controls do not rearrange it.
+
+For a Source with both views, set `visualize.defaultView: episodes` to open the
+native episode browser from the bare Source URL. An explicit `?view=visualize`
+opens the custom page and `?view=episodes` opens the dataset. To link evidence
+in the host outside the embedded page, list Source-root-relative file paths
+under `visualize.sourceFiles`. Each opens with `?file=` under the reader’s
+existing access.
 
 ## Build and publish
 

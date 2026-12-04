@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.267 e49ddc63; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.297 43814cec9; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -83,36 +83,17 @@ additional access.
 Open the **Permissions** popover in agent chat, or the matching control in
 **Built-in agent** settings. **Read only** lets the agent inspect accessible DreamLake resources and connected accounts. It can draft text in the conversation. **Full access** enables changes and administrative tools within your existing permissions, including commands on authorized enrolled hosts and authorized actions in connected apps. The selected level applies to your next message. Your browser remembers the choice for your signed-in account across chat and settings.
 
-Arrow keys move focus in the popover. Enter, Space or a click selects the level. Each call still requires the relevant Project grant, host permission or provider authorization. App tool policies can require approval or block an action. See [Connected agent apps](https://docs.dreamlake.ai/agents/apps).
+Arrow keys move focus in the popover. Enter, Space or a click selects the level. Each call still requires the relevant Project permission, host permission or provider authorization. App tool policies can require approval or block an action. See [Connected agent apps](https://docs.dreamlake.ai/agents/apps).
 
 ## Diagnose Project access
 
-Human Project ADMIN, the built-in agent's persistent Project delegation, and the
-turn's enabled tools are separate permissions. A folder write can be denied even
-when the human is an administrator. Use `dreamlake_agent_project_access` with the
-verified `namespace` and full `projectId` to inspect these layers. The read-only
-diagnostic requires human read access, works without an agent Project grant, and
-reports only the caller's own agent. It cannot change access.
+A task sent from web chat uses your current resource permissions and the capabilities enabled for that message. With Full access, a Project administrator can create a Memo, file it in the open Project, create a Bindr and add the filed Memo. The server checks the Project and referenced resources for each operation. Editing the body requires write access to the Memo itself.
 
-A human administrator can explicitly save READ or WRITE delegation for one Project
-through the [personal-agent delegation API](https://docs.dreamlake.ai/dev/builtin-agent-harness#explicit-personal-agent-project-delegation).
-The model cannot invoke that API's mutations. Enabling write tools alone does not
-save a delegation. Organization-scoped turns can use exact delegated Projects in
-that organization, subject to current human access; personal or other-organization
-grants are not inherited. A diagnostic is a snapshot: execution checks access again.
+Chat captures the open Project ID when you send the message. If a step fails, the agent should report what it completed in that Project. To resume filing, pass the existing Memo ID to `dreamlake_memo_file_in_bindr`. It resolves the existing project mount, reuses a matching top-level Bindr and reads the mount back to confirm membership.
 
-Memo filing has a separate caller-permission path. Inspect the Memo's current
-filing permissions before concluding that a Project tree denial blocks filing.
-Keep the requested namespace and verified IDs; never silently create or search in
-a personal workspace as a workaround for denied organization access.
+Use `dreamlake_agent_project_access` with the namespace and Project ID to inspect caller authority and enabled capabilities. An ordinary permission denial does not request persistent access.
 
-The diagnostic accepts `operation: "readProject"` or `"createFolder"` (the
-default). Its `accessAction` is null when that operation is available, or one
-scoped action identifying the Project and required capability or delegation.
-For example, a human administrator with an agent READ grant receives a WRITE
-delegation action for folder creation. A caller who also lacks human write
-access receives an administrator action instead. The diagnostic never grants
-access, and a successful read of it does not imply the requested write is allowed.
+An event-triggered continuation has its own task scope, budget and expiry. From a Project conversation, open **Scheduled continuation**, enter the trigger Memo ID and schedule the message in the composer. A project-reading continuation requires current user access and a READ or higher delegation on that Project. With Full access you may also enter an existing top-level Bindr ID to file the trigger Memo there. This requires Project WRITE. The worker may tag only that exact Memo mount and Bindr. When the required role is missing, the agent can request it for the selected scheduled task. The card displays the Project, task, role and expiry. **Approve** grants that agent the displayed reusable Project role until revoked in Project Access. **Deny** cancels the waiting task. Approving requires current authority to manage Project delegations. Typing approval in chat does not change access.
 
 ## Moving Memos and artifacts
 
@@ -206,7 +187,7 @@ For other resource operations the model uses this sequence:
    for any schema references. `executionTool` names the correct gateway, or is
    null for an excluded operation. `granted` describes turn scopes only; it
    does not promise resource access or override an unavailable operation.
-3. For project tree operations, use the discovered `dreamlake_resource_project_api_read`, `dreamlake_resource_project_api_write` or `dreamlake_resource_project_api_control` tool and supply `projectId`. The server resolves the actual target and parent through the caller API, rejects a different project, checks the grant before dispatch and again before releasing read results. Project-root and access-management mutations additionally require an ADMIN grant. Project control requires both `resources:control` and `projects:write` scopes. For other operations, call `dreamlake_resource_api_read`, `dreamlake_resource_api_write` or
+3. For project tree operations, use the discovered `dreamlake_resource_project_api_read`, `dreamlake_resource_project_api_write` or `dreamlake_resource_project_api_control` tool and supply `projectId`. The server resolves the actual target and parent through the caller API, rejects a different project, checks current Project authority before dispatch and again before releasing read results. Project-root and access-management mutations additionally require ADMIN authority. Project control requires both `resources:control` and `projects:write` scopes. For other operations, call `dreamlake_resource_api_read`, `dreamlake_resource_api_write` or
    `dreamlake_resource_api_control` with that ID, `parameters`, optional
    `query`, `body` and conditional/idempotency `headers`.
 4. Inspect the result. After an uncertain mutation, read the affected resource
@@ -238,10 +219,10 @@ feature-disabled routes are absent rather than promised.
 | Memo metadata, creation, archive/delete and sharing | Discovered canonical operations or the existing Memo adapters |
 | Memo ownership transfer | Dedicated preview, execute, recipient acceptance and status tools; legacy move remains separate |
 | Memo body/sections/diff, duplicate and attached-file operations | Dedicated `dreamlake_notes_*` adapters preserve revisions, read coverage and recovery; discovery returns the adapter guidance |
-| Project files/folders/tree nodes | `dreamlake_resource_project_api_read` / `dreamlake_resource_project_api_write` / `dreamlake_resource_project_api_control` support JSON tree operations with an explicit project grant and caller ACL; binary content uses the existing transport |
+| Project files/folders/tree nodes | `dreamlake_resource_project_api_read` / `dreamlake_resource_project_api_write` / `dreamlake_resource_project_api_control` support JSON tree operations with current Project authority and caller ACL; binary content uses the existing transport |
 | Sessions and commands | Existing `dreamlake_session_*` / `dreamlake_sessions_*` adapters preserve durable command identity and bounded transcript reads |
 | Memory | Dedicated memory adapters retain per-operation explicit-intent gates |
-| Task creation, updates, moves, deletion/restoration, progress events and Memo links | Project-granted resource gateway with canonical body schemas and revision checks; task progress events are bounded JSON |
+| Task creation, updates, moves, deletion/restoration, progress events and Memo links | Project-scoped resource gateway with canonical body schemas and revision checks; task progress events are bounded JSON |
 | Skills, activity, search, social, billing and namespace metadata | Discovered canonical operations where the registered route has a JSON contract |
 | Binary upload/download, streaming watch/events, interactive terminals, wildcard proxy routes | Discoverable with CLI/SDK workflow guidance; no raw binary or live-stream transport in model tools |
 | Authentication, credentials, OAuth callbacks, Vault, service-account identity, daemon/internal APIs and recursive agent turns | Not executable through the resource gateway |
@@ -318,12 +299,12 @@ acceptance refuse that disabled capability.
 
 Folder creation already uses the project gateway. Discover `family: "nodes"`
 with `method: "POST"`, inspect the selected `/nodes` schema, then call
-`dreamlake_resource_project_api_write` with the granted `projectId` and:
+`dreamlake_resource_project_api_write` with the selected `projectId` and:
 
 ```json
 {
   "operation": "<discovered-POST-nodes-operation>",
-  "projectId": "<granted-project-id>",
+  "projectId": "<target-project-id>",
   "body": {
     "namespace": "my-workspace",
     "project": "research",
@@ -334,9 +315,8 @@ with `method: "POST"`, inspect the selected `/nodes` schema, then call
 ```
 
 Omit `parentId` for the project root. If supplied, it must identify an existing
-folder or episode in the same granted project. The project node ID is not a
-folder parent. Both caller permission and the service-account project grant
-are required; destination and grant checks also protect rename/delete operations.
+folder or episode in the same selected project. The project node ID is not a
+folder parent. The destination and current Project permission are checked for rename and delete operations as well.
 
 Find Task operations with `search: "tasks"`, because their routes are nested
 under the `projects` family. Creation, update, move, delete, restore, progress
@@ -415,8 +395,7 @@ same person holds another current grant to that enrollment) and
 until `unconfirmedUntil`, not as closed.
 
 The agent files a host you own in a Project of the same namespace with
-`dreamlake_resource_project_api_write` (`resourceType: "host"`), which needs an
-explicit service-account grant on that Project. Filing is placement only and
+`dreamlake_resource_project_api_write` (`resourceType: "host"`), which needs current write permission on that Project. Filing is placement only and
 gives Project members no host access; see
 [Hosts in Projects](https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal#hosts-in-projects).
 `dreamlake_host_move_preview` reports `projectPlacements` when the host is
