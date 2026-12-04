@@ -43,7 +43,7 @@ Production availability is not yet verified. See
 ## Experiments, project and folder references
 
 Write `:dashboard[<ns>/<dash project id>/<folder path>]` for a folder's
-`.dashrc` dashboard (omit the path for the project root),
+`.dreamrc` dashboard (omit the path for the project root),
 `:experiment[<ns>/<dash project id>/<experiment id>]` for one experiment, and
 `:project[<ns>/<project slug>]` or `:folder[<ns>/<project slug>/<folder path>]`
 for a DreamLake project or folder.
