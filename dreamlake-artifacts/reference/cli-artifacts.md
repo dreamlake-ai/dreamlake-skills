@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.164.0 b89ccf0e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.166.0 8635758b; do not edit -->
 
 # Artifacts
 
@@ -484,6 +484,54 @@ Omitting either flag preserves the saved setting. `share get --json` reports
 membership. A failed or uncertain mutation is not automatically retried; inspect
 `share get` before retrying. Older servers that do not confirm a policy change
 cause `share latest-only` and `share create --latest-only` to fail.
+
+## Share one version
+
+CLI 0.165.0 and later can share a link that opens a chosen version, and decide
+whether its recipients may switch to other versions.
+
+```bash cli-help="artifact share create"
+# Open version 2; recipients can still browse the history.
+dl artifact share create report --version 2
+# Lock recipients to version 2, even after later pushes.
+dl artifact share create report --version 2 --no-switch
+# Lock recipients to the newest version, following later pushes.
+dl artifact share create report --no-switch
+```
+
+Without `--no-switch`, the link is the artifact's own share link with
+`?version=2` added: the parameter only chooses where it opens. With
+`--no-switch`, the command returns a separate version-locked link, and sharing
+the same setting again returns the same link. `--version` takes a registered
+version number or `latest` (the default). While **Most recent version only** is
+on, a switchable link cannot open an earlier version; use `--no-switch` to share
+exactly that version. `--no-switch` cannot be combined with `--latest-only`.
+
+A locked link narrows only the recipients it is the sole access for. Namespace
+members, Project readers, and anyone who can open a public or unlisted artifact
+keep the whole history, so locking applies to private artifacts; the command
+warns when the artifact is public or unlisted. Recipients sign in as with any
+share link, and opening the artifact later without the token keeps them on the
+version they were given.
+
+```bash cli-help="artifact share list"
+dl artifact share list report
+dl artifact share list report --json
+```
+
+`list` shows the artifact's own link (recipients can switch) and every
+version-locked link with its id, version and URL.
+
+```bash cli-help="artifact share revoke"
+# Revoke one locked link; its recipients lose that access at once.
+dl artifact share revoke report --link 0123456789abcdef01234567
+# Revoke the artifact's own share link.
+dl artifact share revoke report
+```
+
+Moving an artifact to Trash revokes all of its locked links. Older servers
+without version-locked links answer `--no-switch`, `list` and `--link` with
+an error that says so; they make no change.
 
 ## Whole-Project ownership transfer
 

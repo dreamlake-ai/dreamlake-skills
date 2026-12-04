@@ -1,6 +1,34 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.164.0 b89ccf0e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.166.0 8635758b; do not edit -->
 
 # Release notes
+
+## 0.166.0 — Memo invitations and link end dates
+
+Invite one person to a memo with `dl memos share invite <memo> <email> --role read`.
+It prints an invitation link to send yourself; only that address, signed in and
+verified, can accept it. `share invitations`, `share withdraw` and `share role`
+manage invitations and invited people, and `share access` shows whether each
+person came through an invitation, the link, or both.
+
+Give a memo's signed-in link an end date with `share create --expires 3d`
+(`never`, a duration or an ISO-8601 date, at most a year away), and replace a
+leaked link with `share rotate`, optionally `--remove-link-accepted`. Removing
+a person now keeps them out even if they still hold the link. The SDK adds the
+matching `share()` methods. See [Invite people by email](cli-notes-sharing.md#invite-people-by-email)
+and [Link end date and reset](cli-notes-sharing.md#link-end-date-and-reset).
+
+## 0.165.0 — Share one artifact version
+
+Use `dl artifact share create <id> --version 2` to share a link that opens
+version 2 while recipients can still browse the history. Add `--no-switch` to
+lock recipients to that version, even after later pushes; without
+`--version`, a locked link follows the latest version. Sharing the same
+setting again returns the same link.
+
+`dl artifact share list` shows the artifact's link and every locked link, and
+`dl artifact share revoke <id> --link <link-id>` revokes one locked link.
+The SDK adds `artifacts(ns).share(id).links()`, `.lock(version)` and
+`.revokeLink(linkId)`. See [Share one version](cli-artifacts.md#share-one-version).
 
 ## 0.163.0 — Managed enrollment in one step
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.164.0 b89ccf0e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.166.0 8635758b; do not edit -->
 
 # Sharing and visibility
 
@@ -66,7 +66,8 @@ dl memos share revoke "$MEMO" --revoke-accepted
 Ordinary revocation clears the link and blocks subsequent link-derived access,
 including for prior recipients. Their acceptance records remain: enabling
 sharing again restores access under the current link role. `--revoke-accepted`
-also deletes those records, so recipients must accept a valid link again. A collaborator who already has the room address may keep
+also deletes those records, so recipients must accept a valid link again.
+People invited by email keep access either way. A collaborator who already has the room address may keep
 editing until the room is rotated; this command does not rotate rooms.
 
 ```bash cli-help="memos share access"
@@ -82,11 +83,98 @@ dl memos share remove "$MEMO" "$USER_ID"
 ```
 
 The access list defaults to a readable table; use `--json` for a structured
-integration. It returns stored roles, which may lag behind the live link role.
-Use `share get` to inspect the current link role.
+integration, including `viaLink` and `inviteRole`. Link-derived access follows
+the live link role and state; use `share get` to inspect them.
 
-Removing an acceptance record does not invalidate a circulating link; that link can admit
-the user again. Membership and public access are unaffected.
+Removing a person ends their link-derived and invited access, and the link they
+still hold no longer readmits them, even after the link is reset or extended. A
+new invitation lets them back in; `share revoke --revoke-accepted` forgets the
+removal. Removed people are not listed. Membership, Project grants and public
+access are unaffected. A collaborator who already has the room address may keep
+editing until the room is rotated.
+
+### Link end date and reset
+
+Requires a server with memo link expiry; check `dl memos share --help` for installed support.
+
+```bash cli-help="memos share create"
+MEMO="release-plan" # Your existing memo id or slug.
+# A link that works for three days, for everyone it admits.
+dl memos share create "$MEMO" --role read --expires 3d
+# Extend it to two weeks, or remove the end date.
+dl memos share create "$MEMO" --expires 14d
+dl memos share create "$MEMO" --expires never
+dl memos share get "$MEMO"
+```
+
+`--expires` takes `never`, a duration such as `3d` or `12h`, or an ISO-8601
+date such as `2027-01-15` or `2027-01-15T18:00:00Z` (a time needs `Z` or an
+offset), at most one calendar year away. Without it, `create` keeps the current end date, and a link
+being turned on has none. When the date passes, the link admits no one and
+everyone it admitted loses link-derived access. Their acceptance records
+remain, so a later `--expires` restores them with the same link. `share get`
+reports `Expires:`, or `Expired:` once the date has passed; `--json` adds
+`shareExpiresAt` and `shareExpired`. Revoking the link clears its end date.
+
+```bash cli-help="memos share rotate"
+MEMO="release-plan" # Your existing memo id or slug.
+# Replace a leaked link; people it already admitted keep access.
+dl memos share rotate "$MEMO"
+# Also remove everyone the old link admitted.
+dl memos share rotate "$MEMO" --remove-link-accepted
+# An expired link needs a new end date to be rotated.
+dl memos share rotate "$MEMO" --expires 7d
+```
+
+`rotate` issues a new token and keeps the role and, unless `--expires` is given,
+the end date; the old link stops admitting anyone. Removed people stay removed
+and invited people keep access. It fails when sharing is off, and when the link
+has expired and no new `--expires` is given.
+
+### Invite people by email
+
+Requires a server with memo invitations; check `dl memos share --help` for installed support.
+
+```bash cli-help="memos share invite"
+MEMO="release-plan" # Your existing memo id or slug.
+# Prints the invitation link. DreamLake sends no email: send it yourself.
+dl memos share invite "$MEMO" alex@example.com --role write --days 3
+dl memos share invitations "$MEMO"
+```
+
+Each invitation is for one address, and only an account whose current, verified
+email is that address can accept it, so a forwarded link does not work for
+anyone else. `--days` (1-30, default 7) is how long it can be accepted. Inviting
+an address that already has an open invitation updates its role and end date
+and keeps the same link. The recipient opens the link, signs in if needed, and
+accepts.
+
+```bash cli-help="memos share invitations"
+MEMO="release-plan" # Your existing memo id or slug.
+dl memos share invitations "$MEMO" --status all --json
+```
+
+`invitations` lists open invitations by default; `--status` also takes
+`accepted`, `revoked`, `expired` or `all`. Only open invitations show a link.
+
+```bash cli-help="memos share withdraw"
+MEMO="release-plan" # Your existing memo id or slug.
+INVITATION_ID="id-from-share-invitations"
+dl memos share withdraw "$MEMO" "$INVITATION_ID"
+```
+
+```bash cli-help="memos share role"
+MEMO="release-plan" # Your existing memo id or slug.
+USER_ID="user-id-from-access-list"
+dl memos share role "$MEMO" "$USER_ID" write
+```
+
+Access from an accepted invitation does not depend on the link. Turning the link
+off, letting it expire or rotating it leaves invited people in place, and so do
+`--revoke-accepted` and `--remove-link-accepted`. `share access` shows each
+person's `SOURCE` (`invited`, `link` or both) and `INVITE ROLE`; someone with both
+gets the stronger role. `share role` changes an invited person's role and fails
+for anyone else. Removing a person ends their invited access too.
 
 ## Public article URLs
 
