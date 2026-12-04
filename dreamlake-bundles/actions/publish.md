@@ -37,6 +37,16 @@ Keep the payload out of Git. Stage the release files and the publish settings.
 Local consumer pins and download destinations configure the authoring
 checkout. Declare dependencies the released entry needs in its `deps`.
 
+Add a short root README that names the entry a reader should open first.
+For entry-specific setup, place the entry README and any referenced media
+inside that entry's declared closure. Include the containing directory in
+`uses` (for example, `docs/bench/`) when staging the Markdown and its media
+together. Check the installed versions before using browser README variables
+or directives. Follow the publishing guide's
+[release README example](../reference/docs-bundles-publish.md#write-release-readmes-and-add-media)
+and the product reference's [README syntax](../reference/docs-bundles-reference.md#bundle-readmes).
+Review the staged Markdown and media with the release audience in mind.
+
 ```bash
 dl bundle check "$payload#arm"
 dl bundle push "$payload" --namespace your-team --name tabletop --release v1.0.0 --dry-run
@@ -50,10 +60,15 @@ dl bundle push "$payload" --namespace your-team --name tabletop --release v1.0.0
    caches, and unrelated generated files out of the release.
 3. Publish the reviewed payload when authorized. Replace `--dry-run` with
    `-m 'Describe the change'`. Keep previews enabled for renderable model
-   entries. Read back the version and preview status. If a renderable entry
-   has no thumbnail, use the preview command to render or attach one.
-4. In a fresh consumer project, add the exact release and verify its files
-   and imports. Restore it from the saved lock in a second checkout.
+   entries. Record the namespace and bundle slug, then read back the immutable
+   version and qualified entry ref for the handoff. Attach a reviewed image
+   for any entry that cannot render automatically. Run the exact-snapshot
+   [release readiness check](../reference/cli-bundles-reference.md#bundle-readme-and-thumbnail-readiness)
+   when supported. Use a regular entry closure check as well.
+4. Open the released README from the intended audience's account. Follow an
+   entry link and open each declared image and video. In a fresh consumer
+   project, add the exact release and verify its files and imports. Restore
+   it from the saved lock in a second checkout.
 
 For an update to the same shared bundle, use a full current checkout or stage
 only the owned entries with `--partial --base <snapshot>`. Review the dry run
