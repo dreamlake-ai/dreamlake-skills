@@ -139,6 +139,18 @@ robots, frame trees and URDF animation:
 Next: [validate](validate.md) until every binding decodes, then place the file
 at the dataset root ([connect](connect.md)).
 
+## Compare recordings vertically
+
+Choose a continuous list with a Row preview when a reviewer needs to scan
+signals across recordings and open individual files for event analysis. Start
+from the [compact Row and full recording example](../reference/viz-dataset-viz-spec.md#compare-episode-rows-and-open-a-recording).
+Inspect the existing directory layouts and any file-specific overrides first.
+
+- Pick two recordings from the same list, one with a single matching plot and one with several plots and dense labels. Verify the actual field matches in both.
+- Open Episodes fresh, then toggle Grid and Row. Measure the settled heights, chart widths and order. At narrow width, scroll the plots horizontally.
+- Drag the preview slider and check that its time changes. Inspect the network while jumping past several screens. Check the peak number of active recordings, and verify that the comparison preview skips label assets.
+- Open the dense recording itself. Zoom to closely spaced events, select each, and check their timestamps and details. Capture the list and detail views for review.
+
 ## Scene collections
 
 When the input is a collection of USD scenes, inspect the root and a sample
