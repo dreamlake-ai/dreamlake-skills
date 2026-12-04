@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-memos",
-  "description": "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, link resources and transfer ownership.",
+  "description": "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership.",
   "requires": [
     "dreamlake-cli"
   ],
