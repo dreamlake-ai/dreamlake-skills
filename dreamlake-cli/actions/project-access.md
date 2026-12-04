@@ -120,6 +120,7 @@ then preview the move again (the `projects` action).
 ## Mount a Source
 
 Check the installed `dl project attach --help` and `dl project sources --help`.
+If the installed CLI lacks either operation, report the version gap.
 Use the exact Source database ID and confirm the destination folder ID or
 Bindr in the owning Project. For a subtree, confirm the directory with the
 data action's Source browse workflow before mounting. Read back the same
@@ -127,8 +128,8 @@ destination and compare its Source ID and mounted path with the request.
 
 If the Project binding succeeds and the Bindr step fails, inspect the Bindr
 and retry the same mount if it is still missing. Keep the confirmed Project
-binding. The [Projects reference](../reference/cli-projects.md) has the
-current command and SDK examples.
+binding. The [Projects reference](../reference/cli-projects.md) explains
+Project attachment access. Use the installed help for mount options.
 
 ## What Project grants give and withhold
 
