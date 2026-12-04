@@ -17,8 +17,11 @@ libraries or scenes. Use `dreamlake-cli` for CLI setup and login.
   the repo root, and keep authored source separate from installed dependencies.
 - Put Python modules and their runtime assets under `src/<python_module>/`.
   Define entry slugs in the root `bundle.json` and declare dependencies in `deps`.
-- Remix from upstream source or a full pinned release in a separate authoring
-  checkout. Carry forward the licensing and credit the exact source.
+- For an existing bundle or codebase, look for its source repository first.
+  Follow the listing's source-repo link or search GitHub by the bundle name and
+  owner. Verify the match, then clone the source or pull updates in an existing
+  checkout. For release reproduction, check out the revision that built it.
+  See [Remix](actions/remix.md) when only the published payload is available.
 - Build from tracked source into a clean payload. Validate the declared entry
   closure, dry-run the push, and test the resulting release from a fresh
   consumer. Run reviewed build and install steps explicitly.
