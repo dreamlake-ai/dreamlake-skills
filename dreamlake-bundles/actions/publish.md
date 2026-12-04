@@ -7,7 +7,7 @@ for the repo. For a Python project without one, start with:
 ```bash
 payload=dist/tabletop
 dl bundle build . --output "$payload"
-# Stage bundle.json, README.md, notices, and the files named in the manifest.
+# Stage bundles.json, README.md, notices, and the files named in the manifest.
 ```
 
 `build` prepares the wheel. It does not stage the other files. For assets
@@ -20,20 +20,22 @@ dist/tabletop/
 ├── robots/arm.xml
 ├── tabletop-0.1.0-py3-none-any.whl
 ├── README.md
-└── bundle.json
+└── bundles.json
 ```
 
 For an existing `asset_zoo/`, stage `robots/`, `entities/`, and `scenes/`
 as siblings at the payload root. Move whole asset subtrees. Put shared
 layers in one root `layers/` directory and keep the entry kinds in
-`bundle.json`. Check the native relative references after staging.
+`bundles.json`. Check the native relative references after staging.
 See [Flatten an asset zoo](../reference/docs-bundles-publish.md#flatten-an-asset-zoo-into-the-bundle-root).
 
 Use staged paths in the manifest. Preserve each simulator file's relative
 dependencies and include the files that the published entry needs to run.
 The bundle resolves the dependency files. The simulator still needs its native
 include, layer, or reference to load them.
-Keep the payload out of Git.
+Keep the payload out of Git. Stage the release files and the publish settings.
+Local consumer pins and download destinations configure the authoring
+checkout. Declare dependencies the released entry needs in its `deps`.
 
 ```bash
 dl bundle check "$payload#arm"
