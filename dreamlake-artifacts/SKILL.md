@@ -18,7 +18,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Publish, update a version, metadata or cover | [publish](actions/publish.md) |
 | Slow or stuck loading | [performance](actions/performance.md) |
 | List artifacts | [list](actions/list.md) |
-| Visibility, share links, customer access to the latest version | [share](actions/share.md) |
+| Visibility, share links, customer access to the latest or one version | [share](actions/share.md) |
 | Delete, restore or purge | [restore](actions/restore.md) |
 | Reference an artifact in a Memo; related resources and history | [notes-references](actions/notes-references.md) |
 
