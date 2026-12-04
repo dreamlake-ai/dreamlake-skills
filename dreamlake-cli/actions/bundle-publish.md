@@ -34,3 +34,25 @@ and files, review deletions, and verify that sibling entries are preserved.
 4. In an empty consumer directory, add the published ref. Restore the resulting manifest and lock in another clean directory with `dl bundle sync`, then verify the requested files and imports. For an entry with a renderable model, include a thumbnail in the release workflow and use `dl bundle preview --help` for a missing preview. Report any preview still pending.
 
 Use the [bundle-project action](bundle-project.md) to add the published pin to a consumer project. Use the CLI for routine bundle operations. If the user explicitly requests an SDK integration, use the documented API for their SDK version. The SDK can also fill a documented CLI gap.
+
+Before handing off an exact snapshot, check `dl bundle check --help` for
+`--release-readiness`, then use:
+
+```sh
+dl bundle check 'example-lab/tabletop@1' --release-readiness
+```
+
+The check requires a readable, nonblank root `README.md` and a readable
+image thumbnail for every entry. Push warnings are advisory. If a model
+cannot render automatically, attach a representative PNG, JPEG, or WebP
+to that exact entry with `dl bundle preview <entry-ref> --file <image>`.
+Keep customer dependency pins at their current version until the check passes.
+
+An entry can declare a bundle-relative `readme` Markdown file under its
+`uses`. In supported readers, use `{{bundle.name}}`, `{{bundle.version}}`,
+and `{{entry.name}}` for stable identifiers and the current scope.
+Directives can link a same-version entry or file and render bundled media
+with `:bundle-entry[slug]`, `:bundle-file[path]`, `:bundle-image[path]`,
+and `:bundle-video[path]`. Include README files and media in the staged
+payload and under the declaring entry's `uses`. Embedded media and the
+entry thumbnail are checked separately.
