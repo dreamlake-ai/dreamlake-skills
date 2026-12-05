@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.35.22 f23dab1d; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.35.24 48ee4b5d; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -240,6 +240,41 @@ time sequence to play. Use a recording adapter with a real timeline for playback
 adding a `timeline` view cannot create missing frames.
 Only visible/nearby thumbnails resolve URLs; distant thumbnail images unmount.
 Appending metadata never downloads USD or creates additional renderers.
+
+### Compare episode rows and open a recording
+
+In a DreamLake Source, use one directory configuration to compare recordings vertically.
+This example gives each MCAP a preview and keeps its full timeline when the file opens.
+
+```yaml
+version: 1
+dataset: { format: mcap, episodes: auto }
+browser: { mode: list, layout: row }
+views:
+  - view: metaPanel
+  - split: row
+    height: 240
+    children:
+      - view: lineChart
+        title: Forward command
+        series: [{ field: [/cmd_vel, twist.linear.x] }]
+      - view: lineChart
+        title: Yaw rate
+        series: [{ field: [/imu, angular_velocity.z] }]
+  - view: timeline
+    tracks: []
+    trackFiles: { "run.mcap": "timeline/run.json" }
+```
+
+| Layer | Effect in this example |
+| --- | --- |
+| `browser.mode: list` | Browse episodes vertically. Previews mount near the viewport. |
+| `browser.layout: row` | The Source host puts matching plots in authored order in a 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. The playback controls, time ruler and zoom remain available. Label rows and their data reads are skipped. |
+| `split: row` in `views` | Opening the MCAP uses the authored 240 px chart row and the full timeline. Files with the corresponding track data show the events and states. |
+
+A recording with only a yaw signal shows one left-aligned plot. A recording with
+both signals shows both plots side by side. Scroll the strip horizontally on a
+narrow screen. Both examples use the same directory configuration.
 
 ### Folder clicks and initial index layout
 

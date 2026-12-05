@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.22 f23dab1d; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.24 48ee4b5d; do not edit -->
 
 <span id="view-components" />
 
@@ -152,7 +152,10 @@ views:
 
 ## timeline
 
-Omit `tracks` to discover interval fields, or use `tracks: []` for the ruler and transport alone.
+The default `presentation: full` displays the timeline. Omit `tracks` to discover interval fields.
+Use `tracks: []` to skip field discovery. Sidecar tracks in `trackFiles` still load.
+Use `presentation: transport` for one play button, seek slider and clock readout.
+This skips both track sources and the ruler. The Source list Row preview keeps the full time ruler and playback controls and suppresses only label tracks.
 The ruler appears when duration is available while interval data loads.
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode

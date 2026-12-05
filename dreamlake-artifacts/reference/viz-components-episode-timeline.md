@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/episode-timeline.md at 0.35.22 f23dab1d; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/episode-timeline.md at 0.35.24 48ee4b5d; do not edit -->
 
 # Timeline
 
@@ -333,6 +333,9 @@ interface TrackBlock {
   start: number;
   end: number;
   label: string;
+  marker?: boolean; // Point event with equal start and end, fixed-size glyph.
+  color?: string;   // Optional block color.
+  detail?: string;  // Available to the block click handler.
 }
 interface TimelineTrack {
   id: string;
