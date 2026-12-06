@@ -37,6 +37,12 @@ Keep the payload out of Git. Stage the release files and the publish settings.
 Local consumer pins and download destinations configure the authoring
 checkout. Declare dependencies the released entry needs in its `deps`.
 
+For a customer handoff with runnable examples, put the walkthroughs, render
+scripts and their Python helpers under `examples/` in the customer source repo.
+Point them at the files restored by `dl bundle sync`. Stage the model, motion,
+materials and approved preview media once. For example, two walkthroughs can
+inspect and render one `scenes/bench/` entry with media under `docs/bench/`.
+
 Add a short root README that names the entry a reader should open first.
 For entry-specific setup, place the entry README and any referenced media
 inside that entry's declared closure. Include the containing directory in
@@ -57,7 +63,16 @@ dl bundle push "$payload" --namespace your-team --name tabletop --release v1.0.0
    explicitly initialize the backend, then reset and step the task.
 2. Review the staged file list, namespace, bundle name, release tag and
    reported changes. Review any layout warnings. Keep local environments,
-   caches, and unrelated generated files out of the release.
+   caches, and unrelated generated files out of the release. List candidate
+   example and test files before publishing:
+
+   ```sh
+   find "$payload" -type f \( -path '*/examples/*' -o -path '*/tests/*' -o -name '*.py' \) -print
+   ```
+
+   Check each candidate against the entry's runtime requirements. Move
+   sample renderers and test harnesses into the repo. Keep any backend or
+   task code needed to run the published entry.
 3. Publish the reviewed payload when authorized. Replace `--dry-run` with
    `-m 'Describe the change'`. Keep previews enabled for renderable model
    entries. Record the namespace and bundle slug, then read back the immutable
