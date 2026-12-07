@@ -55,7 +55,8 @@ Memo items are managed with `dreamlake-tasks`.
   `presence` (0.31.0), `media upload` (0.37.0), `tag`/`hist`/`read --version`
   (0.44.1), `move` and `--project` filing (0.45.1), attachment recovery (0.48.2),
   session links (0.78.0), `transfer` (server-admitted plan), folder moves (0.87.0),
-  and `share invite`/`rotate`/`--expires` (0.166.0).
+  `share invite`/`rotate`/`--expires` (0.166.0), and `share invite --access-expires`/
+  `share access-expires` (0.169.0).
 - Agent markup bodies are literal Markdown: never HTML-render, DOM-parse or
   re-escape them; keep one source range and the original revision.
 - Prefer the smallest read that answers the question; use `--json` only when a
