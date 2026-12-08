@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/panels.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/panels.md at 0.1.303 7c83954d4; do not edit -->
 
 # Panels and agent control
 

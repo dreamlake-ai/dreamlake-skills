@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/ml-dash/examples/rl-logging.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/ml-dash/examples/rl-logging.md at 0.1.303 7c83954d4; do not edit -->
 
 # RL logging on DreamLake
 
@@ -23,7 +23,7 @@ Download both files into one directory:
 
 ```bash
 curl -fLO https://docs.dreamlake.ai/examples/rl-logging/mock_rl_experiment.py
-curl -fLO https://docs.dreamlake.ai/examples/rl-logging/rl-dashboard.dashrc
+curl -fLO https://docs.dreamlake.ai/examples/rl-logging/rl-dashboard.dreamrc
 uv run --python 3.12 mock_rl_experiment.py --project my-workspace/rl-demo
 ```
 
@@ -31,7 +31,7 @@ Replace `my-workspace/rl-demo` with your namespace and project. The script pins
 `dreamlake[video]==0.46.2` in its inline dependency metadata; `uv` installs those
 dependencies. Alternatively, install that package and run the script with
 Python 3.12. The [Python source](https://docs.dreamlake.ai/examples/rl-logging/mock_rl_experiment.py) and
-[dashboard file](https://docs.dreamlake.ai/examples/rl-logging/rl-dashboard.dashrc) are the maintained
+[dashboard file](https://docs.dreamlake.ai/examples/rl-logging/rl-dashboard.dreamrc) are the maintained
 example; the script uploads both its source and the dashboard to the run.
 
 The default creates a unique run name. Use `--seed` for another trial and
@@ -90,7 +90,7 @@ instead of replacing it with this standalone login example.
 | `system` metrics  | 60 rows of logger timing and explicitly simulated environment/GPU measurements                                                                                 |
 | Logs              | Start, evaluation, a labelled mock warning and completion messages                                                                                             |
 | Tracks            | `rollout/state` and `rollout/action`, 60 timestamped entries each, including observations, joint state, actions and termination flags                          |
-| Files             | Config, runtime information, source, three mock checkpoint JSON files, best-checkpoint selection, summary JSON, evaluation CSV, README, PNG, MP4 and `.dashrc` |
+| Files             | Config, runtime information, source, three mock checkpoint JSON files, best-checkpoint selection, summary JSON, evaluation CSV, README, PNG, MP4 and `.dreamrc` |
 
 A metric **group** contains multiple fields: `train` is one group, while
 `train.policy_loss` and `train.value_loss` are different chart keys. These four
@@ -103,7 +103,7 @@ uses file **tags**; tags and canonical Bindr membership are different things.
 
 ## Dashboard configuration
 
-The script writes `rl-dashboard.dashrc` into the run root as **`.dashrc`**. It
+The script writes `rl-dashboard.dreamrc` into the run root as **`.dreamrc`**. It
 requests one chart per value field and includes the uploaded image and video.
 Each metric group logs its own `global_step`, so each chart uses that group's
 explicit x key. Update counters and timestamps are axes/bookkeeping, not extra
@@ -114,15 +114,15 @@ The header keeps two evaluation summaries; those two numbers do not describe
 how many metrics were stored. See [per-run dashboard configuration](docs-ml-dash-reference-native-charts.md#per-run-dashboard-configuration)
 for the format and the difference from automatic selection.
 
-For an existing run, upload the configuration under the exact name `.dashrc`:
+For an existing run, upload the configuration under the exact name `.dreamrc`:
 
 ```bash
-dl experiments runs files upload RUN_ID ./rl-dashboard.dashrc --name .dashrc --prefix / --content-type text/plain --namespace my-workspace --project rl-demo
+dl experiments runs files upload RUN_ID ./rl-dashboard.dreamrc --name .dreamrc --prefix / --content-type text/plain --namespace my-workspace --project rl-demo
 ```
 
 Use CLI 0.118.1 or newer for native disk-backed file uploads. Inspect an existing
 run configuration before replacing it; do not create several competing
-`.dashrc` files. After an out-of-page write, refresh the run page so it reloads
+`.dreamrc` files. After an out-of-page write, refresh the run page so it reloads
 the file list. CLI operations are documented in the [Experiments reference](https://cli.dreamlake.ai/experiments).
 
 ## SDK file Bindr limitation

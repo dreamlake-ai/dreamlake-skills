@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.303 7c83954d4; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -364,7 +364,21 @@ signed-in visitors to other namespaces see public resources only, without
 creation or modification controls. Profile uses an avatar rail; the application
 uses resource navigation for the namespace in the URL.
 
-Shared with me, trash and modification controls remain restricted to permitted member views. Public artifacts can be read without sign-in. Private share links require the recipient to sign in.
+Your personal **Artifacts** catalog offers
+namespace selection, search, file kind, and Trash. It shows matching artifacts
+regardless of who created or edited them.
+
+In an organization you belong to, the person filter starts at **all**.
+To see just the artifacts you created in that organization, click **all**
+and choose **created by me**. Visiting your personal catalog preserves that choice
+for the next time you open an organization’s Artifacts.
+
+**created by me** follows the original creator, including after a transfer.
+**my contributions** also includes artifacts with a recorded edit by you.
+A previously saved **Edited by me** choice opens as **my contributions**. Older artifacts can lack attribution. These filters combine
+with file kind. Your personal catalog also offers Trash and lets you select the
+owner's namespace to see incoming shares. Public visitors can browse public
+artifacts. Private share links require the recipient to sign in.
 
 The application sidebar shows the resource owner's avatar and links, including
 for anonymous public readers. Your signed-in identity and personal/organization

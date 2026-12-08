@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.303 7c83954d4; do not edit -->
 
 # Bundles
 
@@ -16,6 +16,14 @@ and `#overhead-camera` for its calibration. A sim or task can bring the
 entries it depends on.
 
 [Use a bundle](docs-bundles-use.md) to add your first entry and see what lands on disk.
+
+## Filter the bundle catalog (development preview)
+
+In **Bundles**, choose one personal or organization namespace, then filter by
+entry kind to find bundles containing that kind of entry. Members can open
+Trash to see deleted bundles. The catalog has no creator or editor filter.
+On the public `/bundles` search page, select a namespace before searching
+for individual entries by text or kind.
 
 ## Choose your next step
 

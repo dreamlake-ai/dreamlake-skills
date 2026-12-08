@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.303 7c83954d4; do not edit -->
 
 # Sharing, access and transfer
 
@@ -237,8 +237,9 @@ An invitation gives one person access without a link anyone else could use.
 DreamLake sends no email: create the invitation, then pass its link on yourself.
 
 `POST /namespaces/:namespace/notes/:noteId/invitations` takes
-`{"email": "...", "role": "read" | "write", "expiresInDays": 1-30}` (role
-defaults to `read`, the invitation to 7 days) and returns the invitation with an
+`{"email": "...", "role": "read" | "write", "expiresInDays": 1-30, "accessExpiresAt": "<ISO-8601>" | null}`
+(role defaults to `read`, the invitation to 7 days, and the access it grants
+does not end unless `accessExpiresAt` is given) and returns the invitation with an
 `acceptPath` such as `/invite/memo/<token>`. Inviting an address that already
 has an open invitation updates its role, expiry and sender, and keeps the same
 link. A
@@ -274,8 +275,19 @@ the link off, letting it expire or rotating it, including with
 `--revoke-accepted` or `removeLinkAccepted`, leaves invited people in place.
 `share access` shows each person's `viaLink` and `inviteRole`; someone with
 both gets the stronger role.
-`PATCH .../share/access/:userId` with `{"inviteRole": "read" | "write"}` changes
-an invited person's role (`409 not_invited` for anyone else). Removing a person
+`PATCH .../share/access/:userId` with `{"inviteRole": "read" | "write"}`,
+`{"inviteExpiresAt": "<ISO-8601>" | null}` or both changes an invited person's
+role or end date (`409 not_invited` for anyone else).
+
+`accessExpiresAt` is an absolute end date, at most one calendar year away, with
+the same format as a link's `expiresAt`. The invitation can never be accepted
+after it, so its own acceptance window is shortened when needed. Once the date
+passes, that person's invited access ends: `share/access` reports
+`inviteExpired: true`, and opening the memo answers
+`410 share_access_expired` instead of `404`. Their row stays, so a manager can
+extend or remove the end date with `inviteExpiresAt`. Only the invitation's
+access expires; if the person also came in through the link, that access
+follows the link as before. Removing a person
 ends their invited access too. Their old invitation cannot bring them back, but
 a new invitation can, with that invitation's role only: their earlier link
 access stays ended.
@@ -325,8 +337,9 @@ server can enable execution. Copying and deleting a Memo is not a transfer.
 
 The workspace picker and selected projects describe the intended destination.
 Click the `@workspace` prefix or press Backspace in an empty search to choose a
-workspace. Browsing also offers **All workspaces**; a move preview requires one
-concrete destination. Escape restores the previous scope and query.
+workspace. A move preview requires one concrete destination. Escape restores
+the previous scope and query.
+
 Organization members retain their existing read/edit baseline for organization
 Memos; filing a Memo in a project does not make it team-private. No preview
 grants destination access or changes the original Memo.

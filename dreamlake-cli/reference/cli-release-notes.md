@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.169.0 3c6d8118; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.171.0 858d363e; do not edit -->
 
 # Release notes
+
+## 0.170.0 — Mount Source folders in Projects and Bindrs
+
+Use `dl project attach --type source` with `--parent` for a Project folder
+or `--bindr` for a Bindr. Add `--source-path datasets/train` to open a
+directory within the Source. Use `dl project sources` with the same
+destination to see what is mounted. The TypeScript SDK exposes
+`projects(namespace).mountSource()` and `listSources()`. See
+[Mount and list Sources](cli-projects.md#mount-and-list-sources).
 
 ## 0.169.0 — Memo invitations that end
 

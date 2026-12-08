@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.169.0 3c6d8118; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.171.0 858d363e; do not edit -->
 
 # Host enrollment
 
@@ -2022,3 +2022,34 @@ identity `read`/`use` permission on a Host.
 **CLI 0.103.1 and matching deployed services required.** Host details display used/limit counts for SSH sessions, forwarding tunnels and the shared control-plane namespace total. SSH/exec limit errors retain `session_limit` and describe those counts when supplied by the server; older servers show a generic message. Counts are shared worker/namespace capacity, not your personal quota.
 
 See [SSH capacity and usage](https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal#ssh-capacity-and-usage) for the configuration reference, counting rules, limits, examples, recovery and rollout. See [Nymph permissions and commands](https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions) before changing local policy or proposing live configuration. There is no new `dl ssh --limit` flag or remote config setter in this change.
+
+## Files through a computer connection
+
+Nymph 0.1.83 and CLI 0.171.0 add a local configuration setting for automatic
+interactive file access. Once enabled for the selected enrollment, Files can
+open temporary files, subagent directories and other permitted paths without
+adding an export for each directory.
+
+```bash
+dl nymph config set --name alice/computers/laptop --file-access connection
+dl nymph restart --name alice/computers/laptop
+```
+
+`--file-access connection` enables file browsing, content reads and connection
+path resolution. `--file-access exports` limits access to manual exports while
+preserving their content-read setting; `--file-access off` disables Files.
+The installed Nymph validates the proposed configuration before it replaces the
+original. Older daemons reject the new option without changing the file.
+
+The command preserves manual roots and every access-policy permission. The
+effective `file_metadata` permission must allow Files; an explicit denial is
+never overridden by SSH, this configuration command, or an upgrade. If the owner
+wants to change that permission, use the existing `dl nymph access grant
+file-metadata --name alice/computers/laptop` command before restarting.
+Automatic uploads remain separate.
+
+Access applies to the authenticated computer owner under Nymph's OS permissions.
+Sharing a session does not share the connection. Files are fetched on demand;
+no terminal output or filesystem content is automatically indexed. Temporary
+files may disappear when their creating program cleans up. See the
+[Computer files reference](https://docs.dreamlake.ai/lakeshore/hosts/files).

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.303 7c83954d4; do not edit -->
 
 # Profiles and workspaces
 
@@ -300,21 +300,23 @@ so a file filed on its own, or several files with the same name, can still be
 told apart. Within a group, files in deeper folders keep their folder path
 relative to the Run.
 
-## Project workspace search (development preview)
+## Project workspace search
 
-On member project lists, the **Projects** eyebrow and `@workspace /` search
-prefix identify the catalog being searched. Click the prefix or press Backspace
-with an empty project query to choose your personal workspace, an organization
-you belong to, or **All workspaces**. Typing while choosing filters workspaces;
-Arrow keys and Enter select, and Escape restores the project search. On narrow
-screens, the workspace prefix sits above the search input.
+In **Projects**, select one namespace using the toolbar. Click the namespace
+or press Backspace in an empty project search to open the namespace menu.
+Type in the menu’s search field to narrow the choices. Use the arrow keys and
+Enter to select, or Escape to cancel. The project query and active filters stay
+visible while the menu is open.
 
-Scope changes keep your signed-in identity and the surrounding page context.
-Every project row identifies its owner, and opening it goes to that workspace.
-**All workspaces** combines permitted results with bounded concurrent requests
-and complete pagination. A failed workspace is shown as an error with retry;
-successful workspaces remain available. Public visitor lists keep their existing
-namespace-only behavior. Creation requires one concrete workspace.
+In your personal namespace, use search and visibility to narrow the list.
+Projects appear regardless of who created or edited them. Selecting an
+organization you belong to also shows the person filter, initially **all**.
+Choose **created by me** for projects you originally created, or **my contributions**
+to also include projects with a recorded edit by you.
+Click the active option to change it. The browser remembers your Projects
+choice for your account. Project visibility is a separate filter. Incoming
+project grants are listed separately in the receiving namespace. Public
+visitors see the public catalog without personal activity controls.
 
 The [Move memo dialog](https://docs.dreamlake.ai/notes/sharing#moving-between-workspaces-development-preview)
 uses this control for destination selection. It offers concrete workspaces and

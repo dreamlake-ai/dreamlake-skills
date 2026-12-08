@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/ml-dash/guides/experiment-workflow.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/ml-dash/guides/experiment-workflow.md at 0.1.303 7c83954d4; do not edit -->
 
 # Experiment workflow
 
@@ -35,7 +35,7 @@ command for this workflow: planning and launching are Python (params-proto v3),
 so the SDK owns them.
 
 ```sh
-python -m dreamlake.experiments.workflow init my-sweep    # generator, plan, launcher, analysis.py, plain train.py/play.py, README.md, .dashrc
+python -m dreamlake.experiments.workflow init my-sweep    # generator, plan, launcher, analysis.py, plain train.py/play.py, README.md, .dreamrc
 cd my-sweep
 python ppo_lr_generate.py                                 # writes the plan: 9 rows (3 configs × 3 seeds) -> grids/lr.jsonl
 ```

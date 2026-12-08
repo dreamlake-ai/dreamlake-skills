@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.169.0 3c6d8118; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.171.0 858d363e; do not edit -->
 
 # Environments
 
@@ -483,6 +483,7 @@ dl nymph config --name alice/computers/laptop
 ```
 
 ```bash cli-help="nymph config set"
+dl nymph config set --name alice/computers/laptop --file-access connection
 dl nymph config set --name alice/computers/laptop --poll-seconds 30 --max-invocations 4
 ```
 

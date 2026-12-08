@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.303 7c83954d4; do not edit -->
 
 # Author and publish a bundle
 
@@ -236,6 +236,32 @@ dl bundle push bundles/workcell --namespace "$NS" --name workcell --release v1.0
 
 The release tag is immutable. After the push, run `dl bundle versions "$NS/workcell"`. Use the version
 that the CLI returns when you [update your project](docs-bundles-use.md#upgrade-an-entry).
+
+### Release an exact snapshot
+
+A push assigns a permanent snapshot number. Each snapshot after the first points
+to the previous snapshot. Publish a semantic release when that snapshot is ready
+to share. The release tag and its optional parent release are fixed after publication.
+
+Suppose you tested snapshots `@1`, `@2`, and `@3`. Release a minor update and a
+maintenance update from the same earlier release.
+
+```bash
+dl bundle release "$NS/workcell@1" v1.0.0
+dl bundle release "$NS/workcell@2" v1.1.0 --parent v1.0.0
+dl bundle release "$NS/workcell@3" v1.0.1 --parent v1.0.0
+dl bundle releases "$NS/workcell"
+```
+
+Both releases name `v1.0.0` as their parent. Snapshot `@3` still has snapshot
+`@2` as its parent. Use `dl bundle versions "$NS/workcell" --json` to see
+snapshot parents and root hashes. Use `dl bundle releases "$NS/workcell" --json`
+to see release parents.
+
+`--parent` accepts a published SemVer tag from the same bundle. Its snapshot
+must be the same as or earlier than the snapshot to release. Omit it for a
+release without a parent. Existing tags without recorded parents show an empty
+parent. Repeat the same release command to retry after an interrupted response.
 
 <a id="displayed-version"></a>
 

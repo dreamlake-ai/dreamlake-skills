@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.169.0 3c6d8118; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.171.0 858d363e; do not edit -->
 
 # Projects & data
 
@@ -635,3 +635,38 @@ a signed-in Project reader. See the [folder visibility contract](https://docs.dr
 Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
+
+## Mount and list Sources
+
+Mount an existing Source in a Project folder by Node ID or in a Bindr by its
+name or ID. Choose a directory inside the Source with `--source-path`.
+
+```sh
+dl project attach research --namespace acme --type source --resource "$SOURCE_ID" --parent "$FOLDER_ID" --source-path datasets/train
+dl project attach research --namespace acme --type source --resource "$SOURCE_ID" --bindr "Training" --source-path datasets/train
+dl project sources research --namespace acme --parent "$FOLDER_ID"
+dl project sources research --namespace acme --bindr "Training"
+```
+
+Without a destination, listing shows the Project's Sources. Use `--json` to
+read the page and pass its `nextCursor` to `--cursor` for the next page. Pass
+`--source-path ''` to open the whole Source. Omitting the flag preserves an
+existing mount's directory. A Bindr mount first establishes the Project
+binding. If the Bindr request fails, the CLI reports the confirmed Project
+binding and exits with status 1. The server still applies access rules to the
+whole Source.
+
+The TypeScript SDK exposes the same operations. Use the exact Bindr name.
+
+```ts
+const projects = client.projects("acme");
+await projects.mountSource("research", sourceId, {
+  folderId,
+  sourcePath: "datasets/train",
+});
+const page = await projects.listSources("research", { bindrName: "Training" });
+```
+
+Pass `bindrName` to `mountSource` for a Bindr mount. If its second request
+fails, `SourceBindrMountError.projectMount` carries the confirmed Project
+receipt. Folder placements and subtree paths require compatible server support.

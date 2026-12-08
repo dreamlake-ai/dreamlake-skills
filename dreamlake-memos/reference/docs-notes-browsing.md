@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.303 7c83954d4; do not edit -->
 
 # Browse, create and organize
 
@@ -11,7 +11,11 @@ signed-in visitors to other namespaces see public resources only, without
 creation or modification controls. Profile uses an avatar rail; the application
 uses resource navigation for the namespace in the URL.
 
-Your own Memos catalog retains Shared with me and recent organization memos. Private Memo share links require sign-in under the server's per-person grant rules.
+Your own Memos catalog includes incoming shares and recent organization memos.
+In the upcoming catalog update, select the sharing owner's namespace to see
+Memos from that owner. See [Memo catalog filters](docs-notes.md#catalog-search-filters)
+for the creator and editor options available to organization members. Private Memo share links require sign-in
+under the server's per-person grant rules.
 
 Signed-out public and unlisted Memo links open an article reader without the
 application sidebar. Its heading comes from the article content, with author

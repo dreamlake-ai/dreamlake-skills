@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.303 7c83954d4; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -17,6 +17,14 @@ To design how users browse and inspect your content, start with
 [Source views](https://docs.dreamlake.ai/sources/views). The illustrated guide covers folder galleries,
 file previews, logical episodes, and custom tabs, with supported and proposed
 capabilities identified separately.
+
+## Filter the source catalog (development preview)
+
+In **Sources**, select the personal or organization namespace you want to
+browse. Filter by lifecycle or storage provider, or search by source name.
+The catalog has no creator or editor filter. In your personal catalog,
+select a sharing owner's namespace to find sources shared with you by that
+owner.
 
 ## Google Drive
 
@@ -664,12 +672,28 @@ its existing tab forward, with the selected directory and file still open.
 Open any Project folder or Bindr and choose **Add file → Mount Source…**.
 Search for an existing Source in the workspace, select it, and choose
 **Mount Source**. The Source appears in that location. You can mount the same
-Source in multiple folders and Bindrs. Selecting it from any of those locations
-opens the same tab.
+Source in multiple folders and Bindrs. Mounts for the same Source and folder
+within that Source open in the same tab.
 
 The Project root lists all Sources bound to the Project. A top-level folder
 named `sources` also shows that list. Other folders and Bindrs show the Sources
 mounted directly in them.
+
+### Mount a folder within a Source
+
+In **Mount Source…**, fill in **Folder within Source** with a path such as
+`datasets/train`. The mounted tab opens at that folder and lets you browse its
+descendants. Leave the field blank to mount the Source root. The same Source
+can open at different folders from different Project folders or Bindrs.
+
+A mount controls navigation in its tab. Project grants still apply to the
+whole Source. Give a subtree its own Source when it needs its own audience.
+
+For automation, use [CLI and TypeScript Source mounts](https://cli.dreamlake.ai/projects/#mount-and-list-sources).
+The REST mount endpoints accept `sourcePath` on the Project or Bindr Source
+`PUT` request and return it in the receipt. Omit the parameter to preserve
+the existing path. Pass `sourcePath=` to reset it to the Source root. A mount
+list includes `sourcePath` for each subtree placement.
 
 ## Project reference access
 

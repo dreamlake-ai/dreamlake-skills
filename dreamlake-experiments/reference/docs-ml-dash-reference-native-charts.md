@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/ml-dash/reference/native-charts.md at 0.1.300 3bd3f6764; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/ml-dash/reference/native-charts.md at 0.1.303 7c83954d4; do not edit -->
 
 # Native Experiment charts and rows
 
@@ -93,8 +93,8 @@ into equal bins, with the mean and the minimum and maximum of each bin.
 
 ## Per-run dashboard configuration
 
-A run's `.dashrc` is a YAML document (JSON is also valid) stored as a file on
-**that run**. A project-root or parent-folder `.dashrc` does not configure its
+A run's `.dreamrc` is a YAML document (JSON is also valid) stored as a file on
+**that run**. A project-root or parent-folder `.dreamrc` does not configure its
 child runs. The dashboard uses `metrics.fields` for header values and `charts`
 for its chart list; `header` is not a supported configuration block.
 
