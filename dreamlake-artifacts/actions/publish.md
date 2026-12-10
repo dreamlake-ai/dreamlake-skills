@@ -30,31 +30,6 @@ For self-contained HTML directories, use the separate
 single-file authoring rules to each page. An available directory option is not
 itself a reason to repackage an existing file.
 
-## Preserve editable source
-
-Pending the source-snapshot product release: apply this workflow only when the
-installed CLI and target server confirm support in the
-[CLI guide](../reference/cli-artifacts.md). Do not present unreleased commands
-as available or silently substitute a public source download.
-
-For a new project, publish with its editable source snapshot by default when
-supported. Identify the project root and build output, inspect included files,
-exclude credentials and unrelated/private material, and use the snapshot build
-workflow so the archived inputs produced the rendered output. Keep dependency
-lockfiles and build instructions. Single-file artifacts may use the file itself
-as editable source. GitHub is optional.
-
-When taking over an existing Artifact, select the requested version and download
-its source into a new directory. Inspect the project and saved build command
-before executing it. Preserve its origin identity, preview the requested edit,
-and publish back to that Artifact unless the user asks for a separate copy.
-If the head changed, download the newer source and reconcile changes; never
-silently replace the expected version just to make publication pass. Verify the
-new version renders and its source is downloadable by the intended editor.
-
-If the version has no source, report that fact and look for the original project;
-do not claim a compiled bundle reconstructs the original editable project.
-
 ## Verify the published content
 
 Open the returned viewer link with the intended access and selected version.
