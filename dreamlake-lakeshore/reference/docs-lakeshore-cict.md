@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.303 7c83954d4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.306 abb1287b7; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -85,7 +85,8 @@ on the Source: if they leave the namespace or lose it, jobs wait in the queue
 and Setup says so until another namespace admin chooses **Re-authorize**.
 Then add credit: DreamLake GPU is paid from the namespace's prepaid credit.
 A namespace owner opens **Settings → Billing**, sets up billing (one click)
-and buys a credit pack ($10, $50 or $100); the credit arrives within a minute.
+and buys a credit pack ($10, $50 or $100); waiting jobs start automatically
+once the purchase is credited.
 Billing currently runs on Stripe and Metronome sandboxes: pay with a Stripe
 test card such as `4242 4242 4242 4242`, and no real money moves. Without
 credit, DreamLake GPU jobs wait in the queue and say why. After that, copy a
@@ -191,6 +192,13 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   from GitHub's job times; within a few minutes Slurm's accounting replaces it.
   A job the infrastructure failed (Slurm `NODE_FAIL` or `BOOT_FAIL`) is not
   priced.
+- **60-second minimum.** GPU time is billed per second, with a minimum of 60
+  seconds on every GPU for each job (one job is one continuous allocation): a
+  10-second job on one GPU is billed 60 GPU-seconds, on four GPUs 240. Usage
+  and the run page show both the GPU time a job used (`gpuSeconds`) and the
+  GPU time it is billed for (`billedGpuSeconds`); `credits` are for the
+  billed time. A job that is not charged at all (listed below) gets no
+  minimum.
 - **Prices.** Each machine type has a price per GPU-hour, in credits (one
   credit = $0.005; the catalog shows dollars). A job keeps the price it ran
   at, so a later price change does not change past jobs. A machine type
@@ -200,15 +208,30 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   most the job can cost — its machine type's time limit, on every GPU it
   holds, at its price — is held from the credit (for example $5.50 for a
   2-hour RTX 5090 job). When the job ends, the GPU time Slurm measured is
-  charged (capped at the time limit; GitHub's job times if Slurm never
+  charged, with the 60-second minimum (capped at the time limit, which is
+  never held at less than a minute; GitHub's job times if Slurm never
   reports) and the rest is returned. Not charged: a job that never got a node,
   a job cancelled before its runner picked it up (even if Slurm had already
   given the runner a node), and a job the infrastructure failed.
 - **Without credit.** A job the namespace cannot pay for — no billing account,
-  or less credit than the job holds — waits in DreamLake's queue without
-  taking a GPU. Its GitHub check and its run page say why, and it starts
-  within a minute of credit being added. Credit is the namespace's balance in
-  Metronome, less what running jobs hold.
+  or remaining credit that is not enough to start it (less than the job
+  holds) — waits in DreamLake's queue without taking a GPU. Jobs already
+  running are not affected. Its GitHub check and its run page say why, and it
+  starts automatically once a purchase is credited. GitHub cancels a job that
+  has waited 24 hours for a runner ([GitHub Actions limits](https://docs.github.com/en/actions/reference/limits),
+  self-hosted job queue time); re-run it after that. Credit is the
+  namespace's balance in Metronome, less what running jobs hold.
+- **Allowance.** A namespace can have a usage allowance: an amount of credit
+  for a term (for example $2,000, which is 400,000 credits, for two months),
+  granted as credit. Only customer-initiated DreamLake GPU usage counts
+  against it; jobs tagged `initiator: fortyfive` are paid from FortyFive's
+  own credit (see [usage tags](#usage-tags-task-activity-initiator)). From 80%
+  used, Settings → Billing and the Evaluations pages show a notice. When the
+  remaining credit is not enough to start the next job, new jobs wait — this
+  can happen before 100%, because a job holds its time limit at its price —
+  and they start automatically once a namespace owner buys credits. Every
+  member sees the percentage used, the state and the term; only a namespace
+  owner sees the amounts and can buy credits.
 - **Sandbox.** Billing runs against Stripe and Metronome sandboxes: credit is
   bought with Stripe test cards and no real money moves.
 - **Availability.** DreamLake GPU is enabled per namespace by the DreamLake
@@ -216,6 +239,85 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   run under one service identity on a shared cluster), it stays an allowlist of
   trusted namespaces, whatever credit a namespace has. A paused namespace
   starts no new jobs; running ones finish.
+
+### Usage tags: task, activity, initiator
+
+Every DreamLake GPU job is tagged with what it was for, so usage can be
+reported and counted against an allowance by task and activity. The tags are
+fixed when the job is first considered for a GPU, before any credit is held,
+and never change afterwards. The run page and `GET …/cict/usage` show them as
+`usageTags`; jobs from before tagging show `null`.
+
+| Tag | Values | Default when the workflow does not say |
+| --- | --- | --- |
+| `task` | a slug such as `towel-feeding` | the namespace's default for the repository (and workflow), else `other` |
+| `activity` | `data-generation`, `training`, `evaluation`, `calibration`, `development`, `validation`, `other` | the same way, else `other` |
+| `initiator` | `customer`, `fortyfive` | `fortyfive` when a FortyFive staff member started the job, otherwise `customer` |
+
+`origin` says for each tag whether it was `declared` or a `default`.
+
+**Defaults** are set by namespace admins, per namespace, per repository, or per
+repository and workflow (the workflow's name as GitHub shows it, or its file
+name). For each tag the most specific default that sets it wins:
+
+```bash
+# A whole repository is towel feeding; its Train workflow is training.
+curl -X PUT "$DL/namespaces/dyna-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' -d '{"repository":"dyna/towel-sim","task":"towel-feeding"}'
+curl -X PUT "$DL/namespaces/dyna-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' -d '{"repository":"dyna/towel-sim","workflow":"Train","activity":"training"}'
+curl "$DL/namespaces/dyna-robotics/cict/usage-tags" -H "authorization: Bearer $TOKEN"
+```
+
+**Declaring** in the workflow overrides the defaults. Set any of
+`DREAMLAKE_TASK`, `DREAMLAKE_ACTIVITY` and `DREAMLAKE_INITIATOR` in the
+workflow's `env:` or a job's `env:` (the job's wins). `runs-on` is unchanged.
+DreamLake reads the workflow file at the job's commit, which needs the App's
+Contents: read permission.
+
+```yaml
+env:
+  DREAMLAKE_TASK: towel-feeding
+  DREAMLAKE_ACTIVITY: data-generation
+jobs:
+  generate:
+    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404
+```
+
+A value is literal text or `${{ inputs.<name> }}` (also with `|| 'fallback'`).
+Inputs are known when the workflow was run from DreamLake (Run workflow or
+`dl cict dispatch`); for push and pull request events the fallback applies. To run
+something for the customer at the customer's request, a FortyFive staff member
+runs it with `DREAMLAKE_INITIATOR: customer`, for example from an input:
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      initiator: { type: choice, options: [fortyfive, customer], default: fortyfive }
+env:
+  DREAMLAKE_INITIATOR: ${{ inputs.initiator }}
+```
+
+`fortyfive` is accepted only on a job FortyFive started, so a customer
+workflow cannot move its own usage off the allowance.
+
+**Who pays.** A job tagged `initiator: fortyfive` is paid from FortyFive's
+credit (the staff namespace), not the namespace it runs in, so it never
+counts against that namespace's allowance and still starts when its credit
+is used up. Every other job, including untagged ones, is paid by its own
+namespace. The payer is fixed when the job is admitted and never changes.
+**FortyFive staff running a job for a customer must declare
+`DREAMLAKE_INITIATOR: customer`**: without it, a job a staff member started
+defaults to `fortyfive` and is not charged to the customer. A value that is not
+valid never fails the job: the default applies and the run records why
+(`usageTagNotes`).
+
+**Who started a job.** The GitHub user who triggered it, when the staff
+namespace's admins linked that login to a staff member (`PUT
+…/cict/usage-tags/github-users/:login` in the staff namespace); otherwise the
+DreamLake user who ran it with Run workflow; otherwise nobody known, and the
+job's namespace decides.
 
 ## Check where a namespace stands
 
@@ -282,7 +384,7 @@ writes evidence in every case.
 | `DREAMLAKE_METRICS_PATH` | `$DREAMLAKE_RUN_DIR/metrics.json`, optional headline metrics. |
 | `DREAMLAKE_CACHE_DIR` | Persistent cache on the cluster, kept between runs (per namespace on DreamLake GPU). |
 | `DREAMLAKE_NODE_CACHE_DIR` | Cache on the node's own disk, kept between runs on that node, per namespace: large installs and models. Removed when the node runs short of disk and no job is using it. |
-| `DREAMLAKE_RUN_URL` | This run's page in DreamLake, for links in the step summary. |
+| `DREAMLAKE_RUN_URL` | This run's page in DreamLake, for links in the step summary. It opens the run of the job the runner took. |
 | Pool `env` | Whatever the pool admin set, such as asset cache paths. |
 
 Set by default, unless the pool or your workflow sets them first:
@@ -324,7 +426,9 @@ Source. Write them under `$DREAMLAKE_RUN_DIR`, then write the manifest last:
 Each run's files land at
 `<prefix or ci>/<owner>/<repo>/<YYYY-MM-DD>/<HHMMSS>_<job>_<sha7>_<jobId>/`
 in the evidence Source, so people browsing the Source find runs by repository
-and date.
+and date. The folder is named after the job that ran. Jobs with the same
+`runs-on` label, such as a matrix, can each run on the runner DreamLake started
+for another of them; the folder and `DREAMLAKE_RUN_URL` still follow the job.
 
 ## See results
 
@@ -335,7 +439,8 @@ or fail.
 
 - **GitHub:** a `DreamLake CI/CT` check on the commit. A DreamLake GPU job
   that has to wait shows it at once as queued, with why (`Waiting on
-  DreamLake: not enough credit`, waiting for a GPU slot, …) and what lets it
+  DreamLake: remaining credit is not enough to start the next job`, waiting
+  for a GPU slot, …) and what lets it
   start. The check moves to in progress when the runner starts and completes
   with how the job ended (`Passed on DreamLake · 4m`), where it ran, where its
   evidence is and, on DreamLake GPU, what it cost (rewritten with the final
@@ -436,7 +541,9 @@ Two ways are supported by design:
 | Routing `unmatched` | No pool or DreamLake GPU label covers every `runs-on` label. Check the machine catalog and `dl cict pools list`. |
 | Waiting for a GPU | The namespace or the machine type is at its limit; the job starts when a slot frees. |
 | Waiting for re-authorization | The person who authorized result writes can no longer edit the Source. A namespace admin chooses **Re-authorize** in Setup (or runs `dl cict platform source`); waiting jobs then start. |
-| Waiting: not enough credit | The credit cannot cover what the job holds while it runs (its time limit at its price). A namespace owner adds credit in Settings → Billing; it starts within a minute. |
+| Waiting: remaining credit is not enough to start the next job | The remaining credit cannot cover what the job holds while it runs (its time limit at its price); this can happen before the allowance shows 100%. A namespace owner buys credits in Settings → Billing; waiting jobs start automatically once the purchase is credited. After 24 hours of waiting GitHub cancels the job; re-run it. |
+| Waiting: FortyFive credit | A FortyFive-initiated job is paid by FortyFive, whose credit cannot cover it right now. FortyFive adds credit; nothing is needed from the namespace. |
+| Waiting: a namespace budget is used up | The job would go over a budget in Settings → Billing → Budgets. A namespace owner raises it; the job then starts. |
 | Waiting: billing not set up | The namespace has no billing account. A namespace owner sets it up and buys credit in Settings → Billing. |
 | Waiting: billing unavailable | DreamLake could not reach Metronome to check the credit; the job starts once it can. |
 | Waiting: machine type has no price | The DreamLake team has not priced that machine type yet. |
@@ -461,7 +568,11 @@ Two ways are supported by design:
 | GET | `/namespaces/:ns/cict/platform` | read: DreamLake GPU catalog, access, occupancy, month GPU time |
 | POST | `/namespaces/:ns/cict/platform/activate` | execution admin + namespace admin: start using DreamLake GPU |
 | PATCH | `/namespaces/:ns/cict/platform` | execution admin: change the evidence Source, or re-authorize with the same one (the caller becomes the authorizer) |
-| GET | `/namespaces/:ns/cict/usage?month=YYYY-MM&sender=&limit=` | read: totals, by repository and workflow, by the GitHub user who triggered each job, and the jobs (newest first); each with `credits` (not charged), and per job `source` (`github` estimate or `slurm`) |
+| GET | `/namespaces/:ns/cict/usage?month=YYYY-MM&sender=&limit=` | read: totals, by repository and workflow, by the GitHub user who triggered each job, and the jobs (newest first); each with `gpuSeconds` (used), `billedGpuSeconds` (with the 60-second minimum) and `credits` (for the billed time, not charged), and per job `source` (`github` estimate or `slurm`) |
+| GET | `/namespaces/:ns/billing/allowance` | read: the usage allowance — `state` (`ok`, `warning` from 80%, `exhausted` when the remaining credit cannot start the next job, `ended`), `usedPercent`, term, `threshold80At`, `waitingForCredit`; `amounts` (dollars and credits) only for a namespace owner. May write the 80% threshold record (once per allowance) if it is missing, so do not cache it as a pure read |
+| GET | `/namespaces/:ns/cict/usage-tags` | read: usage tag defaults (and, in the staff namespace, linked GitHub logins) |
+| PUT / DELETE | `/namespaces/:ns/cict/usage-tags/rules` | namespace admin: set (`repository`, `workflow`, `task`, `activity`) or remove (`?repository=&workflow=`) a default |
+| PUT / DELETE | `/namespaces/:ns/cict/usage-tags/github-users/:login` | staff namespace admin: link a GitHub login to a staff member (`userId` or `email`), or remove the link |
 | GET | `/namespaces/:ns/github/jobs?limit=` | read |
 | GET | `/namespaces/:ns/cict/runs?limit=` | read |
 | GET | `/namespaces/:ns/cict/runs/:run` | read |
@@ -470,6 +581,7 @@ Two ways are supported by design:
 | GET | `/namespaces/:ns/cict/runs/:run/jobs/:jobId/log` | read: bounded GitHub log for a job whose membership in this exact namespace-authorized workflow attempt is verified; unavailable jobs return 404 |
 | POST | `/namespaces/:ns/cict/runs/:run/cancel` | `lakeshore:use`: cancel the run's GitHub workflow run (every job in it); `already: true` when it had finished |
 | GET | `/namespaces/:ns/cict/runs/:run/comparison` | removed: always `410 comparison_removed` |
+| GET | `/namespaces/:ns/cict/runners/:runner/page` | public (`DREAMLAKE_RUN_URL`): redirects to the run of the job the runner took, or to the namespace's Evaluations page |
 | GET | `/namespaces/:ns/cict/dispatch/repositories?installationId=` | `lakeshore:read`: repositories the installation reaches, for Run workflow |
 | GET | `/namespaces/:ns/cict/dispatch/workflows?installationId=&repository=` | `lakeshore:read`: the repository's active workflow files |
 | GET | `/namespaces/:ns/cict/dispatch/branches?installationId=&repository=` | `lakeshore:read`: branches, default first (`null` when the App may not list them) |

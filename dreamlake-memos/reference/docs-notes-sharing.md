@@ -1,6 +1,19 @@
-<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.303 7c83954d4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.306 abb1287b7; do not edit -->
 
 # Sharing, access and transfer
+
+## Edit invitations (development preview)
+
+Open **Share → Edit invitations** to create a reusable link to the Memo. Choose an
+expiry of 1–90 days. The default is 14 days. An organization owner can select
+**Also invite to** to offer membership with the link. Personal Memos grant access
+to the Memo alone.
+
+Recipients sign in and see which Memo they can edit. If accepting also joins an
+organization, the action names it before they confirm. The invitation works
+while its creator can still share the Memo. Revoking the invitation or reaching
+its expiry stops new acceptances. To end an accepted grant, remove that person
+under **People with access**. Organization membership is managed under **Members**.
 
 ## Metadata permissions and concurrent writes
 

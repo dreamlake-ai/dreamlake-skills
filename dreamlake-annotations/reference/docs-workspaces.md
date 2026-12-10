@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.303 7c83954d4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.306 abb1287b7; do not edit -->
 
 # Profiles and workspaces
 
@@ -145,6 +145,15 @@ Signing in is a separate gate. DreamLake uses Vuer accounts, and new accounts
 may wait for approval before they can sign in at all. If the invited person sees
 a waiting-list page, a Vuer auth administrator adds their email to DreamLake's
 allowed emails. The organization invitation is kept until they get through.
+
+### Automatic membership by email domain (development preview)
+
+In organization settings, add your company email domain and publish the displayed
+DNS TXT record. Select **Verify DNS record** to enable automatic admission.
+A domain can be verified by one organization. Recipients need a verified email
+at that exact domain. New accounts join on signup. Existing users can join when
+they accept an edit invitation to an organization Memo or Artifact. Removing a
+domain stops future automatic admissions and leaves existing memberships in place.
 
 ### Teams
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.303 7c83954d4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.306 abb1287b7; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -491,6 +491,15 @@ The metadata endpoint accepts `shareLatestOnly: true` (or `false`) alongside
 `visibility` and `share`. Only namespace members may change this setting;
 omitting it on a subsequent push preserves the saved choice.
 
+### Invite editors (development preview)
+
+From the artifact menu, open **Manage links → Edit invitations**. Create an edit
+link and copy it to the recipient. They can sign in, accept and publish content
+versions to this artifact. Sharing settings and deletion still require namespace
+access. Organization owners can offer membership with the link. The link lasts
+14 days by default. Use **Revoke** to stop new acceptances or **Remove edit grant**
+to withdraw an individual editor’s access.
+
 ### Share one version
 
 Each share link chooses which version it opens and whether recipients may
@@ -537,7 +546,7 @@ A recipient's catalog `GET` includes `versionLock` (`{"version": 2}`, or
 
 ## Make the link card yours
 
-Every artifact page carries Open Graph tags, so a link pasted into Slack,
+Public artifact pages carry Open Graph tags, so a link pasted into Slack,
 Twitter/X, LinkedIn or a chat tool unfurls as a card: a title, a description
 and a cover image. Set what the card says at push time, or afterwards (CLI
 0.85.0+):
@@ -557,10 +566,9 @@ What a card shows follows the sharing table above:
 
 | | Card |
 |---|------|
-| 🔗 unlisted | `--visibility unlisted` (CLI 0.104.8+), or the artifact menu | Anyone with the URL, no login; hidden from public profiles |
-| 🌐 public | The real title, description and cover. |
-| 🔗 share link | The same real card — **anyone holding the link sees it, a chat tool's preview bot included**. The content itself still needs a signed-in viewer. |
-| 🔒 private, no token | A generic DreamLake card, identical to a link that points nowhere. Nothing about the artifact leaks. |
+| 🌐 public | Public pages expose the real title, description and available cover to anonymous crawlers. |
+| 🔒 private or unlisted | The page omits Open Graph and Twitter metadata, including on share-token URLs. |
+| Slack with DreamLake installed | A sender with access can share a preview in the conversation through the app. Opening the link still checks each viewer’s access. |
 
 A title, description or cover you set is yours: a later `push` keeps all
 three unless it passes `--title`, `--description` or `--cover` again, and
