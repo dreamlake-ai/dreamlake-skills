@@ -12,6 +12,47 @@ Use the required `dreamlake-cli` skill for installation/authentication; check
 intended namespace, existing ID, metadata and access policy. Use a new ID only
 for a separate artifact. Apply [author](author.md) before publishing new content.
 
+## Associate a repository when requested
+
+This workflow depends on the repository-association CLI/server release. Before
+using it, check installed `dl artifact push --help` and `dl artifact meta set --help`.
+If the needed option or server support is unavailable, report that limitation;
+do not invent a fallback command or claim the association succeeded.
+
+For “publish this Artifact and associate its repository”, first resolve the
+repository: prefer the URL explicitly supplied by the user, otherwise inspect
+the project's existing Git remotes without exposing embedded credentials. If
+there is one unambiguous GitHub repository, use it. If multiple distinct remotes
+could be intended, or none is available, ask for the intended repository rather
+than guessing, creating a repository, or uploading source code as a substitute.
+Use the HTTPS repository root when a Git remote uses SSH syntax. Consult the
+installed help for accepted inputs and option semantics.
+
+```bash
+# New publication or a content update, with the resolved repository:
+dl artifact push ./dist/client --site --id <artifact-id> --namespace <namespace> --repo-url <github-repository-url>
+# Already published, and the request only adds/replaces the association:
+dl artifact meta set <artifact-id> --namespace <namespace> --repo-url <github-repository-url>
+dl artifact meta show <artifact-id> --namespace <namespace>
+# Only when the user requests removal:
+dl artifact meta set <artifact-id> --namespace <namespace> --clear-repo-url
+```
+
+Choose the command from the user's intended change: publish changed content and
+associate the repository together, or edit metadata alone when only the link is
+requested. Reuse the existing Artifact ID and namespace; do not republish
+unchanged content, fork an Artifact, or restore Trash just to add a link. Preserve
+an existing association unless the user requests changing/removing it. A request
+to publish without repository association does not require a GitHub repository.
+
+Read metadata back to confirm the saved URL. For a metadata-only edit, compare
+the version before and after and confirm it stayed unchanged. Open the Artifact's
+repository entry when UI access is available; otherwise report that visual check
+as unverified. Do not treat a successful content upload as proof the repository
+was saved if the server did not acknowledge it. Report content publication and
+association separately after partial failures. Linking is not evidence that code
+was pushed to GitHub or that a particular commit produced the Artifact.
+
 ## Static builds
 
 Build/prerender the application and publish its client output, not the source
