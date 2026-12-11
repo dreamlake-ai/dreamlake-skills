@@ -8,9 +8,10 @@ pip install dreamlake dreamdb     # SDK + storage engine
 dl login                    # once; CI uses DREAMLAKE_API_KEY
 ```
 
-Names: `"my-set"` = the login's own namespace; `"acme/my-set"` = the acme
-org (must be a member; leading `@` tolerated). Works on every classmethod.
-No login needed for local preset testing: `backend="file:///abs/path"`.
+Use a qualified name such as `"acme/my-set"` to select the namespace explicitly.
+A bare name uses the Python SDK’s effective namespace. To test a local preset,
+use `VideoAnnotation.create(backend="file:///abs/path")` or reopen it with
+`VideoAnnotation.open(backend="file:///abs/path")`.
 
 ## Flow A — annotated robot video (the preset)
 
@@ -42,9 +43,9 @@ for e in ann.episodes():
 joints = {                                      # per camera, pixel space of THAT camera
     "width": 1920, "height": 1080,              # REQUIRED
     "src_fps": 29.987,                          # REQUIRED — true rate, drives overlay sync
-    "joint_order": ["wrist", ...],              # optional
-    "bones": [[0, 1], ...],                     # optional
-    "frames": {"0": [{"keypoints_2d": [[x, y], ...]}]},   # REQUIRED, sparse by frame index
+    "joint_order": ["wrist", "elbow"],              # optional
+    "bones": [[0, 1]],                     # optional
+    "frames": {"0": [{"keypoints_2d": [[90, 100], [120, 150]]}]},   # REQUIRED, sparse by frame index
 }
 subtasks = {                                    # episode-level
     "labeled_subtasks": [
@@ -67,19 +68,19 @@ stored. `recon_mesh` is episode-level; the other four are per-camera (bare doc
 
 ```python
 epo = ann.add_episode(
-    video, subtasks=..., joints_pose=...,
+    video, subtasks=subtasks, joints_pose=joints,
     recon_mesh={name: obj_text},                      # or {name: {"obj": ..., "scale": <float>}}
     recon_pose={frame: {name: {"t": [x,y,z], "q": [w,x,y,z]}}},
-    recon_camera={"fx": .., "fy": .., "cx": .., "cy": ..},  # pinhole intrinsics; w/h default 2*cx/2*cy
+    recon_camera={"fx": fx, "fy": fy, "cx": cx, "cy": cy},  # pinhole intrinsics; w/h default 2*cx/2*cy
     recon_hands={                                     # optional
-        "faces":  {"left": [[a,b,c], ...], "right": [...]},
-        "frames": {frame: {"left": {"verts": [[x,y,z], ...], "joints": [[x,y,z], ...]}, "right": {...}}},
+        "faces":  {"left": left_faces, "right": right_faces},
+        "frames": {frame: {"left": {"verts": left_vertices, "joints": left_joints}}},
     },
     recon_gravity=[x, y, z],                          # optional; up direction
 )
 ```
 
-Each is optional; at least one present. Re-passing a piece revises it; pass
+Each reconstruction field is optional. A revision needs at least one change. Re-passing a piece revises it; pass
 `{camera: doc}` to fill a named camera later. `recon_pose` tells a bare
 per-frame doc from a `{camera: doc}` map by numeric-vs-name keys — don't name
 a camera a bare number. Any recon write stamps space meta

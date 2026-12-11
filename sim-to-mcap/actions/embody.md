@@ -9,13 +9,11 @@ Two ways to get the mesh onto the skeleton. Pick one.
 | file size | larger (carries geometry) | smaller (tf-only rollout) |
 | self-contained | ✅ one file, no external dep | needs the URL reachable + link names = tf frame names |
 
-**(a) Embed as OBJ or GLB — never STL.** DreamLake's mesh loader accepts
-`glb` / `gltf` / `obj` only. If your sim's mesh assets are STL, convert per
-body at write time (e.g. read `mesh_vert`/`mesh_face` from the model, apply
-each geom's `pos`/`quat`, `trimesh.export(file_type="obj")`), and set the
-`ModelPrimitive` `media_type="model/obj"`. STL bytes are silently dropped and
-the robot renders as bare axes. `robot_mesh_entities()` in
-[`tools/render_mcap.py`](../tools/render_mcap.py) does this for a MuJoCo model.
+**(a) Embed a mesh.** The MCAP reader recognizes GLB, glTF, OBJ and STL.
+For embedded bytes, set the matching `ModelPrimitive.media_type`, such as
+`model/obj` or `model/stl` (legacy `application/sla` also works for STL).
+The bundled [MuJoCo template](../tools/render_mcap.py) applies each geom’s
+local pose and exports one OBJ per body with `media_type="model/obj"`.
 
 **(b) Reuse a URDF preset.** If DreamLake's robot registry
 (`live9080/dreamlake-robots`) has your robot and its link names match your tf

@@ -21,7 +21,7 @@ The end-to-end walkthrough: [reference/docs-sim-rollouts.md](../reference/docs-s
 
 | symptom | cause → fix |
 |---|---|
-| robot is bare colored axes, no mesh | mesh was STL, or bound as `/robot` → embed **OBJ/GLB** and bind `/robot::*` |
+| robot is bare colored axes, no mesh | verify the mesh data and media type, the entity’s frame ID and the `/robot::*` geometry binding |
 | `"/robot is not a field of this episode"` | SceneUpdate is addressed per entity — bind `/robot::<body>` / `/robot::*`, not bare `/robot` |
 | robot rotates / faces wrong | quaternion left as `wxyz` → reorder to Foxglove `xyzw` |
 | file huge / meshes flicker | `/robot` logged every step → log once at `t=0`, `frame_locked=True` |

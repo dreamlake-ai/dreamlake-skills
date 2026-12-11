@@ -28,9 +28,8 @@ environment before shipping the change.
 `review_gate` sits AFTER `publish_annotation`, not before it. A gate asking
 someone to review the result has to run once the result exists — placed earlier
 it asks them to approve something they cannot open, and the page has no
-annotation to link to. It carries no `execution.timeout`: a run may sit at a gate for
-months at no cost (the worker checkpoints and ACKs), and a timeout there would
-kill work for the crime of being reviewed on a Monday.
+annotation to link to. The control node has no `execution` block. The server records the awaiting
+gate; approval requeues the same run to continue.
 
 **Do not add parameters the template omits.** `params` is not documentation: the
 canvas turns every entry into an input box and the engine passes it to the UDF
@@ -53,17 +52,15 @@ an edit.
 | `hand_pose.overlay_method`, `use_conda` | default to `wilor` / `True`, which is what the worker has; a different method needs its own environment built there first |
 | `video_source.remote_url`, `local_path` (and the same on `gold_source`) | the fallback for runs with no source behind them; exposing it invites a URL back into the spec, which is what naming a source replaced |
 | `publish_annotation.namespace` | defaults to the namespace the RUN belongs to, which is where a team's results should land; setting it here publishes someone else's workflow output into your org |
-| `publish_annotation.camera` | only `main` renders — a different camera writes an episode the web app cannot show (measured) |
+| `publish_annotation.camera` | keep the template’s default camera so the video and pose refer to the same track; the viewer can also display named cameras |
 | `publish_annotation.backend`, `unique_name` | point the publish at a local backend / stop the run-id suffix; both produce a run that appears to succeed and publishes nowhere useful |
 | `subtask_labeler.sample_sec`, `frames_per_sheet` | refiner reads these in a worker SUBPROCESS, so a value set here is ignored; the handler rejects them rather than pretend |
 | `subtask_labeler.min_coverage` | the acceptance threshold for a silent VLM truncation; loosening it re-admits the failure it exists to catch |
 
-Every node carries an `execution` block, and the engine enforces it: `timeout`
-(`30s`/`90m`/`2h`) bounds the node and kills what it is waiting on, and
-`retry.max_attempts` re-runs the node alone — not the workflow — for timeouts
-and transient faults, never for a rejected credential. These are editable on the
-canvas because they are safe to change; the defaults come from measured
-durations (annotation 4–5 min, hand pose ~135 ms per sampled frame).
+Every compute and UDA node in this template carries an `execution` block
+with `timeout` and `retry.max_attempts`. For example, `hand_pose` is configured
+for four hours and one attempt, while `publish_annotation` allows 30 minutes
+and two attempts. Preserve these settings when filling the template.
 
 `video_frames` samples at **15 fps with no cap** (`max_frames: 0`). Both halves
 matter and both were once wrong. A cap of 300 quietly limited hand pose to the

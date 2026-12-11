@@ -17,11 +17,7 @@ conflict read the current parent rather than overwriting concurrent edits.
 Cross-references belong in Memos, not in structure. See
 [rename, move and reorder](../reference/cli-tasks.md#rename-move-and-reorder).
 
-`tasks move` never crosses a namespace. Changing which namespace owns the
-Project, and under the unreleased dependent-row expansion in
-[the contract](../assets/tasks-contract.md#whole-project-transfer) its Tasks and
-TaskEvents with it, is the `projects` action of `dreamlake-cli`; the deployed
-service blocks a Project that has Tasks or events. Never edit namespace IDs or
-delete and recreate tasks to simulate a move: after a completed cutover, writes
-addressed to the old namespace are refused, and task identity, paths and event
-history are preserved only by the whole-Project flow.
+`tasks move` changes placement within a Project. To change the owning namespace,
+follow the `projects` action of `dreamlake-cli`. A successful streaming Project
+transfer preserves Task identity, paths and event history. See
+[the contract](../assets/tasks-contract.md#whole-project-transfer).

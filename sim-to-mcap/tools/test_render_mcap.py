@@ -59,7 +59,7 @@ class RenderMcapTests(unittest.TestCase):
 
     def test_mesh_rules_are_kept(self):
         text = SCRIPT.read_text()
-        self.assertIn('media_type="model/obj"', text)   # OBJ, never STL
+        self.assertIn('media_type="model/obj"', text)   # the template exports OBJ
         self.assertIn('frame_locked=True', text)        # /robot logged once, frame-locked
         self.assertIn('if t == 0:', text)
 

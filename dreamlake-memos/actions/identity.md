@@ -50,12 +50,12 @@ as evidence of what the user is doing.
 
 ## Contributing sessions
 
-Presence IDs identify an editing task; they do not identify a resumable Codex
-or Claude conversation. CLI 0.78.0+ links a successful Memo write to one exact
-owned registered session from `CODEX_THREAD_ID`, explicit `CLAUDE_SESSION_ID`,
-or `DREAMLAKE_TERMINAL_SESSION_ID` plus `DREAMLAKE_SESSION_NAMESPACE`; missing
-or wrong metadata never blocks the Memo. After a warning retry only the link,
-never the content edit, and never guess historical contributors from titles.
+Presence IDs identify an editing task. The server records confirmed Memo changes
+using session headers. A saved terminal ID takes priority; native identifiers
+include `CODEX_THREAD_ID`, `CLAUDE_SESSION_ID` and Claude Code’s exported
+`CLAUDE_CODE_SESSION_ID`. Explicit `DREAMLAKE_SESSION_ID` and
+`DREAMLAKE_SESSION_PROVIDER` can also provide attribution context. Missing
+metadata leaves the content edit in place. Retry only the link after a warning.
 The link, register (CLI 0.82.0+) and opt-in conversation upload (CLI 0.79.0+)
 commands, their visibility defaults and the terminal-panel behaviour of a
 Memo's contributing-session row are the `session-links` action of

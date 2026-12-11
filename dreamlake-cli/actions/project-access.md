@@ -56,8 +56,7 @@ current `canBind` result, not a role guessed from membership.
 
 ## Share a Project with another namespace
 
-Sharing a whole Project with another personal or organization namespace is
-unreleased: use it only when the installed `dl project --help` lists `share`
+To share a whole Project with another personal or organization namespace, verify that the installed `dl project --help` lists `share`
 and `shared`, and the server accepts the request. If either is missing, stop
 and say so; do not substitute per-user grants, a public Project or raw HTTP.
 Read each command's `--help` for its flags, roles and output.

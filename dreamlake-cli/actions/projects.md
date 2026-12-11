@@ -25,26 +25,21 @@ help and server capabilities independently.
 
 ## What moves and what blocks
 
-- Moves: the Project's direct ordinary files, images and videos and its live
-  source-owned Memos and Artifacts (CLI 0.63.0 supports a Memo-only manifest;
-  Artifact/Env plans need CLI 0.64.0+ and the matching backend). Stable IDs,
-  Memo RTC bindings, content, history, versions and physical storage stay in
-  place; no content or media bytes are copied and storage paths never change.
-- Blocks the whole request, never silently excluded, detached or partially
-  moved: a Source mount/reference, a Workflow mount/reference, an Annotation,
-  episode and structural content, and, on the deployed service, Tasks and
-  TaskEvents. Scenes use the `env` type, which the current streaming inventory
-  does not admit: `PROJECT_STREAM_RESOURCE_UNSUPPORTED`. Artifact placements
-  outside the moved Project block with
-  `PROJECT_STREAM_EXTERNAL_ARTIFACT_UNSUPPORTED`. Current servers reject new
-  fixed-manifest admission with `PROJECT_STREAM_REQUIRED`.
-- Resolve blockers by reviewing them. Never change grants, detach resources,
-  omit them from a manifest, copy and delete, edit namespace IDs, relabel a
-  namespace or clear a claim or lease to make a move pass. A hand-built partial
-  manifest cannot skip attached resources or turn an unsupported attachment into
-  a partial move; `ownership create` must not receive a blocked request.
-- Infrastructure Stacks are outside the Project plan; a Stack with a tree path
-  cannot yet move across Projects (`STACK_MOVE_PATH_CROSS_PROJECT_UNSUPPORTED`).
+- Both stream versions admit ordinary folders, files, images, videos, live owned Memos
+  and private owned Artifacts. Stream v2 also admits private owned Scenes (Env)
+  and Annotations. The inventory checks IDs, filing paths, catalog placements,
+  dependencies and destination names. Incoming mounts of foreign resources have
+  separate reviewed dispositions and do not change the resource owner.
+- Tasks and TaskEvents follow their Project. Standalone Bindrs with supported
+  node members can move. Datasets, Project Source bindings, embedding jobs,
+  Tracks, episode nodes, owned Workflow mounts and unsupported Bindr members
+  block the request. Read the exact blockers in the review.
+- The move keeps supported content and history in place. Resolve blockers and
+  refresh the review before submitting. Never drop rows from a manifest or copy
+  and delete resources as a substitute for the reviewed transfer.
+- Infrastructure admission checks the server's readiness configuration. To move
+  an individual Stack to another Project, use the separate reviewed `infra move`
+  procedure in `dreamlake-lakeshore`.
 
 ## Authority
 
@@ -78,7 +73,7 @@ defaults; the latter refuses confirmation while any Memo or other external
 detachment count is nonzero or unknown. Completion means operation-bound
 progress with a final watermark and zero pending work, even for an immediately
 completed create or replay. Stream v2 is selected only when the server advertises
-`streamVersions:[1,2]` and `defaultStreamVersion:2`; the CLI pins the version on
+version 2 in `streamVersions` and `defaultStreamVersion:2`; the CLI pins the version on
 the plan URL, every artifact of one operation carries the same version, and a v2
 error never retries through v1.
 
@@ -135,10 +130,7 @@ access rows, bodies or secrets. Project-derived access rules are in
 
 ## Tasks under a whole-Project move
 
-Tasks have no cross-namespace move; `tasks move` changes only a path inside the
-Project, and the deployed service blocks a Project that has Tasks or TaskEvents.
-An unreleased expansion (`project-resources-v4`) would carry Tasks, TaskEvents and
-Project-owned Dataset/Bindr container rows as dependent rows outside the manifest,
-preserving IDs, folder structure, paths, Memo links, event IDs and history and
-fencing writers through the ownership lease. Treat it as design until the
-installed CLI and target server prove it; the contract is in `dreamlake-tasks`.
+`tasks move` changes a path within the Project. A whole-Project stream transfer
+captures Tasks and TaskEvents, including historical rows, and updates their
+namespace in the atomic cutover. IDs, paths, links and event history stay in
+place. Inconsistent ownership or history and inventory limits can block the move.

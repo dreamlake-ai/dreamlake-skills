@@ -133,7 +133,7 @@ both the worker-node inventory and a completed Pod in each intended pool, then
 record the task-owned teardown plan. Docker-built images run as Pods on existing
 nodes; an accepted Pod launch is not a machine-provisioning or readiness receipt.
 
-## Access-preserving Stack transfer — source candidate
+## Access-preserving Stack transfer
 
 Use `infra transfer plan`, `create`, `status`, and `accept` for the new saved-review
 and recipient-acceptance protocol only when its server migration/reader floor is
@@ -149,5 +149,4 @@ Acknowledge completion only when the metadata receipt confirms `ownerCommitted`.
 An unknown write result includes the operation ID for read-only reconciliation;
 never blindly replay with a new key. Source/destination organization MEMBER
 transfer authority does not grant stack Read/Write/Admin, launch or IAM authority.
-Mounted/runbook-bound profiles remain blocked. This guidance is unreleased source,
-not evidence that a production endpoint or installed CLI already supports it.
+Mounted/runbook-bound profiles remain blocked. Verify the target server’s capabilities before starting.

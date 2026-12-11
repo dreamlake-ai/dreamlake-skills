@@ -10,7 +10,7 @@ dl auth env list
 ```
 
 Use `dl` for new commands. If the command is missing or conflicts with another
-program, follow the [installation guide](../reference/cli-installation.md#the-dl-command)
+program, follow the [installation guide](../reference/cli-installation.md#the-dl-and-dlb-commands)
 and use the supported `dreamlake` command until resolved. Keep existing package,
 configuration, service, and process-management identifiers unchanged.
 

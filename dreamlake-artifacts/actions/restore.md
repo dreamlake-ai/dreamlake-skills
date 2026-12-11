@@ -21,8 +21,7 @@ button in the Trash, or re-pushing the same `--id`.
 
 ## Project placements
 
-On a server that includes the dreamlake-workspace #1343 fix (not yet
-released; older servers leave project placements in place), both `delete`
+Both `delete`
 and `delete --permanent` also remove the artifact from **every project** it
 was filed in, together with its Bindr tags there. A restored artifact comes
 back **unfiled** — add it to the project again if the user wants it there.
@@ -40,5 +39,5 @@ stronger confirmation prompt, and **cannot be undone**. Never pass `-y` with
 gone forever. The dashboard equivalent is **Delete forever** inside the
 Trash. Source: [Delete it (safely)](../reference/docs-artifacts.md#delete-it-safely).
 
-An owned artifact moves with its whole Project; see the `projects` action of
+A private owned artifact can move with its Project in both stream versions if the review passes. See the `projects` action of
 `dreamlake-cli`.

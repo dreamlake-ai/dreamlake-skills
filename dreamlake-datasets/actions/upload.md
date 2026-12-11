@@ -15,7 +15,7 @@ Per-command file-count and size limits:
 request, retry with the same `--idempotency-key` so it cannot create a second
 write. `upload` never creates or links a source: a namespace owner creates an
 empty managed-only Source with `dl source create`, and external storage
-is linked in the dashboard ([connect](connect.md)). Uploading to an existing
+can be linked with `dl source import` using a supported connector or in the dashboard ([connect](connect.md)). Recursive uploads skip identical managed files. Uploading changed content to an existing
 managed path replaces it and shadows the same path in the external layer, so
 `browse` the target first and prefer a fresh prefix. Flags, path rules and
 limits: [reference/cli-sources.md](../reference/cli-sources.md) or

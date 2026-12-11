@@ -34,7 +34,7 @@ namespace because `--namespace` was omitted.
   `check` action of `dreamlake-datasets`. Raw URLs and local paths never go
   into a spec.
 - Registering UDFs/agents, run traces, and other CLI operations:
-  `dreamlake-cli`. Moving a whole Project (a Workflow mount blocks it): the
+  `dreamlake-cli`. Moving a whole Project (an owned Workflow mount blocks it): the
   `projects` action of `dreamlake-cli`.
 - A Python pipeline is a different system from a workflow:
   [reference/docs-workflows-cjs-vs-python.md](reference/docs-workflows-cjs-vs-python.md).

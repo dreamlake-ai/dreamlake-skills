@@ -13,8 +13,7 @@ Options: `dl scene delete --help` and
 
 - **Never pass `--permanent` unless the user explicitly asked to erase
   storage.** A soft delete is restorable; a purge is not.
-- On a server that includes the dreamlake-workspace #1343 fix (not yet
-  released), either delete also removes the scene from every project it was
+- Both delete operations also remove the scene from every project it was
   filed in. `restore` then brings it back unfiled; add it to a project again
   if the user wants it there.
 - Owning page: [Delete it (safely)](../reference/docs-scenes.md#delete-it-safely).
@@ -48,5 +47,5 @@ SDK 0.29.0 or later. Check installed versions separately from server support.
 Independent scene sharing (`--visibility`, `--share`) is set at push time —
 [push](push.md) and [Visibility](../reference/cli-scenes.md#visibility).
 
-An owned scene moves with its whole Project; see the `projects` action of
+A private owned scene can move with its Project in stream v2 if the review passes. See the `projects` action of
 `dreamlake-cli`.

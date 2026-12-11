@@ -2,7 +2,7 @@
 
 ```bash
 # from a checkout of dreamlake-ai/viz-workspace, in packages/viz/
-npx tsx scripts/check-dreamrc.mts ./draft.dreamrc   # decodes every binding
+npx tsx scripts/check-dreamrc.mts ./draft.dreamrc   # samples up to two episodes (use --episodes N to widen)
 ```
 
 Errors are written to be fixed mechanically — each names the offending key,
@@ -14,7 +14,7 @@ cannot resolve standalone — temporarily add a `storage:` line while
 validating, drop it before upload.
 
 The gallery ([reference/viz-dataset-viz-gallery.md](../reference/viz-dataset-viz-gallery.md))
-is a **playground**: 13 complete `.dreamrc` files over public data. Pick the
+is a **playground**: complete `.dreamrc` files over public data. Pick the
 entry closest to the dataset, edit the YAML in the left pane, and the
 render follows every valid edit — point its `storage:` at your data to
 tune against the real thing.

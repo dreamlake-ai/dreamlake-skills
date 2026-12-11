@@ -2,7 +2,7 @@
 
 ```bash
 dl scene push /tmp/scenes/my-scene                 # entry auto-detected; prints an open link
-dl scene push <dir> --namespace <org>              # into an org instead of your personal namespace
+dl scene push <dir> --namespace <org>              # publish into the specified organization
 dl scene push <dir> --name <scene-name> --title "…" --description "…"
 dl scene create <dir>                              # push that FAILS if the name already exists
 # ✓ pushed <ns>/<scene-name> vN …   ← record N
@@ -75,5 +75,5 @@ detail header take anonymous and signed-in readers:
 - The push uploads everything under the directory — stage a clean copy
   ([package](package.md)).
 
-An owned scene moves with its whole Project; see the `projects` action of
+A private owned scene can move with its Project in stream v2 if the review passes. See the `projects` action of
 `dreamlake-cli`.

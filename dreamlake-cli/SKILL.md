@@ -77,4 +77,4 @@ Product facts live on the documentation sites, not in this skill: cli.dreamlake.
 (commands), docs.dreamlake.ai (product) and viz.dreamlake.ai (visualization). Every
 page is fetchable as Markdown at `<page-url>.md`, and each site's full corpus is at
 `<site>/llms-full.txt`. `reference/` holds the pages listed in `skill.json` `docs[]`,
-fetched by CI as `reference/cli-<slug>.md`; do not edit them.
+fetched by CI as `reference/cli-<slug>.md` or `reference/docs-<slug>.md`; do not edit them.

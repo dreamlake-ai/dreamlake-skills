@@ -13,7 +13,7 @@ dl agents diff --help
 dl agents push ./my-agent --namespace YOUR_NAMESPACE --dry-run
 dl agents push ./my-agent --namespace YOUR_NAMESPACE
 dl agents files NAME --namespace YOUR_NAMESPACE
-dl agents diff NAME --namespace YOUR_NAMESPACE
+dl agents diff NAME --namespace YOUR_NAMESPACE  # after a first release exists
 ```
 
 1. Lay the directory out as [agent commands](../reference/cli-agents.md)
@@ -28,11 +28,12 @@ dl agents diff NAME --namespace YOUR_NAMESPACE
    script helps only a runtime that can read and run files itself.
 4. Run the dry run and read every line before the real upload. Resolve each
    warning about a link to a file that is not in the directory.
-5. After the upload, run `diff` and show the user the changed files. Uploading
+5. After the upload, inspect draft files with `agents files NAME --path PATH`.
+   Once a release exists, `agents diff NAME` compares the published version with the current draft. Uploading
    changes the draft only; publishing is the separate
    [releases action](releases.md), using the exact line the upload printed.
 
-When only a skill was meant to change, `diff` should list that skill and
+When only a skill should differ from the published version, `diff` should list that skill and
 nothing else. If the prompt entry also shows as changed, stop and compare the
 directory with the stored prompt before publishing.
 

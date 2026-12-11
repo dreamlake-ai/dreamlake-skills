@@ -50,8 +50,8 @@ update does not deploy panel behaviour. Never put a share token inside
 rich-reference attributes.
 
 Owning pages:
-[Reference an artifact from a Memo](../reference/docs-artifacts.md#reference-an-artifact-from-a-note-development-preview),
-[Artifact panels in Memos](../reference/docs-artifacts.md#artifact-panels-in-notes-development-preview)
+[Reference an artifact from a Memo](../reference/docs-artifacts.md#reference-an-artifact-from-a-memo-development-preview),
+[Artifact panels in Memos](../reference/docs-artifacts.md#artifact-panels-in-memos-development-preview)
 and the
 [Memos grammar](https://docs.dreamlake.ai/notes/writing/#artifact-references-development-preview).
 

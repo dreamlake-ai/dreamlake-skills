@@ -17,8 +17,7 @@ for supported selectors and limits.
 ## Upload into a Source
 
 To upload files into a Source (not an episode), use
-`dl source upload <path> --source <name> --to <prefix> [-r]` with an
-explicit `--to`. It silently replaces any managed file already at that path, so
+`dl source upload <path> --source <name> --to <prefix> [-r]` (the prefix defaults to the Source root). Recursive uploads skip identical managed files. A changed file replaces the managed path, so
 run `dl source browse <prefix> --source <name>` first and prefer a fresh
 prefix. See [sources](../reference/cli-sources.md).
 

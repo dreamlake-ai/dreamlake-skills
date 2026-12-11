@@ -58,8 +58,12 @@ Hidden links retain stable target IDs; indented multiline text belongs to the so
 
 ## Whole-Project transfer
 
-The released whole-Project transfer (https://docs.dreamlake.ai/dev/notes/project-note-transfer/) blocks on Tasks: a Project with Tasks/TaskEvents cannot move namespaces today. Everything above is unchanged by what follows. The operator procedure for a whole-Project move is the `projects` action of `dreamlake-cli`.
+The streaming Project transfer captures all Project Tasks and TaskEvents as
+dependent rows, including deleted tasks. It checks their namespace, event
+identity and inventory limits and updates the namespace at atomic cutover.
+Task IDs, paths, hierarchy, Memo references, event IDs and history stay in
+place. Project Dataset rows and Project Source bindings block admission.
+The transfer does not move Memos outside the Project through task references.
 
-**Unreleased: intended design contract, not deployed behavior.** A planned expansion (`project-resources-v4`) moves Tasks, TaskEvents and the Project-owned Prisma Dataset/Bindr container rows with the whole Project as dependent rows outside the transfer manifest; the standalone LabelDataset has no Project relation and is not affected. The manifest keeps its six member types (project, memo, artifact, env, annotation, source) and `summary.includedCount` remains the manifest length; the plan and the redacted preview summary may carry an optional, complete `managedCounts = {datasets, tasks, taskEvents}`. Task IDs, folder structure, materialized paths, Memo links, event IDs and event history are preserved; only namespace owner labels follow the Project in the same atomic cutover, and Dataset ownership follows its stable Project relation. Writers consult the Project ownership lease inside their write transactions: writes answer 409 while a transfer holds the lease, and stale writes addressed to the old namespace after cutover are refused. Linked Memos outside the Project are not implicitly moved; reads keep enforcing current Memo authority and omit inaccessible references. Task/event rows occupy no manifest slot but can consume the transfer's inventory and byte budgets; ordinary Project files count against the tree-Node budget rather than taking one manifest slot each, and the existing numeric limits are unchanged.
-
-There is no standalone Task/TaskEvent/Dataset move, no direct namespace-ID edit and no copy/delete workaround. Route whole-Project ownership moves through `dl project move --help` and the CLI Projects reference ([move a whole Project](../reference/cli-projects.md#move-a-whole-project-and-its-supported-resources)). This change is unreleased and no production acceptance is asserted. The dependent-row behavior itself is additive (existing typed clients ignore the optional `managedCounts`), so it needs an updated backend, while updated typed clients are required only when Annotation/Source manifest members are involved. Verify the installed CLI and target server before relying on it.
+Use `dl project move --help` and the [whole-Project move procedure](../reference/cli-projects.md#move-a-whole-project-and-its-supported-resources)
+to review the exact server plan. There is no standalone namespace transfer for a Task.

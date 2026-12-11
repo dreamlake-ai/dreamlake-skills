@@ -6,17 +6,16 @@ Emits three Foxglove-schema channels DreamLake renders with zero config:
   /robot    SceneUpdate      — the body meshes (OBJ), logged once at t=0
   /metrics  JSON dict        — per-step reward / joint angles / velocity
 
-The CORE (writing the three channels) is sim-agnostic. Only the three hooks
-marked `# === mjlab-specific ===` know about your simulator — swap them for
-Isaac, raw MuJoCo, a logged trajectory, etc. Anything that can give you, per
-step: each body's world (position, quaternion), a set of body meshes, and a
-few scalars, can drive this file.
+To adapt this mjlab template, supply the environment and policy, body poses,
+body meshes, scalar metrics, and the reset/step loop for your simulator.
+Inside the trained policy’s mjlab/PyTorch environment, set TASK, the
+checkpoint path and DEVICE, then run:
 
     pip install foxglove-sdk trimesh
     python render_mcap.py            # writes rollout.mcap
 
-Mesh rule: DreamLake accepts glb / gltf / obj — NEVER stl. This template
-exports each body's geometry to OBJ at t=0.
+The template exports each body's geometry to OBJ at t=0. DreamLake's MCAP
+reader also recognizes glTF, GLB and STL with matching media types.
 """
 
 import glob

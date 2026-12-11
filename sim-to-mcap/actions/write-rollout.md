@@ -27,8 +27,7 @@ pip install foxglove-sdk       # writes indexed MCAP with well-known schemas
 ## 2. Roll out and write
 
 The shape of the loop (full runnable template in
-[`tools/render_mcap.py`](../tools/render_mcap.py) — replace the three
-`# === mjlab-specific ===` hooks for another simulator):
+[`tools/render_mcap.py`](../tools/render_mcap.py) — adapt the environment, body poses, metrics, meshes and the reset/step loop for another simulator):
 
 ```python
 import foxglove
