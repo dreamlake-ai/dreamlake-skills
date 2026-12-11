@@ -2,7 +2,7 @@
 
 Start with `dl experiments runs --help` and the [CLI experiment reference](../reference/cli-experiments.md).
 Read [per-run configuration](../reference/docs-ml-dash-reference-native-charts.md#per-run-dashboard-configuration)
-before writing a `.dashrc`.
+before writing a `.dreamrc`.
 
 Inspect the selected run's stored metric groups/fields and its current config.
 Do not equate the number of overview tiles or header values with the amount of

@@ -11,7 +11,7 @@ hits that, switch the environment to Python 3.13 rather than editing the generat
 already exist (`dl create project <name> --namespace <ns>`).
 
 1. Scaffold with `python -m dreamlake.experiments.workflow init <dir>` (generator, plain `train.py`,
-   launcher, `README.md`, `.dashrc`; there is no `dl` command for this). Keep the user's training code
+   launcher, `README.md`, `.dreamrc`; there is no `dl` command for this). Keep the user's training code
    plain: it writes files with an absolute step column; only the launcher imports DreamLake, and it
    records the exact argv and working directory it runs.
 2. Generate the grid with params-proto v3 and commit it before launching. Slugs come from the
