@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/editing.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/editing.md at 0.177.1 d773756d; do not edit -->
 
 # Editing with patches
 
@@ -360,7 +360,7 @@ require extra escaping of its line contents. Existing merge/exact semantics appl
 
 To let the memo's owner accept or reject each change rather than applying it
 directly, render the edit as suggested edits with
-[`memos suggest-diff --in-place`](cli-notes-suggest-diff.md#propose-edits-inside-an-existing-note)
+[`memos suggest-diff --in-place`](cli-notes-suggest-diff.md#propose-edits-inside-an-existing-memo)
 and write that body instead.
 
 ## Append against the original snapshot (CLI 0.59.0+)

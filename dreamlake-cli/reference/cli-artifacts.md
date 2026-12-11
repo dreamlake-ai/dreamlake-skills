@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.177.1 d773756d; do not edit -->
 
 # Artifacts
 
@@ -44,6 +44,41 @@ artifact, because the slug changes with it.
 dl artifact push ./chart.jsx --kind react --id sales-chart
 dl artifact push ./chart.jsx --id sales-chart   # v2 of the same artifact
 ```
+
+## GitHub repository association (development preview)
+
+```bash
+dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard
+```
+
+`--repo-url` saves an optional GitHub repository link in the Artifact catalog.
+Viewers, including public/share-link viewers, can open **GitHub repository**
+from the Artifact’s upper-right **…** menu. This is a project link, not a commit or version binding; no source
+archive is uploaded and GitHub access permissions remain unchanged.
+
+Use an HTTPS repository root URL. Trailing `.git` and `/` are normalized;
+credentials, query strings, fragments and branch/file subpaths are rejected
+before upload. Omit the option to keep the current link on later pushes, supply
+a new URL to replace it, or pass `--no-repo-url` to remove it. Namespace management
+permission is required to change the association.
+
+You may publish without a repository and add one on any later push. To associate,
+replace or remove it separately, without uploading content or increasing the
+Artifact version:
+
+```bash
+dl artifact meta set dashboard --namespace your-team --repo-url https://github.com/your-team/dashboard
+dl artifact meta show dashboard --namespace your-team
+dl artifact meta set dashboard --namespace your-team --clear-repo-url
+```
+
+`--repo-url` and `--clear-repo-url` are mutually exclusive. Other metadata stays
+unchanged. The Artifact must already exist and must not be in Trash. Metadata
+readback confirms the saved URL; no GitHub code is uploaded by this command.
+
+Requires the corresponding server release. If an older server does not confirm
+the association, the CLI reports failure even though the content may have been
+published; it never claims the link was saved. This feature is not released yet.
 
 ## Static sites with on-demand files
 
@@ -269,6 +304,9 @@ dl artifact push ./dashboard.html --id q1-dashboard
 # Static build with on-demand assets (CLI 0.101.0+; requires site hosting):
 dl artifact push ./dist/client --site --id simulation
 
+# Associate the project repository (development preview):
+dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard
+
 # Compatibility with older self-hosted viewers:
 dl artifact push ./dashboard.html --id q1-dashboard --full
 
@@ -334,6 +372,9 @@ description, and a cover image. With CLI 0.85.0+ and a server that includes
 dreamlake-workspace #1383, you decide what the card says.
 
 ```bash file="terminal" cli-help="artifact meta set"
+# Associate an existing Artifact without uploading content (development preview):
+dl artifact meta set q1-dashboard --repo-url https://github.com/your-team/dashboard
+
 # At push time:
 dl artifact push ./report.html --id q1-dashboard \
   --description "Revenue, churn and pipeline for the quarter" \
@@ -393,14 +434,12 @@ same `--id` also un-deletes it.
 `--permanent` removes the stored objects as well as the catalog row. It cannot
 be undone and it reports how many objects it purged.
 
-With a server that includes the dreamlake-workspace #1343 fix (not yet
-released), both forms remove the artifact from every project it was filed in.
+On servers that include the placement cleanup in dreamlake-workspace #1343, both forms remove the artifact from every project it was filed in.
 `restore` and an un-deleting push then bring it back unfiled, so add it to a
 project again. Older servers leave its project placements in place.
 
 > **Warning:** `push` asks the server for short-lived, scoped credentials and then writes to
-> object storage itself. The file never passes through the API server, so there
-> is no request size limit. Credentials cover the server-returned resource
+> object storage itself. Object bytes bypass the API request body. The selected artifact format and storage backend still impose size limits. Credentials cover the server-returned resource
 > storage target, which can retain its original prefix after an ownership move.
 
 ## Manage existing share links

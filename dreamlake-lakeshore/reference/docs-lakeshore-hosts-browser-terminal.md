@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Browser terminal
 
@@ -836,7 +836,7 @@ both people must be current members of that organization.
 
 Only the session owner can see or change the people on the access list. Select
 **Remove** to revoke one person's direct access. Public or organization access
-continues to follow its own settings. See [CLI session history sharing](https://cli.dreamlake.ai/sessions#share-saved-session-history).
+continues to follow its own settings.
 
 ### Share a session with a team
 

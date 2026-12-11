@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -250,11 +250,15 @@ and never change afterwards. The run page and `GET …/cict/usage` show them as
 
 | Tag | Values | Default when the workflow does not say |
 | --- | --- | --- |
-| `task` | a slug such as `towel-feeding` | the namespace's default for the repository (and workflow), else `other` |
+| `task` | a slug such as `towel-feeding` | the namespace's default for the repository (and workflow), else the job's name without its matrix suffix (`train (1, a)` → `train`), else `other` |
 | `activity` | `data-generation`, `training`, `evaluation`, `calibration`, `development`, `validation`, `other` | the same way, else `other` |
 | `initiator` | `customer`, `fortyfive` | `fortyfive` when a FortyFive staff member started the job, otherwise `customer` |
 
-`origin` says for each tag whether it was `declared` or a `default`.
+`origin` says for each tag whether it was `declared` or a `default`, and for
+the task also `auto` when it came from the job's name (jobs started before
+this was added keep `other`). Only the GPU job has an initiator: what a job
+stores or downloads, and its model calls, are always the namespace's own
+usage.
 
 **Defaults** are set by namespace admins, per namespace, per repository, or per
 repository and workflow (the workflow's name as GitHub shows it, or its file
@@ -427,8 +431,14 @@ Each run's files land at
 `<prefix or ci>/<owner>/<repo>/<YYYY-MM-DD>/<HHMMSS>_<job>_<sha7>_<jobId>/`
 in the evidence Source, so people browsing the Source find runs by repository
 and date. The folder is named after the job that ran. Jobs with the same
-`runs-on` label, such as a matrix, can each run on the runner DreamLake started
-for another of them; the folder and `DREAMLAKE_RUN_URL` still follow the job.
+`runs-on` label, such as a matrix or jobs of two commits, can each run on the
+runner DreamLake started for another of them; the folder, `DREAMLAKE_RUN_URL`
+and the job's `DreamLake CI/CT` check still follow the job, and the check names
+the runner that ran it. If a job ends on another job's runner before its own
+runner has started (it waited for a GPU slot or to retry its start), that
+runner still starts when a job with the same repository and labels is left
+without one, usually the job whose runner was taken, so no job stays queued;
+otherwise it does not start.
 
 ## See results
 
@@ -551,7 +561,8 @@ Two ways are supported by design:
 | Not started: DreamLake GPU not set up | Open Setup and choose **Start using**. |
 | Not started: DreamLake GPU paused | New jobs are paused for the namespace; contact the DreamLake team. |
 | Routing `rejected` | A public repository or an inactive installation. |
-| Runner `failed` | The allocation could not be submitted; `dl cict runs show` gives the error code. |
+| Waiting: the runner did not start; retrying | Starting the runner failed on something that passes (the cluster connection, GitHub, a busy provider), so DreamLake tries again on its own: up to six attempts over about 40 minutes. `dl cict runs show` gives the runner `waiting` with the error code; the check says when the next attempt is. |
+| Runner `failed` | The runner could not be started: refused at once (access or setup), or after six failed attempts. The DreamLake check fails with the error code, and `dl cict runs show` gives it too. GitHub keeps the job queued, so cancel the workflow run and re-run its failed jobs. |
 | Evidence `failed` | The manifest was missing, unreadable or listed an invalid path. |
 | Evidence `pending` for long | The runner may still be flushing files, or the cluster connection blipped. DreamLake persists up to five attempts and resumes interrupted evidence collection after a server restart. |
 

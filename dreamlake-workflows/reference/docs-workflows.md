@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.309 3cca55ddd; do not edit -->
 
 {/* FigWf* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}
@@ -141,3 +141,23 @@ sharing and released Project-derived content access remain available.
 
 Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
 and Bindr file lists. They use the ordinary file preview and actions.
+
+### Shared ribbon clips
+
+A v1 document can include `presentation.clips`. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
+
+```json
+{
+  "presentation": {
+    "clips": [
+      {"id": "summary-wires", "edgeIds": ["counts", "totals"], "x": 220, "y": 96, "expanded": true}
+    ]
+  }
+}
+```
+
+A clip ID is unique within a document. An edge may pass through several clips. Duplicate or unknown edge IDs within a clip fail validation. Existing v1 documents can omit the entire presentation object. The standalone CLI and server accept this field. The Python writer bundled with SDK 0.67.0 can reject it during local JSON Schema validation.
+
+A shared editor can send the version it opened as `expectedVersion` alongside `spec` when calling `POST /namespaces/{namespace}/workflows/{name}/spec/apply`. A stale edit returns HTTP 409. Reload the current version, review the other changes and reapply the edit.
+
+A builder can preview a draft with `POST /namespaces/{namespace}/workflows/{name}/spec/validate` and body `{"spec": ...}`. The caller needs read access. A valid draft returns `{"valid":true}`. An invalid draft returns 422 with a list of schema or graph problems. Validation leaves the catalog and published version untouched.

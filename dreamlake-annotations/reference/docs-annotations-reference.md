@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Annotations Reference
 
@@ -18,15 +18,14 @@ dispatch key, applied the same way everywhere:
 | consumer | known schemaType | unknown schemaType |
 | --- | --- | --- |
 | `Annotation.open` | returns the preset subclass (`video.annotation/v2` → `VideoAnnotation`) | returns the generic `Annotation` |
-| web app | rich view | catalog entry (generic track browser: roadmap) |
+| web app | preset viewer or raw tracks | generic raw track viewer |
 | `Annotation.list(schema_type=…)` | server-side filter | same |
 
 Unknown never refuses — data written by newer tools stays readable
 generically.
 
-**Names.** Every name-taking classmethod accepts `"name"` (your own
-namespace) or `"namespace/name"` (an organisation you belong to; the server
-authorizes per request). A leading `@` on the namespace is tolerated. At
+**Names.** Name-taking classmethods accept `"name"` in the effective SDK namespace or
+`"namespace/name"` for an explicit target. The server checks access for each operation. A leading `@` on the namespace is tolerated. At
 most one `/`.
 
 ## Annotation (custom schemas)
@@ -84,7 +83,7 @@ accepts, and `t.read()` exactly what `t.append_range()` accepts —
 | method | meaning |
 | --- | --- |
 | `ann.anchors(start=None, end=None) -> list[int]` | every item anchor, ascending — count (`len`), span (ends), upload verification |
-| `ann.reload() -> ann` | refresh in place: catalog row, fields mirror, credential lease. Track handles survive. The fix for both documented stalenesses (cross-process `add_track`; the 12 h lease) |
+| `ann.reload() -> ann` | refresh in place: catalog row, fields mirror, credential lease. Track handles survive. The fix for both documented stalenesses (cross-process `add_track`; an expired credential lease) |
 | `ann.schema_type` / `ann.namespace` / `ann.name` | identity |
 | `ann.visibility` / `ann.set_visibility("public")` | public and unlisted annotations get anonymous presigned reads |
 | `ann.db` | the live `dreamdb.Dataset` — the escape hatch. The meta keys `dreamdb.schema_type` / `dreamdb.dataset.*` are the SDK's; overwriting them breaks the handle |
@@ -108,7 +107,7 @@ guessed). Sequential data with no clock of its own uses row indices:
   single-point appends is slow and churns the ref history.
 - **One writer per annotation at a time.** Concurrent writers lose updates.
   Readers are unrestricted.
-- **Credentials are a 12 h lease** brokered at open. A stale handle raises
+- **Platform credentials** are brokered at open. The SDK requests 12 hours. The broker caps delegated or chained STS sessions at one hour. Use the returned expiry. A stale handle raises
   `AnnotationError("credentials expired — call ann.reload()")`. One active
   platform annotation per process (the lease rides process-level AWS env
   vars).

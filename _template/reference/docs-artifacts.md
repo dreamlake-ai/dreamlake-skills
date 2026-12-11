@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.309 3cca55ddd; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -414,6 +414,45 @@ rendered at `dreamlake.ai/<you>/artifacts`.
 | `svg` / `mermaid` | Diagrams |
 | `code` | Anything else — rendered with syntax highlighting |
 
+## Associate a GitHub repository (development preview)
+
+An upload can associate an existing GitHub repository with the Artifact:
+
+```bash
+ dl artifact push ./dist --site --id dashboard \
+   --repo-url https://github.com/your-team/dashboard
+```
+
+The Artifact’s upper-right **…** menu shows **GitHub repository**. The association belongs to the
+Artifact as a whole, not an individual version or commit. It does not upload,
+clone, or archive source code, and it does not require GitHub authentication.
+GitHub continues to control access to the repository itself. The URL is visible
+to anyone who can view the Artifact, including public and shared-link viewers.
+
+Omitting the option on later pushes preserves the link; supplying a new URL
+replaces it. Use `--no-repo-url` on a push to remove the association. Accepts
+HTTPS GitHub repository root URLs; trailing `.git` and `/` are normalized.
+Credentials, query strings, fragments, and file/branch subpaths are rejected.
+
+You can publish first and associate a repository later. To change only the link,
+without rebuilding, uploading content or creating another version:
+
+```bash
+dl artifact meta set dashboard --namespace your-team --repo-url https://github.com/your-team/dashboard
+dl artifact meta show dashboard --namespace your-team
+# Remove only the association:
+dl artifact meta set dashboard --namespace your-team --clear-repo-url
+```
+
+A metadata-only edit requires an existing active Artifact and does not create or
+restore one. The metadata API (`PUT …/artifacts/:artifactId/meta`) accepts the same
+`repoUrl` string/null semantics; `GET …/meta` returns the saved link.
+
+The catalog registration API accepts `repoUrl` as a string or `null` (remove).
+Only namespace managers may change it. Omitting the field preserves it. Existing
+Artifacts without an association have no repository action. This feature needs
+the corresponding server, CLI and UI releases; source changes are not deployment.
+
 ## Version it
 
 Push the same `--id` again and you get a new version — nothing is overwritten,
@@ -591,7 +630,7 @@ share link can keep showing in messages already posted.
 
 `delete` is a soft delete: the artifact moves to your gallery's **trash** tab
 and any share link stops working. Restore it any time — or erase it forever.
-With a server that includes the issue #1343 fix (not yet released), either way
+On servers with the placement cleanup from issue #1343, either way
 it leaves every project it was filed in; a restored artifact comes back
 unfiled, so add it to a project again.
 

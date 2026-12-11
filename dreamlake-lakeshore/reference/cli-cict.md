@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/cict.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/cict.md at 0.177.1 d773756d; do not edit -->
 
 # CI/CT with GitHub Actions
 
@@ -201,7 +201,9 @@ was charged; otherwise what the GPU time is worth (not charged).
 
 `dl cict runs show` adds a `cost` line for a DreamLake GPU job: the credit it
 holds while it runs (its time limit at its price), then what it was charged
-(the GPU time Slurm measured), or why it was not charged. Billing runs on
+(the GPU time Slurm measured, at least 60 seconds on every GPU), or why it
+was not charged. Its `GPU time` line shows the time billed next to the time
+used when the minimum raised it. Billing runs on
 sandboxes for now: no real money moves.
 
 ```bash cli-help="cict platform start"
@@ -225,7 +227,10 @@ dl cict usage my-team --jobs --sender octocat --limit 20
 
 `usage` reports a month of DreamLake GPU time, from each job's start to its
 end, by the GitHub user who triggered each job and by repository and
-workflow. `--jobs` lists the jobs newest first instead; `--sender LOGIN`
+workflow. GPU time is billed per second with a minimum of 60 seconds on every
+GPU for each job: where that minimum makes the billed time more than the time
+used, both are shown, as in `10 GPU s (billed 60 GPU s)`; `--json` has
+`gpuSeconds` (used) and `billedGpuSeconds` (billed). `--jobs` lists the jobs newest first instead; `--sender LOGIN`
 keeps one person's and `--limit` caps how many (1–500). The month line and
 each job show what was charged (or `charge pending` until Slurm reports), or
 what the GPU time is worth when DreamLake GPU is not billed.

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.177.1 d773756d; do not edit -->
 
 # Quick start
 
@@ -61,4 +61,4 @@ Most data commands take a target string:
 | `project[@namespace]` | `--project` | `my-robots@alice` |
 | `project[@namespace][:episode]` | `--episode` | `my-robots@alice:run-001` |
 
-`@namespace` is optional — it defaults to your own (from `dl profile`).
+`@namespace` is optional — omitting it uses the effective CLI namespace. Check it with `dl namespace status`.

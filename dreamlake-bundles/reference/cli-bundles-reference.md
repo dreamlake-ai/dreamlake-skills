@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.177.1 d773756d; do not edit -->
 
 # Bundle CLI reference
 
@@ -195,6 +195,49 @@ explicit. The parent must still be the latest snapshot when you publish.
 `--release v1.0.0` binds the published snapshot to an immutable semantic release tag. Use a `v` prefix.
 
 A full push, including a dry run, warns when the payload appears to include local build directories or a consumer lockfile, or contains a Python project without a wheel. Review the staged files before publishing. A pulled checkout published under a different bundle identity also prompts you to review redistribution terms and credit the upstream release. The warnings leave the file list and exit status unchanged.
+
+## Release snapshots
+
+Push and test a numbered snapshot, then attach a semantic release tag to it.
+The command takes an exact bundle ref with a snapshot number and uploads no files.
+
+```bash cli-help="bundle release"
+dl bundle release your-team/workcell@1 v1.0.0
+dl bundle release your-team/workcell@2 v1.1.0 --parent v1.0.0
+dl bundle release your-team/workcell@3 v1.0.1 --parent v1.0.0
+```
+
+`--parent` takes an existing semantic release of the same bundle at the same or
+an earlier snapshot. Omit it for a release without a parent. After publication,
+the tag keeps its snapshot and parent. Repeating the same command is safe.
+
+```bash cli-help="bundle releases"
+dl bundle releases your-team/workcell
+dl bundle releases your-team/workcell --json
+```
+
+The list shows `tag`, `version` (the snapshot number), and `parentRelease`.
+The example has two releases with parent `v1.0.0`. Snapshot `@3` still has
+snapshot `@2` as its parent. Use `dl bundle versions your-team/workcell --json`
+to view snapshot parents and root hashes.
+
+Use the TypeScript API to publish a release or read its parent.
+
+```typescript
+import { createClient } from "@dreamlake/dreamlake-cli/api";
+
+const client = createClient({
+  remote: "https://api.dreamlake.ai",
+  token: process.env.DREAMLAKE_API_KEY!,
+});
+const bundles = client.bundles("your-team");
+await bundles.release("workcell", {
+  tag: "v1.1.0",
+  version: 2,
+  parentRelease: "v1.0.0",
+});
+console.log((await bundles.get("workcell")).releases);
+```
 
 ## Bundle README and thumbnail readiness
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/ownership.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/ownership.md at 0.177.1 d773756d; do not edit -->
 
 # Ownership transfers
 
@@ -11,7 +11,7 @@ Artifact/Env plans require CLI 0.64.0+ and the matching backend; CLI
 That workflow loads the complete server plan and uses one atomic ownership
 request. It requires an enabled whole-Project server adapter; check plan
 `executable`, preview blockers and current capabilities. A client installation
-alone does not prove backend writer, storage or RTC readiness. Standalone Memos use [`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-note),
+alone does not prove backend writer, storage or RTC readiness. Standalone Memos use [`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-memo),
 with a separately admitted metadata-only server plan. This expansion does not
 enable arbitrary resource types. Sources, Workflows, Annotations
 and structural/episode content still block a whole-Project move.
@@ -19,7 +19,7 @@ and structural/episode content still block a whole-Project move.
 ## Transfer an individual resource
 
 `ownership transfer TYPE ID` uses the same metadata-only review/apply protocol as
-[`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-note). Recognized types are
+[`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-memo). Recognized types are
 `note`, `artifact`, `env`, `annotation`, `pipeline`, and (in this source candidate) `source`; `scene` is an alias for canonical
 `env`. Each type requires its own versioned server capability with
 `metadataOnly: true` and an enabled transfer plan. Recognizing a type in the CLI

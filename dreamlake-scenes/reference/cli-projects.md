@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.177.1 d773756d; do not edit -->
 
 # Projects & data
 
@@ -15,8 +15,8 @@ status, decisions, and recovery. These changes apply after this CLI release; an
 older installed client may need explicit `--stream`.
 
 DreamLake organizes assets in a hierarchy: a **project** contains
-**episodes**, episodes contain **files**. **Bindrs** group episodes, and
-**datasets** group bindrs.
+**folders**, **files**, **episodes** and mounted resources. **Bindrs** group
+project nodes. A Bindr may belong to a **dataset**.
 
 ## Projects
 

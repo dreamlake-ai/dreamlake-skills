@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Profiles and workspaces
 
@@ -65,54 +65,21 @@ public. The list of who follows whom is not shown.
 
 ## Resource owner and signed-in account
 
-The sidebar separates your signed-in account, global navigation and the namespace
-you are browsing. Above the DreamLake brand, a plain username and chevron open your
-account menu; the sidebar collapse control shares that row. Dashboard opens your
-own recent work from any namespace. Gallery opens the same public gallery for
-everyone in a new browser tab.
+Use the account switcher below the DreamLake brand to select your personal
+account or an organization. The sidebar remembers that selection. Opening a
+shared link can show a resource owned by another namespace while the sidebar
+continues to link to the selected account's resources.
 
-In your own personal namespace, a plain **Workspace** heading folds and unfolds
-the resource navigation, just like Bindrs. It scrolls with the list. Other
-namespaces instead show an avatar, display name and **Workspace @namespace**
-heading. This heading stays at the top of the scrolling sidebar; clicking the
-avatar/name area folds its resource links. The plus/minus indicator appears on
-hover. The separate **@namespace** link opens that owner's Profile in the current
-tab. A collapsed sidebar shows only the owner avatar and resource icons, and
-restores the previous resource-fold state when expanded. Folding Workspace does
-not hide Pinned or Bindrs. When available, **+New** sits above the Workspace group.
+Choosing an account opens its Threads list. If you switch from an explicit
+all-sessions view, the switcher preserves that view. **Profile** opens the
+selected account's profile. **Home** opens your personal `/home` from either
+account. The menu also offers **Your teams**, **New organization**, **Switch
+account** and **Sign out**.
 
-Resource links and permitted Settings, Members and Teams entries belong to the
-URL's namespace. Your signed-in identity above the brand does not turn into an
-organization when you browse one.
-
-The account menu lists your personal namespace and organizations, then **My
-Profile**, **My Dashboard**, **New organization** and **Sign out**. Both personal
-destinations remain available on every signed-in surface: My Profile opens your
-own profile, and My Dashboard opens `/dashboard`, in the current browser tab.
-Profile has no separate Enter workspace button or Dashboard shortcut beside the
-account menu.
-
-Choosing a namespace normally opens its corresponding resource list. From a
-detail it returns to the list without carrying the previous resource ID;
-unavailable destinations fall back to Projects. From Profile it retains that
-layout and an available tab. From the personal Dashboard, choosing an organization
-opens its Projects list.
-
-Browser history and refresh follow the URL's namespace. There is no remembered
-workspace overriding the owner shown in navigation. Membership loss removes
-member-only navigation and content without changing the owner of the page.
-
-Signed-out visitors see a brief sign-in invitation between the brand and Gallery,
-with a primary **Sign in** button and a **New to DreamLake? Sign up** link. Gallery
-and public workspace navigation remain available, while Dashboard is hidden.
-A collapsed sidebar keeps a sign-in icon accessible. While authentication is
-being checked, a neutral placeholder reserves the account area instead of
-flashing sign-in buttons. Profile retains its landing-style authentication
-buttons. Explicit sign-in return addresses preserve the pathname, query and fragment.
-
-The footer pairs a small **Theme** label with the light/system/dark segmented
-control. The label is hidden and the control turns vertical when the sidebar is
-collapsed. Profile keeps its existing horizontal theme control.
+The brand row contains the sidebar collapse control. Workspace links depend on
+membership and permissions. The Developer section includes a Home shortcut
+when developer mode is enabled. Signed-out visitors can use the sign-in
+controls and open public resource links.
 
 Profile owners can edit their identity through the existing pencil/avatar dialogs;
 organization identity editing remains restricted to its owners. Organization
@@ -243,23 +210,13 @@ reserved. A team that still holds Vault state (secrets, including retired ones
 awaiting purge, access keys, Host credential bindings or pending transfers) is
 refused until that state is cleared.
 
-## Your Dashboard
+## Your Home
 
-`/dashboard` is the signed-in user's personal home, with the application sidebar.
-It combines recent projects and annotations in your own namespace with your
-recently visited projects across namespaces. Visit history stays private to your
-account and each project links to its real owner. Other people and organizations
-are browsed through Profile and their resource lists, not public Dashboards.
-
-The global Dashboard entry stays reachable while browsing someone else's
-namespace. On Dashboard, the Workspace section offers your own namespace's
-resource shortcuts. Profile exposes My Dashboard in the account menu; Gallery retains its signed-in
-Dashboard shortcut.
-
-Signing in without an explicit return destination opens `/dashboard`; a preserved
-resource destination still takes priority. Legacy `/<namespace>/dashboard` links
-redirect to `/dashboard`, which requires authentication and always resolves the
-signed-in user's own data rather than the namespace in the old address.
+`/home` shows your recently visited projects across namespaces and the recent
+work and overview for your personal namespace. Each visited project links to
+its owner. Open **Home** in the account menu to return here from another
+namespace. Signing in through the auth start page defaults to `/home` when
+there is no explicit return destination.
 
 ## Resource lists and shared links
 
@@ -276,15 +233,13 @@ An Env or Artifact share token can authorize an anonymous read. A private Memo
 share link requires sign-in because it creates a grant for that person. Invalid
 or revoked links retain the server's not-found or access-denied behavior.
 
-The detail header returns signed-out readers to
-`/<namespace>/profile?tab=<resource-type>` and signed-in readers to
-`/<namespace>/<resource-type>`. Embedded resources return to their containing
-project first. Browser Back continues to follow actual history. There is no
-extra sign-in strip above the detail.
+Standalone annotation details show the namespace and collection in breadcrumbs.
+Embedded annotations retain their containing project context. Browser Back
+follows the actual visit history.
 
 The namespace list APIs for Memos, Projects and Annotations accept requests
-without an Authorization header. Anonymous users and nonmembers receive only
-live public rows; authenticated namespace members retain their existing access.
+without an Authorization header. Anonymous users receive live public rows. Signed-in nonmembers can also see
+Annotations shared with them; authenticated namespace members retain their existing access.
 Pagination totals use the same visibility filter. Supplied invalid or expired
 credentials return 401. Anonymous project summaries omit internal bindr/dataset
 counts. Anonymous Memos searches do not activate or flush collaborative rooms.

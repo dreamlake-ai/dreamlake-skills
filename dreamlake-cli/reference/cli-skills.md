@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/skills.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/skills.md at 0.177.1 d773756d; do not edit -->
 
 # Agent skills
 
@@ -8,9 +8,9 @@ and published as a release: a `catalog.json` listing every skill and a
 `skills.tar.gz` holding their directories. The `dl` CLI is the installer.
 It carries one skill, `dreamlake-cli`, embedded for offline use; everything else
 is downloaded from the latest release. Manual install is unpacking the same
-tarball. Reading a skill needs no install: `skill read` prints any file of
-any catalog skill from the server's registry (or the embedded bundle), with the
-revision it came from.
+tarball. Reading a skill needs no install: `skill read --remote` reads text files from the signed-in server registry.
+Offline, `skill list --local` shows the pinned catalog and `skill read --local`
+can read the packaged `dreamlake-cli` files. Each result identifies its source.
 
 ## Setup
 
@@ -75,7 +75,7 @@ reminders.
 
 ```bash file="terminal" cli-help="skill"
 dl skill list
-dl skill read dreamlake-memos
+dl skill read dreamlake-cli --local
 dl skill install dreamlake-memos
 dl skill update
 dl skill auto-update
@@ -94,10 +94,10 @@ dl skill list --agent codex --json
 ```
 
 ```bash file="terminal" cli-help="skill read"
-# SKILL.md, from the server's registry when logged in, else the embedded bundle
-dl skill read dreamlake-memos
-# One file inside the skill
-dl skill read dreamlake-memos --file actions/read.md
+# Read the embedded SKILL.md offline
+dl skill read dreamlake-cli --local
+# Read another skill from the signed-in server registry
+dl skill read dreamlake-memos --remote --file actions/read.md
 # Choose the source; --json carries the same fields as the agent's dreamlake_skills_read
 dl skill read dreamlake-cli --local --json
 dl skill read dreamlake-scenes --remote

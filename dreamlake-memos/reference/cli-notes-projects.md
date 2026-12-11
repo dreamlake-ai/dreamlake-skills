@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/projects.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/projects.md at 0.177.1 d773756d; do not edit -->
 
 # Project filing
 
@@ -43,18 +43,17 @@ storage and RTC adapters; missing routes/readiness are unsupported, never succes
 This section describes standalone `memos move`, available starting with CLI
 0.45.1; CLI 0.45.0 and earlier lack it. Same-namespace Project filing is supported.
 `memos move` does not submit recipient-accepted cross-namespace ownership requests.
-Use [`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-note) for that workflow. Its own
+Use [`memos transfer`](cli-notes-transfers.md#transfer-a-standalone-memo) for that workflow. Its own
 cross-namespace preview remains blocked and prints a concrete `memos transfer`
 preview command. Recipient acceptance and transfer capabilities are checked by
 that separate workflow; `--project` is not silently treated as a transfer filing.
 For a whole Project and all its owned Memos, use
 [`project move`](https://cli.dreamlake.ai/projects#move-a-whole-project-and-its-supported-resources)
-with an enabled whole-Project server adapter. CLI 0.64.0+ and its matching
-backend also include owned Artifact/Env attachments; published 0.63.0 rejects
-those mixed plans. Review the full typed manifest, not only Memos. External
-filing retention applies only to Memos; Artifact/Env placements outside the
-moved Project always detach. That Project path does not replace standalone
-`memos transfer`; unsupported Source/Workflow/Annotation attachments still block it.
+with an enabled streaming adapter. Review the saved version and blockers.
+Version 1 supports eligible owned Memo and private Artifact attachments. Version 2
+also supports eligible private Scenes and Annotations. Source and Workflow
+attachments in the owned resource set block the move. Review external filing
+dispositions separately.
 
 ```bash cli-help="memos move"
 # This filing command cannot change ownership (exit 3); its receipt gives the transfer preview command.

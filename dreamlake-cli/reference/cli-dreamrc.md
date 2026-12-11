@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.177.1 d773756d; do not edit -->
 
 # The .dreamrc reference
 
@@ -24,13 +24,14 @@ namespace: fortyfive
 For commands that resolve an implicit namespace, precedence is:
 
 1. Explicit command/API namespace or namespace-qualified target.
-2. `namespace` in the nearest project `.dreamrc`.
-3. The active profile's global default.
-4. The signed-in account's personal namespace.
+2. The server's assigned default when [managed mode](cli-auth.md#remote-managed-namespace-defaults) is enabled for this login.
+3. `namespace` in the nearest project `.dreamrc`.
+4. The active profile's global default.
+5. The signed-in account's personal namespace.
 
 Discovery starts in the current directory and walks toward the nearest `.git`
 boundary or home directory. It uses the nearest project `.dreamrc` within that
-boundary; a home `.dreamrc` is not the global namespace store. A discovered file
+boundary; a home `.dreamrc` is not the global namespace store. When local configuration is consulted, a discovered file
 without `namespace` inherits the profile default, rather than searching another
 ancestor file. Other `.dreamrc` consumers retain their own discovery rules. An explicit local
 read without a project file reports how to create one. Malformed local YAML or

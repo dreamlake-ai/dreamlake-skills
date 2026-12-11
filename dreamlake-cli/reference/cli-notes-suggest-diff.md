@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/suggest-diff.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/suggest-diff.md at 0.177.1 d773756d; do not edit -->
 
 # Suggested-edit redlines
 
@@ -176,7 +176,7 @@ dl memos read design-notes --json | jq -jr .content \
 
 To bring the memo in line with the file instead, use the memo as the earlier
 side and write the output into the memo with `--in-place`, as in
-[proposing edits](#propose-edits-inside-an-existing-note).
+[proposing edits](#propose-edits-inside-an-existing-memo).
 
 ## How changes are shown
 

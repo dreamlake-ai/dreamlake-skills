@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/organizations.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/organizations.md at 0.177.1 d773756d; do not edit -->
 
 # Organizations
 
@@ -13,9 +13,11 @@ dl org list
 dl org show my-org
 dl org create my-org --name "My Org" --description "..."
 dl org update my-org --description "..."
-dl org delete my-org          # must have no remaining projects
-dl org leave my-org           # owners must transfer ownership first
+dl org delete my-org          # permanently closes the organization and its projects
+dl org leave my-org           # at least one owner must remain
 ```
+
+An organization owner can close an organization that still contains projects. The server checks for active runs, workflows, pending Source cleanup and conflicting ownership operations. It retains tombstones and removes access. A failed Memo cleanup can require recovery before retrying.
 
 ## Members
 

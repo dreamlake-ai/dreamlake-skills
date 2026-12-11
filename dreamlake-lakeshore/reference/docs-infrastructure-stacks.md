@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/infrastructure-stacks.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/infrastructure-stacks.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Infrastructure stacks
 
@@ -69,7 +69,7 @@ other runners. It does not stay held while a saved plan waits for review. If sta
 changes in that interval, replan and review rather than forcing a stale plan.
 
 New workload or machine provisioning must execute through the explicitly
-user-configured [launch server and its appropriate IAM role](https://docs.dreamlake.ai/lakeshore/providers#required-launch-boundary).
+user-configured [launch server and its appropriate IAM role](https://docs.dreamlake.ai/lakeshore/providers#required-launch-authority).
 A laptop or CI job can submit that work through the configured route; possessing a
 stack token does not authorize direct cloud launches or broader service IAM.
 This backend provides coordination, not an automatic execution scheduler.

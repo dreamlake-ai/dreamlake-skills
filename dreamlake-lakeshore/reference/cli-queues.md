@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.177.1 d773756d; do not edit -->
 
 # Mount a queue server
 
@@ -107,7 +107,7 @@ All commands support `--namespace <DreamLake namespace>` and `--json`.
 
 This first slice registers a server and reads its collections. Job submission
 and changes to queues or workers are separate work. For direct Python queue
-usage, see the [dreamlake-lakeshore Python SDK](https://docs.dreamlake.ai/lakeshore/python-sdk).
+usage, see the [dreamlake-lakeshore Python SDK](https://docs.dreamlake.ai/lakeshore/quickstart).
 
 ## Ownership, execution, and namespace names
 
@@ -217,7 +217,10 @@ queue first:
 
 ```bash cli-help="queues create"
 dl queues create lab fixture --namespace geyang
+dl queues create lab sampler --kind boltzmann --temperature 0.5 --namespace geyang
 ```
+
+FIFO (default) and priority queues take the highest priority first, oldest first on ties. FILO reverses that tie break. Boltzmann samples eligible jobs with weight exp(priority / temperature). A smaller positive temperature favors higher priorities. The queue stays active with operator-managed capacity. Ordering requires a control plane that implements the selected policy.
 
 ```bash cli-help="queues worker-pin"
 dl queues worker-pin lab WORKER_ID --namespace geyang

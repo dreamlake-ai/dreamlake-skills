@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.177.1 d773756d; do not edit -->
 
 # Bundle lifecycle
 
@@ -12,6 +12,8 @@ Use `dlb <command>` anywhere this page shows `dl bundle <command>`.
 | Step | Command | Result |
 | --- | --- | --- |
 | Start authoring | `dl bundle init` | Create `bundles.json` with an inline entries map. |
+| Name a release | `dl bundle release` | Attach a SemVer tag and optional parent release to an exact snapshot. |
+| Inspect releases | `dl bundle releases` | List release tags, snapshots, and parent releases. |
 | Unify existing manifests | `dl bundle migrate-manifest` | Move publisher settings into the project manifest and preserve its lock. |
 | Add a dependency | `dl bundle add` | Add an exact pin to the project and update its lock. |
 | Restore project files | `dl bundle sync` | Get the files for the saved pins. |

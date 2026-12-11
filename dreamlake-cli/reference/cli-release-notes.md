@@ -1,6 +1,49 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.177.1 d773756d; do not edit -->
 
 # Release notes
+
+## 0.177.1 — CLI help and guides
+
+Updated command help and examples for namespace selection, organization membership, and resource management. The workflow guide now describes which clients accept presentation clips.
+
+## 0.177.0 — Harbor evaluation commands
+
+Resolve official task pins, submit and watch worker jobs, retry terminal rollouts, download their artifacts, and query authorized trial snapshots with `dl harbor`. The TypeScript SDK supports explicit worker and archived-Source transports. [Harbor commands](https://cli.dreamlake.ai/harbor)
+
+## 0.176.0 — Shared workflow ribbon clips
+
+Workflow push accepts optional presentation clips with positions and named edge membership. The CLI checks each edge reference before upload. [Workflow guide](cli-workflows.md)
+
+## 0.175.0 — Queue ordering
+
+Choose FIFO, priority, FILO or Boltzmann scheduling with `dl queues create --kind`. Boltzmann queues accept a positive `--temperature`. See [Queues](https://cli.dreamlake.ai/queues).
+
+## 0.174.0 — Artifact GitHub repository associations
+
+Associate a GitHub repository while publishing with `dl artifact push --repo-url`.
+For an existing Artifact, use `dl artifact meta set <id> --repo-url <url>`
+to add or replace the link without uploading content or creating a new version.
+`meta show` displays it; `meta set --clear-repo-url` removes it.
+Uploads that omit the repository option preserve the existing association.
+The Artifact overflow menu opens the repository. See [Artifacts](cli-artifacts.md).
+
+## 0.173.1 — Source downloads retry a busy Source
+
+`dl source download` and `dl source fetch` retry, for up to about five
+seconds, when the server answers that the request may be retried, such as a
+`409 SOURCE_OPERATION_IN_PROGRESS` while other downloads or an upload are
+working on the same Source. Before, one file of a recursive download could
+fail now and then. See [Sources](cli-sources.md).
+
+## 0.173.0 — GPU time used and billed
+
+DreamLake GPU bills each job at least 60 seconds on every GPU. Where that
+minimum makes the billed time more than the time used, `dl cict runs show`,
+`dl cict usage` (totals, by person, by workflow and `--jobs`),
+`dl cict platform show` and `dl cict platform admin list` print both, as in
+`10 GPU s (billed 60 GPU s)`. Other output is unchanged. The TypeScript types
+add `billedGpuSeconds` (and `monthBilledGpuSeconds`). See
+[DreamLake GPU usage](https://cli.dreamlake.ai/cict).
 
 ## 0.170.0 — Mount Source folders in Projects and Bindrs
 
@@ -181,7 +224,7 @@ output to stdout/stderr; JSON mode retains the structured events. Execution
 handles support streaming yields and asynchronous continuation through the
 built-in agent. Existing host access and agent-definition tool permissions apply.
 
-See [agent remote execution](cli-agents.md#remote-execution) for recovery and limits.
+See [agent remote execution](cli-agents.md#remote-execution-in-agent-chat) for recovery and limits.
 
 ## 0.146.5 — Unlisted Projects and CI/CT dispatch
 
@@ -718,7 +761,7 @@ protected by the installer checks.
 
 Automatic native alias setup is unchanged. Process management uses the observed
 process name, which can be `dl` when launched through the alias; prefer
-`kill <PID>`. See [installation](cli-installation.md#the-dl-command).
+`kill <PID>`. See [installation](cli-installation.md#the-dl-and-dlb-commands).
 
 ## 0.112.0 — Use dl everywhere
 
@@ -732,7 +775,7 @@ this version, including installations upgraded by an older binary. This local
 setup verifies the managed installation, preserves unrelated commands, and does
 not download anything, change a version pin, or edit PATH. It works with updates
 disabled. Windows accepts both short and long paths to the same verified launcher.
-See [installation](cli-installation.md#the-dl-command) for conflicts and compatibility.
+See [installation](cli-installation.md#the-dl-and-dlb-commands) for conflicts and compatibility.
 
 ## 0.111.2 — Bundled collaboration visibility guidance
 
@@ -778,7 +821,7 @@ preserve unrelated `dl` commands and report conflicts.
 For an older native installation, re-run the bootstrap installer to add `dl`,
 or update and then run `dreamlake install --no-modify-path`. Subsequent native
 updates maintain both names; npm updates and uninstall manage both bin entries.
-See [installation](cli-installation.md#the-dl-command) for exact pins, PATH, completion,
+See [installation](cli-installation.md#the-dl-and-dlb-commands) for exact pins, PATH, completion,
 conflict handling, and uninstall.
 
 ## 0.109.0 — Editable public article URLs

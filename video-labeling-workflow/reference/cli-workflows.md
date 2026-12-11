@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/workflows.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/workflows.md at 0.177.1 d773756d; do not edit -->
 
 # Workflows
 
@@ -31,8 +31,10 @@ costs you nothing but the error message.
 Two layers run:
 
 1. **The JSON Schema** — required fields, types, and the shape of each node
-   family. This is the same schema the Python CLI and the server use, so all
-   three accept and reject exactly the same specs.
+   family. The standalone CLI and server include `presentation.clips` in their
+   v1 schema. The schema bundled with Python SDK 0.67.0 rejects that field
+   when its JSON Schema validator is installed. This also affects workflows
+   applied through that version of the Python writer.
 2. **Graph rules** a schema cannot express — type compatibility across edges,
    fan-in legality, switch case coverage, and acyclicity.
 
@@ -100,3 +102,19 @@ Workflow transfer is added.
 Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
+
+### Shared ribbon clips
+
+A v1 document can include `presentation.clips`. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
+
+```json
+{
+  "presentation": {
+    "clips": [
+      {"id": "summary-wires", "edgeIds": ["counts", "totals"], "x": 220, "y": 96, "expanded": true}
+    ]
+  }
+}
+```
+
+A clip ID is unique within a document. An edge may pass through several clips. Duplicate or unknown edge IDs within a clip fail validation. Existing v1 documents can omit the entire presentation object.

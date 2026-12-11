@@ -1,13 +1,13 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.177.1 d773756d; do not edit -->
 
 # Command reference
 
-Every command. Run `dl <command> --help` for the full option list.
+Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/harbor).
 
 ## Collection defaults and help
 
-Collection groups with a `list` command also accept listing directly on the
-parent. For example, `dl hosts --all` is equivalent to
+Collection groups that show `Default: … list` in their help accept listing
+directly on the parent. For example, `dl hosts --all` is equivalent to
 `dl hosts list --all`. Parent help combines the listing options and the
 available subcommands; explicit `list --help` remains focused on listing.
 
@@ -23,7 +23,8 @@ workflows, runnables, run configurations, sources, connections, organizations,
 teams, artifacts, scenes,
 libraries, provider/storage/queue definitions, provider registrations,
 service accounts, queues, infrastructure stacks, layouts, installed skills,
-Vault metadata, ownership transfer requests, and their nested groups that have a `list` command.
+Vault metadata, ownership transfer requests, and nested groups whose help identifies a default list action. For Harbor,
+use the explicit commands `dl harbor list` and `dl harbor jobs list`.
 `auth env` also lists saved login environments. Groups without a `list`
 operation retain their existing behavior.
 

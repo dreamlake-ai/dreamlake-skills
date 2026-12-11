@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.309 3cca55ddd; do not edit -->
 
 {/* The Fig tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. Beyond the install commands,
@@ -28,7 +28,7 @@ caption, and review edits in that preview are still in memory and are not saved.
 Only namespace members can manage annotation links, change visibility, or delete
 the annotation. Changing a link from edit to view affects existing holders;
 **no access** revokes the link. Re-enabling sharing creates a new token. Revoking
-a link blocks new reads and video signatures; already issued video URLs remain
+a link removes that access path for new reads and video signatures; already issued video URLs remain
 usable until their short expiry. Sharing an annotation does not grant access to
 its namespace or other resources.
 
@@ -45,30 +45,30 @@ See [the API and SDK reference](docs-annotations-reference.md#update-a-title-or-
 ## Public catalog reads
 
 `GET /namespaces/:slug/annotations` accepts requests without an Authorization
-header. Anonymous callers and authenticated nonmembers receive only live public
-annotation rows; namespace members retain access to their private rows. A supplied
-invalid or expired token returns 401.
+header. Anonymous callers see live public annotations. Signed-in nonmembers can
+also see annotations for which they have an accepted, active share. Namespace
+members see the namespace's live annotations. An invalid or expired token returns 401.
 
-Public annotation details (`GET /namespaces/:slug/annotations/:name`) and
-content reads (`POST /namespaces/:slug/annotations/:name/presign-read`) also accept
-anonymous requests. Both check the annotation's current visibility. Private,
-missing and deleted annotations return 404 to callers without access; namespace
-members can still read their private annotations. Presigned reads retain the
-existing path validation and expiry limits. Upload credentials, creation,
-editing and deletion still require authentication and membership.
+Public and unlisted annotations allow anonymous detail and presigned content
+reads by direct link. A private annotation requires namespace membership,
+a qualifying share, or read access through a Project. Inaccessible, missing and
+deleted annotations return 404. A signed-in share editor can change the title.
+Share editors and Project writers can request scoped content uploads under the
+[Project attachment access rules](#project-attachment-access). Creation,
+visibility changes and deletion require namespace authority.
 
 ## Browsing in the app
 
 `/<namespace>/profile?tab=annotations` and `/<namespace>/annotations` share the
 same catalog. Personal owners and organization members see the resources and
-operations permitted to them; anonymous visitors and visitors to someone else's
-namespace see public annotations only. Profile has an identity rail, while the
-application has resource navigation for the URL's namespace.
+operations permitted to them; anonymous visitors see public annotations. Signed-in visitors may also see
+annotations shared with them. Profile has an identity rail, while the
+application sidebar follows the selected account.
 
-Public details open without a sign-in redirect and retain the namespace sidebar.
-The detail header returns anonymous readers to the Profile annotations tab and
-signed-in readers to `/<namespace>/annotations`. Embedded viewers return to their
-containing project. See [Profiles and workspaces](docs-workspaces.md).
+Public details open without signing in. Standalone annotations show resource
+breadcrumbs. Embedded annotations stay in their containing project. The raw
+track viewer is available for custom schemas and for inspecting the tracks
+behind a video annotation. See [Profiles and workspaces](docs-workspaces.md).
 
 ## Prerequisites
 
@@ -196,11 +196,12 @@ Annotations are **private** by default.
 
 |                        | Who can view                      |
 | ---------------------- | --------------------------------- |
-| 🔒 private _(default)_ | you and members of your namespace |
+| 🔒 private _(default)_ | namespace members and users with applicable project or resource access |
+| unlisted | anyone with the direct link |
 | 🌐 public              | anyone, no login                  |
 
-Names can be scoped to a team, too: a bare name is yours, an organisation
-prefix targets that org, and membership is checked per request.
+An unqualified name uses the Python SDK’s effective namespace. Use
+`namespace/name` to address an annotation in a specific organization.
 
 ## Let Claude do it
 
@@ -243,32 +244,11 @@ The Project-sharing backend and Web update are released. CLI Project commands
 require 0.62.0 or later; Python Project support requires SDK 0.29.0 or later. See the
 [Project resource access contract](docs-dev-notes-project-resource-sharing.md).
 
-The released [whole-Project and owned-Notes transfer](https://docs.dreamlake.ai/dev/notes/project-note-transfer)
-supports Project, ordinary Project files/images/videos, owned Memos, and owned
-Artifact and Env attachments (Artifact/Env members need the matching released
-clients). In the
-deployed service, an Annotation attachment blocks the entire transfer rather
-than silently excluding it. The Annotation's existing independent sharing and
-released Project-derived content access remain available.
-
-> **Unreleased — intended design contract, not deployed behavior.** A planned
-> expansion of the same whole-Project transfer carries the Project's live
-> Annotation attachments as manifest members (`annotation`, alongside
-> `project`, `note`, `artifact`, `env` and `source`). It is whole-Project
-> only: no standalone Annotation transfer is added. Annotation IDs, storage
-> bindings and pinned catalog identity stay stable; episode, layer and
-> revision payloads retain their existing storage — nothing is copied, moved
-> or re-uploaded — and schemas, versions and raw tracks stay stable, while
-> ownership metadata changes. Catalog placements outside the moved Project
-> detach; the Memo-only `preserveExternalFilings` option does not retain them.
-> The Annotation becomes private at the destination; preserving a direct share
-> is conditional on the server's eligibility policies and blockers, and signed
-> URLs already issued keep their existing bounded expiry — there is no
-> immediate-invalidation promise. Standalone label datasets have no Project
-> relationship and are not moved by this feature. No released backend or
-> client version supports this yet; the
-> [whole-Project contract](https://docs.dreamlake.ai/dev/notes/project-note-transfer) is authoritative
-> for scope and current blockers.
+For a whole-Project transfer, check the streaming version in the server's review.
+Version 2 can carry eligible private, source-owned Annotation attachments and
+preserves their IDs and stored content. Version 1 accepts Memo and Artifact
+attachments. A blocker in the preview applies to the whole move.
+See [streaming catalog closure v2](https://docs.dreamlake.ai/dev/notes/project-note-transfer#streaming-catalog-closure-v2).
 
 ## Related resources and activity
 

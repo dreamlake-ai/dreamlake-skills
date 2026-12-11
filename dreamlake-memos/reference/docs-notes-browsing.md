@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Browse, create and organize
 
@@ -268,9 +268,9 @@ its possible result. This endpoint does not add a CLI command or SDK method.
 
 ## Memo summaries
 
-> **Note:** A compatible Memos server exposes summary metadata. Published CLI 0.94.0 has
-> neither `notes summary` nor `notes create --summary`; Python 0.32.1 has no
-> summary helpers. TypeScript `notes.create` accepts an optional `summary`.
+> **Note:** A compatible Memos server exposes summary metadata. To create a Memo with a summary in TypeScript, use
+> `client.memos.namespace(namespace).create({ name, summary })`. CLI 0.177.0
+> exposes neither a catalog summary command nor a summary flag on Memo creation.
 > Check client and server capabilities separately.
 
 A memo may have a short, optional summary for catalogs and quick context. The
@@ -287,7 +287,7 @@ existing summary. `GET /notes/:noteId` and catalog list responses return the
 summary separately from the body. A summary update does not create a body
 revision or change its content hash.
 
-Python SDK 0.32.1 does not expose `summary` in `create_note` or provide
+Python SDK 0.67.0 does not expose `summary` in `create_note` or provide
 `Note.summary`, `read_metadata`, or `update_summary` helpers. Use the
 REST metadata endpoints above for summaries; do not pass those unsupported
 arguments to the Python SDK.

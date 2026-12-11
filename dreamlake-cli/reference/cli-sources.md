@@ -1,11 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.177.1 d773756d; do not edit -->
 
 # Sources
 
 A **Source** is a named file tree in a namespace. It has up to two layers,
 merged into one **resolved view**:
 
-- an optional **external layer** — a connected S3 bucket or Hugging Face repo.
+- an optional **external layer** — a connected store, such as an S3 bucket or Hugging Face repository.
   It is read-only for everyone, the owner included; DreamLake never writes to
   the provider.
 - a **managed layer** — DreamLake-hosted storage that you upload into and
@@ -22,9 +22,9 @@ dl source download --source my-bucket datasets/ -r -o ./local
 dl source upload ./run-01 -r --source my-bucket --to uploads/run-01
 ```
 
-Sources are declared like any other head collection —
-`dl declare source.yaml --collection sources` — see
-[Declaration collections](cli-collections.md).
+Use `dl source create <name>` for an empty managed Source. For an external
+store, check `dl source connectors` and use `dl source import` with the
+connector and target.
 
 ## Visibility
 
@@ -166,6 +166,12 @@ dl source download <path> --source <name> [-o <dir>] [-r]
 Writes the file to local disk. With `-r` it takes a folder path and downloads
 every file underneath it, preserving the tree. `-o` sets the output directory
 (default: the current one).
+
+`download` and `fetch` ask the server for each file's URL. When the server
+answers that the request may be retried, for example a `409
+SOURCE_OPERATION_IN_PROGRESS` while other downloads or an upload are working on
+the same Source, the CLI retries for up to about five seconds. A file that still
+fails is listed on stderr, the others are kept, and the exit code is non-zero.
 
 Quote any path containing spaces — the argument is a path *inside the source*,
 not a shell glob, and the shell will get there first if you leave it bare.
@@ -353,8 +359,8 @@ prints, not the one they kept.
 
 ## Every flag, everywhere
 
-`--namespace <slug>` is accepted across the group and defaults to your active
-login; every command that acts on one source takes `--source <name>`.
+Source commands use the [effective CLI namespace](cli-auth.md#remote-managed-namespace-defaults).
+For example, `source browse` takes `--source <name>` and accepts `--namespace <slug>` to override the default.
 Everything except `download` takes `--json`. `create`, `import`,
 `upload`, the delete commands, `enable`/`disable`,
 `external-set`/`external-remove` and `editor-add`/`editor-remove` take

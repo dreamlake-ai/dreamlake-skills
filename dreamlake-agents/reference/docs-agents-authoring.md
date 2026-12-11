@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Authoring agents
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/v2.md at 0.1.306 abb1287b7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/v2.md at 0.1.309 3cca55ddd; do not edit -->
 
 # Memos v2: merge and exact patches
 
@@ -126,7 +126,7 @@ needs patch text alone; normal text output includes metadata.
 After a successful v2 patch, verify the acknowledged revision with a delta from
 your saved baseline. This uses the existing `baseline.json` from the pre-edit
 read and `receipt.json` from the successful patch; `NOTE_ID` is the same memo
-used for both operations, as set in [Name a memo](docs-notes-cli-editing.md#name-a-note).
+used for both operations, as set in [Name a memo](docs-notes-cli-editing.md#name-a-memo).
 
 ```bash
 BASE_HASH=$(jq -er .hash baseline.json)

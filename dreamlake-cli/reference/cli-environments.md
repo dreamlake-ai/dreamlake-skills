@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.171.0 858d363e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.177.1 d773756d; do not edit -->
 
 # Environments
 
@@ -81,20 +81,21 @@ dl namespace use dyna-robotics --global
 dl namespace reset --local
 ```
 
-`dl su` remains the short form of `dl namespace use`:
+With an explicit namespace, `dl su` also saves the selection. Put its scope flag before `su`:
 
 ```bash cli-help="su"
-dl su fortyfive --local
-dl su dyna-robotics --global
+dl --local su fortyfive
+dl --global su dyna-robotics
 ```
 
-Omitting the name opens a picker in an interactive terminal; scripts and agents
+With `dl namespace use`, omitting the name opens a picker in an interactive terminal; scripts and agents
 supply the name. Use the actual namespace name; `personal` is not a special
 alias. Selection verifies membership using the current account, without changing
 identity, permissions, resources or the GUI workspace.
 
 An explicit `--namespace` or namespace-qualified target wins for that invocation.
-Otherwise the shared resolver uses the nearest project `.dreamrc` root
+If [managed mode](cli-auth.md#remote-managed-namespace-defaults) is on, the CLI checks
+the remote policy next. With no managed assignment, the resolver uses the nearest project `.dreamrc` root
 `namespace`, the profile's global default, then the personal namespace. Existing
 commands that require an explicit namespace still require one.
 
