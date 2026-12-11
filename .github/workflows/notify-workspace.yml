@@ -1,0 +1,52 @@
+name: Notify workspace of a release
+# Asks dreamlake-workspace's skills-lock-bump workflow to pin a new release now
+# instead of at its next 8-hour run. Started on main by nightly.yml after it
+# publishes a release and by release-published.yml for releases published by
+# hand. Only a tag that is the current stable release is passed on; the
+# updater then reads that release itself, and a release that is already
+# pinned changes nothing there. WORKSPACE_DISPATCH_TOKEN lives in the
+# workspace-dispatch environment (main only) and needs Actions: write on
+# dreamlake-workspace alone. Without it this job fails.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (vYYYY.MM.DD[.N])
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: notify-workspace
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    environment: workspace-dispatch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the tag is the current stable release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$ ]] || { echo "::error::Unexpected tag $TAG"; exit 1; }
+          latest="$(gh release list -R "$GITHUB_REPOSITORY" --limit 1 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[0].tagName // empty')"
+          if [ "$latest" != "$TAG" ]; then
+            echo "::notice::$TAG is not the current stable release (${latest:-none}); not notifying"
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Start skills-lock-bump on dreamlake-workspace main
+        if: steps.check.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.WORKSPACE_DISPATCH_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [ -n "$GH_TOKEN" ] || { echo '::error::WORKSPACE_DISPATCH_TOKEN is not set in the workspace-dispatch environment'; exit 1; }
+          gh api -X POST repos/dreamlake-ai/dreamlake-workspace/actions/workflows/skills-lock-bump.yml/dispatches -f ref=main --silent
+          echo "Started skills-lock-bump on dreamlake-workspace main for $TAG"
