@@ -2,11 +2,13 @@ name: Notify workspace of a release
 # Asks dreamlake-workspace's skills-lock-bump workflow to pin a new release now
 # instead of at its next 8-hour run. Started on main by nightly.yml after it
 # publishes a release and by release-published.yml for releases published by
-# hand. Only a tag that is the current stable release is passed on; the
-# updater then reads that release itself, and a release that is already
-# pinned changes nothing there. WORKSPACE_DISPATCH_TOKEN lives in the
-# workspace-dispatch environment (main only) and needs Actions: write on
-# dreamlake-workspace alone. Without it this job fails.
+# hand. Only a tag that is the current stable release is passed on.
+#
+# This job holds no secret. It presents a GitHub Actions OIDC token (audience
+# dreamlake-skills-release-relay) to DreamLake's release relay, which accepts
+# only this workflow file on main of this repository, checks the release
+# itself, and starts skills-lock-bump on dreamlake-workspace main, at most
+# once per release and with no inputs. Asking again is safe.
 on:
   workflow_dispatch:
     inputs:
@@ -22,8 +24,11 @@ concurrency:
 jobs:
   notify:
     if: github.ref == 'refs/heads/main'
-    environment: workspace-dispatch
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Check the tag is the current stable release
         id: check
@@ -40,13 +45,38 @@ jobs:
           else
             echo 'current=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Start skills-lock-bump on dreamlake-workspace main
+      - name: Ask DreamLake to start skills-lock-bump on dreamlake-workspace main
         if: steps.check.outputs.current == 'true'
         env:
-          GH_TOKEN: ${{ secrets.WORKSPACE_DISPATCH_TOKEN }}
           TAG: ${{ inputs.tag }}
+          RELAY: https://api.dreamlake.ai/integrations/github/skills-release
+          AUDIENCE: dreamlake-skills-release-relay
         run: |
           set -euo pipefail
-          [ -n "$GH_TOKEN" ] || { echo '::error::WORKSPACE_DISPATCH_TOKEN is not set in the workspace-dispatch environment'; exit 1; }
-          gh api -X POST repos/dreamlake-ai/dreamlake-workspace/actions/workflows/skills-lock-bump.yml/dispatches -f ref=main --silent
-          echo "Started skills-lock-bump on dreamlake-workspace main for $TAG"
+          body="$(jq -cn --arg tag "$TAG" '{tag: $tag}')"
+          answer="$RUNNER_TEMP/relay.json"
+          for attempt in 1 2 3 4 5 6; do
+            # A fresh token for every attempt: GitHub issues them for minutes.
+            oidc="$(curl -sSf --proto '=https' --max-time 20 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -r '.value // empty')" || oidc=''
+            [ -n "$oidc" ] || { echo '::error::No OIDC token (id-token: write)'; exit 1; }
+            echo "::add-mask::$oidc"
+            # No -L: the token is never sent anywhere but the fixed relay URL.
+            status="$(curl -sS --proto '=https' --max-time 30 -o "$answer" -w '%{http_code}' -X POST "$RELAY" \
+              -H "Authorization: Bearer $oidc" -H 'content-type: application/json' --data "$body")" || status=000
+            unset oidc
+            code="$(jq -r '.code // .outcome // empty' "$answer" 2>/dev/null || true)"
+            case "$status:$code" in
+              200:*)
+                echo "skills-lock-bump on dreamlake-workspace main: $code ($TAG)"; exit 0 ;;
+              409:release_not_current)
+                echo "::notice::$TAG is no longer the current stable release; not notifying"; exit 0 ;;
+              202:* | 409:release_assets_not_ready | 409:skills_relay_in_progress | 5??:* | 000:*)
+                echo "relay answered $status ${code:-}; asking again (attempt $attempt)" ;;
+              *)
+                echo "::error::Relay refused the notification: $status ${code:-}"; exit 1 ;;
+            esac
+            [ "$attempt" -lt 6 ] && sleep $((attempt * 15))
+          done
+          echo "::error::Relay did not confirm the dispatch; the 8-hour schedule in dreamlake-workspace still pins $TAG"
+          exit 1
