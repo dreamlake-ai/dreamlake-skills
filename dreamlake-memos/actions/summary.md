@@ -1,22 +1,15 @@
 # Read or update a memo summary
 
-Use this for short catalog metadata separate from the collaborative body.
-Before your first live memo read or edit, set and reuse the [task identity](identity.md).
+Use the authenticated Memo metadata API for catalog summaries. Before your
+first live Memo read or edit, set the [task identity](identity.md).
 
-```bash
-MEMO_ID=release-plan
-dl memos summary "$MEMO_ID"                 # read
-dl memos summary "$MEMO_ID" --text "Decision and open questions"
-dl memos summary "$MEMO_ID" --file summary.txt
-cat summary.txt | dl memos summary "$MEMO_ID" --file -
-dl memos summary "$MEMO_ID" --clear
-```
+1. Read `GET /notes/:noteId` using the stable Memo ID. Inspect the nullable
+   `summary` and confirm the namespace before making a change.
+2. To set the summary, send the requested text as the `summary` field of
+   `PATCH /namespaces/:slug/notes/:noteId`. To clear it, send JSON
+   `{"summary": null}`.
+3. Read the metadata again and compare the returned summary with the request.
+   Keep the collaborative body and version history out of this operation.
 
-Summaries are optional and limited to 4,000 characters. A summary change does
-not write the body or change its hash or revision. The namespace owner or memo
-creator who is still a current namespace member can set or clear it; authorship
-after leaving an organization and body-edit access alone are insufficient. Use
-`--namespace <slug>` for an organization memo. With no setter option, the
-command reads the current value; use `--json` only when a program parses
-the result (its shape is in the reference). Setter options are mutually exclusive. File contents
-are used as-is, including a final newline. See the [Memos reference](../reference/docs-notes-browsing.md#note-summaries).
+See [Memo summaries](../reference/docs-notes-browsing.md#memo-summaries)
+for permissions and length limits.

@@ -4,7 +4,7 @@ Install the standalone CLI, then authenticate and select the deployment:
 
 ```bash
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl init  # choose Codex or Claude Code and project/global scope
+dl init  # choose agents, scope and automatic update preference
 dl login
 dl auth env list
 ```
@@ -50,8 +50,8 @@ source path. In scripts and agents, supply the namespace name; leave the
 interactive picker to a user in a terminal. To remove a selection, inspect
 `dl namespace reset --help` and reset the requested scope. Confirm the resulting
 namespace and source with status and a read-only operation from the intended task.
-When the user opens a repository that already selects a namespace, use that
-configuration within the requested task; do not add an enrollment step or a
+If status reports a managed namespace, use that effective selection. When the
+repository supplies the effective namespace, use its configuration within the requested task; do not add an enrollment step or a
 separate approval gate for each write. Preserve explicit namespace arguments
 the user supplied. If a selection is denied, inspect
 membership and the effective identity; do not substitute another account or
@@ -80,9 +80,9 @@ invent hidden binding files or substitute unrelated credential changes. For a
 requested `.dreamrc` edit, preserve its other fields and comments and verify the
 effective source afterward; keep credentials out of repository configuration.
 
-For scripts, use `dl init --agent codex` or
-`dl skill install --agent claude --global`. Skills are bundled with the
-CLI; updates remind you when installed copies differ. Review local edits before
+For offline setup in a script, use `dl init --agent codex`. To install another
+skill from the release, name it explicitly, for example
+`dl skill install dreamlake-memos --agent claude --global`. Review local edits before
 using `--force`. See [agent skills](../reference/cli-skills.md).
 
 On a managed machine, start with `dl auth identity` and

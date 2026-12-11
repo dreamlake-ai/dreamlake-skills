@@ -4,7 +4,7 @@ Episode data and connected Sources use different commands. Quote paths that
 contain spaces and choose the correct Source explicitly.
 
 ```bash
-dl upload --file ./model.pt --workspace ws --episode exp
+dl upload ./model.pt --episode my-robots:run-001 --to /model.pt
 dl download --episode my-robots:run-001 --from "/camera/front/clip.mp4" -o "./out file.mp4"
 dl source download "datasets/run 01/" --source my-bucket -r -o "./local data"
 ```

@@ -4,16 +4,14 @@ Use this when asked to make a new memo. Titles can repeat; retain the returned
 memo ID for future commands and browser links.
 
 ```bash
-dl memos create "Design Doc" --text "# Design Doc\n"
-dl memos create "Design Doc" --summary "Decision and open questions"
+dl memos create "Design Doc" --text "# Design Doc"
 dl memos create "Design Doc" --file draft.md --project my-project   # file at creation (CLI 0.45.1+)
 ```
 
 Add `--public` only when the request explicitly asks for a public memo
 (visibility default: [quick start](../reference/cli-notes-getting-started.md#quick-start)).
-For larger body content, use `--file draft.md`. The optional `--summary`
-remains independent of the collaborative body (length limit:
-[Memo summaries](../reference/docs-notes-browsing.md#note-summaries)).
+For larger body content, use `--file draft.md`. If the request includes a catalog summary, use the
+[summary action](summary.md) with the returned Memo ID.
 `--project SLUG` is repeatable and absent in CLI 0.44.3
 and earlier; see [move](move.md) for filing rules. See
 [create and list](../reference/docs-notes-browsing.md#create-and-list).
