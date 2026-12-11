@@ -10,7 +10,8 @@ name: Notify workspace of a release
 # itself, and starts skills-lock-bump on dreamlake-workspace main with no
 # inputs. Asking again is safe: a release GitHub confirmed is not started
 # again, and one whose request went unanswered is sent at most once more.
-# An outcome the relay cannot confirm fails this job with that message.
+# An outcome the relay cannot confirm fails this job with that message, and
+# a 200 counts only as a receipt naming this tag as dispatched or duplicate.
 on:
   workflow_dispatch:
     inputs:
@@ -75,8 +76,14 @@ jobs:
             last="$status ${code:-no answer}"
             case "$status:$code:$retry" in
               200:*)
-                # GitHub accepted a dispatch for this release (now or earlier); how that run ends is reported there.
-                echo "skills-lock-bump on dreamlake-workspace main: $code for $TAG${run:+ (run $run)}"; exit 0 ;;
+                # Only a receipt for this tag counts: GitHub accepted a dispatch for this release, now or earlier.
+                # Any other 200 (empty, malformed, another outcome or tag) is not a receipt and fails the job.
+                if jq -e --arg tag "$TAG" 'type == "object" and (.outcome == "dispatched" or .outcome == "duplicate")
+                    and .tag == $tag and (.releaseId | type == "number")' "$answer" >/dev/null 2>&1; then
+                  echo "skills-lock-bump on dreamlake-workspace main: $code for $TAG${run:+ (run $run)}"; exit 0
+                fi
+                echo "::error::Relay answered 200 without a dispatch receipt for $TAG (${code:-no answer}); not treating it as success"
+                exit 1 ;;
               409:release_not_current:*)
                 echo "::notice::$TAG is no longer the current stable release; not notifying"; exit 0 ;;
               202:outcome_unknown:false)
