@@ -15,7 +15,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Design and verify an artifact interface | [UIKit](actions/uikit.md) |
 | Charts using shared Viz components | [charts](actions/charts.md) |
 | Slides, tabs, deep links, back/forward | [routing](actions/routing.md) |
-| Publish, update a version, metadata or cover | [publish](actions/publish.md) |
+| Publish, associate a repository, update a version, metadata or cover | [publish](actions/publish.md) |
 | Slow or stuck loading | [performance](actions/performance.md) |
 | List artifacts | [list](actions/list.md) |
 | Visibility, share links, customer access to the latest or one version | [share](actions/share.md) |
