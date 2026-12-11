@@ -1,0 +1,20 @@
+name: Release published
+# Hands a regular release published by hand, or a pre-release promoted to a
+# release, to notify-workspace.yml on main. This job runs on the tag and holds
+# no secret; it can only start the notifier, which checks the tag itself.
+# Releases made by the nightly workflow raise no release event; it starts the
+# notifier directly.
+on:
+  release:
+    types: [released]
+permissions:
+  actions: write
+jobs:
+  notify:
+    if: ${{ !github.event.release.draft && !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh workflow run notify-workspace.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$TAG"

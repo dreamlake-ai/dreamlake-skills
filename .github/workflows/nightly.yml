@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # start notify-workspace.yml after a release
 concurrency:
   group: nightly-release
   cancel-in-progress: false
@@ -72,3 +73,10 @@ jobs:
           python3 scripts/package.py
           notes="$(printf 'DreamLake skills %s\n\n```\n%s\n```\nInstall with `dl skill install <name>`, or extract skills.tar.gz into .claude/skills/ or .agents/skills/.' "$tag" "$(cd dist && sha256sum skills.tar.gz catalog.json)")"
           gh release create "$tag" dist/skills.tar.gz dist/catalog.json --title "$tag" --notes "$notes"
+      - name: Notify the workspace of the release
+        # A release made with GITHUB_TOKEN raises no release event, so start
+        # the notifier directly with the tag just published.
+        if: steps.decide.outputs.tag != ''
+        env:
+          TAG: ${{ steps.decide.outputs.tag }}
+        run: gh workflow run notify-workspace.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$TAG"
