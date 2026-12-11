@@ -20,7 +20,7 @@ API and no immutable discussion timeline is implied. Prompt revision pinning is
 optional and must match Memos capabilities; record what the agent actually read
 when execution evidence needs it. A text-only task needs no Memo; never
 duplicate Memo bodies in Task metadata. See
-[link memo items](../reference/cli-tasks.md#link-note-items-prompt-comments-and-details).
+[link memo items](../reference/cli-tasks.md#link-memo-items-prompt-comments-and-details).
 
 To reference a Task from a Memo, use the references action of
 `dreamlake-memos`. Copy the reference from the Task detail view or use the

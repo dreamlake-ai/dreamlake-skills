@@ -12,32 +12,18 @@ publishes a prepared spec; it does not design workflow graphs
 
 ## Procedure
 
-**1. Settle the target namespace before pushing.** With no `--namespace` the
-push goes to the active login's PERSONAL namespace. That is rarely what someone
-means when the work belongs to a team — and the mistake is silent: the push
-succeeds, the URL looks right, and it is only noticed later by a colleague who
-cannot find the workflow.
-
-```bash
-dl profile     # personal namespace
-dl org list    # orgs you belong to
-```
-
-Creating an organisation also creates a namespace of the same slug, so an org
-slug IS a namespace: `--namespace acme` publishes into that org.
-
-If the caller named a namespace, use it. Otherwise inspect available orgs and
-the active profile, state the destination clearly, and get the missing target
-from the user before pushing when team ownership is plausible. Never silently
-publish to personal namespace because `--namespace` was omitted.
+**1. Check the destination.** Use the requested namespace when supplied.
+Otherwise run `dl namespace status` from the workflow directory and check
+the effective namespace and its source. Use `dl namespace list` if you need
+to disambiguate the intended workspace. Once the destination is clear, pass
+it explicitly to the push.
 
 **2. Push.** The CLI validates against the WorkflowSpec schema *and* the graph
 rules before any network call. Invalid JSON or failed local validation leaves
 remote state unchanged and consumes no version.
 
 ```bash
-dl workflow push <file.workflow.json> \
-    [--namespace <slug>]
+dl workflow push "$WORKFLOW_FILE" --namespace "$NAMESPACE"
 ```
 
 Success prints the version, shape, and canvas URL:
@@ -80,7 +66,5 @@ not a role guessed from membership. See
 
 ## Whole-Project transfer
 
-A Workflow mount or reference still blocks the entire Project ownership move:
-route complete-Project requests to the `projects` action of `dreamlake-cli`,
-and never silently detach a Workflow, omit it from a manifest, or copy/delete
-it to report a partial move as complete.
+An owned Workflow mount blocks the streaming Project move. Review foreign
+mounts and their dispositions in the `projects` action of `dreamlake-cli`.

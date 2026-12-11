@@ -21,11 +21,11 @@ anchor constraints. Read back metadata and content writes before relying on them
 - Content prerequisites: `pip install dreamlake dreamdb`, `ffmpeg` on PATH for video
   paths, `dl login` once (CI uses `DREAMLAKE_API_KEY`). Local preset
   testing needs no login: `backend="file:///abs/path"`.
-- Names: `"my-set"` is the login's own namespace; `"acme/my-set"` is the acme
-  org (member required; leading `@` tolerated).
+- Names: `"my-set"` uses the configured default namespace (.dreamrc, then global
+  configuration, then the personal namespace). `"acme/my-set"` explicitly selects acme.
 - Write-once per (anchor, track) on the generic Annotation; one commit per
-  `append*` / `ingest` call; single writer per annotation; 12 h credential
-  lease (`ann.reload()`); `ensure` verifies and never widens a schema.
+  `append*` / `ingest` call; single writer per annotation; refresh expired credentials
+  with `ann.reload()`; `ensure` verifies and never widens a schema.
 - Pass the documented shapes exactly and let the SDK serialize; never
   pre-minify, pre-compress, or guess a field.
 
@@ -33,7 +33,7 @@ anchor constraints. Read back metadata and content writes before relying on them
 
 - Rendering a dataset through a `.dreamrc`: `dreamlake-datasets`.
 - Publishing an annotation from a workflow run: `video-labeling-workflow`.
-- Moving a whole Project (an Annotation mount blocks it): the `projects`
+- Moving a whole Project with an Annotation: the `projects`
   action of `dreamlake-cli`.
 
 ## Canonical source

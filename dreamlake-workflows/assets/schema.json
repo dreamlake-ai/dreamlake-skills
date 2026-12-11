@@ -21,6 +21,24 @@
       "type": "array", "maxItems": 400,
       "items": { "$ref": "#/$defs/edge" }
     },
+    "presentation": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "clips": {
+          "type": "array", "maxItems": 200,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "edgeIds", "x", "y"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "edgeIds": { "type": "array", "minItems": 2, "maxItems": 400, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+              "x": { "type": "number" }, "y": { "type": "number" },
+              "expanded": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
     "defaults": {
       "type": "object", "additionalProperties": false,
       "properties": {

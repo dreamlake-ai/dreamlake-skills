@@ -33,4 +33,4 @@ dl memos transfer MEMO_ID --namespace alice --to acme --confirm --request-file n
   to current server capabilities. A bounded `--wait` ending does not cancel the
   transfer.
 
-See [transfer a standalone Memo](../reference/cli-notes-transfers.md#transfer-a-standalone-note).
+See [transfer a standalone Memo](../reference/cli-notes-transfers.md#transfer-a-standalone-memo).

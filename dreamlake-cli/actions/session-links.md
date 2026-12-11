@@ -1,12 +1,12 @@
 # Link resources and agent sessions
 
-CLI 0.78.0+ with the matching API affiliates a successful Memo write or Artifact
-push with one exact owned registered session, resolved from `CODEX_THREAD_ID`,
-an explicit `CLAUDE_SESSION_ID`, or the pair `DREAMLAKE_TERMINAL_SESSION_ID` and
-`DREAMLAKE_SESSION_NAMESPACE`. The link is attempted after the catalog
-acknowledges the content write. If resolution is ambiguous or the affiliation
-service is unavailable, the write still succeeded and the CLI warns. Presence
-labels (`DREAMLAKE_AGENT_ID`) are not proof of a native session.
+The CLI uses a saved terminal session ID and namespace when supplied. Otherwise
+it resolves a native UUID from `CODEX_THREAD_ID` or from `CLAUDE_SESSION_ID`
+(falling back to `CLAUDE_CODE_SESSION_ID`). Simultaneous Codex and Claude IDs
+are ambiguous. `DREAMLAKE_AGENT_ID` alone does not establish session identity.
+For Memo edits the server records confirmed changes using presence/session
+headers. After an Artifact push the CLI attempts a separate session link.
+A failed metadata request leaves the successful content write in place.
 
 Retry only the link, never the content write:
 
@@ -26,7 +26,7 @@ no affiliation; resource sharing and linking never grant terminal access. See
 
 With the matching API, a missing native session is registered as metadata only
 after a successful content write; no host discovery, enrollment repair or
-terminal start is needed. New sessions default public: set
+terminal start is needed. New organization sessions are private. New personal sessions default to public; set
 `DREAMLAKE_SESSION_VISIBILITY=private` before the write for a private new record;
 existing privacy is preserved. If that metadata step fails, never replay the
 write: run `dl sessions register --provider codex --session <native-uuid>

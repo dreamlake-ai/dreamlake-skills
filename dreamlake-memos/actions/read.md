@@ -51,10 +51,7 @@ and [the full Memos guide](../reference/docs-notes.md).
 For saved checkpoints or a missing earlier draft, use [versions and recovery](versions.md).
 Recovery requires a complete source read; scoped or annotated reads cannot supply its hash.
 
-Summary metadata is read and updated with [`memos summary`](summary.md),
-independently of body patches. `memos read --json` includes a nullable summary
-alongside the body snapshot; plain reads print the summary separately when one
-is set.
+For the catalog summary, follow the [summary action](summary.md) and read the Memo metadata.
 
 For comment targeting in HTML reads, use the emitted `sN.cK` ID with `--tag` and
 the same revision. Saved comments also expose persistent `data-comment-id`;

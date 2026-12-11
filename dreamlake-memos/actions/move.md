@@ -34,7 +34,7 @@ cannot substitute for this workflow. On `NOTE_FILING_RECONCILIATION_REQUIRED`,
 keep the original filing and use additive filing only when that matches the
 request. Do not blindly retry a conflict or network failure: resolve the stable
 ID and inspect its current workspace and project associations before deciding
-what remains. See [move a memo into a workspace](../reference/cli-notes-projects.md#move-a-note-into-a-workspace),
+what remains. See [move a memo into a workspace](../reference/cli-notes-projects.md#move-a-memo-into-a-workspace),
 [moving between workspaces](../reference/docs-notes-sharing.md#moving-between-workspaces-development-preview)
 and [concurrent writes](../reference/docs-notes-sharing.md#metadata-permissions-and-concurrent-writes)
 for ownership-busy and lost-authority recovery.
@@ -45,7 +45,7 @@ The `--folder` target must already exist; bindr tags and access are kept.
 Preview with `--dry-run`, then repeat without it. Tag a filed Memo with a bindr
 through `dl update bindr BINDR --project PROJECT@NS --add-note MEMO_ID`,
 not a raw API call. See
-[move to another folder](../reference/cli-notes-projects.md#move-a-note-to-another-folder-in-a-project).
+[move to another folder](../reference/cli-notes-projects.md#move-a-memo-to-another-folder-in-a-project).
 
 ## Create filed and inspect filing (CLI 0.45.1+)
 

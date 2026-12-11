@@ -77,8 +77,8 @@ personal namespace when it was meant for the team is only discovered later, by
 someone who cannot find it:
 
 ```bash
-dl profile     # the default namespace
-dl org list    # orgs the user belongs to; an org slug IS a namespace
+dl namespace status   # effective CLI namespace in this directory
+dl namespace list     # personal and organization namespaces
 ```
 
 If `dreamlake` is not on PATH, ask where it is rather than guessing — this skill

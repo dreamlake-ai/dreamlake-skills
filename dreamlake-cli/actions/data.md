@@ -4,7 +4,7 @@ Episode data and connected Sources use different commands. Quote paths that
 contain spaces and choose the correct Source explicitly.
 
 ```bash
-dl upload --file ./model.pt --workspace ws --episode exp
+dl upload ./model.pt --episode my-robots:run-001 --to /model.pt
 dl download --episode my-robots:run-001 --from "/camera/front/clip.mp4" -o "./out file.mp4"
 dl source download "datasets/run 01/" --source my-bucket -r -o "./local data"
 ```
@@ -17,8 +17,7 @@ for supported selectors and limits.
 ## Upload into a Source
 
 To upload files into a Source (not an episode), use
-`dl source upload <path> --source <name> --to <prefix> [-r]` with an
-explicit `--to`. It silently replaces any managed file already at that path, so
+`dl source upload <path> --source <name> --to <prefix> [-r]` (the prefix defaults to the Source root). Recursive uploads skip identical managed files. A changed file replaces the managed path, so
 run `dl source browse <prefix> --source <name>` first and prefer a fresh
 prefix. See [sources](../reference/cli-sources.md).
 

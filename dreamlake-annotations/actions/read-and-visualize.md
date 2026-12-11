@@ -2,38 +2,35 @@
 
 ## Public catalog reads
 
-`GET /namespaces/:slug/annotations` accepts requests without an Authorization
-header. Anonymous callers and authenticated nonmembers receive only live public
-annotation rows; namespace members retain access to their private rows. A supplied
-invalid or expired token returns 401.
+Use the namespace catalog to find public annotations. A signed-in nonmember
+can also see live shares they have accepted. To inspect an unlisted annotation,
+open its known detail URL. Public and unlisted annotations allow anonymous
+detail and content reads.
 
-Public annotation details (`GET /namespaces/:slug/annotations/:name`) and
-content reads (`POST /namespaces/:slug/annotations/:name/presign-read`) also accept
-anonymous requests. Both check the annotation's current visibility. Private,
-missing and deleted annotations return 404 to callers without access; namespace
-members can still read their private annotations. Presigned reads retain the
-existing path validation and expiry limits. Upload credentials, creation,
-editing and deletion still require authentication and membership.
+For a private annotation, check namespace access, the recipient’s active signed-in
+share or an explicit Project grant. If an unauthorized reader gets a 404, keep
+the resource private. For upload requests, check write access and the scoped
+credential requirements under [Project-derived access](#project-derived-access).
+Use the [sharing action](sharing.md) for link or recipient changes.
 
 ## Browsing in the app
 
 `/<namespace>/profile?tab=annotations` and `/<namespace>/annotations` share the
 same catalog. Personal owners and organization members see the resources and
-operations permitted to them; anonymous visitors and visitors to someone else's
-namespace see public annotations only. Profile has an identity rail, while the
+operations permitted to them; anonymous visitors see the public catalog. Signed-in nonmembers may also
+see live shares they have accepted. Profile has an identity rail, while the
 application has resource navigation for the URL's namespace.
 
-Public details open without a sign-in redirect and retain the namespace sidebar.
-The detail header returns anonymous readers to the Profile annotations tab and
-signed-in readers to `/<namespace>/annotations`. Embedded viewers return to their
-containing project. See [reference/docs-workspaces.md](../reference/docs-workspaces.md); the owning guide is
+Public details open without signing in. On a standalone detail page use the
+annotation breadcrumb to navigate. Inside a Project use the in-place back control.
+See [reference/docs-workspaces.md](../reference/docs-workspaces.md); the owning guide is
 [reference/docs-annotations.md](../reference/docs-annotations.md).
 
 ## Visualize
 
-Preset annotations: web app → **Annotations** → name (full viz).
-Custom-schema annotations: catalog entry today (generic track browser on
-the roadmap) — read back through the SDK. Local preset backend:
+Open **Annotations** and select the name. Choose **preset** for the episode
+viewer or **raw tracks** to inspect the underlying tracks, including a custom
+schema. You can also read the tracks through the SDK. For a local backend:
 
 ```bash
 npx http-server /abs/path -p 8791 --cors
@@ -66,7 +63,6 @@ not a role guessed from membership. See
 
 ## Whole-Project transfer
 
-An Annotation mount or reference still blocks the entire Project ownership
-move: route complete-Project requests to the `projects` action of
-`dreamlake-cli`, and never silently detach an Annotation, omit it from a
-manifest, or copy/delete it to report a partial move as complete.
+Stream v2 admits private owned Annotations that pass the catalog and filing
+checks. Stream v1 rejects owned Annotation mounts. Read the exact Project
+review in the `projects` action of `dreamlake-cli` before confirming.

@@ -46,7 +46,7 @@ package: do not upload unless the user asked to publish.
   skill only consumes pulled assets.
 - Recordings, datasets and `.dreamrc` visualisation belong to
   `dreamlake-datasets`.
-- An owned scene moves with its whole Project; see the `projects` action of
+- A private owned scene can move with its Project in stream v2 if the review passes. See the `projects` action of
   `dreamlake-cli`.
 - The old `dreamlake-envs` skill name, `/envs` URLs and `dl env` all
   mean Scenes; see

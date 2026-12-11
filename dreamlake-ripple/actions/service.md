@@ -6,8 +6,8 @@ agent on macOS (as the user, never root). Facts and file lists:
 [reference/docs-lakeshore-hosts-metrics.md](../reference/docs-lakeshore-hosts-metrics.md#report-an-enrolled-host-to-dreamlake).
 
 This is the manual, operator-token path. When the installed
-`dl hosts enroll --help` lists `--ripple` and `--no-ripple`, enrollment sets
-Ripple up without a token or root; use the `machines` action of
+`dl hosts enroll --help` lists `--ripple` and `--no-ripple`, enrollment can configure
+Ripple without an operator-supplied token or root. Check its receipt using the `machines` action of
 `dreamlake-lakeshore` instead, unless the user asks for this path.
 
 ## Before you start

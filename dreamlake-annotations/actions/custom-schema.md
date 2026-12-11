@@ -21,7 +21,7 @@ sch.add_embedding("clip", dim=512)
 
 ann = Annotation.ensure("sensor-logs", schema=sch)   # open-or-create; verifies, never widens
 # ann = Annotation.ensure("acme/sensor-logs", ...)   # org namespace
-# schema_type="acme.sensors/v1" stamps your own dispatch label (default "custom/v1")
+# schema_type="acme.sensors/v1" stamps your own schema label (default "custom/v1")
 
 # Row-wise (one anchor × many tracks). SPARSE: omit a field, never pass None.
 ann.append_rows([
@@ -60,8 +60,8 @@ are strict (bool into scalar_float errors).
   (Preset episode tracks via `epo.set_track` DO have revision semantics.)
 - **One commit per `append*`/`ingest` call.** Batch with
   `append_rows`/`append_range`; never loop single points.
-- **Single writer per annotation**; readers unrestricted.
-- **12 h credential lease.** "credentials expired" → `ann.reload()` (also
+- **Single writer per annotation**; authorized readers can read concurrently.
+- **Use the returned credential expiry.** The default STS request is 12 h; delegated or chained sessions can be limited to 1 h. On expiry use `ann.reload()` (also
   the fix when another process's `add_track` is not visible yet). One
   active platform annotation per process.
 - **`ensure` verifies, never widens**: missing tracks from `schema=` error —

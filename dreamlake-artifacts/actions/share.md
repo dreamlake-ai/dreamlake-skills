@@ -68,8 +68,8 @@ expected version. The behavior is described under
 
 ## Visibility and sharing are independent
 
-Artifacts are **private by default** — only members of the owning namespace
-can see them.
+Artifacts are **private by default**. Check the recipient’s namespace, Project
+grants and link access before describing who can open a private artifact.
 
 - **Public** (`--visibility public` at push, `artifact visibility … public`,
   or the dashboard toggle): anyone can view, no login, plain URL.
@@ -139,5 +139,5 @@ support.
   and the
   [owning access memos](https://docs.dreamlake.ai/dev/notes/project-resource-sharing/).
 
-An owned artifact moves with its whole Project; see the `projects` action of
+A private owned artifact can move with its Project in both stream versions if the review passes. See the `projects` action of
 `dreamlake-cli`.

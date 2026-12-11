@@ -5,10 +5,7 @@ description: Install and log in to the DreamLake CLI, pick an environment, uploa
 
 # DreamLake CLI
 
-This is the base skill: the CLI itself and the operations no domain skill owns.
-Compute (hosts, machines, Lakeshore, Stacks, AWS) is `dreamlake-lakeshore`.
-Pick one action; each is one task, command first and exceptions after. Domain
-work has its own skill (second table) and this skill does not repeat its steps.
+Use the first table for CLI tasks and the second to find a domain skill.
 
 ## Actions
 
@@ -41,7 +38,10 @@ work has its own skill (second table) and this skill does not repeat its steps.
 | Configure local session Sources, archive destinations, upload consent and historical coverage | `dreamlake-session-archives` |
 | Read, edit, version, attach, inline images, references, transfer a Memo | `dreamlake-memos` |
 | Task folders, subtasks, progress, events, linked Memos | `dreamlake-tasks` |
-| Scenes, MJCF/URDF packaging, asset libraries | `dreamlake-scenes` |
+| Create agent definitions or discover resource APIs | `dreamlake-agents` |
+| Author, remix and validate bundles | `dreamlake-bundles` |
+| Curate, search and pull asset libraries | `dreamlake-libraries` |
+| Scenes and MJCF/URDF packaging | `dreamlake-scenes` |
 | Robot datasets, Source connection and path checks, `.dreamrc`, custom Source visualization | `dreamlake-datasets` |
 | Author, validate and publish WorkflowSpecs | `dreamlake-workflows` |
 | Python experiment logging, RL fixtures, recorded metrics and per-run Dash dashboards | `dreamlake-experiments` |
@@ -77,4 +77,4 @@ Product facts live on the documentation sites, not in this skill: cli.dreamlake.
 (commands), docs.dreamlake.ai (product) and viz.dreamlake.ai (visualization). Every
 page is fetchable as Markdown at `<page-url>.md`, and each site's full corpus is at
 `<site>/llms-full.txt`. `reference/` holds the pages listed in `skill.json` `docs[]`,
-fetched by CI as `reference/cli-<slug>.md`; do not edit them.
+fetched by CI as `reference/cli-<slug>.md` or `reference/docs-<slug>.md`; do not edit them.

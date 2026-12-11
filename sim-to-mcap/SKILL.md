@@ -17,10 +17,11 @@ body pose should use chart views instead (`dreamlake-datasets`).
 
 ## Bundled
 
-- `tools/render_mcap.py` — runnable template (mjlab shown; the three
-  `# === mjlab-specific ===` hooks are the only simulator-bound code). Needs
-  `pip install foxglove-sdk trimesh`; `tools/test_render_mcap.py` covers the
-  sim-agnostic helpers.
+- `tools/render_mcap.py` — mjlab rollout template. Run it in the trained
+  policy’s mjlab/PyTorch environment, install `foxglove-sdk` and `trimesh`,
+  and select the task, checkpoint and device. For another simulator adapt
+  environment creation, body poses, metrics, meshes and the reset/step loop.
+  `tools/test_render_mcap.py` covers the portable helpers.
 - `assets/dreamrc/` — the two validated `.dreamrc` variants (embedded mesh,
   external URDF) with placement and validation memos.
 
@@ -30,8 +31,8 @@ body pose should use chart views instead (`dreamlake-datasets`).
   `xyzw`. Reorder or the robot spins wrong.
 - `/robot` is logged once at `t=0`, `frame_locked=True`, no lifetime; each
   entity's `frame_id` is a body name so the meshes ride the per-step `/tf`.
-- Meshes are OBJ or GLB/glTF — never STL; STL bytes are silently dropped and
-  the robot renders as bare axes.
+- Match the mesh bytes to their media type. MCAP supports OBJ, GLB/glTF and
+  STL. The bundled writer exports OBJ.
 - Write through `foxglove-sdk` so the file is indexed; never hand-assemble MCAP.
 
 ## Boundaries
