@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.177.1 d773756d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.178.0 a1571678; do not edit -->
 
 # Bundle lifecycle
 

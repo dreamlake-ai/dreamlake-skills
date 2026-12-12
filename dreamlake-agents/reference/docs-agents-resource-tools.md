@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.309 3cca55ddd; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.309 eb3f3179f; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -84,6 +84,33 @@ Open the **Permissions** popover in agent chat, or the matching control in
 **Built-in agent** settings. **Read only** lets the agent inspect accessible DreamLake resources and connected accounts. It can draft text in the conversation. **Full access** enables changes and administrative tools within your existing permissions, including commands on authorized enrolled hosts and authorized actions in connected apps. The selected level applies to your next message. Your browser remembers the choice for your signed-in account across chat and settings.
 
 Arrow keys move focus in the popover. Enter, Space or a click selects the level. Each call still requires the relevant Project permission, host permission or provider authorization. App tool policies can require approval or block an action. See [Connected agent apps](https://docs.dreamlake.ai/agents/apps).
+
+## Your own settings
+
+Ask the agent about your settings, for example "is Slack chat set up?" or
+"帮我开启 Slack 对话". It reads them with `dreamlake_owner_settings`, which returns
+the following:
+
+- whether your DMs to the DreamLake Assistant Slack app are answered, by whom,
+  and what is missing;
+- your DreamBot permission mode and the number of pending approvals;
+- the tool access of the DreamBot connection;
+- for each setting, the tool that changes it, if this conversation has that tool,
+  or the step only you can take, with its link or terminal command.
+
+With **Full access**, `dreamlake_slack_dm_set` chooses who answers your Slack DMs:
+`dreambot`, `assistant` or `off`. It reads the setting, changes it, and reads it
+back. It reports a change only when the read-back confirms it. Your DreamBot
+permission mode applies as for any other tool call.
+
+The agent cannot change these, because they would widen its own authority:
+
+| Setting | Where you change it |
+| --- | --- |
+| Slack sign-in, app installation and assistant consent | **Assistant connections** in DreamLake |
+| DreamBot permission mode | `/permissions` in the `dreambot` terminal |
+| DreamBot connection access | `/tools reconnect` in the `dreambot` terminal |
+| Pending approvals | `/approvals` in the `dreambot` terminal |
 
 ## Diagnose Project access
 

@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.177.1 d773756d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.178.0 a1571678; do not edit -->
 
 # Release notes
+
+## 0.178.0 — Evaluation data queries
+
+The TypeScript Harbor client supports cohort comparison, trends, runs, terminal metrics and recorded journal samples. Results carry typed coverage and nullable observations. [Request guide](https://cli.dreamlake.ai/harbor)
 
 ## 0.177.1 — CLI help and guides
 

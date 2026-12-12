@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.309 3cca55ddd; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.309 eb3f3179f; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -184,8 +184,8 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   using may be removed when the node runs short of disk.
 - **Usage.** Setup shows a month's GPU time and what it was charged: by the
   GitHub user who triggered each job, by repository and workflow, and job by
-  job with a link to each run. `dl cict usage` prints the same; Settings →
-  Billing has the statement.
+  job with a link to each run. `dl cict usage` prints the same;
+  **Settings → Usage & billing → Compute** lists every job.
 - **How GPU time is measured.** From the moment Slurm gives the job its node
   until it lets go, times the job's GPUs. Waiting in DreamLake's queue or in
   Slurm's queue is not counted. Right after a job ends its time is an estimate
@@ -290,9 +290,15 @@ jobs:
 
 A value is literal text or `${{ inputs.<name> }}` (also with `|| 'fallback'`).
 Inputs are known when the workflow was run from DreamLake (Run workflow or
-`dl cict dispatch`); for push and pull request events the fallback applies. To run
-something for the customer at the customer's request, a FortyFive staff member
-runs it with `DREAMLAKE_INITIATOR: customer`, for example from an input:
+`dl cict dispatch`); for push and pull request events the fallback applies.
+
+**Run as.** In **Run workflow**, a FortyFive staff member running in another
+namespace chooses **Run as**: *FortyFive* (the default; paid by FortyFive) or
+the namespace (charged to its credit). The choice overrides
+`DREAMLAKE_INITIATOR`. Push and pull request runs and `dl cict dispatch` have
+no such choice (`dl cict dispatch` has no Run as flag; the API's `runAs` field
+on `POST …/cict/dispatches` is the same choice) and use
+`DREAMLAKE_INITIATOR: customer` instead, for example from an input:
 
 ```yaml
 on:
@@ -311,9 +317,10 @@ credit (the staff namespace), not the namespace it runs in, so it never
 counts against that namespace's allowance and still starts when its credit
 is used up. Every other job, including untagged ones, is paid by its own
 namespace. The payer is fixed when the job is admitted and never changes.
-**FortyFive staff running a job for a customer must declare
-`DREAMLAKE_INITIATOR: customer`**: without it, a job a staff member started
-defaults to `fortyfive` and is not charged to the customer. A value that is not
+**FortyFive staff running a job for a customer choose Run as the namespace**
+in Run workflow, or declare `DREAMLAKE_INITIATOR: customer` for push, pull
+request and `dl cict dispatch` runs: without either, a job a staff member
+started defaults to `fortyfive` and is not charged to the customer. A value that is not
 valid never fails the job: the default applies and the run records why
 (`usageTagNotes`).
 
@@ -496,6 +503,9 @@ job holds from the credit while it runs; when `runs-on` comes from an input
   accordingly.
 - GitHub shows the run as started by the DreamLake App; the Evaluations page shows
   who asked for it in DreamLake.
+- A FortyFive staff member in another namespace also chooses **Run as**:
+  *FortyFive* (default, paid by FortyFive) or the namespace (charged to its
+  credit); see [usage tags](#usage-tags-task-activity-initiator).
 - The form shows the inputs the workflow declares under
   `workflow_dispatch.inputs` in the chosen branch's file, with their
   descriptions, defaults and choices, and says when that version of the
@@ -513,7 +523,8 @@ job holds from the credit while it runs; when `runs-on` comes from an input
   installation's settings page (GitHub asks them to review it).
 
 CLI: `dl cict dispatch my-team --repo acme/sim --workflow cict.yml --ref main
---input sim_seconds=120`.
+--input sim_seconds=120`. It has no Run as flag: to charge a staff-started run to
+the namespace, the workflow declares `DREAMLAKE_INITIATOR: customer`.
 
 ## Report metrics
 
@@ -597,7 +608,7 @@ Two ways are supported by design:
 | GET | `/namespaces/:ns/cict/dispatch/workflows?installationId=&repository=` | `lakeshore:read`: the repository's active workflow files |
 | GET | `/namespaces/:ns/cict/dispatch/branches?installationId=&repository=` | `lakeshore:read`: branches, default first (`null` when the App may not list them) |
 | GET | `/namespaces/:ns/cict/dispatch/inputs?installationId=&repository=&workflow=&ref=` | `lakeshore:read`: whether the workflow at that ref can be run by hand and its declared inputs; `inputs: null` with a `reason` when the file cannot be read (`contents_permission_required`, `workflow_not_found`, `workflow_unreadable`); `jobs` gives each job's `runs-on` label sets (a literal matrix expands; `null` when an expression decides; `input`/`fallback` when a workflow_dispatch input decides, with its options as the sets) |
-| POST | `/namespaces/:ns/cict/dispatches` | `lakeshore:use`: run a workflow (`installationId`, `repository`, `workflow`, `ref`, `inputs`, `requestId`); a retry with the same `requestId` returns the first answer |
+| POST | `/namespaces/:ns/cict/dispatches` | `lakeshore:use`: run a workflow (`installationId`, `repository`, `workflow`, `ref`, `inputs`, `requestId`, and for staff outside the staff namespace `runAs`: `fortyfive` or `customer`); a retry with the same `requestId` returns the first answer |
 | GET | `/namespaces/:ns/cict/dispatches?limit=` | `lakeshore:read`: workflows run from DreamLake and what came of each |
 | GET / POST | `/namespaces/:ns/github/registry-triggers` | `lakeshore:read` / `lakeshore:use`: registry push triggers |
 | DELETE | `/namespaces/:ns/github/registry-triggers/:triggerId` | `lakeshore:use` |
