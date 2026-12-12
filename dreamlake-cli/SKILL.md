@@ -49,10 +49,8 @@ Use the first table for CLI tasks and the second to find a domain skill.
 
 ## Launch-server requirement
 
-Any workload or machine launch must go through an explicitly user-configured
-launch server, never service IAM or direct provider execution from the hosted
-backend; the rule and its evidence standard are the `machines` action of
-`dreamlake-lakeshore`.
+Any workload or machine launch must go through an explicitly user-configured launch server, never service IAM
+or direct provider execution from the hosted backend; the rule and its evidence standard are the `machines` action of `dreamlake-lakeshore`.
 
 ## Conventions
 
@@ -70,6 +68,8 @@ backend; the rule and its evidence standard are the `machines` action of
   executable or the server supports a command.
 - Use the Python or TypeScript SDK only for explicit SDK integration or a documented
   CLI capability gap.
+- **Where usage is**: whole-namespace usage and cost (GPU, tokens, storage, transfer) is on
+  `https://dreamlake.ai/<ns>/settings/billing`, not in the CLI; `dl cict usage` covers only CI/CT GPU.
 
 ## Canonical source
 
