@@ -78,7 +78,9 @@ namespace registered).
    [Write the workflow](../reference/docs-lakeshore-cict.md#write-the-workflow-developers)
    and [Declare evidence](../reference/docs-lakeshore-cict.md#declare-evidence).
 3. `dl cict usage NS` reports the month's GPU time by who triggered each job
-   and by workflow; `--jobs [--sender LOGIN]` lists the jobs.
+   and by workflow; `--jobs [--sender LOGIN]` lists the jobs. Tag GPU jobs with
+   `DREAMLAKE_TASK`. Whole-namespace usage and cost (tokens, storage,
+   transfer) is on `https://dreamlake.ai/<ns>/settings/billing`, not in the CLI.
 4. If `platform show` says the authorizer can no longer write, jobs wait in
    the queue. A namespace admin re-authorizes with `dl cict platform source NS
    --source <current Source>`; say who can do it rather than retrying.
