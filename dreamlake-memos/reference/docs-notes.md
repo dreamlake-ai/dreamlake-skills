@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.309 eb3f3179f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.310 577ad9408; do not edit -->
 
 # Memos
 
@@ -76,6 +76,15 @@ The person filter starts at **all**. Choose **created by me** for Memos
 you originally created. **my contributions** includes those Memos and any
 with a recorded edit by you. Click the active filter
 to change it. The browser remembers your choice for Memos under your account.
+
+DreamBot can list or search a namespace’s Memos by creator, creation time
+and visibility. In an organization you belong to, DreamBot can use `creatorName` to resolve a unique member. For an ambiguous name, give it the creator’s personal namespace handle or user ID.
+For “today,” specify a time zone if the conversation has not established one.
+The tools `dreamlake_notes_list` and `dreamlake_notes_search` pass
+`createdBy`, `createdSince` (inclusive) and `createdBefore` (exclusive)
+to `GET /namespaces/:slug/notes`. Both timestamps require a UTC offset.
+The API applies the filters before counting and paginating visible Memos.
+Rows include the creator’s user ID and creation timestamp. Cross-namespace text search through `GET /me/notes/search` also accepts creator IDs, handles and creation-time bounds. Name lookup requires one organization namespace. Check the returned coverage and follow the cursor to continue a federated search.
 
 ## In this section
 

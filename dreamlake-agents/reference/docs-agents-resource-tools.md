@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.309 eb3f3179f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.310 577ad9408; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -735,3 +735,9 @@ The row is hidden from active and archived lists for this user. The saved sessio
 transcript, process and other users' preferences are preserved. To undo, read
 the current revision and set `deleted: false`. Rediscover permissions or reread
 the entry on a conflict. Registry-level archive controls are a separate action.
+
+## Query evaluation trials
+
+An agent definition can allow only `dreamlake_evaluation_trials_query` to analyze a pinned trial snapshot. The tool accepts the Source ID and the [evaluation query](https://docs.dreamlake.ai/api/evaluation-trials) as JSON. It uses the acting namespace and the signed-in caller's Source permissions. The default page size is four and the maximum is ten. Use the returned cursor for more results or narrow the filter if a response exceeds 24,000 bytes.
+
+The model receives the same trial IDs, metrics, null values and selection provenance as the CLI. The tool receipt includes the Source ID, trial snapshot and query digests, view and total rows, so the caller can replay the selection independently.
