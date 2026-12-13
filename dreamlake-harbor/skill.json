@@ -1,0 +1,14 @@
+{
+  "name": "dreamlake-harbor",
+  "description": "Publish and discover Harbor evaluation releases, run an authorized benchmark, and query or compare digest-pinned trial evidence through the CLI, SDK or agent tools.",
+  "requires": [
+    "dreamlake-cli"
+  ],
+  "docs": [
+    "https://cli.dreamlake.ai/harbor",
+    "https://cli.dreamlake.ai/bundles",
+    "https://docs.dreamlake.ai/api/evaluation-trials",
+    "https://docs.dreamlake.ai/mcp"
+  ],
+  "tools": null
+}

@@ -1,0 +1,28 @@
+# Run a benchmark
+
+```sh
+dl harbor list --namespace "$NAMESPACE" --json
+dl harbor show "$TEST_RELEASE" --json
+dl harbor runs profiles --help
+dl harbor runs submit --help
+```
+
+For a registry run, list the caller's profiles, select the offered combination
+of immutable benchmark, worker enrollment and target, then submit the approved
+request. Give the request a fresh UUID and save it with the returned run ID.
+
+```sh
+dl harbor runs submit --namespace "$NAMESPACE" --profile "$ENROLLMENT" --benchmark "$BENCHMARK_RELEASE" --target "$TARGET" --request-id "$REQUEST_ID"
+dl harbor runs show "$RUN_ID" --namespace "$NAMESPACE"
+```
+
+After a timeout, recover the original request or run before requesting another
+attempt. Use the retry operation only for an explicitly requested new attempt.
+Read terminal status, individual rewards and the archive digest separately.
+A zero reward is a recorded result.
+
+If no profile offers the requested combination, report that concrete gap. For
+an explicitly configured direct worker, use the [CLI worker guide](../reference/cli-harbor.md)
+for its own dry run, job ID, status and artifact commands. Keep worker
+credentials on their intended endpoint. Use dreamlake-cli if installed help
+lacks the registry run commands.
