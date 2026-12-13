@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.309 eb3f3179f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.310 577ad9408; do not edit -->
 
 # Query evaluation trials
 
@@ -61,3 +61,40 @@ A worker can publish a completed native Harbor job, its rollout details and perm
 Use `https://api.dreamlake.ai/namespaces/{namespace}/sources/{sourceId}/harbor/{sha256}` as the base URL for the Harbor 0.28.0 job client. It supports `GET /jobs`, `GET /jobs/{id}`, `GET /rollouts`, `GET /rollouts/{id}` and `GET` or `HEAD /download?uri=...`. The download URI is a key in the verified snapshot. The server returns its recorded bytes. List calls support pagination, basic identity, state and name filters and sorting by the job or rollout timestamps, ID, name and state. Unavailable filters return an error.
 
 Submit and control active jobs through the configured worker. Use this Source API to read a finished result after that worker has shut down. The response model preserves each rollout's reward, including a valid zero, separately from its completion state. [Worker and replay guide](https://github.com/dreamlake-ai/dreamlake-pipeline-examples/tree/main/harbor/worker)
+
+## Launch an owner-bound Harbor run
+
+Follow the [Harbor user guide](docs-harbor.md) for the browser workflow, test publication, supported targets and example results.
+
+The namespace Harbor launcher admits an immutable benchmark, test and selected baseline to an explicitly enabled enrollment owned by the caller. The offline-ledger release supports one oracle or no-op trial. Each worker installs the fixed Harbor helper under its enrolled OS account and retains its own loopback service credentials. Activate a configured helper with an authenticated, empty `PUT /namespaces/{slug}/harbor/workers/{enrollmentId}`. An empty `DELETE` disables new admissions. Discovery probes the helper over the authenticated enrollment.
+
+| Operation | API |
+| --- | --- |
+| Read available benchmark/worker pairs and supported targets | GET `/namespaces/{slug}/harbor/run-capabilities` |
+| Submit a run | POST `/namespaces/{slug}/harbor/runs` with a UUID `Idempotency-Key` header and JSON fields `profileId`, `benchmarkRef`, `targetId`, `samples` copied from the capability |
+| Refresh a run | GET `/namespaces/{slug}/harbor/runs/{id}` |
+| Recover a submitted intent after a disconnect | Empty POST `/namespaces/{slug}/harbor/runs/{id}/retry` |
+| List a page of the caller's receipts | GET `/namespaces/{slug}/harbor/runs` |
+
+Admission persists the release hashes before dispatch. Reusing a key with different options returns 409. A disconnect may leave the durable receipt queued with an unconfirmed job. Retrying that receipt uses the same worker idempotency key. Refresh retrieves the original job and, when complete, verifies its archived job ID, task source, baseline and single trial before recording the score. A missing reward is null. Zero is a measured reward. The result link opens the digest-addressed managed Source object under its own read grant.
+
+### Native benchmark replays
+
+An enrolled worker's owner enables each native benchmark separately by sending
+`PUT /namespaces/{namespace}/harbor/workers/{enrollmentId}` with its exact
+`benchmarkRef`. Discovery probes the installed runner and advertises the
+released session-comparison agent and BONES16 policy only where enabled.
+Submit one protocol execution with the returned profile, target, benchmark
+and a UUID idempotency key. The ledger protocol performs both turns of the
+same pinned agent in one session. Its reward is one if both turns pass.
+The BONES16 protocol evaluates the update-100 checkpoint across 16 training
+motions and reports mean normalized return. Both use the caller's own
+authorized worker. Removing the worker registration disables all profiles.
+
+Completed native replays link a digest-verified Source report containing
+the per-turn ledger observations or the original BONES16 metrics and score.
+The run records the participant revisions, benchmark and test hashes at
+admission. Query the signed-in caller's history with `GET /namespaces/{namespace}/harbor/runs`.
+Filter using `benchmarkRef`, `benchmarkHash`, `participantId` or
+`participantId` plus `participantRevision`. Follow `nextCursor` with
+`cursor` for another page. Older offline baselines have no participant revision.

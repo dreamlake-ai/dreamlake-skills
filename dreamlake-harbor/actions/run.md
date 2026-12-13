@@ -7,6 +7,9 @@ dl harbor runs profiles --help
 dl harbor runs submit --help
 ```
 
+The show command above takes the individual test release. Use the suite ref for the submission.
+See the [registry walkthrough](../reference/docs-harbor.md#run-your-first-evaluation).
+
 For a registry run, list the caller's profiles, select the offered combination
 of immutable benchmark, worker enrollment and target, then submit the approved
 request. Give the request a fresh UUID and save it with the returned run ID.
