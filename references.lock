@@ -28,30 +28,37 @@
       {
         "url": "https://docs.dreamlake.ai/agents/authoring",
         "file": "reference/docs-agents-authoring.md",
-        "version": "0.1.310 577ad9408",
-        "source_sha256": "7235f884905dd0e8effc0d9f479247ba50843565178a98c963bec5bb040e2638",
-        "sha256": "1a058e00f733b2e9ad82eeb6bc67b873af45de21f3989e2d8ff47c0ab89985a4"
+        "version": "0.1.312 0c3513726",
+        "source_sha256": "5e14593746311ee066ea7e0764eedc464bbd3a09d4a83f7a96bc14a634b0e253",
+        "sha256": "bd259f99602deb452c49821bd6703fde58e3137c854555e50a1c622b94772454"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/resource-tools",
         "file": "reference/docs-agents-resource-tools.md",
-        "version": "0.1.310 577ad9408",
-        "source_sha256": "1830b4f17fef550137b72d522d34a7b4469d6a1463bcc8bd9dccaf6d295ad25e",
-        "sha256": "e9e5c5b3cb3edca55dd033afc4f213b864cb129651073b5122ddbe66584f0b89"
+        "version": "0.1.312 0c3513726",
+        "source_sha256": "01c0c38c8f55cac266f0e292c45dcc664e5adaf60cae0801f44ef753c67fece0",
+        "sha256": "a4f0b26b075c7ab70e5e96c6d19a3af2a8232a9a579856873ffc6a03fd4a6314"
       },
       {
         "url": "https://cli.dreamlake.ai/agents",
         "file": "reference/cli-agents.md",
-        "version": "0.178.0 a1571678",
-        "source_sha256": "e4d251b874347121741b5300714d1c9024757a899fa2bec9adb1a399ec05aaeb",
-        "sha256": "78165463a456936c3681c07a86ba3c06694ea3e61f18a8bb2b27ffcf517126d9"
+        "version": "0.179.0 58846773",
+        "source_sha256": "182c06f2347223bb41d189820b59d1836c5a3860791070a31a3fd08be4104d61",
+        "sha256": "ef2bca432374ac1168533872d9c1a28e069e06f95b9c5f726d81dcf802a696f0"
+      },
+      {
+        "url": "https://cli.dreamlake.ai/apps",
+        "file": "reference/cli-apps.md",
+        "version": "0.179.0 58846773",
+        "source_sha256": "4e0f94d58049be5364cf4b71e9dca3f8f4f91be619bec95655c824c3c12b9b2f",
+        "sha256": "23189b343f786f595c9808d97115a42ca3fd2125726d11d42e8cde83ef21fe05"
       },
       {
         "url": "https://cli.dreamlake.ai/runnable-api",
         "file": "reference/cli-runnable-api.md",
-        "version": "0.178.0 a1571678",
-        "source_sha256": "acd2f7c5e2a6811581ab30faf4de69a4d21d5c9d5981751f8246cca11eaed89a",
-        "sha256": "ec496c3c23ec0f598d5b72602a639de77b23934ec5f7645a28d645b3aa9d6c91"
+        "version": "0.179.0 58846773",
+        "source_sha256": "dafb7a13e3f7dc974d96b58e73c463d3c153951f04292255cb1fce129b2648f0",
+        "sha256": "41942ed695d19bd20819c10417861d679ff4f78b9be73d428184f303d68ab466"
       }
     ],
     "dreamlake-annotations": [

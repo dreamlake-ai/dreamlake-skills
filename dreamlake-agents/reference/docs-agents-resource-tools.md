@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.310 577ad9408; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.312 0c3513726; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -704,14 +704,24 @@ identifiers and status, not commands, environment values, stdin or raw output.
 Output is not automatically indexed. The browser's output preview is transient;
 use the handle and cursor to read it again.
 
+## Cloud Threads and shared snapshots
+
+Use `dreamlake_threads_list` for the signed-in owner’s cloud backups across namespaces. Follow `after` until null. Read one UUID with `dreamlake_threads_read` to get its workspace and revision. Use `dreamlake_threads_order` for names in a namespace.
+
+Use `dreamlake_threads_save` with the complete workspace and its current revision. For a new UUID use revision 0. The relative workspace href must include the matching `thread` query parameter. Use `dreamlake_threads_delete` with the latest layout revision to remove the cloud backup. A browser can still have a local copy. On conflict read the latest layout before applying changes.
+
+With explicit permission, `dreamlake_threads_share` publishes an immutable snapshot using a public panel tree and a separate private workspace. Anyone with the link can see the arrangement and supported references. Resource permissions still apply. Use the **share UUID** with `dreamlake_threads_shared`, `dreamlake_threads_shared_context`, `dreamlake_threads_shared_artifacts` or the owner-only `dreamlake_threads_shared_workspace`. The hosted MCP uses these names without the `dreamlake_` prefix.
+
 ## Saved Thread order
+
+Use `dreamlake_threads_order` and `dreamlake_threads_reorder` with the namespace. The order revision is independent of layout revisions.
 
 The `thread` query parameter keeps a Thread active on its saved resource page.
 Choose Leave Thread to remove that context. The layout history records the
 browser's panel tree, including layouts that exceed the share-link size limit.
 Sync Thread saves the layout and refreshes the built-in agent's description.
 
-A Thread keeps its position when opened. The order is personal to the caller and the namespace. New browser-registered Threads go to the top. Drag Threads in the list or use Move up and Move down in the row menu. The API carries IDs and names, while layout contents stay in the browser.
+A Thread keeps its position when opened. The order is personal to the caller and the namespace. New browser-registered Threads go to the top. Drag Threads in the list or use Move up and Move down in the row menu. The order API carries IDs and names. Signed-in browsers also back up layouts to the owner account.
 
 Discover the `thread-order` family, then use `dreamlake_resource_api_read` for
 `GET /namespaces/:ns/thread-order`. It returns `{ revision, threads: [{ id, name }] }`.
@@ -722,7 +732,7 @@ order. A conflict means another writer changed the list. Read the list again
 before deciding whether to retry. Read back the order after a write.
 
 The Threads list and sidebar adopt the saved order while the browser is open.
-A Thread saved in another browser appears only where its layout is available.
+Open a backed-up Thread by UUID in another browser signed in to the same account. Offline edits may still be local.
 An older deployment can lack this discoverable family.
 
 ### Remove a session from the current user's lists
