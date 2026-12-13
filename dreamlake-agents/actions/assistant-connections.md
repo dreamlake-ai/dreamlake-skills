@@ -6,7 +6,10 @@ conversation where it is @mentioned, whether it may use the owner's DreamLake
 data, and each app's agent access and per-tool policy. They belong to the
 signed-in person's personal namespace. An agent may read them and make
 reductions the owner asked for. It never widens access: the owner approves
-that in the web app.
+that in the web app. Settings, values and outcomes are defined in
+[Assistant connections for agents](../reference/docs-agents-assistant-connections.md#settings);
+the CLI commands are in
+[agent apps](../reference/cli-apps.md#assistant-connections-settings).
 
 ## Pick the interface
 
@@ -56,9 +59,10 @@ The setting names and their direct and review values come from the read.
    dl apps status
    ```
 
-4. Report each setting's own outcome and reason. Only `applied` changed
-   something; `would_apply` is a plan. Never treat a top-level `applied: true`
-   as success.
+4. Report each setting's own outcome and reason
+   ([outcomes](../reference/docs-agents-assistant-connections.md#outcomes)).
+   Only `applied` changed something; `would_apply` is a plan. Never treat a
+   top-level `applied: true` as success.
 
 ## Review required
 

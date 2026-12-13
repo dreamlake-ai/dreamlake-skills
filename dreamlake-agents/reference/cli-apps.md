@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/apps.md at 0.179.0 58846773; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/apps.md at 0.182.0 dfdb9f64; do not edit -->
 
 # Agent apps
 
@@ -33,6 +33,45 @@ dl apps check <connection-id> --json
 ```bash cli-help="apps tools"
 dl apps tools <connection-id> --json
 ```
+
+## Assistant connections settings
+
+`apps status`, `apps set` and `apps review` require CLI 0.181.0 or later and a server with the Assistant connections API. On a server without that API, `status` and `set` change nothing, print the web page link and exit with status 1.
+
+**Assistant connections** holds who answers DMs to the DreamBot Slack app, whether DreamBot may read the conversation where you @mention it, whether DreamBot may use your DreamLake data, and each app's agent access, sends and per-tool policy. These settings belong to your personal namespace. `status` reads them and `set` changes them, with your own DreamLake login; the server refuses changes made with delegated agent credentials. `--namespace` is optional: when given, it must be your personal namespace, otherwise the command refuses and changes nothing.
+
+```bash cli-help="apps status"
+dl apps status
+dl apps status --json
+```
+
+The output lists states, app connection IDs, labels, per-tool policies and every setting `set` accepts, with the values it can reach directly (`direct`) and those only the account owner can approve (`review`). A section the server could not read shows only its `state` (`unavailable` or `unreadable`); its settings are absent, not off. The output never contains Slack workspace names, account labels, tokens or OAuth links.
+
+| Setting | Values | Applied by `set --apply` |
+|---|---|---|
+| `slack.dm` | `dreambot`, `assistant`, `off` | `off` only |
+| `slack.history` | `on`, `off` | `off` only, when history comes from DreamBot's own grant |
+| `dreamlake_data` | `on`, `off` | never |
+| `app.<connection-id>.access` | `on`, `off` | `off` only |
+| `app.<connection-id>.write` | `on`, `off` | `off` only |
+| `app.<connection-id>.tool.<tool>` | `allow`, `ask`, `disable` | a stricter policy only (`allow` → `ask` → `disable`) |
+
+`set` takes up to ten distinct setting and value pairs. It first reads the current values and sends each one as the change's expected value: a setting that changed in between is reported as `conflict` and is not changed. Without `--apply` it only reports a plan. With `--apply` the server makes the reductions in the plan. Every other change — turning anything on, routing DMs to an agent, a looser tool policy including `disable` → `ask`, any `dreamlake_data` change — is reported as `review_required` with a private review link and is never applied from the CLI. Connecting or disconnecting Slack and deleting an app are not settings; use the review links.
+
+```bash cli-help="apps set"
+dl apps set slack.history off
+dl apps set slack.dm off app.<connection-id>.tool.slack_send_message ask --apply --json
+```
+
+Each requested setting has one result with `setting`, `from`, `to` and an `outcome`: `would_apply`, `applied`, `unchanged`, `review_required`, `conflict` (read and plan again), `refused` or `unconfirmed`, with a `reason` and, for review, a `reviewUrl`. A change counts as made only when its own result is `applied`; a missing or unrecognised result, or an apply without a response, is `unconfirmed`. After `unconfirmed`, run `dl apps status` before anything else. The exit status is 1 when any change is refused, conflicts or is unconfirmed, otherwise 3 when any change needs review, otherwise 0.
+
+```bash cli-help="apps review"
+dl apps review
+dl apps review dreamlake-data
+dl apps review app <connection-id>
+```
+
+`review` prints a private link to the page or one section: `slack` (DM routing and Slack tools), `slack-history`, `dreamlake-data`, or `app` with a connection ID. Links open `/settings?open=connections` for the signed-in person and only select a section; they never start sign-in, consent or a change. Keep them private.
 
 ## Read and prepare
 
@@ -79,6 +118,6 @@ Revocation stops future agent use, including returning reads whose grants change
 
 Open **Assistant connections** at `/<namespace>/builtin-agent/connections`, or use `/go My connections`. In **Apps for your agent**, connect an account, allow reads and check the connection. Enable **Apps** in the agent composer. Prepared Slack messages appear in the same section for exact review and sending. The account Connections screen manages the account lifecycle.
 
-The TypeScript API provides `client.apps(namespace)` with `list`, `grant`, `check`, `tools`, `read`, `prepare`, `receipt`, `confirm` and `cancel`. It uses explicit DreamLake credentials. The caller must obtain human authorization before `confirm`; do not register that method as an agent tool.
+The TypeScript API provides `client.apps(namespace)` with `list`, `grant`, `check`, `tools`, `read`, `prepare`, `receipt`, `confirm` and `cancel`, and `client.assistantConnections` with `get` and `change(changes, apply)`. It uses explicit DreamLake credentials. The caller must obtain human authorization before `confirm`; do not register that method as an agent tool. Judge each `assistantConnections.change` by each setting's own result; the response's top-level `applied` only echoes the request.
 
 Results and receipts can contain private content. Store exported JSON accordingly. Provider error bodies and OAuth credentials are not part of these results.

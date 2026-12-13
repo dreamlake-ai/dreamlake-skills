@@ -28,6 +28,7 @@ A missing capability must be reported; never invent a route, tool or flag.
 ## Canonical source
 
 Product facts are in [agent authoring](reference/docs-agents-authoring.md), [the resource tools reference](reference/docs-agents-resource-tools.md),
+[Assistant connections for agents](reference/docs-agents-assistant-connections.md),
 [agent commands](reference/cli-agents.md), [agent apps](reference/cli-apps.md) and
 [the runnable API](reference/cli-runnable-api.md). These pages are fetched from
 docs.dreamlake.ai and cli.dreamlake.ai; never hand-edit `reference/`.

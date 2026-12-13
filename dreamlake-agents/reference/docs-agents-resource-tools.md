@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.312 0c3513726; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.314 68af43e1b; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -102,6 +102,12 @@ With **Full access**, `dreamlake_slack_dm_set` chooses who answers your Slack DM
 `dreambot`, `assistant` or `off`. It reads the setting, changes it, and reads it
 back. It reports a change only when the read-back confirms it. Your DreamBot
 permission mode applies as for any other tool call.
+
+The whole **Assistant connections** page is also available to the agent:
+DM chat, @mention history, DreamLake data, and per-app access and tool policies.
+`dreamlake_assistant_connections` reads it. `dreamlake_assistant_connections_change`
+applies only narrowing changes and returns a private review link for everything
+else. See [Assistant connections for agents](docs-agents-assistant-connections.md).
 
 The agent cannot change these, because they would widen its own authority:
 
@@ -612,11 +618,21 @@ must then return this exact host and enrollment for the caller, or the call
 fails with `execution_target_unavailable`. Both checks run on every start,
 read, write, resize and cancel, before anything is dispatched.
 
-Delegated, background, durable and agent-definition turns cannot leave their
-acting namespace: another `targetNamespace` fails with
+The owner's own interactive DreamBot turn (a message in the owner's signed-in
+DreamBot session, not scheduled and not from Slack) resolves execution targets
+across all of the caller's namespaces, even when its acting namespace is
+personal: the list covers every namespace, and an exact listed
+`targetNamespace` passes the checks above. Every other tool in that turn stays
+in the acting namespace. Name the organization through the tool's `namespace`
+or `targetNamespace` input. Changing the turn's own acting namespace after its
+first call fails with `delegation_turn_context_changed`, which is final for
+that turn and is not retried.
+
+Other delegated turns (Slack-originated, or without a DreamBot session),
+background, durable and agent-definition turns cannot leave their acting
+namespace: another `targetNamespace` fails with
 `execution_target_namespace_pinned`, and the list covers the acting namespace
-only. Delegated, background and durable turns still do not receive the
-execution tools.
+only. Background and durable turns still do not receive the execution tools.
 
 Full access enables the `hosts:execute` turn scope. API clients may instead
 supply `capabilities: { "hostExecution": 1 }`. Read-only, session-control and
