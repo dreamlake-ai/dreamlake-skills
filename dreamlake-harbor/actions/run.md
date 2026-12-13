@@ -19,8 +19,11 @@ dl harbor runs submit --namespace "$NAMESPACE" --profile "$ENROLLMENT" --benchma
 dl harbor runs show "$RUN_ID" --namespace "$NAMESPACE"
 ```
 
-After a timeout, recover the original request or run before requesting another
-attempt. Use the retry operation only for an explicitly requested new attempt.
+After a timeout, reuse the same UUID and payload to recover the submission.
+When a known registry run reports unconfirmed delivery, use
+`dl harbor runs retry "$RUN_ID" --namespace "$NAMESPACE"` to recover that same
+run ID. A deliberately separate execution requires a new authorized submission
+and a new UUID.
 Read terminal status, individual rewards and the archive digest separately.
 A zero reward is a recorded result.
 
