@@ -8,6 +8,7 @@ underlying resources are accessible.
 | Requested task | Hosted MCP tool to look for |
 | --- | --- |
 | Discover or resolve a release | `harbor_benchmarks_list`, `harbor_benchmark_resolve` |
+| Discover a participant or resolve its pinned definition | `harbor_participants_list`, `harbor_participant_resolve` |
 | Inspect profiles or existing runs | `harbor_run_capabilities`, `harbor_runs_list`, `harbor_run_get` |
 | Submit an authorized run or explicitly retry | `harbor_run_submit`, `harbor_run_retry` |
 | Tag an existing immutable snapshot | `harbor_release_publish` |
