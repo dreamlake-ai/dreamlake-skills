@@ -5,6 +5,8 @@ description: Create and maintain DreamLake agent definitions, use discovered res
 
 # DreamLake agents
 
+For saved layouts, cloud backups and sharing, see [DreamLake Threads](actions/resource-api.md).
+
 Use this skill to author an agent or manage a DreamLake resource through the
 built-in agent. Verify the installed client's help and the deployed tool catalog
 before using a new capability; a skill update does not deploy the product.

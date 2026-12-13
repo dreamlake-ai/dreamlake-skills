@@ -96,6 +96,12 @@ For a native ancestry question, first read the [native relationship contract](..
 
 Use the documented read interface when HTTP is allowed. For an explicitly SDK-only request, report a missing documented SDK operation instead of inventing one or silently switching transports. Report unresolved parents and unsupported evidence as such; do not turn a read-only question into collection, transcript upload or terminal execution. For authorized metadata reconciliation, follow the [native collection prerequisites](../reference/docs-lakeshore-hosts-native-session-lineage.md#native-collection), preserve the exact applied Source and archive policy, and verify the returned evidence through a readback. Report local inspection, recorded metadata and automatic activation separately.
 
+For cloud Threads, inspect `dl threads --help`. Use the list and read
+commands for personal backups. Read the latest revision before saving a full
+workspace or removing its backup. Publishing a snapshot exposes the public
+panel arrangement to anyone with the link. Verify that sharing was requested
+and use the share UUID for recipient views.
+
 For a request to reorder saved Threads, check `dl threads --help` and use the
 Thread-order workflow in the Sessions command reference. Read the current
 order and revision, submit the complete reordered list, then read it back.
