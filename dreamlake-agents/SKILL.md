@@ -1,9 +1,11 @@
 ---
 name: dreamlake-agents
-description: Create and maintain DreamLake agent definitions, use discovered resource APIs, and run authorized remote commands or interactive shells through the built-in agent. Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
+description: Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies). Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
 ---
 
 # DreamLake agents
+
+For saved layouts, cloud backups and sharing, see [DreamLake Threads](actions/resource-api.md).
 
 Use this skill to author an agent or manage a DreamLake resource through the
 built-in agent. Verify the installed client's help and the deployed tool catalog
@@ -17,6 +19,7 @@ before using a new capability; a skill update does not deploy the product.
 | Publish a draft or activate an older agent release | [Agent releases](actions/releases.md) |
 | Run a command or interactive shell on an enrolled host from the built-in agent | [Remote execution](actions/remote-execution.md) |
 | Discover and execute an operation on a DreamLake resource | [Use resource APIs](actions/resource-api.md) |
+| Read Assistant connections (Slack DM routing, @mention history, DreamLake data, app access, tool policies), make a requested reduction, or hand an owner decision to the owner | [Assistant connections](actions/assistant-connections.md) |
 
 For setup or login, use the setup action of `dreamlake-cli`. Use SDKs when the
 user asks for an integration or the documented CLI does not support the task.
@@ -25,6 +28,7 @@ A missing capability must be reported; never invent a route, tool or flag.
 ## Canonical source
 
 Product facts are in [agent authoring](reference/docs-agents-authoring.md), [the resource tools reference](reference/docs-agents-resource-tools.md),
-[agent commands](reference/cli-agents.md) and
+[Assistant connections for agents](reference/docs-agents-assistant-connections.md),
+[agent commands](reference/cli-agents.md), [agent apps](reference/cli-apps.md) and
 [the runnable API](reference/cli-runnable-api.md). These pages are fetched from
 docs.dreamlake.ai and cli.dreamlake.ai; never hand-edit `reference/`.

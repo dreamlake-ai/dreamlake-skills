@@ -48,7 +48,17 @@ saved. Use the signed-in browser to verify the restored panels. If the
 assistant has no access to that browser, describe the proposed panels and
 give the user the source links.
 
-For Thread ordering, discover the `thread-order` family in the requested
+Look for `dreamlake_threads_list` and `dreamlake_threads_read` to retrieve
+the owner's cloud layouts. Continue with the returned cursor. Inspect the
+workspace and its revision before using `dreamlake_threads_save` or
+`dreamlake_threads_delete`. Preserve the complete workspace. Only publish a
+snapshot with `dreamlake_threads_share` on explicit request. Check the public
+projection with `dreamlake_threads_shared`. Use the share ID for snapshot
+context, artifacts and owner workspace. Hosted MCP exposes the same operations
+without the `dreamlake_` prefix.
+
+Prefer `dreamlake_threads_order` and `dreamlake_threads_reorder` for names
+and ordering. If those tools are absent, discover the `thread-order` family in the requested
 namespace. Read the current ordered names, IDs and revision. Resolve the user's
 requested order, keep every unmentioned ID in its relative order, and submit
 the complete permutation with the read revision. Read it back. On conflict,

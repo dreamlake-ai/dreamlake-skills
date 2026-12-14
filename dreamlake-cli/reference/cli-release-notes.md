@@ -1,6 +1,14 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.178.0 a1571678; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.182.0 dfdb9f64; do not edit -->
 
 # Release notes
+
+## 0.182.0 — Pinned Harbor evaluation targets
+
+Use `dl harbor runs profiles` to see the revisions accepted by a profile. When the profile requires a pinned revision, pass it to `dl harbor runs submit --target-revision <revision>`. The TypeScript SDK accepts the same value as `targetRevision`. [Harbor commands](https://cli.dreamlake.ai/harbor)
+
+## 0.181.0 — Assistant connections settings
+
+Read and change your Assistant connections settings with `dl apps status` and `dl apps set`. These cover Slack DM routing, @mention history, DreamBot's DreamLake data, and each app's access and tool policy. `set` plans changes by default. With `--apply`, it applies reductions directly. Changes that widen access, and any change to DreamLake data, return a private web review link instead. `dl apps review` prints the link for each section. Requires a server with the Assistant connections API. The TypeScript SDK adds `client.assistantConnections`. [Apps](https://cli.dreamlake.ai/apps)
 
 ## 0.178.0 — Evaluation data queries
 

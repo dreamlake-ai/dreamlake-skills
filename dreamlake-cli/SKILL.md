@@ -20,7 +20,7 @@ Use the first table for CLI tasks and the second to find a domain skill.
 | Move a whole Project and its owned resources to another namespace | [projects](actions/projects.md) |
 | Transfer one Artifact, Env/Scene, Annotation, Pipeline or Source | [ownership](actions/ownership.md) |
 | Show or change a team slug; change team roles; archive, restore or delete a team; invite an external guest or answer a guest invitation | [teams](actions/teams.md) |
-| Record relationships between Memos, Artifacts and Annotations; inspect activity or link saved sessions; upload a conversation | [session-links](actions/session-links.md) |
+| Record relationships between Memos, Artifacts and Annotations; inspect activity, manage DreamLake Threads or link sessions; upload a conversation | [session-links](actions/session-links.md) |
 | Import or restore cloud configuration; Terraform state snapshots in Vault | [cloud-vault](actions/cloud-vault.md) |
 | Store a third-party API key in `pass` and Vault; load it into the variable a tool reads | [api-keys](actions/api-keys.md) |
 | Register UDF or agent definitions from `.dreamrc` | [runnable-register](actions/runnable-register.md) |

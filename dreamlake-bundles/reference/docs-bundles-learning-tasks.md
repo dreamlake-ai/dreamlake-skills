@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/learning-tasks.md at 0.1.309 eb3f3179f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/learning-tasks.md at 0.1.315 9b751c5ae; do not edit -->
 
 # Bundle a learning task
 
@@ -57,6 +57,8 @@ dl bundle install "$ref"
 Open the task directory that `add` reports. Import the backend, call its registration function with your task configs, and launch through mjlab. Run one reset and one step before training. Check the observation and action shapes, control rate, and sensor frames.
 
 See [Python backends](docs-bundles-reference.md#python-backends) for the manifest.
+
+See the [Harbor user guide](https://docs.dreamlake.ai/harbor) to publish a benchmark that pins the task, run it on a compatible worker and read its verified result.
 
 ## Read a released task through the Harbor package API
 

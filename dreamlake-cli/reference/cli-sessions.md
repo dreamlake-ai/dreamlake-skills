@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.178.0 a1571678; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.182.0 dfdb9f64; do not edit -->
 
 # Terminal sessions
 
@@ -23,7 +23,7 @@ UUID does not move a conversation between computers or users.
 
 Use the **Threads** sidebar entry for the selected organization. The **Sessions**
 entry at the bottom opens native sessions. A Thread restores the saved layout
-in the browser and account where it was saved.
+in a browser signed in to the account that backed it up. Unsynced edits may remain local.
 
 ```bash cli-help="threads"
 dl threads --namespace example-org
@@ -797,11 +797,51 @@ Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as or
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
 
+## Cloud Thread layouts and shared snapshots
+
+List the current account's cloud backups across namespaces. Each page contains up to 50 IDs and layout revisions. Pass the returned `after` UUID to `--after` until it is null. Use `threads order` for the names registered in one namespace.
+
+```bash cli-help="threads list"
+dl threads list
+dl threads list --after "$cursor"
+```
+
+```bash cli-help="threads read"
+dl threads read "$uuid" > thread.json
+```
+
+Edit the workspace in the saved JSON. Keep its name and relative href with the matching `thread` query parameter. Save the complete workspace using the layout revision from the read. Revision 0 creates a new backup. A conflict requires a fresh read and review of concurrent changes.
+
+```bash cli-help="threads save"
+dl threads save "$uuid" --revision "$revision" --file thread.json
+```
+
+Deleting a backup leaves any local browser copy and immutable shares separate.
+
+```bash cli-help="threads delete"
+dl threads delete "$uuid" --revision "$revision"
+```
+
+Publishing creates an immutable link. Anyone with the link can see the public layout and supported resource references. Resource access checks still apply. Supply a JSON object with a public panel tree in `layout` and the separate private workspace in `workspace`. For example, a single Sessions panel uses `["panel","sessions"]`. The result includes the share UUID and URL.
+
+```bash cli-help="threads share"
+dl threads share --file snapshot.json
+```
+
+```bash cli-help="threads shared"
+dl threads shared "$shareId" --view public
+dl threads shared "$shareId" --view context
+dl threads shared "$shareId" --view artifacts
+dl threads shared "$shareId" --view owner
+```
+
+The owner view requires the publishing account. The TypeScript client exposes `client.threadLayouts` with `list`, `read`, `save`, `delete`, `share`, `shared`, `context`, `artifacts` and `owner`.
+
 ## Saved Thread order
 
 Threads keep a personal order in each namespace. Use these commands with IDs
 from the order response. The browser registers saved Thread IDs and names.
-Layouts remain in that browser.
+The order revision belongs to the namespace list. Cloud layouts have independent revisions.
 
 ```bash cli-help="threads order"
 dl threads order --namespace fortyfive --json
