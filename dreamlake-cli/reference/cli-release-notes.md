@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.183.0 86bc8a34; do not edit -->
 
 # Release notes
+
+## 0.183.0 — Benchmarks command group
+
+Use `dl benchmarks runs profiles --namespace fortyfive` to discover available execution profiles. All evaluation commands now appear under `dl benchmarks` in help. Existing scripts using `dl harbor` still resolve to the same operations. [Benchmark commands](cli-benchmarks.md)
 
 ## 0.182.0 — Pinned Harbor evaluation targets
 
