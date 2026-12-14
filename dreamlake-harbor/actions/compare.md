@@ -7,7 +7,7 @@ dl benchmarks trials query --namespace "$NAMESPACE" --source "$SOURCE_ID" --file
 Read the released snapshot component and SHA-256 from the report manifest.
 Put both in the request. Select the relevant protocol, evaluation and metric,
 then read the trials and record actual run and attempt IDs with their provenance.
-For an SDK-only task use the [typed query client](../reference/cli-harbor.md#query-a-released-trial-snapshot)
+For an SDK-only task use the [typed query client](../reference/cli-benchmarks.md#query-a-released-trial-snapshot)
 with the same authenticated Source and request.
 
 For a paired comparison select the two conditions and their order explicitly.

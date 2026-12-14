@@ -22,5 +22,5 @@ and read the action with `dreamlake_skills_read`.
 
 If the task needs a capability absent from the discovered inventory, give
 the matching CLI procedure or identify the missing grant. For SDK callers
-follow the typed client in the [CLI reference](../reference/cli-harbor.md#typescript-client).
+follow the typed client in the [CLI reference](../reference/cli-benchmarks.md#typescript-client).
 Tool discovery and result reads do not require submitting a new job.

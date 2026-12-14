@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.12-1-g0edde24e",
+  "version": "v2026.11.10.6-270-g628e7823",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, and run authorized remote commands or interactive shells through the built-in agent.",

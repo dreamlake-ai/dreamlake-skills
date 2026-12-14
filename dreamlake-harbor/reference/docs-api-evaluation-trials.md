@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.310 577ad9408; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.316 b334de57f; do not edit -->
 
 # Query evaluation trials
 
@@ -16,7 +16,7 @@ Send an authenticated POST to `/namespaces/{namespace}/sources/{sourceId}/evalua
 
 This example uses Source ID `6b1b64866da32ba37209354d` in namespace `fortyfive`. Its two completed trials took 3.892 and 4.044 seconds. The expected median is 3.968 seconds.
 
-Use the same request from a terminal with `dl harbor trials query --namespace fortyfive --source 6b1b64866da32ba37209354d --file query.json` (CLI 0.177.0 or newer). Keep the two snapshot pins from the example above when changing views. Responses identify the exact query, input hashes and source evaluation IDs. Each list supports `limit` (1–200) and returns `total`, `nextOffset` and a `nextCursor` bound to the selection. Pass the returned cursor or a numeric offset on a later page. Changing the selected metric, filter or snapshot invalidates the cursor.
+Use the same request from a terminal with `dl benchmarks trials query --namespace fortyfive --source 6b1b64866da32ba37209354d --file query.json` (CLI 0.183.0 or newer). Keep the two snapshot pins from the example above when changing views. Responses identify the exact query, input hashes and source evaluation IDs. Each list supports `limit` (1–200) and returns `total`, `nextOffset` and a `nextCursor` bound to the selection. Pass the returned cursor or a numeric offset on a later page. Changing the selected metric, filter or snapshot invalidates the cursor.
 
 | View | Result |
 | --- | --- |
@@ -76,6 +76,8 @@ The namespace Harbor launcher admits an immutable benchmark, test and selected b
 | Recover a submitted intent after a disconnect | Empty POST `/namespaces/{slug}/harbor/runs/{id}/retry` |
 | List a page of the caller's receipts | GET `/namespaces/{slug}/harbor/runs` |
 
+For a reviewed job, use the selected profile from `run-capabilities`. Its `setup` describes credential sources and protocol settings. Its `reviewPins` identify the benchmark and test snapshots and hashes, protocol, environment and provider mode. Send those pins as `expectedPins`, adding a `targetRevision` field whose value is the selected profile target’s `revision` or `null`. If the protocol requires an immutable named-agent revision, also send `targetRevision` at the top level. A changed review returns HTTP 409 with `harbor_review_pins_changed` before a run is created. Refresh capabilities and let the user confirm the new selection.
+
 Admission persists the release hashes before dispatch. Reusing a key with different options returns 409. A disconnect may leave the durable receipt queued with an unconfirmed job. Retrying that receipt uses the same worker idempotency key. Refresh retrieves the original job and, when complete, verifies its archived job ID, task source, baseline and single trial before recording the score. A missing reward is null. Zero is a measured reward. The result link opens the digest-addressed managed Source object under its own read grant.
 
 ### Native benchmark replays
@@ -98,3 +100,13 @@ admission. Query the signed-in caller's history with `GET /namespaces/{namespace
 Filter using `benchmarkRef`, `benchmarkHash`, `participantId` or
 `participantId` plus `participantRevision`. Follow `nextCursor` with
 `cursor` for another page. Older offline baselines have no participant revision.
+
+### Harbor tools for agents and MCP
+
+Use `harbor_benchmarks_list` to browse released benchmark entries. A sparse page can have a continuation cursor. `harbor_benchmark_resolve` takes a bundle name, entry and positive snapshot number (a string) or exact SemVer tag. It returns immutable hashes, dependencies and a release link. The corresponding HTTP endpoints are `GET /namespaces/{namespace}/harbor/benchmarks` and `GET /namespaces/{namespace}/harbor/benchmarks/{bundle}/{entry}?version={version}`.
+
+After uploading files with `dl bundle push`, a namespace member can use `harbor_release_publish` (`POST /namespaces/{namespace}/harbor/releases`) to release an existing snapshot containing an explicit test or benchmark entry. Supply its bundle, entry, numeric version, SemVer tag, root hash and effective entry hash. The tag applies to the entire bundle snapshot. Repeating the same release verifies and returns the same pins. A changed pin or conflicting tag fails.
+
+Use `harbor_run_capabilities`, preserve the returned benchmark, worker profile and target, and pass a UUID as `idempotencyKey` to `harbor_run_submit`. Recover through `harbor_run_get`, `harbor_runs_list` and `harbor_run_retry`. `evaluation_trials_query` reads a Source snapshot with two SHA-256 pins; use `view: "compare"` for matched cohorts. Built-in tool names add the prefix `dreamlake_` and derive the namespace from the acting turn. Authenticated MCP clients pass `namespace` explicitly.
+
+`harbor_participants_list` browses all visible named agents, serving models, checkpoints and robot policies through `GET /namespaces/{namespace}/harbor/participants`. Filter by `kind` or `q` and page with `cursor`. `harbor_participant_resolve` reads one participant through `GET /namespaces/{namespace}/harbor/participants/resolve?id={id}`, with an optional SHA-256 `revision`. Named agent releases and digest-addressed checkpoint/policy definitions can be pinned. A draft or serving route reports its mutable status. Published definitions can include result links bound to the same participant revision. Execution availability is reported separately by `harbor_run_capabilities`.

@@ -28,7 +28,7 @@ Read terminal status, individual rewards and the archive digest separately.
 A zero reward is a recorded result.
 
 If no profile offers the requested combination, report that concrete gap. For
-an explicitly configured direct worker, use the [CLI worker guide](../reference/cli-harbor.md)
+an explicitly configured direct worker, use the [CLI worker guide](../reference/cli-benchmarks.md)
 for its own dry run, job ID, status and artifact commands. Keep worker
 credentials on their intended endpoint. Use dreamlake-cli if installed help
 lacks the registry run commands.

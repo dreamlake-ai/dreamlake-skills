@@ -1,22 +1,31 @@
-<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.310 577ad9408; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.316 b334de57f; do not edit -->
 
 # Harbor
 
 Harbor runs a released test against an evaluation target and records the result. A benchmark release fixes the tests, data dependencies and scoring protocol. Open Harbor under your namespace at `/<namespace>/harbor`. [Open the fortyfive Harbor workspace](https://dreamlake.ai/fortyfive/harbor).
 
+The catalog lists released benchmarks by namespace and entry name. Select a row to see its tasks, versions, configuration and results. The sidebar lets you copy the download command, an available launch command and the full content hash.
+
 ## Run your first evaluation
 
-1. Open **Benchmarks**, choose a release and expand **Release pins** to inspect its snapshot and entry hash. **Runnable tests** opens the underlying test.
-2. Select **Run evaluation**. Pick a compatible target and an authorized worker. A release shows this action when an enabled worker advertises that protocol. The form shows its pinned test and supported sample count.
-3. Select **Submit evaluation** once. Bookmark the run URL. Reopening it shows the same run, its job ID and current status. If delivery was unconfirmed and the run offers **Retry submission**, use that action to recover the original request.
-4. After completion, open **Open evaluation result** for the original Source archive. Open **Evaluation runs** on the benchmark release to find the run again.
+Open a release and select **Run evaluation** to create a job.
 
-The fortyfive workspace has three verified launch protocols. Each accepts one sample with the released configuration.
+1. In **Tasks**, confirm the benchmark release. Its pinned tasks, fixtures and scoring rules come from the published definition.
+2. In **Agents**, select an evaluation target. You can explore any visible pairing. Harbor identifies missing adapters or workers before submission.
+3. In **Secrets**, inspect the credential sources used by the protocol. Credentials stay with the authorized runtime.
+4. In **Job settings**, choose an available worker and sample count within that profile’s limits.
+5. In **Advanced options**, inspect the execution protocol, metric and fixed settings. A sample can include multiple turns or motions according to the release.
+6. In **Review**, check the target, worker, execution bindings and release hashes. **Show me** returns to a step that needs attention. Select **Submit job** to create the run and open its status. Bookmark that URL to return to the receipt and archived result.
+
+**Save as config** downloads the current selections as JSON. **Load config** restores them and checks them against your current access and worker availability. You can save a partial configuration. Only submitting the reviewed job starts execution.
+
+The following protocols each accept one sample with their released configuration.
 
 | Benchmark | Target | What one run measures |
 | --- | --- | --- |
 | Offline ledger accuracy | Oracle or no-op baseline | Runs one deterministic ledger trial and displays its reward. Submit each target once, then use **Compare results** on a completed run to compare equal benchmark and test hashes and sample counts. |
 | Ledger reads across fresh and continued sessions | Published batch-reader agent | Runs two distinct turns in the same session. Inspect the verdict and wall time for each turn. The result uses `conditioned` for the continued turn. Both must pass for a score of 1. |
+| Memo read | Published named-agent definition at a supported revision | Performs a fresh read against the released task. The selected definition revision is recorded with the run. |
 | SuperMimic BONES16 native tracking | Fixed update-100 robot policy and checkpoint | Evaluates 16 training motions. Read the mean and frame-weighted normalized returns and failed-motion count. The Source archive includes per-motion metrics. |
 
 The verified examples include a [baseline comparison](https://dreamlake.ai/fortyfive/harbor/runs?run=f4c041e5-1f2e-82fc-a03c-5f5850cefce1), a [two-turn agent run](https://dreamlake.ai/fortyfive/harbor/runs?run=97afbd82-816c-832b-84d5-562f4c75b728) and a [policy run](https://dreamlake.ai/fortyfive/harbor/runs?run=cfc4893e-451f-812b-a059-e60ed788e1dc). Run URLs require the submitting account. A missing numeric reward appears as **Unavailable**. A verified zero is displayed as **0**.
@@ -37,7 +46,7 @@ Open the tagged entry and inspect its resolved snapshot and entry hash. Keep the
 
 ## Find targets and results
 
-**Agents & Models** lists published and draft named agents, mutable serving-model routes, versioned model checkpoints and robot policies. Use the type filter or search by name or revision. Checkpoint bytes and the published participant definition each have their own SHA-256. A robot policy can reference a pinned runner.
+**Agents & Models** lists published and draft named agents, mutable serving-model routes, versioned model checkpoints and robot policies. Use the type filter or search by name or revision. Checkpoint bytes and the published participant definition each have their own SHA-256. A robot policy can reference a pinned runner. Browse participants even when you have no enabled worker or no launch profile accepts that target. Open the published revision to inspect the exact definition.
 
 Expand **Evaluation runs** on a pinned participant to see runs associated with that exact target revision. A BONES16 replay is also linked from the checkpoint it used. A serving alias can change over time. Use the recorded immutable target revision for reproducible comparisons. Oracle and no-op are benchmark baselines.
 
@@ -63,8 +72,10 @@ Inspect the native job and trial receipts alongside the verifier output. The [ar
 
 ## CLI, agent skill and MCP
 
-- [Harbor CLI reference](https://cli.dreamlake.ai/harbor/) — inspect the supported commands with `dl harbor --help`. Use `dl harbor jobs` for upstream Harbor jobs and `dl harbor runs` for namespace web-run profiles, submissions and results.
-- [Harbor agent skill](https://github.com/dreamlake-ai/dreamlake-skills/tree/main/dreamlake-harbor) — use the evaluation instructions with a DreamLake-enabled agent.
+- [Benchmarks CLI reference](https://cli.dreamlake.ai/benchmarks/) — run `dl benchmarks --help` with DreamLake CLI 0.183.0 or later. Use `dl benchmarks jobs` for upstream Harbor jobs and `dl benchmarks runs` for namespace web-run profiles, submissions and results.
+- [Harbor agent skill (preview)](https://github.com/dreamlake-ai/dreamlake-skills/blob/628e7823c79c9e84e01308b1c6f8644a724cfb3a/dreamlake-harbor/SKILL.md) — read the submitted evaluation instructions at this fixed revision. Installation will be available after the skill is published.
 - [Connect an MCP client](docs-mcp.md) — configure the hosted endpoint at `https://mcp.dreamlake.ai/mcp` using your account's OAuth or bearer-token setup. Discover the tools in your client and use the same namespace grants and enabled workers as in the web app.
+
+To browse participants, use `dl benchmarks participants list --help` and `dl benchmarks participants resolve --help` for the supported arguments. In an MCP client that lists the participant tools, use `harbor_participants_list` to browse the catalog and `harbor_participant_resolve` to inspect an entry. Both use the caller’s namespace and Source permissions. Published agents, checkpoints and policies can have fixed revisions. Serving aliases and draft agents are mutable.
 
 For an agent using MCP, discover a release with `harbor_benchmarks_list` and `harbor_benchmark_resolve`. Read compatible workers and targets with `harbor_run_capabilities`. Confirm the release, target, worker and sample count before calling `harbor_run_submit`. Use `harbor_run_get` or `harbor_runs_list` to read the result. `harbor_run_retry` recovers the original intent after an unconfirmed submission. An authorized publisher can tag an existing Bundle snapshot through `harbor_release_publish`. To compare archived trial measurements, query the authorized evaluation Source using `evaluation_trials_query` with the compare view. In the built-in DreamLake agent, the corresponding tool names have a `dreamlake_` prefix.
