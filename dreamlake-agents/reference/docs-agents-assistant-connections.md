@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.314 68af43e1b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.315 9b751c5ae; do not edit -->
 
 # Assistant connections for agents
 
@@ -31,8 +31,11 @@ or workspace IDs. No model can grant itself access.
 | `app.<connectionId>.tool.<tool>` | `allow`, `ask`, `disable` | a stricter policy: `allow` → `ask` → `disable` | a looser policy, including `disable` → `ask` |
 
 Connecting or disconnecting Slack or an app, installing the Slack app, Slack
-sign-in and assistant consent are not settings here. They always happen on the
-page. Your DreamBot permission mode, connection access and pending approvals
+sign-in and assistant consent are not settings here. No agent or settings plan
+does them. Connecting, sign-in and consent always happen on the page. You can
+also disconnect your personal hosted Slack connection yourself from the
+`dreambot` terminal; see [Unlink Slack from the DreamBot terminal](#unlink-slack-from-the-dreambot-terminal).
+Your DreamBot permission mode, connection access and pending approvals
 stay in the `dreambot` terminal; see [Your own settings](docs-agents-resource-tools.md#your-own-settings).
 
 ## Outcomes
@@ -90,6 +93,49 @@ history or DreamLake data. Those stay separate consents that need review.
 Ask, for example, "stop DreamBot answering my Slack DMs" or "把 Gmail 发送改成每次询问".
 The agent reads, plans, applies the narrowing part, and gives you the
 review link for the rest.
+
+### Unlink Slack from the DreamBot terminal
+
+Current `dreambot` terminal builds can unlink your own personal hosted Slack
+connection. Run `/slack help` to see the commands.
+
+| Command | What it does |
+| --- | --- |
+| `/slack disconnect [ID or account]` | Unlinks your personal hosted Slack connection, the same as the page's **Disconnect** for a hosted connection. |
+| `/slack reset [ID or account]` | Turns off who answers your Slack DMs, @mention history, and that connection's access and sending, then unlinks it, so you can authorize again from scratch. |
+| `/slack revoke` | Only stops DreamBot using your Slack (its delegation). Your Slack link stays. |
+
+Both `disconnect` and `reset` run with your own DreamLake login, in your personal
+namespace. They show the exact plan and change nothing until you type its code
+on that terminal, for example `reset 3fa91c`. This applies in every permission
+mode, Bypass included, and nothing changes in a pipe. The settings use the
+narrowing-only settings plan above. The terminal stops while DreamLake Sources or
+an active delegation use the connection, and it never retries a result it
+can't confirm.
+
+Neither command starts Slack sign-in or OAuth consent, revokes the authorization
+at Slack itself, removes a separate native Slack link, or removes the DreamBot app
+from your Slack workspace. Your other apps and DreamBot's access to your DreamLake
+data are kept too. After unlinking, authorize again yourself on the page. Keep in
+mind:
+
+- Setting Slack DMs to `off` is a saved choice, so DMs stay off after you link
+  again. Choose DreamBot on the page to turn them back on.
+- When @mention history comes from your Slack connection, turning it off needs
+  your review on the page.
+- Send policies belong to the removed connection. A new connection starts with
+  DreamLake's default, so review its tool policies again.
+- A separate native Slack link through the DreamBot app, used for sending, has
+  its own review on the page, from its section link. The terminal never removes it.
+
+DreamBot 0.4.29 and later can ask for this when you request it in your own DreamBot session,
+with `dreambot_slack_disconnect_request` and `dreambot_slack_reset_request`.
+These tools take no arguments and change nothing. They only ask the terminal to
+open its own confirmation in your private foreground session. They are not
+offered in Slack, schedules or other sessions. The disconnect and every change
+still happen only after you type the code. If no prompt opens, run
+`/slack disconnect` or `/slack reset` yourself. The Assistant connections
+settings API, `dl apps set` and MCP still cannot disconnect an account.
 
 ## CLI
 
