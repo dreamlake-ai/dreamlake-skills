@@ -1,8 +1,8 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.183.0 86bc8a34; do not edit -->
 
 # Command reference
 
-Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/harbor).
+Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](cli-benchmarks.md).
 
 ## Collection defaults and help
 
@@ -24,7 +24,7 @@ teams, artifacts, scenes,
 libraries, provider/storage/queue definitions, provider registrations,
 service accounts, queues, infrastructure stacks, layouts, installed skills,
 Vault metadata, ownership transfer requests, and nested groups whose help identifies a default list action. For Harbor,
-use the explicit commands `dl harbor list` and `dl harbor jobs list`.
+use the explicit commands `dl benchmarks list` and `dl benchmarks jobs list`.
 `auth env` also lists saved login environments. Groups without a `list`
 operation retain their existing behavior.
 
