@@ -1,10 +1,10 @@
 # Run a benchmark
 
 ```sh
-dl harbor list --namespace "$NAMESPACE" --json
-dl harbor show "$TEST_RELEASE" --json
-dl harbor runs profiles --help
-dl harbor runs submit --help
+dl benchmarks list --namespace "$NAMESPACE" --json
+dl benchmarks show "$TEST_RELEASE" --json
+dl benchmarks runs profiles --help
+dl benchmarks runs submit --help
 ```
 
 The show command above takes the individual test release. Use the suite ref for the submission.
@@ -15,13 +15,13 @@ of immutable benchmark, worker enrollment and target, then submit the approved
 request. Give the request a fresh UUID and save it with the returned run ID.
 
 ```sh
-dl harbor runs submit --namespace "$NAMESPACE" --profile "$ENROLLMENT" --benchmark "$BENCHMARK_RELEASE" --target "$TARGET" --request-id "$REQUEST_ID"
-dl harbor runs show "$RUN_ID" --namespace "$NAMESPACE"
+dl benchmarks runs submit --namespace "$NAMESPACE" --profile "$ENROLLMENT" --benchmark "$BENCHMARK_RELEASE" --target "$TARGET" --request-id "$REQUEST_ID"
+dl benchmarks runs show "$RUN_ID" --namespace "$NAMESPACE"
 ```
 
 After a timeout, reuse the same UUID and payload to recover the submission.
 When a known registry run reports unconfirmed delivery, use
-`dl harbor runs retry "$RUN_ID" --namespace "$NAMESPACE"` to recover that same
+`dl benchmarks runs retry "$RUN_ID" --namespace "$NAMESPACE"` to recover that same
 run ID. A deliberately separate execution requires a new authorized submission
 and a new UUID.
 Read terminal status, individual rewards and the archive digest separately.

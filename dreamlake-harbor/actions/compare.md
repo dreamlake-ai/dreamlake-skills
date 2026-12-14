@@ -1,7 +1,7 @@
 # Query and compare trials
 
 ```sh
-dl harbor trials query --namespace "$NAMESPACE" --source "$SOURCE_ID" --file query.json
+dl benchmarks trials query --namespace "$NAMESPACE" --source "$SOURCE_ID" --file query.json
 ```
 
 Read the released snapshot component and SHA-256 from the report manifest.

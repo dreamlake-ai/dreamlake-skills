@@ -3,8 +3,8 @@
 ```sh
 dl bundle push ./benchmark --namespace "$NAMESPACE" --dry-run
 dl bundle push ./benchmark --namespace "$NAMESPACE" --release "$TAG"
-dl harbor list --namespace "$NAMESPACE" --json
-dl harbor show "$TEST_RELEASE" --json
+dl benchmarks list --namespace "$NAMESPACE" --json
+dl benchmarks show "$TEST_RELEASE" --json
 ```
 
 Start with the [Harbor benchmark Cookbook](https://github.com/dreamlake-ai/dreamlake-pipeline-examples/tree/a6c8e2e30b9244ed565a1ff2bf58dad715769014/harbor/benchmarks).
