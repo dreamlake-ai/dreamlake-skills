@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.185.0 c7f9745d; do not edit -->
 
 # Benchmarks
 
@@ -15,6 +15,9 @@ dl benchmarks runs --help
 dl benchmarks jobs --help
 dl benchmarks trials --help
 ```
+
+To [link a release or trial in Chat or a Memo](https://cli.dreamlake.ai/notes/rich-content#task-agent-benchmark-and-evaluation-references),
+copy the benchmark’s full `ref` or the recorded run’s `id`. Keep the release tag and entry together.
 
 ### Find a released benchmark or test
 

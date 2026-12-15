@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/scenes.md at 0.1.317 7f11c4b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/scenes.md at 0.1.318 7c23effc; do not edit -->
 
 {/* FigEnv* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.317 7f11c4b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.318 7c23effc; do not edit -->
 
 # Markdown authoring
 
@@ -257,7 +257,7 @@ Menu selection never sends a message. Complete the selected content slot before
 sending. `::` offers standalone leaves and `:::` offers row/column templates.
 Code spans, fenced code and URLs do not open this menu.
 
-All 20 rich-token names below accept the existing inline form and a standalone
+The inline references below accept the existing inline form and a standalone
 block-leaf form with exactly two leading colons. Leaves must occupy their own
 line. Triple or longer fences belong only to `row`/`col`; other combinations
 remain literal. Invalid or incomplete directives do not activate resources.
@@ -281,12 +281,19 @@ remain literal. Invalid or incomplete directives do not activate resources.
 | `experiment` | `namespace/project/run` | Open the specified experiment |
 | `project` | `namespace/project` | Open project |
 | `folder` | `namespace/project/folder` | Open folder |
+| `task` | `namespace/project-slug/task-id` | Opens the exact Project Task |
+| `agent` | `namespace/agent-id` | Opens a custom agent definition |
+| `benchmark` | `namespace/bundle@v1.2.0#entry` | Opens the released benchmark at its pinned snapshot |
+| `eval` / `evaluation` | `namespace/run-id` | Opens a Harbor trial or a GitHub-backed evaluation run |
 | `bundle` | `namespace/bundle[@version][#entry]` | Permission-checked card (thumbnail, kind, title, displayed version); opens the bundle or entry page. See [Bundles](docs-notes-linked-items.md#bundles) |
 | `viewer` | `namespace/bundle[@version]#entry`, `library:namespace/library#asset` or `scene:namespace/scene[@version]`; `embed` (`true`/`false`), `height` (120–2000 px) | 3D Preview card; a click opens the Preview panel beside the memo. `embed="true"` shows the live 3D preview inline. See [3D previews](docs-notes-linked-items.md#3d-previews) |
 | `chatgpt-content-reference` | Imported citation index | Unresolved marker; does not invent a citation target |
 | `video` | HTTPS URL or Memo `files/path`; required nonempty `title`, optional paired `width`/`height` | Standalone `:video` or `::video`; attachment media needs its explicit owner |
 | `grid` | `:::grid{columns=2}`; 1–6 columns, default 2 | Equal-width cells wrap into rows; stack below 480px |
 | `row`, `col` | Balanced fences of three or more colons | Row container; grouped columns require a shorter fence than their row |
+
+See [Chat and Memo references](docs-notes-linked-items.md#chat-and-memo-references)
+for copyable examples and the two evaluation ID formats.
 
 Legacy brace-attribute rich tokens, `#artifact:namespace/id`, imported ChatGPT
 private-use citation markers and `:contentReference[oaicite:…]{index=…}` remain

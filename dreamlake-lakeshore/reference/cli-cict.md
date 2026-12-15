@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/cict.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/cict.md at 0.185.0 c7f9745d; do not edit -->
 
 # CI/CT with GitHub Actions
 
@@ -128,6 +128,10 @@ the runner that served it. Its ID is `<installationId>-<jobId>`.
 dl cict runs list my-team --limit 20
 dl cict runs show my-team/91234567-48812345678 --file metrics.json
 ```
+
+To [link an evaluation in Chat or a Memo](https://cli.dreamlake.ai/notes/rich-content#task-agent-benchmark-and-evaluation-references),
+copy the full `id` from the JSON result. It pairs the GitHub installation ID
+with a job ID. A workflow run number alone cannot identify the job.
 
 ```bash cli-help="cict runs list"
 dl cict runs list my-team --limit 20 --json

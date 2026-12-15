@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.185.0 c7f9745d; do not edit -->
 
 # Host enrollment
 
@@ -52,24 +52,72 @@ Earlier releases require explicit `list`.
 CLI 0.73.0 adds active-only listing and `--all`. Earlier versions list all
 connection states without that flag.
 
-`hosts list` reads every page of your hosts in one namespace, across all groups,
-and shows only active hosts with at least one verified online enrollment. Use
-`--all` to include offline hosts and hosts with unknown connection state.
-Omit `--namespace` to use the signed-in personal namespace, or select another authorized namespace explicitly. `--group` accepts a single group name.
+Run `dl hosts list` to browse the selected namespace, or your personal namespace
+when none is selected. The list includes hosts with at least one verified online
+enrollment. Add `--all` for offline, unverified and unenrolled hosts.
+Archive visibility is independent of the connection filter.
+
+### Browse hosts by name
+
+In CLI 0.185.0 and later, `dl hosts list [prefix]` opens a read-only browser on a terminal. A prefix
+selects one namespace, one group or one exact host without changing your saved
+namespace. Each part must match in full. For example, `lab` excludes `lab2`.
+The existing `--namespace` and `--group` options still work without a prefix.
 
 ```bash cli-help="hosts list"
 dl hosts list
-dl hosts list --namespace geyang --group workstations
+dl hosts list acme-robotics
+dl hosts list acme-robotics/lab --all
+dl hosts list acme-robotics/lab/worker --plain
+dl hosts list acme-robotics --plain --page 2 --page-size 20
+dl hosts list acme-robotics --all --json
 dl hosts list --json
-dl hosts list --all
 dl hosts list --wide
 dl hosts --fields
 dl hosts --format '{name} {user} {ips} {network_freshness}'
 dl hosts --probe --format '{name} {ip} {public_ip} {macs} {uptime}'
 ```
 
-The expanded inventory (CLI 0.104.3+) shows host ID, full name, catalog state,
-verified connection state, hostname, Unix user, and IP addresses by default.
+Use ↑ and ↓ to select an enrollment. Enter shows details, including full IDs.
+Scroll with ↑ and ↓ and press Esc to return. Type `/` to filter rows on the
+current page, Enter to apply and Esc to clear. Press `n` or `p` to change pages,
+`r` to refresh or `q` to quit. Refresh follows the same host and enrollment IDs.
+A failed refresh marks the previous data stale. If the selection disappears,
+use the arrow keys to select another row. The browser never opens an SSH connection.
+
+### Print a page or export the inventory
+
+`--plain` prints once. Redirecting either input or output also skips the
+browser. Use `--json` for machine-readable output. Choose one output mode.
+
+A prefix, `--plain`, `--page` or `--page-size` selects paged output. The first
+page is 1 and the default and maximum page size is 100 hosts. The CLI reads
+every API page before applying the connection filter and dividing the result
+into pages. Hosts count once even when they have several enrollment rows.
+The last-seen column uses UTC. For example, a host can have two enrollments
+with different verification states.
+
+```text
+Hosts · acme-robotics/lab
+
+HOST                      STATUS               USER   LAST SEEN (UTC)
+acme-robotics/lab/worker  online · verified    sam    2026-12-13 17:00:00
+acme-robotics/lab/worker  online · unverified  alex   unknown
+
+1 of 1 host · 2 enrollments · Page 1 of 1
+All connection states.
+```
+
+With a prefix or page option, JSON contains `namespace`, optional `group`,
+`hosts`, `total`, `page`, `pageSize` and `totalPages`. For the complete
+unpaged JSON inventory use `dl hosts list --json` or `dl hosts list --all --json`
+without a prefix or page options. These keep the original response shape.
+
+The expanded inventory (CLI 0.104.3+) remains available with redirected
+output and no prefix or paging options. It shows host ID, full name, catalog
+state, verified connection state, hostname, Unix user and IP addresses.
+`--wide`, `--fields`, `--format` and `--probe` also use the full inventory
+and bypass the browser. Use `--namespace` and `--group` with those options.
 Use `dl hosts --wide` (or `hosts list --wide`) to add enrollment ID,
 OS, architecture, CPU core count, Nymph version, and last-seen timestamp.
 Each enrollment has its own row so observations from different daemons or Unix
@@ -146,13 +194,14 @@ contains its namespace, and a conflicting flag is rejected.
 ```bash cli-help="hosts status"
 dl hosts status geyang/workstations/worker
 dl hosts status HOST_ID --namespace geyang --json
-dl hosts status 'geyang/workstations/*' --page 2 --page-size 100 --json
+dl hosts status 'acme-robotics/lab/*' --plain
+dl hosts status 'acme-robotics/lab/*' --page 2 --page-size 100 --json
 ```
 
-Exact status shows a readable enrollment table by default; `--json` preserves the
-backend detail response. The existing wildcard status continues to return one
-paginated JSON response even without `--json`. Use `hosts list --all` for all
-pages and connection states.
+Exact status shows enrollment, machine and Lakeshore IDs. Wildcard status
+prints one group page as a table on a terminal. When piped it keeps the
+paginated JSON response for existing scripts. Use `--plain` to pipe the table,
+or `--json` to get the original response for either selector.
 
 Connection is `online` when an enrollment has a verified online observation,
 `offline` when every enrollment is verified offline, and otherwise `unknown`.

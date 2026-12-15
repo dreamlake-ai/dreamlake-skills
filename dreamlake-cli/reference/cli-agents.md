@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.185.0 c7f9745d; do not edit -->
 
 # Agents
 
@@ -330,6 +330,9 @@ The TUI requires both stdin and stdout to be terminals; pipes print a text table
 ```bash cli-help="agents show"
 dl agents show my_repo.tri --namespace my-workspace
 ```
+
+Use the full ID to [link the definition in Chat or a Memo](cli-notes-rich-content.md#task-agent-benchmark-and-evaluation-references).
+Opening a reference leaves the agent idle.
 
 A unique name or ID prefix identifies an agent. Exact matches take precedence;
 ambiguous prefixes fail with the matching names. Show prints the complete prompt

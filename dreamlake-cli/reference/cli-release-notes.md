@@ -1,6 +1,13 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.185.0 c7f9745d; do not edit -->
 
 # Release notes
+
+## 0.185.0 — Host browser
+
+[Browse hosts](https://cli.dreamlake.ai/host-enrollment#list-and-inspect-hosts) by namespace, group
+or exact name with `dl hosts list [prefix]`. Use `--plain` to print a page or
+`--json` to export it. Wildcard status shows an enrollment table on a terminal.
+Piped wildcard JSON and full inventory exports keep their existing formats.
 
 ## 0.184.0
 

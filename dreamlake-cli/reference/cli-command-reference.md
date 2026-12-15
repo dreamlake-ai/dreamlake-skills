@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.185.0 c7f9745d; do not edit -->
 
 # Command reference
 
@@ -37,6 +37,15 @@ options and validation. Existing scripts using explicit `list` continue to work.
 
 This convention is available in CLI 0.76.0 and later. Earlier releases require
 explicit `list`.
+
+## Host inventory
+
+`dl hosts list [prefix]` browses verified online hosts in a terminal. Use
+`namespace`, `namespace/group` or `namespace/group/host` for an exact scope.
+Add `--all` for every connection state. Choose `--plain` for a printed page
+or `--json` for structured output. A prefix, `--page` or `--page-size` enables
+pagination in JSON. Without these, `dl hosts list --json` returns all pages.
+See [Host browsing and status](https://cli.dreamlake.ai/host-enrollment#list-and-inspect-hosts).
 
 ## Named tmux terminals
 

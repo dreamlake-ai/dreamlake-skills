@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.317 7f11c4b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.318 7c23effc; do not edit -->
 
 # Linked memo items
 
@@ -84,6 +84,41 @@ Badges show titles only after your access is checked. Otherwise they read
 clicked. A reference grants no access. Invalid paths stay literal text. Use
 `:experiment`, not `:run`: in DreamLake, runs are Lakeshore function
 invocations.
+
+## Chat and Memo references
+
+Paste the same Markdown into a Memo, regular Chat or the built-in agent.
+Type `:` and the resource name, press Enter to search, then choose a result
+with the arrow keys and Enter. Choose a Project first if the task picker asks.
+Press Escape to dismiss the menu. Selecting a reference leaves the message in
+the composer.
+
+These examples show supported syntax with sample IDs. Use the picker to get
+addresses you can open.
+
+```markdown
+:task[acme-robotics/demo/507f1f77bcf86cd799439011]
+:agent[acme-robotics/507f1f77bcf86cd799439012]
+:benchmark[acme-robotics/checks@v1.2.0#sort]
+:eval[acme-robotics/10a00000-0000-4000-8000-000000000001]
+```
+
+- **Task** opens the [Task in its Project](#task-references).
+- **Agent** opens the [custom agent definition](https://docs.dreamlake.ai/agents/authoring) by full
+  runnable ID. Opening it starts no conversation or job.
+- **Benchmark** opens the released entry in [Harbor](https://docs.dreamlake.ai/harbor). Keep the
+  immutable release tag and entry together. Moving aliases such as `latest`
+  and bare bundle names stay literal.
+- **Eval** opens the recorded Harbor trial by UUID. For a GitHub-backed
+  run on the Evaluations page, use the full installation and job ID pair,
+  for example `:eval[acme-robotics/12345-987654321]`. The picker writes
+  `:eval`. The app also reads `:evaluation` and preserves that spelling.
+
+The source contains the address. Each reader needs access before a title or
+link appears. Missing and inaccessible targets show **Unavailable**. Code
+spans and fenced examples stay literal. Reopening a built-in conversation
+resolves references again. Passive session archives keep their read-only
+display. These examples use the released chat interface. A redesigned chat layout is still under review.
 
 ## Task references
 

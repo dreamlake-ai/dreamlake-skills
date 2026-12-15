@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.317 7f11c4b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.318 7c23effc; do not edit -->
 
 # Harbor
 
@@ -9,6 +9,12 @@ The catalog lists released benchmarks by namespace and entry name. Select a row 
 [Get started with a public benchmark](https://docs.dreamlake.ai/harbor/getting-started) · [Benchmark schema and YAML example](https://docs.dreamlake.ai/harbor/benchmark-schema) · [All DreamLake CLI commands](https://cli.dreamlake.ai/benchmarks/commands/)
 
 **Compatibility.** With Harbor 0.28.0, all 128 command help pages and five version, discovery and invalid-argument checks produced identical terminal output and exit status through the DreamLake wrapper and the upstream binary. Native Harbor runs upstream task directories and job configs. DreamLake also catalogs released tasks in Bundles, resolves dependencies to content hashes, admits namespace runs on authorized workers and archives results. These are DreamLake extensions. The enrolled-worker API supports the protocols it advertises. A release in the catalog does not establish that every upstream agent, sandbox or hosted API operation is available through that worker. [Command-by-command verification](https://docs.dreamlake.ai/harbor/cli-compatibility-0.28.0.json) · [Scored Docker runs](https://docs.dreamlake.ai/harbor/verified-docker-runs.json)
+
+## Share a release or trial
+
+In Chat or a Memo, select `:benchmark` to link the published release and
+`:eval` to link a recorded trial. Use the [same resource address](https://docs.dreamlake.ai/notes/linked-items#chat-and-memo-references)
+in either place. Readers need access to each record. Opening a link starts no job.
 
 ## Run your first evaluation
 

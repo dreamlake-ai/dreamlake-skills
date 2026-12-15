@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.185.0 c7f9745d; do not edit -->
 
 # Rich content and HTML
 
@@ -103,6 +103,31 @@ is the reference for newer directives and development-preview features.
 Short bracket placeholders such as `[ owner name ]` render as placeholders in
 the app. Preserve their source when patching surrounding text. Rendered chips,
 generated labels, and editor decorations are not replacement document source.
+
+## Task, agent, benchmark and evaluation references
+
+Chat and Memos use the same Markdown. The addresses below are examples of
+supported app syntax. Replace the sample values with records you can read.
+
+```markdown
+:task[acme-robotics/demo/507f1f77bcf86cd799439011]
+:agent[acme-robotics/507f1f77bcf86cd799439012]
+:benchmark[acme-robotics/checks@v1.2.0#sort]
+:eval[acme-robotics/10a00000-0000-4000-8000-000000000001]
+```
+
+| Target | Where to get the address |
+| --- | --- |
+| Task | Copy the [Task directive](cli-tasks.md#copy-a-task-reference-for-a-memo) with its Project slug. |
+| Agent | Use the full definition ID from [Agents](cli-agents.md). A session ID addresses a different resource. |
+| Benchmark | Copy the released `ref` from `dl benchmarks benchmarks list`. Keep the immutable tag and entry. |
+| Evaluation | Use the trial UUID from `dl benchmarks runs list`, or copy the installation and job ID pair from [CI/CT runs](https://cli.dreamlake.ai/cict). |
+
+The app also reads `:evaluation[acme-robotics/12345-987654321]`. Keep the
+original spelling when editing surrounding prose. Use the
+[app picker](https://docs.dreamlake.ai/notes/linked-items/#chat-and-memo-references)
+to verify the destination. CLI source and mapped HTML may show the address
+literally. They do not establish the reader’s access or resolve private names.
 
 ## Read a rendered HTML snapshot
 

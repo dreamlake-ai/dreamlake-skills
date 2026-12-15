@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.185.0 c7f9745d; do not edit -->
 
 # Quick start
 

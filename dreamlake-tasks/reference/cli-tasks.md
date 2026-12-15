@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.184.0 ad5a3b25; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.185.0 c7f9745d; do not edit -->
 
 # Task operation examples
 
@@ -68,8 +68,8 @@ Resolve the Task in its Project, then print the reference.
 dl tasks show vault/entries/write-recovery --namespace ge --project my-project --directive
 ```
 
-The result uses `:task[namespace/project/full-task-id]`. Copy it into a Memo as
-Markdown source. A rename or move within the Project keeps the Task ID. Use
+The result uses `:task[namespace/project/full-task-id]`. Copy it into Chat or a Memo as
+Markdown source. See [other resource references](https://cli.dreamlake.ai/notes/rich-content#task-agent-benchmark-and-evaluation-references). A rename or move within the Project keeps the Task ID. Use
 `--to-json` with `--directive` to return the Task and reference as JSON.
 
 See [Task references in Memos](https://docs.dreamlake.ai/notes/linked-items/#task-references)
