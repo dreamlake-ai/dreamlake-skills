@@ -14,7 +14,7 @@ authorized namespace, release and target.
 | Package a test, publish a benchmark or follow the Cookbook | [Publish a release](actions/publish.md) |
 | Pull a third-party Harbor dataset and score it on a selected sandbox | [Run a public dataset](actions/upstream.md) |
 | Discover exact releases, select an executor, submit or resume a run | [Run a benchmark](actions/run.md) |
-| Read measurements, compare paired conditions or use the SDK | [Query and compare trials](actions/compare.md) |
+| Link a release or trial, read measurements, compare paired conditions or use the SDK | [Query and compare trials](actions/compare.md) |
 | Perform an evaluation task through hosted MCP or a configured agent | [Select an evaluation tool](actions/tools.md) |
 
 For CLI installation, profile selection or login, use dreamlake-cli.

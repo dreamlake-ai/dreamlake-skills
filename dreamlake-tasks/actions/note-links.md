@@ -22,8 +22,9 @@ when execution evidence needs it. A text-only task needs no Memo; never
 duplicate Memo bodies in Task metadata. See
 [link memo items](../reference/cli-tasks.md#link-memo-items-prompt-comments-and-details).
 
-To reference a Task from a Memo, use the references action of
+To reference a Task in Chat or a Memo, use the references action of
 `dreamlake-memos`. Copy the reference from the Task detail view or use the
 procedure in the [Task CLI guide](../reference/cli-tasks.md#copy-a-task-reference-for-a-memo).
+Check that the reference reopens the same Project and Task after a rename.
 Preserve any existing hidden links recorded in
 [the contract](../assets/tasks-contract.md#display-and-text-links).
