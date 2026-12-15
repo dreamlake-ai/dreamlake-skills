@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.318 7c23effc; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.326 462f503c5; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -58,7 +58,7 @@ turns use the selected namespace and recheck access. Namespace status reports
 both `namespace` (this turn) and `nextTurnNamespace` (the saved selection).
 After an uncertain switch response, read status before retrying. An Agent
 definition remains bound to its own namespace; reselect the definition before
-changing that scope. Scoped durable/delegated credentials cannot change identity
+changing that scope. Scoped delegated credentials cannot change identity
 or scope through these controls.
 
 The corresponding authenticated API surfaces are:
@@ -126,7 +126,7 @@ Chat captures the open Project ID when you send the message. If a step fails, th
 
 Use `dreamlake_agent_project_access` with the namespace and Project ID to inspect caller authority and enabled capabilities. An ordinary permission denial does not request persistent access.
 
-An event-triggered continuation has its own task scope, budget and expiry. From a Project conversation, open **Scheduled continuation**, enter the trigger Memo ID and schedule the message in the composer. A project-reading continuation requires current user access and a READ or higher delegation on that Project. With Full access you may also enter an existing top-level Bindr ID to file the trigger Memo there. This requires Project WRITE. The worker may tag only that exact Memo mount and Bindr. When the required role is missing, the agent can request it for the selected scheduled task. The card displays the Project, task, role and expiry. **Approve** grants that agent the displayed reusable Project role until revoked in Project Access. **Deny** cancels the waiting task. Approving requires current authority to manage Project delegations. Typing approval in chat does not change access.
+Scheduled continuations (event-triggered Project tasks) are retired. A Project-access card left from an earlier scheduled task is historical: you can view or deny it, but it cannot be approved or grant access. Existing Project delegations are unchanged; manage them in Project Access.
 
 ## Moving Memos and artifacts
 
@@ -416,8 +416,7 @@ the agent asks which Unix account when a host has several, and says that the
 member will act as that account; for a team, that this applies to every
 current direct member and to anyone added later (parent teams are not
 included). The generic resource API tools refuse the
-`access-grants` routes and point to these tools. Background (durable) turns
-cannot use them.
+`access-grants` routes and point to these tools.
 
 An unconfirmed grant or revoke is reported as uncertain, and the agent lists
 grants before doing anything else rather than repeating the call. A revoke
@@ -465,7 +464,7 @@ a credential, so a Connection that needs a secret is created or reconnected by
 
 Neither the arguments, the results nor the receipts of these tools contain a
 credential. The entry routes are not reachable through the generic gateway.
-Background and delegated runs, and service accounts, cannot manage Connections,
+Delegated runs and service accounts cannot manage Connections,
 and Connections cannot be granted to an agent service account.
 
 ## Recovering from tool errors
@@ -628,11 +627,10 @@ or `targetNamespace` input. Changing the turn's own acting namespace after its
 first call fails with `delegation_turn_context_changed`, which is final for
 that turn and is not retried.
 
-Other delegated turns (Slack-originated, or without a DreamBot session),
-background, durable and agent-definition turns cannot leave their acting
-namespace: another `targetNamespace` fails with
-`execution_target_namespace_pinned`, and the list covers the acting namespace
-only. Background and durable turns still do not receive the execution tools.
+Other delegated turns (Slack-originated, or without a DreamBot session) and
+agent-definition turns cannot leave their acting namespace: another
+`targetNamespace` fails with `execution_target_namespace_pinned`, and the list
+covers the acting namespace only.
 
 Full access enables the `hosts:execute` turn scope. API clients may instead
 supply `capabilities: { "hostExecution": 1 }`. Read-only, session-control and
@@ -641,7 +639,7 @@ and cancel resolves current caller access again and obtains a fresh bounded
 SSH delegation. Revocation prevents subsequent access; it does not prove that
 a previously detached remote process has stopped. An agent definition must
 also include the tools in its allowed tool list. These are foreground agent
-tools; asynchronous remote processes are separate from durable agent jobs.
+tools; a detached remote process outlives the turn that started it.
 
 For `dreamlake_exec`, choose exactly one of `command` or `argv`:
 

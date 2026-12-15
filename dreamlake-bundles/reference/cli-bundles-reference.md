@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.187.0 dd613d05; do not edit -->
 
 # Bundle CLI reference
 
@@ -90,6 +90,13 @@ Publish a URL whose visibility is appropriate for the release audience.
   declared `uses`, such as `docs/bench/` or `docs/bench/README.md*`. Publish
   and check reject an invalid declaration, including a bare filename in
   `uses`.
+- `physical` records [physical properties](https://docs.dreamlake.ai/bundles/reference#physical-properties)
+  for an entry. Use SI units such as `mass_kg`, `dimensions_m`, `area_m2`,
+  `basis_weight_kg_m2` and `thickness_m`. List estimates by field name in
+  `estimated` and explain their basis in `source`. The CLI validates the
+  object when it reads your checkout for a push. `dl bundle entry` displays
+  units and labels estimates. With `--json`, read `manifest.physical` for
+  the published values.
 - `deps` lists dependencies as keys. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. Existing entries can still use the `refs` array. Use one dependency field per entry.
 - An `env-set` has a `generator` or an `envs` list, not both.
   `generator.objects` can select objects of another bundle:
@@ -195,6 +202,23 @@ explicit. The parent must still be the latest snapshot when you publish.
 `--release v1.0.0` binds the published snapshot to an immutable semantic release tag. Use a `v` prefix.
 
 A full push, including a dry run, warns when the payload appears to include local build directories or a consumer lockfile, or contains a Python project without a wheel. Review the staged files before publishing. A pulled checkout published under a different bundle identity also prompts you to review redistribution terms and credit the upstream release. The warnings leave the file list and exit status unchanged.
+
+## Rename a bundle
+
+Renaming requires namespace admin authority, which personal namespace owners
+and organization owners have. Use the current canonical name and a bare new name.
+
+```bash cli-help="bundle rename"
+dl bundle rename example/lab-tools workshop-tools --json
+```
+
+The command returns the updated bundle summary with `--json`. The bundle keeps
+its ID, visibility, version history and release tags. The old name becomes a
+read alias, so pins such as `example/lab-tools@1#vise` still resolve. Use
+`example/workshop-tools` for future pushes.
+
+An occupied name, including a reserved name or an active or pending alias,
+returns HTTP 409 and leaves both bundles unchanged.
 
 ## Release snapshots
 

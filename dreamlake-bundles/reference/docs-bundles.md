@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.318 7c23effc; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.326 462f503c5; do not edit -->
 
 # Bundles
 
@@ -16,6 +16,8 @@ and `#overhead-camera` for its calibration. A sim or task can bring the
 entries it depends on.
 
 [Use a bundle](docs-bundles-use.md) to add your first entry and see what lands on disk.
+
+See [Bundle workspace](https://docs.dreamlake.ai/bundles/workspace) to develop several bundles together and share their downloaded dependencies.
 
 ## Filter the bundle catalog (development preview)
 

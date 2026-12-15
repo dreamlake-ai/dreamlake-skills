@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.187.0 dd613d05; do not edit -->
 
 # Managing environment assets with bundles
 
@@ -14,6 +14,8 @@ development and CI.
 
 Use `dlb` as shorthand for `dl bundle`. For example, `dlb add` and
 `dl bundle add` run the same command and accept the same arguments.
+
+To edit several bundles together, see [Bundle workspace](https://cli.dreamlake.ai/bundles/lifecycle#bundle-workspace).
 
 ## Commands by step
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/deletion.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/deletion.md at 0.187.0 dd613d05; do not edit -->
 
 # Delete a memo
 

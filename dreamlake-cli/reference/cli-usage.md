@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/usage.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/usage.md at 0.187.0 dd613d05; do not edit -->
 
 # Usage and billing
 
@@ -79,6 +79,11 @@ dl usage tokens --namespace acme-robotics --by source
 
 `--by` groups rows by `model` (default), `task`, `member` or `source`.
 
+This view can count more tokens than the summary. The summary counts metered
+calls (built-in agent and relay). This view also counts tokens that Codex and
+Claude clients reported for uploaded sessions, which are never charged. When
+the totals differ, the CLI prints both.
+
 ```bash cli-help="usage tokens calls"
 dl usage tokens calls --namespace acme-robotics --limit 20
 dl usage tokens calls --namespace acme-robotics --cursor NEXT_CURSOR
@@ -113,15 +118,18 @@ one page and a `Next cursor:` line when more rows exist. Pass that value to
 `--cursor`, choose a page size with `--limit`, or read every page with `--all`.
 Limits are 1–500 for GPU runs, 1–100 for model calls, and 1–1000 for group lines.
 
-`--json` prints the API response unchanged for scripts. With `--all`, the
-pages are joined into one list and `nextCursor` is `null`. Exceptions:
+`--json` prints the API response for scripts. CLI 0.186.1 and later add one field,
+`period`: the days you asked for, `{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}`
+with `to` the last day included, the same in every view. Use `period` rather
+than the response's own `from`/`to`: the usage routes echo `to` as the day
+after the last day, and the model calls route echoes it as the last day.
+With `--all`, the pages are joined into one list and `nextCursor` is `null`.
+Other differences from the API response:
 
 - The summary adds `prepaid`, the owner's prepaid credit balance from the
   billing account (`null` when unavailable).
 - `storage` and `transfer` without `--group` print the summary's row groups
-  for that resource.
+  for that resource, with `period` as their only dates.
 
 Amounts in JSON are whole cents (`chargedCents`, `amountCents`) with exact
-micro-dollar fractions where the API provides them. Usage routes take `to`
-as an exclusive day. The model calls route takes it as inclusive. The CLI
-converts `--to` for each route, so both match the period you asked for.
+micro-dollar fractions where the API provides them.

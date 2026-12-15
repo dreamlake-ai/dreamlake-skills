@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.318 7c23effc; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.326 462f503c5; do not edit -->
 
 # Browser terminal
 
@@ -46,6 +46,63 @@ the browser is offline, or the page has had no input for five minutes.
 Returning to the page or interacting with it resumes reads. Pausing inventory
 refresh leaves an established terminal session open.
 
+## Work with terminal output
+
+Switch tabs to move between connected shells. Drag across output to select
+text and choose **Copy**. **Ctrl+C** interrupts the running program. Click a
+printed HTTP or HTTPS link to open it in the browser. The mouse wheel and
+touch scrolling move through local history unless the running program
+requests mouse input. In tmux, use its copy mode for older history.
+
+## View plots and images in shell output
+
+Run an image viewer **on the connected machine**. For the most predictable
+result, choose **Connection command → Login shell** before connecting. The
+default tmux session and other multiplexers can filter graphics. A filename,
+a URL or raw PNG bytes from `cat` won't display a picture.
+
+For example, with libsixel installed, run the following in a directory
+containing a small plot. Select SIXEL explicitly if a viewer tries to detect
+your terminal.
+
+```sh
+img2sixel loss.png
+```
+
+For an iTerm2-compatible alternative, use `imgcat loss.png` or send a single
+inline file with Python 3. This example works without a viewer installed.
+
+```sh
+python3 - <<'PY'
+from base64 import b64encode
+from pathlib import Path
+
+data = Path("loss.png").read_bytes()
+header = f"\033]1337;File=size={len(data)};inline=1:"
+print(header + b64encode(data).decode("ascii") + "\007")
+PY
+```
+
+The image scrolls with the surrounding text. Drag to select text and use
+**Copy** to copy it. Use **Screenshot** to capture pixels. Pasting a screenshot
+sends a file in the other direction. Anyone sharing the live terminal can see
+its output, so check the image before displaying it.
+
+- **SIXEL** accepts 7-bit DCS graphics up to 2 MiB. Wide output can clip at the right edge.
+- **iTerm2** accepts single-file OSC 1337 with `inline=1` and a byte count.
+  Use a PNG, JPEG or static GIF up to 2 MiB. Multipart transfers are unsupported.
+- Keep both formats below 4 million pixels and at most 4,096 pixels per
+  side, including requested display size.
+  They share a 16 MB image cache per terminal. Older pictures can disappear
+  from scrollback. Saved text previews do not retain images.
+- **Kitty** support is limited to direct PNG sidebar previews with explicit
+  cell placement, up to 2 MiB and 1,048,576 pixels. General Kitty graphics,
+  file references and animations are unsupported.
+
+If a picture is missing, retry in a login shell with a smaller PNG. A slow
+first load can skip an image so text can continue. For a text-only fallback,
+print the values behind the plot or use a viewer's character mode.
+
 ## Paste a screenshot
 
 Choose **Screenshot** in the terminal footer and select a screen, window, or tab
@@ -58,6 +115,25 @@ Use the system paste shortcut in the connected terminal. With a gateway that
 supports image paste, the PNG (up to 8 MiB) is saved as a private temporary file
 on the connected host using Python 3. Its path is inserted at the cursor.
 Press Enter when your prompt is ready to send.
+
+## Session links in terminal output
+
+Click a link such as
+`codex://threads/11111111-2222-4333-8444-555555555555` to look for a saved
+session. DreamLake opens a panel beside the terminal when exactly one
+accessible session matches the provider and full native UUID. This also works
+for Claude Code links such as `claude://code/<uuid>` and
+`https://claude.ai/code/<uuid>`.
+If there is no unique match, the terminal opens the original link externally.
+**Command-click** on Mac or **Ctrl-click** on Windows and Linux skips the
+lookup. Leaving **Open links in panel** empty also skips URL lookups.
+Claude cloud links with a `session_` ID keep their usual URL behavior.
+
+Printed `codex resume <uuid>` and `claude --resume <uuid>` commands use the same
+lookup. Use the modifier to select the command for copying. Clicking an
+`agy --conversation <uuid>` or `dsh --resume session-<uuid>` command selects it
+for copying because these providers have no saved-session mapping. Clicking a
+command never submits it to the shell. Drag to select text as usual.
 
 ## Threads and native sessions
 

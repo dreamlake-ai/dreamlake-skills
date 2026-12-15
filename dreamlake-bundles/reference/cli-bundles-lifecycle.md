@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.187.0 dd613d05; do not edit -->
 
 # Bundle lifecycle
 
@@ -24,6 +24,66 @@ Use `dlb <command>` anywhere this page shows `dl bundle <command>`.
 | Change a pin | `dl bundle update` | Replace one pin with an exact version. |
 | Remove a pin | `dl bundle remove` | Remove a pin from the manifest and lock. |
 
+## Bundle workspace
+
+Keep editable bundles under `workspace/` and add `/bundles/` and
+`.dreamlake/` to the project's Git ignore file. Start with this root
+`bundles.json`:
+
+```json
+{
+  "namespace": "lab",
+  "workspace": { "members": ["workspace/*"] }
+}
+```
+
+A member has its own `bundles.json` with a name and entries. Its namespace
+defaults to the root namespace. Names and namespaces identify members,
+regardless of folder names. For example, in `workspace/hand/bundles.json`:
+
+```json
+{
+  "name": "hand",
+  "entries": {
+    "v2": { "kind": "object", "deps": { "lab/cameras@3#wrist": {} } }
+  }
+}
+```
+
+From another member, add the editable hand and restore the whole project:
+
+```bash
+cd workspace/bench
+dl bundle add 'lab/hand@workspace#v2'
+dl bundle sync
+dl bundle why 'lab/cameras@3#wrist'
+```
+
+Use `lab/hand@2#v2` to keep using release 2 even when a local hand exists.
+Add writes development pins to that member’s `refs`. For a dependency that
+consumers need, put the same reference in the entry’s `deps` map.
+Run `dl bundle init bench --no-python` at a declaring root to create
+`workspace/bench`. Use an explicit path for a different member glob.
+
+Commit the root and member manifests, member source and root
+`bundles.lock.json`. Sync walks every member and follows published entry
+dependencies recursively. It records the exact snapshots and file hashes.
+Use `dl bundle sync --locked` in CI to require an existing matching lock.
+Run sync before a member build. Already installed files are verified offline.
+
+The two camera entries `lab/cameras@3#wrist` and `lab/cameras@3#desk` share
+`bundles/lab/cameras/v3/`. Version 4 goes in `bundles/lab/cameras/v4/`.
+The CLI creates relative directory links under `.dreamlake/refs/` for
+native loaders. Move the entire project together or restore it from the
+tracked files. Use a filesystem that permits directory symlinks.
+
+Push a complete member directory. Dry-run the push first. The CLI checks
+the upstream member’s current files against published snapshots and replaces
+workspace references in staged manifests with exact versions. If the files
+have changed, publish the upstream member first. The source stays editable.
+Keep native model paths relative and use release paths in the payload.
+A project without `workspace.members` keeps the standalone layout below.
+
 ## Author and validate
 
 ```bash cli-help="bundle init"
@@ -38,7 +98,7 @@ bundle with a Python project. The Python scaffold adds a root
 `pyproject.toml` and an importable package under `src/`. Use `--python` or
 `--no-python` to choose explicitly. Without a terminal or either flag, init
 uses the standard scaffold.
-The prefix comes from `--prefix`, then the project’s `bundles.json` `directory`, then `bundles/`. `--root` scaffolds directly at the project root. The command creates the scoped Git ignore file if it is absent.
+Outside a declared workspace, the prefix comes from `--prefix`, then the project’s `bundles.json` `directory`, then `bundles/`. `--root` scaffolds directly at the project root. The command creates the scoped Git ignore file if it is absent.
 
 ```text
 bundles/tabletop/

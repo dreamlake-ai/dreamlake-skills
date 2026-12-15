@@ -1,6 +1,26 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.186.0 55f0e578; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.187.0 dd613d05; do not edit -->
 
 # Release notes
+
+## 0.187.0 — Rename a bundle
+
+Namespace admins can use [`dl bundle rename`](https://cli.dreamlake.ai/bundles/reference#rename-a-bundle)
+to change a bundle's name within its namespace. Existing pins keep working
+through the old name. Use the new name for future pushes. If a bundle or alias
+already holds the requested name, the command reports a conflict and leaves
+both bundles unchanged.
+
+## 0.186.1 — Usage JSON period and bundled skill
+
+[`dl usage`](cli-usage.md#paging-and-json) `--json` adds `period`: the days asked
+for, with `to` the last day included, in every view. `dl usage tokens` notes
+when its total differs from the summary's: it also counts tokens that Codex and
+Claude clients reported for uploaded sessions. The summary's not-charged transfer
+note now also shows zero-priced traffic.
+
+The bundled `dreamlake-cli` skill is the dreamlake-skills release
+[v2026.12.15.2](https://github.com/dreamlake-ai/dreamlake-skills/releases/tag/v2026.12.15.2).
+It routes usage and billing questions to `dl usage`.
 
 ## 0.186.0 — Usage and billing
 

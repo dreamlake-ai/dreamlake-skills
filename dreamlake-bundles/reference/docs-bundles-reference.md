@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.318 7c23effc; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.326 462f503c5; do not edit -->
 
 # Bundles Reference
 
@@ -110,7 +110,50 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 | `readme` | string | Optional bundle-root-relative Markdown path in the entry's declared `uses`. See [Bundle READMEs](#bundle-readmes). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
-| `physical` | object | Physical facts with their units: `dimensions_m` or `extents` + `meters_per_unit`; `mass_kg` or `mass` + `kilograms_per_unit`; `up_axis` (`X`, `Y`, `Z`); `rigid_body_count`; `source`. Read only by the search index of the bundle, where the feature is on. Refer to [Find simulation assets](docs-bundles-find-assets.md#find-simulation-assets). |
+| `physical` | object | [Physical properties](#physical-properties) of this entry, including estimates and their source. |
+
+### Physical properties
+
+Add `physical` to the entry that owns the measurements. For example, a
+flat towel with a surface area of 0.28 m² and an assumed fabric weight of
+500 g/m² has an estimated dry mass of 0.14 kg.
+
+```json
+{
+  "kind": "object",
+  "physical": {
+    "dimensions_m": [0.7, 0.4, 0],
+    "up_axis": "Z",
+    "rigid_body_count": 0,
+    "area_m2": 0.28,
+    "basis_weight_kg_m2": 0.5,
+    "mass_kg": 0.14,
+    "thickness_m": 0.003,
+    "material": "cotton terry",
+    "estimated": ["basis_weight_kg_m2", "mass_kg", "thickness_m"],
+    "source": "Area from the flat mesh. Assumed 500 g/m² and 3 mm thickness. Dry mass is area times fabric weight."
+  }
+}
+```
+
+Omit unknown properties. If present, `physical` must contain at least one
+of these fields.
+
+| Field | Value |
+|---|---|
+| `dimensions_m` | Three nonnegative bounding extents along X, Y and Z in metres. A flat mesh can have zero extent along one axis. |
+| `up_axis` | `X`, `Y` or `Z`. |
+| `rigid_body_count` | Nonnegative integer. |
+| `mass_kg`, `area_m2`, `basis_weight_kg_m2`, `thickness_m` | Positive numbers in kg, m², kg/m² and m, respectively. Use material surface area for cloth. |
+| `material` | Material description, 1–256 characters. |
+| `estimated` | List each estimated field once. Use any of the four positive numeric fields, `dimensions_m` or `material`. An absent flag does not verify a measurement. |
+| `source` | Provenance, measurement method or assumptions, 1–2048 characters. |
+| `extents` and `meters_per_unit`, `mass` and `kilograms_per_unit` | Alternative dimensions and mass in authored units. Supply a positive scale for each unit. |
+
+Bundle and version details return `entries[].physical`. Entry detail returns
+`physical` and the original `manifest.physical`. Both report authored values.
+These fields need no search index. [Search evidence](docs-bundles-find-assets.md#find-simulation-assets)
+can also use USD metadata and converts supported quantities to SI units.
 
 ### Kind fields
 
@@ -483,6 +526,18 @@ A push has three steps.
    version, it returns 409 with `{error, latestVersion?}`. Pull the latest
    version, merge, and push again.
 
+### Rename a bundle
+
+`POST /namespaces/:ns/bundles/:name/rename` takes `{"newName":"workshop-tools"}`
+and returns the updated bundle summary. The caller needs namespace admin
+authority. Use the current canonical name of a live bundle and a bare name
+in the same namespace. A name or alias already in use, including a pending
+alias or a reserved upload name, returns 409 without changing either bundle.
+
+The previous name becomes a read alias. Pinned references keep resolving
+to the same content. The catalog ID, storage prefix, versions, release tags
+and sharing settings stay unchanged. Push future versions to the new name.
+
 ### Migration cutover
 
 An import is a shadow import: the bundle records its sources, and the old
@@ -612,6 +667,7 @@ The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 | `dl bundle cat <ref\|dir#entry\|dir\|file> [--strip-comments]` | Print a manifest: the source as written for a local path, the stored form for a remote reference. `--strip-comments` prints plain JSON. |
 | `dl bundle pull <ns/name[@v]>[#entry] [-o dir] [--full] [--lazy]` | Get a bundle version, or one entry and its closure. `--full` gets the full bundle plus the refs of the entry. `--lazy` writes only the manifests and `.dreamlake/bundle-index.json`; files load on first use. The client verifies each file by its BLAKE3 hash. |
 | `dl bundle preview <ref> --render \| --file <img> [--gallery] [--video <clip.mp4>]` | Add a preview to an entry or a bundle. |
+| `dl bundle rename <ns/bundle> <new-name>` | Rename a bundle and retain the previous name for reads. Requires namespace admin authority. |
 | `dl bundle info <ref>` | Show a bundle or an entry. |
 | `dl bundle list` | List bundles. |
 | `dl bundle versions <ns/name>` | List versions. |
