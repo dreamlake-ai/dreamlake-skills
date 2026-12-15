@@ -15,7 +15,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Design and verify an artifact interface | [UIKit](actions/uikit.md) |
 | Charts using shared Viz components | [charts](actions/charts.md) |
 | Slides, tabs, deep links, back/forward | [routing](actions/routing.md) |
-| Publish, associate a repository, update a version, tags, metadata or cover | [publish](actions/publish.md) |
+| Publish with a Git remote and project-relative source directory, update a version, tags, metadata or cover | [publish](actions/publish.md) |
 | Slow or stuck loading | [performance](actions/performance.md) |
 | List artifacts | [list](actions/list.md) |
 | Visibility, share links, customer access to the latest or one version | [share](actions/share.md) |
@@ -23,7 +23,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Reference an artifact in a Memo; related resources and history | [notes-references](actions/notes-references.md) |
 
 CLI setup and authentication belong to the required `dreamlake-cli` skill.
-Check installed command help before writing. Preserve the artifact ID and access
+For every publication, establish and verify the Git remote and source directory relative to the project root using the [publish workflow](actions/publish.md). Check installed command help before writing. Preserve the artifact ID and access
 settings on updates; publishing does not imply making content public. SDK-only
 work needs no publication. Memo editing belongs to `dreamlake-memos`; whole-Project
 ownership moves belong to the `projects` action of `dreamlake-cli`.
