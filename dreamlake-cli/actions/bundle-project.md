@@ -6,8 +6,8 @@ dl bundle add "$entry_ref"
 git diff -- bundles.json bundles.lock.json
 ```
 
-1. Identify the consumer project and the selected entry. Ask which backend to use if the task offers several and the user gives no preference or default. Run from the project root. Quote the ref.
-2. Read the reported local paths and check that the requested files are there. For a new project, also inspect the untracked manifest and lockfile.
+1. Identify the consumer project and the selected entry. Ask which backend to use if the task offers several and the user gives no preference or default. Check for a declaring workspace root. Run from the consuming member when adding a member dependency, or from the project root for a project dependency. Quote the ref.
+2. For a workspace, confirm local development is intended before choosing a workspace reference. Keep exact release pins intact. Review the consuming manifest and the shared root lock together. Use `dl bundle why` to trace a shared dependency. Read the reported local paths and check that the requested files are there. For a new project, also inspect the untracked manifest and lockfile.
 3. Keep the manifest and lockfile together in Git. Keep downloaded files out of Git. Preserve the project's existing paths and explicit targets. If the project
    also publishes entries, keep the publish settings alongside the dependency
    pins in `bundles.json`.
