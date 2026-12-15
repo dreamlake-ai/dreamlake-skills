@@ -44,7 +44,7 @@ dl namespace status
 ```
 
 For a global account preference, inspect and use
-`dl namespace use dyna-robotics --global`. For automatic scope, omit the scope
+`dl namespace use acme-robotics --global`. For automatic scope, omit the scope
 flag and inspect the resulting
 source path. In scripts and agents, supply the namespace name; leave the
 interactive picker to a user in a terminal. To remove a selection, inspect
