@@ -4,6 +4,12 @@
 dl benchmarks trials query --namespace "$NAMESPACE" --source "$SOURCE_ID" --file query.json
 ```
 
+To reference existing work, first decide whether the reader needs the released
+benchmark or one recorded trial. Verify the tag and entry for the release or
+the exact run ID for the trial. Use the [Harbor guide](../reference/docs-harbor.md)
+to copy the corresponding reference into Chat or a Memo. Check the reopened
+destination against your record. A link request requires no new submission.
+
 Read the released snapshot component and SHA-256 from the report manifest.
 Put both in the request. Select the relevant protocol, evaluation and metric,
 then read the trials and record actual run and attempt IDs with their provenance.

@@ -34,7 +34,7 @@ and timing; Memos provide optional content. It captures the design delivered on
 | Rename, move within the Project, reorder children | [restructure](actions/restructure.md) |
 | Record start, progress (discrete or continuous), end, done | [lifecycle](actions/lifecycle.md) |
 | Log a message or evidence event; list events; HTTP equivalents | [events](actions/events.md) |
-| Link Memo items as prompt, comment, details or acceptance | [note-links](actions/note-links.md) |
+| Link Memo items or reference a Task in Chat or a Memo | [note-links](actions/note-links.md) |
 | Soft-delete, restore, deprecate | [delete-restore](actions/delete-restore.md) |
 
 Schema, graph rules, progress/event semantics, HTTP routes and hidden-link

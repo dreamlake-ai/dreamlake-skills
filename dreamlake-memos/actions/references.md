@@ -63,6 +63,22 @@ for a DreamLake project or folder.
 Syntax and badge behavior:
 [experiments, projects and folders](../reference/docs-notes-linked-items.md#experiments-projects-and-folders).
 
+## Link a resource in Chat or a Memo
+
+1. Select a Task, agent definition, released benchmark or recorded evaluation
+   with the resource picker. If you have only a name, confirm the namespace
+   and the intended record before inserting it. Check the Project for a Task,
+   the entry and tag for a benchmark, and the run ID for an evaluation.
+2. Copy the Markdown from the picker or use the [verified address examples](../reference/cli-notes-rich-content.md).
+   Preserve the spelling of an existing evaluation link. Put examples in code
+   spans or fences when they should remain literal.
+3. For a Memo, follow [edit](edit.md) and verify the saved source. For Chat,
+   leave the reference in the draft unless sending was requested. Reopen the
+   saved item and check the destination against the original record.
+4. If a reader cannot open the target, keep the address intact. Check scope
+   and access without adding a private title or changing sharing. See the
+   [resource picker guide](../reference/docs-notes-linked-items.md).
+
 ## Task references
 
 Resolve the Task under its current namespace and Project. Copy the reference

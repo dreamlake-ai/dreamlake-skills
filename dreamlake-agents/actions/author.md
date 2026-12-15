@@ -1,5 +1,11 @@
 # Author an agent definition
 
+For a link to an existing agent, select the saved definition in the correct
+namespace. Check its full ID against the [agent record](../reference/cli-agents.md)
+and use the [authoring guide](../reference/docs-agents-authoring.md) to insert
+it into a Memo or Chat draft. Verify that the link opens the definition.
+Do not start a session or change the agent to obtain a link.
+
 Inspect the surface you will use before creating anything. In the built-in
 agent, inspect the offered tools and the creation schema; shell access and a
 CLI installation are not prerequisites. When using the CLI, run:
