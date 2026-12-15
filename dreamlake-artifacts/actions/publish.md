@@ -31,46 +31,13 @@ For tag-only edits, verify the saved labels and unchanged content version.
 Only clear tags on explicit request. If the server does not confirm the change,
 check the saved metadata before retrying and report any missing support.
 
-## Associate a repository when requested
+## Resolve and verify the source of every publication
 
-This workflow depends on the repository-association CLI/server release. Before
-using it, check installed `dl artifact push --help` and `dl artifact meta set --help`.
-If the needed option or server support is unavailable, report that limitation;
-do not invent a fallback command or claim the association succeeded.
+Identify the editable source directory and its Git repository before uploading. Start in that directory and confirm the built file or site belongs to this project. Use the inferred GitHub origin and repository-relative source directory, or supply both explicitly when the output was staged elsewhere. Review an existing artifact’s saved association before replacing it. Keep an established ID and use the metadata-only workflow when repairing a legacy association.
 
-For “publish this Artifact and associate its repository”, first resolve the
-repository: prefer the URL explicitly supplied by the user, otherwise inspect
-the project's existing Git remotes without exposing embedded credentials. If
-there is one unambiguous GitHub repository, use it. If multiple distinct remotes
-could be intended, or none is available, ask for the intended repository rather
-than guessing, creating a repository, or uploading source code as a substitute.
-Use the HTTPS repository root when a Git remote uses SSH syntax. Consult the
-installed help for accepted inputs and option semantics.
+Use the repository root marker for a single-project checkout and the actual source subdirectory for a monorepo project. Keep credentials out of logs and metadata. If you cannot establish the source, pause publication and obtain the correct repository and directory. Check the installed push and metadata help for the supported options.
 
-```bash
-# New publication or a content update, with the resolved repository:
-dl artifact push ./dist/client --site --id <artifact-id> --namespace <namespace> --repo-url <github-repository-url>
-# Already published, and the request only adds/replaces the association:
-dl artifact meta set <artifact-id> --namespace <namespace> --repo-url <github-repository-url>
-dl artifact meta show <artifact-id> --namespace <namespace>
-# Only when the user requests removal:
-dl artifact meta set <artifact-id> --namespace <namespace> --clear-repo-url
-```
-
-Choose the command from the user's intended change: publish changed content and
-associate the repository together, or edit metadata alone when only the link is
-requested. Reuse the existing Artifact ID and namespace; do not republish
-unchanged content, fork an Artifact, or restore Trash just to add a link. Preserve
-an existing association unless the user requests changing/removing it. A request
-to publish without repository association does not require a GitHub repository.
-
-Read metadata back to confirm the saved URL. For a metadata-only edit, compare
-the version before and after and confirm it stayed unchanged. Open the Artifact's
-repository entry when UI access is available; otherwise report that visual check
-as unverified. Do not treat a successful content upload as proof the repository
-was saved if the server did not acknowledge it. Report content publication and
-association separately after partial failures. Linking is not evidence that code
-was pushed to GitHub or that a particular commit produced the Artifact.
+Read the catalog metadata back after publication and confirm both the remote and the source path. Preserve GitHub and artifact visibility. See the [CLI reference](https://cli.dreamlake.ai/artifacts) and [product guide](https://docs.dreamlake.ai/artifacts) for commands, examples and version requirements.
 
 ## Static builds
 
