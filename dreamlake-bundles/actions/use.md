@@ -1,6 +1,11 @@
 # Use a bundle in a project
 
-From the consumer root, add the exact entry you intend to use:
+For a workspace, start in the consuming member. Use a workspace reference
+only when the user wants local edits. Check the member diff and the root
+lock, then trace shared dependencies with `dl bundle why`. Restore from a
+clean copy and open the models with their native loaders.
+
+For a standalone project, add the exact entry from the consumer root:
 
 ```bash
 ref='example-lab/tabletop@v1.0.0#pick-block:mjlab'

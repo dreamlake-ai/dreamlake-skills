@@ -1,5 +1,11 @@
 # Build and publish a bundle
 
+For a workspace member, sync before building and dry-run the complete
+member. If an upstream member has no matching published version, identify
+it and publish it first when authorized. Check the resolved pins in the
+consumer and verify the source still uses the intended local references.
+Never substitute the latest version to clear a mismatch.
+
 Start from the reviewed [authoring source](init.md). Use the repo's build
 script when it already stages a complete payload. Keep one build entry point
 for the repo. For a Python project without one, start with:

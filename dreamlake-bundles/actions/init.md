@@ -1,8 +1,10 @@
 # Initialize an authoring repo
 
 Use the repo root for a repository dedicated to one bundle, including a
-checkout that also pins dependencies it needs to build or test. Use a separate
-source prefix such as `bundle-authoring/` for independently authored bundles.
+checkout that also pins dependencies it needs to build or test. For several bundles, check the [workspace guide](../reference/cli-bundles-lifecycle.md#bundle-workspace)
+and the installed CLI help. Declare the member glob at the project root and
+scaffold each editable bundle in `workspace/`. Verify the identities and keep
+the shared lock at the project root.
 Reserve the project's configured download prefix for installed dependencies.
 
 ```bash
@@ -12,7 +14,7 @@ git init
 dl bundle init tabletop --root --python --namespace your-team
 ```
 
-Use `--no-python` for an asset-only bundle. In an existing project, run `dl bundle init tabletop --prefix bundle-authoring --namespace your-team` to scaffold a separate authoring directory. Choose the flags explicitly in automation. See [the init options](../reference/cli-bundles-lifecycle.md#author-and-validate).
+Use `--no-python` for an asset-only bundle. In an existing project, run `dl bundle init tabletop --prefix workspace --namespace your-team` to scaffold a separate authoring directory. Choose the flags explicitly in automation. See [the init options](../reference/cli-bundles-lifecycle.md#author-and-validate).
 
 Keep entries together when they release together. Pin independently released
 assets in `deps`. For an asset-only repo, keep its model and resource paths
