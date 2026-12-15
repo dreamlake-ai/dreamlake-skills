@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.13-4-g3bf9a9f6",
+  "version": "v2026.11.10.6-277-gf5d30ebf",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections.",
@@ -60,6 +60,14 @@
       ],
       "tools": null,
       "files": 5
+    },
+    "dreamlake-harbor": {
+      "description": "Publish and discover Harbor evaluation releases, run an authorized benchmark, and query or compare digest-pinned trial evidence through the CLI, SDK or agent tools.",
+      "requires": [
+        "dreamlake-cli"
+      ],
+      "tools": null,
+      "files": 7
     },
     "dreamlake-lakeshore": {
       "description": "Operate DreamLake compute through the CLI: connect Lakeshore (Add Host, Runtime workers, queue mounts), enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
