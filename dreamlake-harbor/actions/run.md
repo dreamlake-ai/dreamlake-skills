@@ -1,21 +1,29 @@
 # Run a benchmark
 
 ```sh
-dl benchmarks list --namespace "$NAMESPACE" --json
-dl benchmarks show "$TEST_RELEASE" --json
-dl benchmarks runs profiles --help
+dl benchmarks benchmarks list --namespace "$NAMESPACE" --json
+dl benchmarks benchmarks resolve "$BENCHMARK_RELEASE" --json
+dl benchmarks runs profiles --namespace "$NAMESPACE" --json
 dl benchmarks runs submit --help
 ```
 
-The show command above takes the individual test release. Use the suite ref for the submission.
+Use the immutable suite ref for a registry submission. To inspect one native
+task separately, use `dl benchmarks show "$TEST_RELEASE" --json`.
 See the [registry walkthrough](../reference/docs-harbor.md#run-your-first-evaluation).
 
-For a registry run, list the caller's profiles, select the offered combination
-of immutable benchmark, worker enrollment and target, then submit the approved
-request. Give the request a fresh UUID and save it with the returned run ID.
+Select the benchmark, profile ID and target from the same authorized profile.
+If the profile requires a target revision, set `TARGET_REVISION` to the exact
+revision it offers. Otherwise leave it unset. Save a fresh request UUID before
+submitting and keep the returned run ID with it.
 
-```sh
-dl benchmarks runs submit --namespace "$NAMESPACE" --profile "$ENROLLMENT" --benchmark "$BENCHMARK_RELEASE" --target "$TARGET" --request-id "$REQUEST_ID"
+```bash
+revision=()
+if [[ -n "${TARGET_REVISION:-}" ]]; then
+  revision=(--target-revision "$TARGET_REVISION")
+fi
+dl benchmarks runs submit --namespace "$NAMESPACE" --profile "$PROFILE_ID" \
+  --benchmark "$BENCHMARK_RELEASE" --target "$TARGET" "${revision[@]}" \
+  --request-id "$REQUEST_ID"
 dl benchmarks runs show "$RUN_ID" --namespace "$NAMESPACE"
 ```
 
