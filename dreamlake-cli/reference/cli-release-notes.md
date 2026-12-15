@@ -1,6 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.185.0 c7f9745d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.186.0 55f0e578; do not edit -->
 
 # Release notes
+
+## 0.186.0 — Usage and billing
+
+[`dl usage`](cli-usage.md) reads a namespace's usage and billing from the terminal.
+It shows GPU, tokens, storage and transfer by resource. The namespace owner also
+sees what was charged to credits, what was not, and the prepaid balance.
+Subcommands list GPU runs, model calls and storage or transfer lines.
+Members see quantities only. `--json` prints the API data for scripts.
+
+The bundled `dreamlake-cli` skill is the dreamlake-skills release
+[v2026.12.15.1](https://github.com/dreamlake-ai/dreamlake-skills/releases/tag/v2026.12.15.1).
+The docs now link Harbor and Evaluations identifiers to the
+[shared reference guide](cli-notes-rich-content.md#task-agent-benchmark-and-evaluation-references). They also show how to copy exact
+chat and Memo resource references.
 
 ## 0.185.0 — Host browser
 
