@@ -1,8 +1,8 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Command reference
 
-Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/harbor).
+Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/benchmarks).
 
 ## Collection defaults and help
 
@@ -24,7 +24,7 @@ teams, artifacts, scenes,
 libraries, provider/storage/queue definitions, provider registrations,
 service accounts, queues, infrastructure stacks, layouts, installed skills,
 Vault metadata, ownership transfer requests, and nested groups whose help identifies a default list action. For Harbor,
-use the explicit commands `dl harbor list` and `dl harbor jobs list`.
+use the explicit commands `dl benchmarks list` and `dl benchmarks jobs list`.
 `auth env` also lists saved login environments. Groups without a `list`
 operation retain their existing behavior.
 
@@ -98,6 +98,7 @@ See [Selected SSH import](cli-ssh-sync.md) for file restrictions, revisions and 
 
 | Command | What it does |
 | --- | --- |
+| `project upload [directory] --project <project@namespace> [--to <folder>] [--dry-run]` | [Upload a directory tree](https://cli.dreamlake.ai/project-upload) with `.dlignore` exclusions |
 | `upload <path> --episode <t> --to <p>` | Upload a file or folder (resumable); `--bindr`, `--type`, `--yes` |
 | `download --episode <t> --from <p> [-o <out>]` | Download a file, or a folder/episode recursively |
 | `list --episode <t> [--type <k>] [--json]` | List assets in an episode |

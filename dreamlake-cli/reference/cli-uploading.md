@@ -1,9 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/uploading.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/uploading.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Uploading
 
 `dl upload` sends a file (or a flat directory) to a Project or episode. Large
 files use resumable S3 multipart uploads.
+
+To preserve nested folders and exclude local files, see [Upload a project folder](https://cli.dreamlake.ai/project-upload).
 
 > **Note:** `dl upload` accepts `project@namespace` for Project files and `project@namespace:episode` for episode files. To put original bytes into a Source's
 > managed files, use `dl source upload` — see

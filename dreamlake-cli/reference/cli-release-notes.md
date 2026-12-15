@@ -1,6 +1,19 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Release notes
+
+## 0.184.0
+
+[`dl project upload`](https://cli.dreamlake.ai/project-upload) preserves subdirectories and checks for
+conflicts before uploading. Use `--dry-run` to preview the paths. The closest
+matching directory wins. Within it, `.dlignore` takes priority over `.ignore`,
+then `.gitignore`.
+
+`dl harbor` launches the separately installed Harbor Framework CLI and preserves its arguments, terminal streams and exit status. Users upgrading from the 0.183.0 alias can run existing DreamLake commands under `dl benchmarks`. [Harbor setup and examples](https://cli.dreamlake.ai/harbor) · [DreamLake command reference](https://cli.dreamlake.ai/benchmarks/commands)
+
+## 0.183.0 — Benchmarks command group
+
+Use `dl benchmarks runs profiles --namespace fortyfive` to discover available execution profiles. All evaluation commands now appear under `dl benchmarks` in help. Existing scripts using `dl harbor` still resolve to the same operations. [Benchmark commands](https://cli.dreamlake.ai/benchmarks)
 
 ## 0.182.0 — Pinned Harbor evaluation targets
 

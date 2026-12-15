@@ -1,11 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/auth.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/auth.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Authentication and namespaces
 
 **Profiles: CLI and TypeScript 0.139.0+, Python 0.57.0+.**
 **Repository namespaces: CLI and Node auth API 0.140.0+, Python 0.58.0+.** A **profile** saves a login,
 its **environment** chooses a deployment, and its **default namespace** chooses
-where resource commands operate. Selecting `fortyfive` or `dyna-robotics` does
+where resource commands operate. Selecting `fortyfive` or `acme-robotics` does
 not change your signed-in account or grant access. The server checks permissions
 on every operation.
 
@@ -57,7 +57,7 @@ Neither operation moves, copies, hides, or deletes existing sessions.
 dl namespace list
 dl namespace use fortyfive --local
 dl namespace status
-dl namespace use dyna-robotics --global
+dl namespace use acme-robotics --global
 dl namespace reset --local
 ```
 
@@ -69,7 +69,7 @@ dl namespace list --json
 ```bash cli-help="namespace use"
 dl namespace use
 dl namespace use fortyfive --local
-dl namespace use dyna-robotics --global
+dl namespace use acme-robotics --global
 ```
 
 ```bash cli-help="namespace status"
@@ -177,7 +177,7 @@ dl auth status --json
   Namespace source    local
   Config scope        local
   Config file         /workspace/robotics/.dreamrc
-  Profile default     dyna-robotics
+  Profile default     acme-robotics
 
   Switch workspace: dl namespace use <name>
   Switch login:     dl auth switch <profile>
@@ -241,7 +241,7 @@ import { createClient } from '@dreamlake/dreamlake-cli/api';
 const client = createClient({ remote: 'https://api.dreamlake.ai', token });
 await client.selectNamespace('fortyfive'); // verifies membership
 await client.hosts().list();
-await client.hosts('dyna-robotics').list(); // one-call override
+await client.hosts('acme-robotics').list(); // one-call override
 await client.auth.status();
 await client.auth.namespaces();
 ```
@@ -260,7 +260,7 @@ import {
 } from '@dreamlake/dreamlake-cli/auth';
 await loginWithToken({ profile: 'personal', env: 'prod', token });
 await setDefaultNamespace('fortyfive', { scope: 'local', cwd: '/workspace/robotics' });
-await setDefaultNamespace('dyna-robotics', { scope: 'global' });
+await setDefaultNamespace('acme-robotics', { scope: 'global' });
 switchProfile('personal');
 const status = await authenticationStatus({ cwd: '/workspace/robotics' });
 const profiles = savedProfiles();
@@ -289,7 +289,7 @@ from dreamlake.auth import Auth
 auth = Auth(cwd="/workspace/robotics")
 auth.login(token=token, profile="personal", environment="prod")
 auth.set_default_namespace("fortyfive", scope="local")
-auth.set_default_namespace("dyna-robotics", scope="global")
+auth.set_default_namespace("acme-robotics", scope="global")
 auth.switch("personal")
 status = auth.status()
 profiles = auth.profiles()

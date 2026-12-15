@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.316 b334de57f; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.317 7f11c4b; do not edit -->
 
 # MCP
 

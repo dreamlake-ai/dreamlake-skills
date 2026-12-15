@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/scene-generation.md at 0.1.315 9b751c5ae; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/scene-generation.md at 0.1.317 7f11c4b; do not edit -->
 
 # Scene Generation
 

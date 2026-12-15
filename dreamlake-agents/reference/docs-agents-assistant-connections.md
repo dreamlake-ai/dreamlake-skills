@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.315 9b751c5ae; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.317 7f11c4b; do not edit -->
 
 # Assistant connections for agents
 
@@ -93,6 +93,44 @@ history or DreamLake data. Those stay separate consents that need review.
 Ask, for example, "stop DreamBot answering my Slack DMs" or "把 Gmail 发送改成每次询问".
 The agent reads, plans, applies the narrowing part, and gives you the
 review link for the rest.
+
+### DreamBot model and reasoning effort from Slack
+
+In the Slack workspace where you linked DreamBot, `/dreambot` opens your DreamBot
+settings: **Model**, **Reasoning effort** (only the levels that model supports,
+or inherit), **Apply to** and **Reset**. Only you see it. They are the same
+choices as `/model` in the DreamBot terminal.
+
+You don't need to remember model names. Type `/dreambot`, press Enter and pick
+from the lists. If a typed name or level can't be used, nothing changes and the
+private reply has a **Choose from a list** button.
+
+| Apply to | Effect |
+| --- | --- |
+| Only me in this channel / Only me in this DM | Your own DreamBot conversation in this channel (all its threads) or your DM with DreamBot. Nobody else's DreamBot changes. |
+| My default (all my Slack chats and the CLI) | Your default everywhere you use DreamBot. |
+
+| Command | Does |
+| --- | --- |
+| `/dreambot` | Open settings. `/dreambot models`, `/dreambot model` and `/dreambot effort` do the same. |
+| `/dreambot model fable-5.2` | Use that model here. A short name works when it matches exactly one model. `model default` clears it. |
+| `/dreambot effort medium` | Use that reasoning effort for the model here. `effort default` clears it. |
+| `/dreambot status` | Show the model and effort your next message uses, and where each comes from. |
+| `/dreambot reset` | Clear the model and every effort saved for this conversation. |
+| `/dreambot default model opus` | The same commands with `default` change your default for all Slack chats and the CLI, for example `default effort high` or `default reset`. |
+
+In a channel or your DM with DreamBot, a command without `default` changes only
+this conversation. `here` says the same explicitly, as in `/dreambot model opus here`.
+In a DM with another person, only your default can change. There, `model` and
+`effort` go to your default and the reply says so. `reset` there needs
+`/dreambot default reset`.
+
+You can also write the whole message `@DreamBot model fable-5.2` in a channel or
+thread, or just `model fable-5.2` in your DM with DreamBot. The **DreamBot
+Settings** message shortcut opens the same window. A message is a command only
+when it is exactly one of these; anything else is an ordinary message. Commands
+never start a DreamBot turn, and every reply is visible only to you. Higher
+effort thinks longer: it is slower and uses more tokens, so it costs more.
 
 ### Unlink Slack from the DreamBot terminal
 

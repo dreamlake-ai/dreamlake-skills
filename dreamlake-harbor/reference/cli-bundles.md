@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.183.0 86bc8a34; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Managing environment assets with bundles
 

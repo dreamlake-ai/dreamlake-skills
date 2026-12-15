@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.315 9b751c5ae; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.317 7f11c4b; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -266,11 +266,11 @@ name). For each tag the most specific default that sets it wins:
 
 ```bash
 # A whole repository is towel feeding; its Train workflow is training.
-curl -X PUT "$DL/namespaces/dyna-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
-  -H 'content-type: application/json' -d '{"repository":"dyna/towel-sim","task":"towel-feeding"}'
-curl -X PUT "$DL/namespaces/dyna-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
-  -H 'content-type: application/json' -d '{"repository":"dyna/towel-sim","workflow":"Train","activity":"training"}'
-curl "$DL/namespaces/dyna-robotics/cict/usage-tags" -H "authorization: Bearer $TOKEN"
+curl -X PUT "$DL/namespaces/acme-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' -d '{"repository":"acme/towel-sim","task":"towel-feeding"}'
+curl -X PUT "$DL/namespaces/acme-robotics/cict/usage-tags/rules" -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' -d '{"repository":"acme/towel-sim","workflow":"Train","activity":"training"}'
+curl "$DL/namespaces/acme-robotics/cict/usage-tags" -H "authorization: Bearer $TOKEN"
 ```
 
 **Declaring** in the workflow overrides the defaults. Set any of

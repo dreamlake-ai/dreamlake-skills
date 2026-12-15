@@ -1,6 +1,8 @@
-<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.183.0 86bc8a34; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Benchmarks
+
+[Setup and examples for all 22 DreamLake commands](https://cli.dreamlake.ai/benchmarks/commands) · [Run an upstream benchmark](https://docs.dreamlake.ai/harbor/getting-started/) · [Benchmark format](https://docs.dreamlake.ai/harbor/benchmark-schema/)
 
 ## Run evaluations on DreamLake
 

@@ -1,6 +1,8 @@
-<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.184.0 ad5a3b25; do not edit -->
 
 # The .dreamrc reference
+
+The [Project upload guide](https://cli.dreamlake.ai/project-upload) covers `projectUpload.project` and `projectUpload.to` in the upload directory.
 
 `.dreamrc` has existing consumers with different schemas. This reference indexes
 them without reinterpreting visualization fields as launcher options or scene
@@ -45,7 +47,7 @@ an invalid namespace reports an error; `--global` bypasses that file.
 
 ```bash file="terminal"
 dl namespace use fortyfive --local
-dl namespace use dyna-robotics --global
+dl namespace use acme-robotics --global
 dl namespace status
 dl namespace reset --local
 dl --global hosts list

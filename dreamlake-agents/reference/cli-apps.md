@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/apps.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/apps.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Agent apps
 
@@ -45,7 +45,7 @@ dl apps status
 dl apps status --json
 ```
 
-The output lists states, app connection IDs, labels, per-tool policies and every setting `set` accepts, with the values it can reach directly (`direct`) and those only the account owner can approve (`review`). A section the server could not read shows only its `state` (`unavailable` or `unreadable`); its settings are absent, not off. The output never contains Slack workspace names, account labels, tokens or OAuth links.
+The output lists states, app connection IDs, labels, per-tool policies and every setting `set` accepts, with the values it can reach directly (`direct`) and those only the account owner can approve (`review`). A section the server could not read shows only its `state` (`unavailable` or `unreadable`); its settings are absent, not off. The server lists at most 50 apps and 40 write tools per app; a cut list is marked incomplete in the text output and flagged in JSON with `apps.truncated` or the connection's `toolsTruncated`, and the rest are on the review page. The output never contains Slack workspace names, account labels, tokens or OAuth links.
 
 | Setting | Values | Applied by `set --apply` |
 |---|---|---|

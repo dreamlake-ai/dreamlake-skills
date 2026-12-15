@@ -1,6 +1,8 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Projects & data
+
+[Upload a project folder](https://cli.dreamlake.ai/project-upload) with a preview and Git-style ignore rules.
 
 ## Streaming is the default for new Project moves
 

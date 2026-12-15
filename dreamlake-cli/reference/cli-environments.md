@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.182.0 dfdb9f64; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.184.0 ad5a3b25; do not edit -->
 
 # Environments
 
@@ -9,7 +9,7 @@ Switching profiles does not log you out of the others.
 
 **CLI 0.139.0+:** a profile is a saved login, an environment is its deployment,
 and a namespace is the resource scope. For example, a `work` profile can use
-`prod` and default to `fortyfive`; `dyna-robotics` can be another namespace
+`prod` and default to `fortyfive`; `acme-robotics` can be another namespace
 available to the same signed-in account. Selecting either namespace keeps
 your identity and permissions unchanged. See [Authentication](cli-auth.md) for the
 complete command guide.
@@ -76,8 +76,8 @@ dl namespace list
 dl namespace use fortyfive --local
 dl namespace status
 dl hosts list
-dl hosts list --namespace dyna-robotics
-dl namespace use dyna-robotics --global
+dl hosts list --namespace acme-robotics
+dl namespace use acme-robotics --global
 dl namespace reset --local
 ```
 
@@ -85,7 +85,7 @@ With an explicit namespace, `dl su` also saves the selection. Put its scope flag
 
 ```bash cli-help="su"
 dl --local su fortyfive
-dl --global su dyna-robotics
+dl --global su acme-robotics
 ```
 
 With `dl namespace use`, omitting the name opens a picker in an interactive terminal; scripts and agents
