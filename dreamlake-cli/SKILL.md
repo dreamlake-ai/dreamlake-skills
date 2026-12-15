@@ -68,8 +68,8 @@ or direct provider execution from the hosted backend; the rule and its evidence 
   executable or the server supports a command.
 - Use the Python or TypeScript SDK only for explicit SDK integration or a documented
   CLI capability gap.
-- **Where usage is**: whole-namespace usage and cost (GPU, tokens, storage, transfer) is on
-  `https://dreamlake.ai/<ns>/settings/billing`, not in the CLI; `dl cict usage` covers only CI/CT GPU.
+- **Where usage is**: `dl usage --namespace <ns>` (GPU, tokens, storage, transfer; money for
+  the owner), else `https://dreamlake.ai/<ns>/settings/billing`; `dl cict usage` is CI/CT GPU only.
 
 ## Canonical source
 
