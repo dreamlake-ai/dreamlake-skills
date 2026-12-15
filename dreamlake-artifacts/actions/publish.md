@@ -12,6 +12,25 @@ Use the required `dreamlake-cli` skill for installation/authentication; check
 intended namespace, existing ID, metadata and access policy. Use a new ID only
 for a separate artifact. Apply [author](author.md) before publishing new content.
 
+## Tag a guide or update existing tags
+
+Check `dl artifact push --help` and `dl artifact meta set --help` for tag support.
+When asked to add a tag, inspect the current list first and include any labels
+the user wants to retain. Leave tag options out of unrelated content updates.
+
+```bash
+# Publish a documentation artifact with the requested label.
+dl artifact push ./guide.html --id guide --tags docs
+# Add docs to an existing artifact that already carries guide.
+dl artifact meta show guide
+dl artifact meta set guide --tags guide,docs
+dl artifact meta show guide
+```
+
+For tag-only edits, verify the saved labels and unchanged content version.
+Only clear tags on explicit request. If the server does not confirm the change,
+check the saved metadata before retrying and report any missing support.
+
 ## Associate a repository when requested
 
 This workflow depends on the repository-association CLI/server release. Before
