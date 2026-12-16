@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.187.0 dd613d05; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.188.0 fc648595; do not edit -->
 
 # Release notes
+
+## 0.188.0 — Artifact source association
+
+Every artifact published with `dl artifact push` records a Git remote and a source directory relative to the repository root. Push from the editable source directory to infer both from the checkout. For staged builds, supply `--repo-url` and `--repo-path` together. Use `.` for the repository root. Read both fields with `dl artifact meta show <id> --json`, and use `dl artifact meta set` to repair older associations without publishing another version. [Artifact source association](cli-artifacts.md#artifact-source-association)
 
 ## 0.187.0 — Rename a bundle
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.187.0 dd613d05; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.188.0 fc648595; do not edit -->
 
 # Artifacts
 
@@ -45,40 +45,26 @@ dl artifact push ./chart.jsx --kind react --id sales-chart
 dl artifact push ./chart.jsx --id sales-chart   # v2 of the same artifact
 ```
 
-## GitHub repository association (development preview)
+## Artifact source association
+
+Every CLI publication requires a GitHub repository and a source directory relative to its root. The catalog stores them as `repoUrl` and `repoPath`. Use `.` for the repository root or a path such as `apps/dashboard` for a subproject. Both fields are visible to artifact readers. The viewer’s **…** menu opens the GitHub repository. Record the directory that contains the editable source. The build can emit its files under a directory such as `dist/client`.
+
+For a first push, run the command from the editable source directory in a checkout with a GitHub `origin`. The CLI infers the remote and directory when the output belongs to that same checkout. If a workspace contains a nested Git repository, run the command from the nested project to record its source. A later push reuses a complete saved association. For staged output outside the checkout, an older artifact with incomplete metadata, or a deliberate change of source, supply both options:
 
 ```bash
-dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard
+dl artifact push ./dist/client --site --id dashboard \
+  --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
+dl artifact meta show dashboard --json
 ```
 
-`--repo-url` saves an optional GitHub repository link in the Artifact catalog.
-Viewers, including public/share-link viewers, can open **GitHub repository**
-from the Artifact’s upper-right **…** menu. This is a project link, not a commit or version binding; no source
-archive is uploaded and GitHub access permissions remain unchanged.
-
-Use an HTTPS repository root URL. Trailing `.git` and `/` are normalized;
-credentials, query strings, fragments and branch/file subpaths are rejected
-before upload. Omit the option to keep the current link on later pushes, supply
-a new URL to replace it, or pass `--no-repo-url` to remove it. Namespace management
-permission is required to change the association.
-
-You may publish without a repository and add one on any later push. To associate,
-replace or remove it separately, without uploading content or increasing the
-Artifact version:
+An explicit URL must be the HTTPS GitHub repository root. Checkout discovery also recognizes conventional GitHub SSH origins. Credentials, URL queries and fragments are rejected. Use forward slashes in the relative path. Absolute paths and traversal segments are rejected. A namespace manager can set or repair the association without uploading content or advancing the artifact version:
 
 ```bash
-dl artifact meta set dashboard --namespace your-team --repo-url https://github.com/your-team/dashboard
-dl artifact meta show dashboard --namespace your-team
-dl artifact meta set dashboard --namespace your-team --clear-repo-url
+dl artifact meta set dashboard \
+  --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
 ```
 
-`--repo-url` and `--clear-repo-url` are mutually exclusive. Other metadata stays
-unchanged. The Artifact must already exist and must not be in Trash. Metadata
-readback confirms the saved URL; no GitHub code is uploaded by this command.
-
-Requires the corresponding server release. If an older server does not confirm
-the association, the CLI reports failure even though the content may have been
-published; it never claims the link was saved. This feature is not released yet.
+The association tracks a project directory across artifact versions. GitHub permissions govern access to its source. Existing artifacts remain readable. The CLI checks that the server supports both fields before it writes any content.
 
 ## Static sites with on-demand files
 
@@ -304,8 +290,8 @@ dl artifact push ./dashboard.html --id q1-dashboard
 # Static build with on-demand assets (CLI 0.101.0+; requires site hosting):
 dl artifact push ./dist/client --site --id simulation
 
-# Associate the project repository (development preview):
-dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard
+# Associate the project repository and root source directory:
+dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard --repo-path .
 
 # Compatibility with older self-hosted viewers:
 dl artifact push ./dashboard.html --id q1-dashboard --full
@@ -372,8 +358,8 @@ description, and a cover image. With CLI 0.85.0+ and a server that includes
 dreamlake-workspace #1383, you decide what the card says.
 
 ```bash file="terminal" cli-help="artifact meta set"
-# Associate an existing Artifact without uploading content (development preview):
-dl artifact meta set q1-dashboard --repo-url https://github.com/your-team/dashboard
+# Associate an existing artifact without uploading content:
+dl artifact meta set q1-dashboard --repo-url https://github.com/your-team/dashboard --repo-path .
 
 # At push time:
 dl artifact push ./report.html --id q1-dashboard \

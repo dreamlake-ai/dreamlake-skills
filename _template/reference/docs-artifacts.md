@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.326 462f503c5; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.327 872397f8a; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -414,44 +414,26 @@ rendered at `dreamlake.ai/<you>/artifacts`.
 | `svg` / `mermaid` | Diagrams |
 | `code` | Anything else — rendered with syntax highlighting |
 
-## Associate a GitHub repository (development preview)
+## Artifact source association
 
-An upload can associate an existing GitHub repository with the Artifact:
+Every CLI publication requires a GitHub repository and a source directory relative to its root. The catalog stores them as `repoUrl` and `repoPath`. Use `.` for the repository root or a path such as `apps/dashboard` for a subproject. Both fields are visible to artifact readers. The viewer’s **…** menu opens the GitHub repository. Record the directory that contains the editable source. The build can emit its files under a directory such as `dist/client`.
 
-```bash
- dl artifact push ./dist --site --id dashboard \
-   --repo-url https://github.com/your-team/dashboard
-```
-
-The Artifact’s upper-right **…** menu shows **GitHub repository**. The association belongs to the
-Artifact as a whole, not an individual version or commit. It does not upload,
-clone, or archive source code, and it does not require GitHub authentication.
-GitHub continues to control access to the repository itself. The URL is visible
-to anyone who can view the Artifact, including public and shared-link viewers.
-
-Omitting the option on later pushes preserves the link; supplying a new URL
-replaces it. Use `--no-repo-url` on a push to remove the association. Accepts
-HTTPS GitHub repository root URLs; trailing `.git` and `/` are normalized.
-Credentials, query strings, fragments, and file/branch subpaths are rejected.
-
-You can publish first and associate a repository later. To change only the link,
-without rebuilding, uploading content or creating another version:
+For a first push, run the command from the editable source directory in a checkout with a GitHub `origin`. The CLI infers the remote and directory when the output belongs to that same checkout. If a workspace contains a nested Git repository, run the command from the nested project to record its source. A later push reuses a complete saved association. For staged output outside the checkout, an older artifact with incomplete metadata, or a deliberate change of source, supply both options:
 
 ```bash
-dl artifact meta set dashboard --namespace your-team --repo-url https://github.com/your-team/dashboard
-dl artifact meta show dashboard --namespace your-team
-# Remove only the association:
-dl artifact meta set dashboard --namespace your-team --clear-repo-url
+dl artifact push ./dist/client --site --id dashboard \
+  --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
+dl artifact meta show dashboard --json
 ```
 
-A metadata-only edit requires an existing active Artifact and does not create or
-restore one. The metadata API (`PUT …/artifacts/:artifactId/meta`) accepts the same
-`repoUrl` string/null semantics; `GET …/meta` returns the saved link.
+An explicit URL must be the HTTPS GitHub repository root. Checkout discovery also recognizes conventional GitHub SSH origins. Credentials, URL queries and fragments are rejected. Use forward slashes in the relative path. Absolute paths and traversal segments are rejected. A namespace manager can set or repair the association without uploading content or advancing the artifact version:
 
-The catalog registration API accepts `repoUrl` as a string or `null` (remove).
-Only namespace managers may change it. Omitting the field preserves it. Existing
-Artifacts without an association have no repository action. This feature needs
-the corresponding server, CLI and UI releases; source changes are not deployment.
+```bash
+dl artifact meta set dashboard \
+  --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
+```
+
+The association tracks a project directory across artifact versions. GitHub permissions govern access to its source. Existing artifacts remain readable. The CLI checks that the server supports both fields before it writes any content.
 
 ## Version it
 
