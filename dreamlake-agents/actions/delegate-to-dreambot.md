@@ -7,9 +7,11 @@ capability check below passes, and tell the user it is a preview.
 Claude Code, Codex and agy can hand the user's own DreamBot one task, or one
 read-only DreamLake lookup, with `dreambot -p`. DreamBot works under the user's
 DreamLake login and DreamBot settings. You keep the code and the repository.
-Flags, statuses, exit codes and limits are on
-[Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents).
-Read that page; this action does not restate it.
+The installed `dreambot -p --help` is the authority for flags, statuses and
+exit codes. The docs page
+[Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents)
+explains them once it is published; while it is not reachable, use the help and
+the templates below.
 
 Use it when the user asks you to get something done through their DreamBot or
 their DreamLake account, for example their memos, todos or connected apps.
@@ -22,7 +24,8 @@ around a refusal from another interface.
 command -v dreambot && dreambot -p --help
 ```
 
-If either fails, or the help has no `dreambot -p` usage, stop. Tell the user
+If either fails, or the help has no `dreambot -p` usage, stop. When the help
+differs from the templates below, follow the help. Tell the user
 that delegating to DreamBot is an unreleased preview that their installed
 `dreambot` does not have. Do not call DreamBot's or DreamLake's HTTP routes
 yourself instead.
@@ -52,11 +55,19 @@ command. Never copy or pass tokens yourself.
    step 3.
 
 ```bash
-dreambot -p --request-id <key> "<the request>"
-dreambot -p --read-only --request-id <key> "<the question>"
+out=$(dreambot -p --request-id "<key>" --timeout 240 "<the request>")
+out=$(dreambot -p --read-only --request-id "<key>" --timeout 240 "<the question>")
+# options, only when asked: --permission-mode manual | --dangerously-skip-permissions,
+#                            --model MODEL_ID --effort LEVEL
+session_id=$(jq -er .session_id <<<"$out")
+task=$(jq -er .task <<<"$out")
+jq -r '.status, .result, .error.action // empty' <<<"$out"
 ```
 
-Then read the one JSON line on stdout ([Output](https://docs.dreamlake.ai/agents/dreambot-local-agents#output)).
+stdout is one JSON line. Read `status`, `result` (`text` on success),
+`session_id`, `task`, `sources`, `approvals` and `error` (`code`, `message`,
+`action`). `jq -e` fails when a field is missing, for example when sign-in
+failed before any session existed. Never run a follow-up with an empty id.
 
 ## 3. Act on the result
 
@@ -70,19 +81,39 @@ Decide by `status` (or the exit code), never by parsing `result` text:
 | `failed`, `cancelled` | Report `error.message` and `error.action`. Do not retry with other flags to get around it. |
 | `error` | Report it. When `error.action` says to rerun with the same `--request-id`, do that once. |
 
-Follow-up in the same conversation: `dreambot -p -r <session_id> "<next message>"`.
-Use `--read-only` again only if the first request had it.
+```bash
+dreambot -p -r "$session_id" "<next message>"     # follow-up; add --read-only only if the first had it
+dreambot -p --status "$task" --timeout 240         # wait for a running or approved task
+dreambot -p --cancel "$task"                       # only when the user asks
+```
 
-Cancel only when the user asks: `dreambot -p --cancel <task>`. When the result is
-`cancel_needs_decision`, the task waits for approval and could not be stopped.
-Tell the user to decline it in `dreambot` → `/approvals`.
+When `--cancel` answers with `error.code` `cancel_needs_decision`, the task is
+waiting for approval of one action and could not be stopped. Only that action
+is held; what the task did before it has already run. Tell the user to decline
+it in `dreambot` → `/approvals`.
 
 ## 4. Report to Slack, only when asked
 
 Post a completion report only when the user asks for one in this
 conversation, to the channel they name. Never decide on your own to report.
-The fields and rules are in
-[Report a finished task to Slack](https://docs.dreamlake.ai/agents/dreambot-local-agents#report-a-finished-task-to-slack).
+The report file has this shape (`--help` and the docs page have the limits):
+
+```json
+{
+  "version": 1,
+  "destination": { "channel": "#channel-name" },
+  "title": "One-line outcome",
+  "status": "done",
+  "facts": ["Short verified fact", "Another fact"],
+  "links": [{ "label": "Pull request", "url": "https://example.com/pr/1" }],
+  "tests": { "status": "passed", "summary": "42 passed", "required": true }
+}
+```
+
+`channel` is `"#name"`, a channel id (`C…`), a copied Slack channel link, or
+`"dm"` for the user's own DM with DreamBot. Add `"workspace": "T…"` only when the
+result asks for it (`report_workspace_ambiguous`). `links` and `tests` are
+optional.
 
 1. Write the report JSON to a temporary file. Use short single-line facts you
    verified, and only `https` links. Include nothing private: no tokens,
@@ -94,10 +125,14 @@ The fields and rules are in
    temporary file:
 
    ```bash
-   dreambot -p --report "$tmp/report.json" --request-id <report-key>
+   dreambot -p --report "$tmp/report.json" --request-id "<report-key>"
    ```
 
-4. Act on the receipt ([Idempotency and receipts](https://docs.dreamlake.ai/agents/dreambot-local-agents#idempotency-and-receipts)):
+   Rerunning the same command reads the same report and never posts it twice
+   while DreamLake keeps it (30 days from the first submission). Use the same
+   key only to check on this report, never days later for a new one.
+
+4. Act on the receipt (`status`, and `report.permalink` when sent):
    - `completed`: give the user `report.permalink`.
    - `needs_approval`: the user approves the exact text in `dreambot` →
      `/reports`. Afterwards rerun the same command for the receipt. Approval,
