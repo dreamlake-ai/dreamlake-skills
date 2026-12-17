@@ -15,7 +15,7 @@ installing this skill does not enable an unreleased feature.
 | Give sessions useful personal names, move a child to the top level, or hide/restore a session in your list | [Manage personal session presentation](actions/presentation.md) |
 | Explain native ancestry, inspect parent/child or agent membership, or reconcile authorized relationship metadata | [Inspect native relationships](actions/native-lineage.md) |
 | Set up automatic local discovery and a personal or organization archive destination; inspect storage isolation | [Configure a session Source](actions/configure.md) |
-| Upload an inspected session or approved history; inspect coverage or recover an interrupted upload | [Approve and verify archival](actions/archive.md) |
+| Upload an inspected session or approved history; inspect coverage, a blocked Source or an interrupted upload | [Approve and verify archival](actions/archive.md) |
 
 Use `dreamlake-lakeshore` for host enrollment, SSH and opening an exact native
 terminal session. Use the session-links action of `dreamlake-cli` for Memo or

@@ -5,6 +5,20 @@ and upload capabilities. Read [session archive Sources](../reference/docs-source
 before issuing a write; inspect the current documented interface rather than
 inventing an upload CLI command.
 
+For a blocked Source on an online host, begin with a read-only check.
+Match the running worker to the enrollment and compare the saved Source
+with its [current configuration](../reference/docs-sources.md#configuration-delivery-and-the-private-catalog).
+Record the block reason, revision, registration state and journal capacity
+separately. Preserve pending requests, receipts, policy and consent. Never
+clear the journal to make room. Route a requested worker upgrade to the hosts
+action of `dreamlake-lakeshore`.
+
+After recovery, look for a later change already covered by consent. Verify
+committed coverage, readable history and the origin link for the same native
+session. Report each gap separately. If the only evidence is a manual
+snapshot, leave automatic collection unverified. Investigate retained
+validation failures separately from connectivity.
+
 1. Match the namespace, owner, enrollment and native session. Resolve whether the
    user's authorization covers one observed snapshot, historical import, or a
    separately supported future-upload capability. Discovery and opening a row
