@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Markdown authoring
 
@@ -101,13 +101,21 @@ children beneath their parent:
 2. Next step
 ```
 
-Rendered Memos preserve each numeric marker as written, including its number
-and `.` or `)` delimiter. Nesting does not change the marker style. Each nested
-list is indented, with wrapped lines aligned beneath the item text. The editor
-retains the source markers too.
+The editor and rendered Memos number each list from its first item: an item
+shows the list's start number plus its position, as CommonMark renders it, and
+later source numbers are not shown. Both `.` and `)` delimiters display as `.`.
+Nesting does not change the marker style. Each nested list is indented, with
+wrapped lines aligned beneath the item text. Agent conversations number Markdown
+lists the same way.
 
-Inside an ordered list, a child may start at `2.`, `10)`, or another number;
-the editor and rendered Memos preserve the same nesting and marker. For example:
+Editing never rewrites a list's numbers wholesale: the editor renumbers only the
+items an edit moves, such as an item you indent with Tab, so collaborators'
+concurrent edits stay small. The source can therefore hold a list written
+`1.`, `3.`, which still displays as 1, 2.
+
+Inside an ordered list, a child list may start at `2.`, `10)`, or another
+number; the editor and rendered Memos keep the same nesting and show that start
+number. For example, this shows `1.`, `2.` and `10.`:
 
 ```markdown
 1. Parent
@@ -128,7 +136,8 @@ in live preview without changing the saved source.
 
 Typed `a.`, `a)`, `(a)`, `i.`, `ii.`, `一、`, and `（一）` are plain text,
 not Markdown list markers. Chinese text is supported inside ordinary numeric
-or bullet lists. A numeric `1)` marker displays as `1)` in rendered Memos.
+or bullet lists. A numeric `1)` marker displays as `1.` in the editor and in
+rendered Memos.
 
 ## Color a phrase
 
@@ -332,8 +341,15 @@ resource IDs, look up exact syntax when needed, and keep ordinary answers plain.
 
 Use `- item` for bullets, `1. item` for numbered steps, `- [ ] item` for
 checks, and `1. [ ] item` for a numbered checklist. Use `[x]` for a completed
-check. **Numbered checklist** in the `/` menu inserts the combined form.
+check. **Numbered checklist** in the `/` menu inserts the combined form, and
+**Ordered checklist** in a block's **Turn into** menu converts existing items.
 The number stays visible when you check the item.
+
+In CommonMark, two lists with the same marker separated only by a blank line
+merge into one list. When an edit would leave two adjacent lists that should
+stay separate, the editor gives the new one the other marker of its family
+(`-` and `*` for bullets, `.` and `)` for numbers), so they remain distinct
+lists. Both still display the same bullet or `.` delimiter.
 
 Consecutive items form a tight list. A blank line between items or between
 blocks within an item makes that list loose, with extra space between its

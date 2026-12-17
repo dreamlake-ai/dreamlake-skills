@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/develop.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/develop.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Develop a Python bundle
 
@@ -8,9 +8,31 @@ the import and the model use the same calibration. During development, link
 the local model files and install the Python source in editable mode so you
 can test changes together.
 
+## What gets installed?
+
+`dl bundle init hand --python` creates a Python project with `pyproject.toml`
+and a package under `src/`. Adding or syncing a bundle downloads the files
+selected by its entries. A downloaded project can include its own
+`pyproject.toml` and `uv.lock`. DreamLake leaves the consumer’s Python
+dependencies unchanged.
+
+To record a dependency in a uv project, run **one** of these commands from
+the consumer directory. Use the actual package path or wheel filename.
+
+| What you need | Command |
+| --- | --- |
+| Edit a sibling Python package and see changes immediately | `uv add --editable ../hand` |
+| Use a wheel from a downloaded release | `uv add ../../bundles/lab/hand/v1/dist/hand-0.1.0-py3-none-any.whl` |
+
+Commit the consumer’s `pyproject.toml` and `uv.lock` alongside the bundle
+manifests and root `bundles.lock.json`. On a fresh checkout, run
+`dl bundle sync --locked` to restore the bundle files, then `uv sync --locked`
+in the consumer project. The recorded path must exist when uv runs.
+Verify the import with `uv run --locked python -c "import hand; print(hand.__file__)"`.
+
 ## Install the source into your Python project
 
-Clone the [bundle-example repo](https://github.com/dreamlake-ai/bundle-example) and install it into your consumer’s Python environment.
+For an environment-only install, clone the [bundle-example repo](https://github.com/dreamlake-ai/bundle-example) and run the following command in the consumer’s Python environment. This leaves `pyproject.toml` and `uv.lock` unchanged.
 
 ```bash
 uv pip install -e '../bundle-example[mujoco]'
@@ -22,7 +44,7 @@ from bundle_example import load_model
 model = load_model()
 ```
 
-## Bundles's Life-cycle hooks
+## Build and install hooks
 
 | Hook | When it runs | What it prepares |
 | --- | --- | --- |

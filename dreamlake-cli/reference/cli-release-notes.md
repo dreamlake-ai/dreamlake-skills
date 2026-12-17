@@ -1,6 +1,16 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.188.1 0d3c5d96; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.190.0 7faac934; do not edit -->
 
 # Release notes
+
+## 0.190.0 — Artifact tags
+
+Use `dl artifact push --tags docs,guide` or `dl artifact meta set <id> --tags docs,guide` to replace an artifact’s tags. Omit tag options to keep the current list; use `--clear-tags` to remove it. Tags appear in `artifact list` and `artifact meta show`. Changes require namespace management access and a server that acknowledges the tag update. Metadata-only changes preserve the artifact version. [Artifact tags](cli-artifacts.md#artifact-tags)
+
+## 0.189.0 — Local CLI errors and Nymph session warnings
+
+Run [`dl telemetry errors`](cli-analytics.md#local-error-history) to see recent failures and session warnings. Use `--json` to match sent completions by UUID. With analytics enabled, parser errors and failures while signed out stay local. Session and SSH failures now include more specific codes. On Linux, `--nymph` reads classified session warnings from the systemd user journal without uploading them.
+
+Bundle pushes now explain when a bundle is in the Trash or has been permanently deleted.
 
 ## 0.188.1 — Offline artifact source reference
 

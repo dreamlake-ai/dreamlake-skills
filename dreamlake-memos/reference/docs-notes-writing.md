@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Writing and formatting
 
@@ -18,25 +18,76 @@ between rich presentation and raw Markdown does not change the memo source.
 
 In rich presentation, native headings align with the surrounding prose: the
 heading marker and its separator whitespace do not add a visual indent. Paragraphs
-and lists use consistent spacing, and blank lines retain a visible editing position.
-These presentation rules preserve the original Markdown, including heading spaces
-and line breaks; raw Markdown keeps the source visible.
+and lists use consistent spacing. Blank lines between blocks are not shown and are
+not caret positions: they render as the space between blocks, and a click or arrow
+key that lands there places the caret at the end of the block above or, moving
+down, at the start of the block below. Below a code block, rule, table or grid,
+the blank line remains a place to start typing a new paragraph. **Home** and
+**End** stop at the visible text, skipping hidden heading, list and checkbox
+prefixes. These presentation rules preserve the original Markdown, including
+heading spaces and line breaks; raw Markdown keeps the source visible.
 
 ### Stable prefixes and structural Backspace
 
-The native rich editor keeps heading (`#`), list (`-`, `1.`),
-and quote (`>`) prefixes in a fixed left gutter. Activating a line keeps its body
-text in the same position and preserves its wrapping. Nested lists keep a stable
-indent at each level, and task items keep a stable checkbox slot.
+List items show their marker in a fixed marker column: bullets, and ordinals
+right-aligned with tabular digits, so text starts at the same position for
+`1.` and `10.`. The column widens for a list that shows three-digit numbers,
+and task items have their own checkbox column. Bulleted, numbered and task
+items use the same spacing, and each nested level indents by the same step.
+The source prefix of a list item (`-`, `1.`, `[ ]`) is hidden. A heading's `#`
+or a quote's `>` prefix shows in the left gutter while you edit that line.
+Activating a line keeps its body text in the same position and preserves its
+wrapping.
 
-With a collapsed caret at the start of visible text, **Backspace** converts an
-`#`-style (ATX) heading to a paragraph; outdents a nested list or task item one level together
-with its subtree; converts a root list or task item to a paragraph; or removes
-one quote level. Within text or at a soft wrap, Backspace performs ordinary
-character deletion. **Undo** restores the structural edit as one action. Raw
-Markdown mode keeps literal deletion behavior. These changes apply only to the
-native editor. Underlined (Setext) headings have no leading marker and
-retain ordinary deletion behavior.
+Typing a list prefix such as `- `, `* ` or `1. ` at the start of a paragraph
+turns it into a list item; `[] ` or `[ ] ` on an empty line starts a checklist
+item. In a list:
+
+- **Enter** on an empty item leaves the list; on a nested empty item it first
+  moves the item up one level.
+- **Tab** and **Shift+Tab** indent or outdent the item with its subtree, and
+  number it in its new list.
+- **Backspace** at the start of an item's text outdents a nested item one
+  level together with its subtree. On a top-level item it removes the marker:
+  the text becomes a separate paragraph, and the items after it keep their
+  numbers (in `1. 2. 3.`, the third item still shows 3). A second Backspace
+  joins that paragraph to the end of the item above. Backspace on an empty
+  item after the first deletes it.
+- Pasting a Markdown list with the caret at the end of an item's text, or in
+  an empty item, adds the pasted items at that item's level.
+- Copying a selection that starts at an item's text includes its marker.
+
+With a collapsed caret at the start of visible text, **Backspace** also
+converts an `#`-style (ATX) heading to a paragraph, or removes one quote level.
+Within text or at a soft wrap, Backspace performs ordinary character deletion.
+**Undo** restores each structural edit as one action. Raw Markdown mode keeps
+literal deletion behavior. These changes apply only to the native editor.
+Underlined (Setext) headings have no leading marker and retain ordinary
+deletion behavior.
+
+### Undo steps
+
+A burst of typing is one undo step; a pause starts the next one. After an undo
+or redo, the next edit starts a new undo step rather than joining the one
+before it. Typing, Tab and checkbox changes stay responsive in very large
+memos.
+
+### Block addresses and handles
+
+The left gutter beside the rich editor shows one thing at a time for the block
+under the pointer or caret:
+
+- **Hovering a block's text** shows the block's address, such as `s1.p4` or
+  `s1.ul2.li3`, in a small monospace label. A deep address that does not fit is
+  cut from its start; the label's tooltip has the full address.
+- **Hovering the gutter** shows the block's drag handle.
+- **Editing a block** shows its drag handle, or, for a heading, its `#` prefix.
+
+The address, the handle and a heading's prefix never show together. Viewers
+who cannot edit see addresses only. These are the same addresses the CLI
+prints in [addressed reads](docs-notes-html-reads.md#focused-and-historical-reads), so
+you can quote one from the editor in `dl memos read NOTE_ID --tag s1.ul2.li3`.
+Addresses are local to one revision.
 
 The native editor does not change the CLI, API, memo format, or permissions.
 

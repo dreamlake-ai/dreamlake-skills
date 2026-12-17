@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Linked memo items
 
@@ -122,12 +122,18 @@ display. These examples use the released chat interface. A redesigned chat layou
 
 ## Task references
 
-Open the Task and select **Copy Task reference**. Paste the reference into a
-Memo. Use the full Task ID and the namespace and Project slug from the Task.
+In Chat or a Memo, type `:task[` and paste the full Task ID. You can also
+select **Copy Task reference** on the Task page to include the namespace and
+Project. Both forms below refer to the same Task.
 
 ```markdown
-1. Complete :task[geyang/demo-project/6aa9951250d9de84058e8ebb].
+Review :task[507f1f77bcf86cd799439011].
+Review :task[acme-robotics/demo/507f1f77bcf86cd799439011].
 ```
+
+With only an ID, DreamLake looks up the Task’s current namespace and Project
+using the reader’s permissions. A reference that includes a Project stays
+scoped to that Project. Sharing the text does not grant access.
 
 The badge shows the Task title after DreamLake checks access to the Task.
 Open the badge to go to the Task page. Missing, deleted, or inaccessible

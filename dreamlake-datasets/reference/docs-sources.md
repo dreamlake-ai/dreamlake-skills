@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.333 9a6e1fe9; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -177,8 +177,16 @@ Bindr references are shown only to people who can access the Source. Moving a
 Project with a restricted Source requires detaching that Source first;
 restricted Source namespace transfers are not supported.
 
-Source creation still requires namespace administrator authority. The create
-API accepts, for example:
+Members can create managed Sources in their organization using default storage.
+The creator owns that Source while they remain an active member of the original
+namespace. They can edit, change settings, delete it, and manage Editors and
+share links where its audience permits. Source administrators see the owner's
+user ID in `ownerUserId`. A transfer to another namespace ends these creator
+permissions. Existing Sources retain their previous permissions.
+
+External imports, connection changes and explicit storage profile selection
+require namespace administrator access. To create a private managed Source,
+send the following request body.
 
 ```json
 {"name":"session-archives","accessMode":"owner_admin","visibility":"private"}
@@ -218,8 +226,7 @@ creator-and-admin Source in shared platform storage when
 that existing binding instead. Any current human namespace member may use this
 archive-only default. The server fixes its canonical name, owner, private
 `owner_admin` audience and shared-storage location; retries reuse the same
-owner/namespace binding. General Source creation and external storage setup
-retain their existing administrator requirements. Leaving the namespace removes
+owner/namespace binding. Archive provisioning does not grant Source administration. Leaving the namespace removes
 access, and administrators cannot configure another person's root through this
 path. Creating a configuration does not approve uploads.
 
@@ -338,6 +345,33 @@ source-authorized metadata with `query` (literal native-ID or normalized explici
 text. Each entry identifies its machine, native session, observation, format and
 explicit archive binding. An origin-session link is returned only within the
 same namespace when separately readable. Stopped sources remain readable.
+
+### Recovering a blocked archive Source
+
+A machine can be online while its archive Source is blocked. In Nymph 0.1.85,
+a temporary Linux DNS lookup failure during connection setup gets bounded
+retries. When the resolver omits the numeric code, Nymph recognizes only the
+known temporary lookup message. An unknown hostname, an unrecognized lookup
+failure or a certificate error can still stop collection.
+
+For `archive_transport_blocked`, Nymph checks the local root and makes a fresh
+machine-signed configuration request over verified TLS. Recovery requires the
+same active Source, revision and saved binding. Eligible pending registrations
+reuse their original request keys and keep prior receipts. Completed requests
+stay complete, and explicit denials and revoked consent remain in effect.
+
+Check which Nymph version is running on the enrolled machine. For a managed
+upgrade, [preserve active sessions](https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions#operating-procedure-and-release-evidence).
+A recovered Source can still have pending work. An attempt that exhausted its
+retry budget needs a matching broker notification. A full journal can refuse
+new attempts even when none are active. Keep the journal intact and investigate
+capture validation failures separately.
+
+To verify collection, use a later change within the existing capture consent.
+Check that committed byte coverage advances for that native session, then
+check readable history and the origin-session link separately. A manually
+uploaded snapshot only verifies that snapshot. A missing origin link can
+coexist with readable archived history.
 
 ### Explicit historical import
 

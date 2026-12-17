@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Browser terminal
 
@@ -58,6 +58,11 @@ Switch tabs to move between connected shells. Click a recognized HTTP or
 HTTPS link to open it locally. The mouse wheel and touch scrolling move through
 local history unless the running program requests mouse input.
 
+Click a file path or a printed Codex link such as `sandbox:/mnt/data/plot.png`
+to open `/mnt/data/plot.png` in [Computer files](https://docs.dreamlake.ai/lakeshore/hosts/files) beside
+the terminal. DreamLake reads the file from the connected computer when you
+click. The same file access and preview permissions apply as in **Files**.
+
 When tmux or a program such as Codex or Claude Code captures the mouse,
 dragging selects inside that program. Use tmux copy mode for older history.
 **Shift-drag** or use **Select** to override mouse capture and select the
@@ -78,18 +83,19 @@ If no request arrives, use local selection.
 
 ## View plots and images in shell output
 
-Run an image viewer **on the connected machine**. For the most predictable
-result, choose **Connection command → Login shell** before connecting. The
-default tmux session and other multiplexers can filter graphics. A filename,
-a URL or raw PNG bytes from `cat` won't display a picture.
-
-For example, with libsixel installed, run the following in a directory
-containing a small plot. Select SIXEL explicitly if a viewer tries to detect
-your terminal.
+Run an image viewer **on the connected machine**. The default tmux session
+can display SIXEL images when the host's tmux has native SIXEL support.
+With Chafa installed, select the format explicitly to get pixels instead
+of text characters.
 
 ```sh
-img2sixel loss.png
+chafa -f sixels loss.png
 ```
+
+With libsixel installed, you can also run `img2sixel loss.png`. If you see
+a placeholder or no image, reconnect with **Connection command → Login shell**
+to bypass tmux. A filename, a URL or raw PNG bytes from `cat` won't display
+a picture.
 
 For an iTerm2-compatible alternative, use `imgcat loss.png` or send a single
 inline file with Python 3. This example works without a viewer installed.
@@ -356,7 +362,10 @@ or one team of the organization, connect to it with their own DreamLake account:
 2. Under **Access**, choose the Unix account, enter the member's username, and
    choose **Grant**.
 
-A team grant names the team's slug instead of a username; see
+You can share your machine as an ordinary organization member. Choose a
+current member by username, or a team where you hold a direct
+non-guest role. An organization owner can choose any active team in the organization.
+A team grant names the team's slug. See
 [Manage grants without Compute](#manage-grants-without-compute).
 
 The member then sees the machine in Compute, marked **Shared with you**, and
@@ -508,9 +517,8 @@ access stays the person and team grants above.
 
 - Only the machine's exact owner can file it; anyone else is refused as if it
   did not exist (404). Filing also needs Project content-create permission.
-  Only an organization owner holds the machine-use permission an owner needs,
-  and organization owners administer every Project in the namespace, so the
-  owner can file and unfile there; other Project writers can also unfile.
+  Members can file their own machines in Projects where they have write access.
+  Project writers can unfile a machine without changing its connection grants.
   Filing again returns the same entry.
 - A machine is filed only in its own namespace. A cross-namespace mount is
   refused with `400 host_placement_same_namespace_only`.

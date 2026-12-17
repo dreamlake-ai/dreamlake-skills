@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.188.1 0d3c5d96; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.190.0 7faac934; do not edit -->
 
 # Product analytics
 
@@ -6,10 +6,45 @@ Available starting with CLI **0.56.0**. Usage measurement runs without prompts, 
 or changes to stdout/stderr. It reports registered command names, duration and
 exit outcome, never arguments, paths, tokens, command output or error messages.
 Delivery is best effort, detached, and limited to authenticated personal sessions.
-Help, version, telemetry settings and internal helpers are excluded. Commander
-parser errors are excluded; `run` records only its fixed command name.
-Commands using explicit URL, remote, token or debug overrides omit the CLI
-completion event rather than attributing it to a different saved account.
+Help, version, telemetry settings and internal helpers are excluded.
+`run` records only its fixed command name. Parser errors and commands with
+explicit URL, remote, token, debug, gateway or origin overrides do not upload
+a completion event.
+
+## Local error history
+
+```bash cli-help="telemetry errors"
+dl telemetry errors
+dl telemetry errors --limit 100 --json
+# Linux with a systemd user journal
+dl telemetry errors --nymph
+```
+
+Starting in CLI **0.189.0**, with telemetry enabled, failed invocations are recorded on this computer even
+when signed out. The viewer reads this OS user's journal across accounts,
+newest first. It returns 20 records by default. Choose 1–1000 with `--limit`.
+The JSON array includes the command, UTC time, CLI version, platform, elapsed
+milliseconds, exit code and event UUID. Use the UUID to match a delivered
+`cli_command_completed` record. The delivery state is `sent` after API
+acknowledgement, `pending` while queued, or `local` for failures that will
+never be queued. An unknown command is recorded under the last recognized
+parent or `dl`. The invalid input is discarded.
+
+`local_issues` lists best-effort session failures such as an unavailable
+runtime, skipped discovery results, registration, heartbeat or transcript
+upload failures, and unconfirmed SSH cleanup. These codes stay on disk, even
+when the completion itself is sent. A provider may exit successfully while
+one of those steps fails. Its original exit code is preserved.
+
+On Linux, `--nymph` reads the last seven days of the current user's systemd
+journal for Nymph archive wake, discovery backlog, native registration,
+metadata deferral and SSH interruption warnings. It returns only UTC times,
+the source and fixed codes. Retries may produce several warnings per session.
+This explicit read works independently of CLI analytics. The CLI never uploads
+the journal or changes Nymph settings. Disabling CLI telemetry does not erase
+systemd logs.
+
+## Opt out
 
 Disable before running any command:
 
@@ -37,14 +72,14 @@ analytics for that request, not operational, security or billing records.
 Events go to the configured DreamLake API, never directly to PostHog. Server
 operators store events in owned PostgreSQL and configure PostHog to sync the
 selected event table. PostgreSQL retains the owned history independently.
-Each eligible completion is committed to `~/.dreamlake/telemetry-events` before
+Each recorded completion is committed to `~/.dreamlake/telemetry-events` before
 upload is attempted. The private rotating journal retains delivered and pending
 events for up to seven days, 10 MiB or 10,000 records, whichever limit is reached
 first. Rotation occurs on eligible invocations and writes, so an idle installation
 cleans up when next used. The original UTC event timestamp (milliseconds) and
 UUID remain unchanged on every retry; the clock is the client's system clock.
 
-Every completion triggers a best-effort detached upload attempt. Pending events
+Every upload-eligible completion triggers a best-effort detached upload attempt. Pending events
 are also retried on the next eligible invocation; no always-running daemon is
 installed. Upload workers have an eight-second network budget and individual
 requests at most 1.5 seconds. Network activity never holds the command open;
@@ -71,11 +106,14 @@ Failed commands using the shared CLI HTTP transports can include
 `last_http_status` and `last_http_error_code`. Only integer statuses 400–599
 and bounded machine codes are collected. These are the last observed HTTP
 failure, which may have been handled internally; they are not proof of the
-command's final cause. Successful commands omit these fields. Direct fetch
-paths and other commands with semantic failures inside HTTP 200 still need
-separate instrumentation.
+command's final cause. Successful commands omit these fields. Direct requests
+to the configured API also record HTTP failure status without reading the body.
+Session requests can include recognized terminal codes. Nonzero exits carry a
+bounded operation code and outcome, including SSH relay failures, timeouts,
+session control failures and partial syncs. `cli_nonzero_exit` means the CLI
+has no more specific classification. An SSH program can return its own nonzero
+exit code, including 255.
 No error message, response body, request ID or resource identifier is uploaded.
-Deploy the compatible server collector before releasing this CLI change.
 
 Memo move and metadata-transfer commands also record `operation_error_code`
 and `operation_outcome` (`failed`, `blocked`, `partial`, or `uncertain`) when

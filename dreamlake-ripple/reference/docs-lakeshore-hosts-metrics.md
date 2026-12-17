@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/metrics.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/metrics.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Machine metrics
 
@@ -296,6 +296,22 @@ matches the digest pinned in the CLI and the release's checksum files.
 
 See [Ripple metrics collector](https://cli.dreamlake.ai/host-enrollment#ripple-metrics-collector)
 in the CLI reference for every status and reason.
+
+#### Registration after a Nymph key rotation
+
+Nymph replaces its local signing key during rotation. On servers with
+rotated-key support, Ripple can register with that key when the enrollment
+uses the hosted Lakeshore control plane (`https://api.lakeshore.dreamlake.ai`).
+DreamLake checks the original enrollment, the exact worker and its current
+active signing key. A revoked, retiring or expired replacement key fails
+verification. The original enrollment record stays unchanged.
+
+Older servers and custom control planes may return `401 invalid_binding_signature`
+after rotation even while SSH works. Check the enrollment ID, identity file
+and server support before retrying setup. Keep the existing enrollment and
+collector token.
+
+#### Registration API
 
 The registration endpoint is
 `POST /host-metrics/ripple/v1/enrollments/{enrollmentId}/binding` with

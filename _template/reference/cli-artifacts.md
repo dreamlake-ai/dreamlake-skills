@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.188.1 0d3c5d96; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.190.0 7faac934; do not edit -->
 
 # Artifacts
 
@@ -44,6 +44,17 @@ artifact, because the slug changes with it.
 dl artifact push ./chart.jsx --kind react --id sales-chart
 dl artifact push ./chart.jsx --id sales-chart   # v2 of the same artifact
 ```
+
+## Artifact tags
+
+Use `--tags docs,guide` to replace the full list on a push or with
+`dl artifact meta set`. Omit both tag options to keep existing tags.
+Use `--clear-tags` to remove them all. Metadata edits keep the content version.
+Inspect tags with `dl artifact meta show` or `dl artifact list`.
+
+Tags are visible to artifact readers. Changing them requires namespace management
+access. Supply up to 32 comma-separated labels of up to 64 characters each.
+Whitespace around labels is trimmed and exact duplicates are removed.
 
 ## Artifact source association
 
@@ -284,6 +295,8 @@ format, including for older self-hosted viewers. `--no-incremental` remains a
 compatibility alias; use that spelling with CLI 0.39.1.
 
 ```bash file="terminal" cli-help="artifact push"
+dl artifact push ./guide.html --id guide --tags docs,guide
+
 dl artifact push ./dashboard.html --id q1-dashboard
 # Edit the file, then repeat the same command to upload only new chunks.
 
@@ -358,6 +371,9 @@ description, and a cover image. With CLI 0.85.0+ and a server that includes
 dreamlake-workspace #1383, you decide what the card says.
 
 ```bash file="terminal" cli-help="artifact meta set"
+dl artifact meta set guide --tags docs
+dl artifact meta set guide --clear-tags
+
 # Associate an existing artifact without uploading content:
 dl artifact meta set q1-dashboard --repo-url https://github.com/your-team/dashboard --repo-path .
 

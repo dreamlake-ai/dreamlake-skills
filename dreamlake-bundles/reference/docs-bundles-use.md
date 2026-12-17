@@ -1,32 +1,19 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Use a bundle
 
-## Add an entry to your project
+## Add a published model
 
-Run this from the project where you want to open the model. This published
-example ships an arm model and a Python wheel.
+Sign in to DreamLake with an account that can read the Bundle. From your project directory, inspect and add the MuJoCo model of the Bushel cart from snapshot 7.
 
 ```bash
-dl bundle add 'dreamlake/bundle-example@v1.0.0#arm'
+dl bundle info 'fortyfive/bushel-cart@7#bushel-cart-mjcf'
+dl bundle add 'fortyfive/bushel-cart@7#bushel-cart-mjcf'
 ```
 
-The release tag resolves to snapshot 1. Open `robots/arm.xml` under
-the directory that the CLI prints.
+With the default project layout, open `objects/bushel-cart-mjcf/cart.xml` under `bundles/fortyfive/bushel-cart/v7/bushel-cart-mjcf/`. Keep the downloaded tree together so the model can resolve its shared assets. This entry is an asset and is ready to open after `add`.
 
-```text
-my-project/
-├── bundles/dreamlake/bundle-example/v1/arm/
-│   ├── robots/arm.xml
-│   └── bundle_example-0.1.0-py3-none-any.whl
-├── bundles.json
-└── bundles.lock.json
-```
-
-Commit `bundles.json` and `bundles.lock.json` and ignore the downloaded
-`bundles/` tree. Use `--prefix` on the first add if your project uses a
-different directory. A checkout that also publishes entries can put its
-publisher settings in the same `bundles.json`.
+Commit `bundles.json` and `bundles.lock.json` and ignore the downloaded `bundles/` tree. Use `--prefix` on the first add if your project uses a different directory. A checkout that also publishes entries can put its publisher settings in the same `bundles.json`.
 
 <a id="reproduce-the-calibration-render"></a>
 
@@ -39,46 +26,30 @@ Add a dependency separately when your app also needs its own pin for it.
 
 ### Read an entry ref
 
-```text
-your-team/tabletop@v1.0.0#pick-block:mjlab
-└───────┘ └──────┘ └────┘ └────────┘ └───┘
-Namespace Bundle  Release Entry      Backend
-```
-
-A release can be a snapshot number such as `@1` or a published release tag. The backend suffix selects how a task runs. Quote refs that contain `#`.
-
-### Install Python code
-
-If you only want to open the arm model, you can stop after `add`. To import the example, install its wheel in the environment that runs your app.
-
-```bash
-uv pip install './bundles/dreamlake/bundle-example/v1/arm/bundle_example-0.1.0-py3-none-any.whl[mujoco]'
-python -c 'from bundle_example import load_model; print(load_model().njnt)'
-```
-
-If an entry ships a wheel, run `uv pip install <wheel>` in the Python
-environment where your app runs. If it declares an installer, run
-`dl bundle install <ref>` with the exact ref you added. Import the package
-and explicitly register any tasks your app uses.
+In `fortyfive/bushel-cart@7#bushel-cart-mjcf`, `fortyfive` is the namespace, `bushel-cart` is the Bundle, `@7` pins snapshot 7, and `#bushel-cart-mjcf` selects the entry. A ref can also use a published release tag in place of the snapshot and can end with a backend suffix such as `:mjlab`. Quote refs that contain `#`.
 
 ### Restore a checkout
 
 ```bash
-dl bundle sync
+dl bundle sync --locked
 ```
 
-Run this from a fresh checkout or in CI. Sync restores the saved pins. It reports an error if the project manifest needs a lock change.
+Run this from a checkout with the committed manifest and lockfile. Sync restores the pinned files and reports an error if the manifest requires a lock change.
 
-### Upgrade an entry
+<a id="install-python-code"></a>
+
+### Install executable entries
+
+`add` and `sync` restore files and leave your Python environment unchanged. An entry that declares an installer requires a separate `dl bundle install <ref>`, using the exact ref you added. The installer runs publisher commands with your local privileges. Inspect the declaration and approve the code before running it. See the [Bundle security model](https://docs.dreamlake.ai/bundles/security) for the planned sandbox and approval workflow.
+
+### Change a pin
+
+Use `dl bundle update <ref>` with the exact snapshot and entry you intend to adopt. Review the manifest and lockfile diff, test the new entry, then commit both files. Use the optional [Git diff driver](https://cli.dreamlake.ai/bundles/lifecycle#review-lockfile-changes-in-git) to show changed pins. To roll back, revert those files and sync again.
+
+### Download a standalone copy
 
 ```bash
-dl bundle update 'dreamlake/bundle-example@1#arm'
-dl bundle update 'dreamlake/bundle-example#arm' --latest
-dl bundle update 'dreamlake/bundle-example#arm' --stable
+dl bundle pull 'fortyfive/bushel-cart@7#bushel-cart-mjcf' -o ./cart
 ```
 
-Choose one command. An exact version selects that snapshot. Replace `1` with the snapshot you intend to adopt. `--latest` follows the latest alias. `--stable` selects the highest stable semantic release. The lockfile stores the resolved snapshot. Review the manifest and lockfile diff, test the new entry, then commit both files. Use the optional [Git diff driver](https://cli.dreamlake.ai/bundles/lifecycle#review-lockfile-changes-in-git) to show the changed pins. To roll back, revert those files and sync again.
-
-For a download without adding a project dependency, use
-`dl bundle pull <ref> -o <directory>`. To try unpublished changes in this
-project, [link your local build](docs-bundles-develop.md#test-a-local-bundle-without-changing-the-lock).
+This downloads into `./cart` without recording a project dependency. To try unpublished changes, [link your local build](docs-bundles-develop.md#test-a-local-bundle-without-changing-the-lock).

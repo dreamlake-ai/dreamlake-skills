@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.188.1 0d3c5d96; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.190.0 7faac934; do not edit -->
 
 # Bundle lifecycle
 
@@ -198,6 +198,12 @@ stale, pull the full latest version into a new directory. Apply your changes
 to it. Compare the paths again. For an authoring directory without pull
 metadata, use `dl bundle push ... --base 4` to require an exact parent.
 
+If the bundle was moved to the Trash, push stops and asks you to restore it
+first. If it was permanently deleted, its versions no longer exist and push
+names the checkout's base record (`.dreamlake/bundle-base.json` and, for a
+pulled checkout, `.dreamlake/bundle-index.json`). Delete those files to
+publish the directory as a new bundle under the same name.
+
 ## Migrate a legacy manifest
 
 A checkout with a legacy publisher `bundle.json` and a separate consumer
@@ -296,6 +302,10 @@ Commit the attributes rule so teammates can enable the same driver in their chec
 
 ## Install
 
+`dl bundle add`, `update` and `sync` manage bundle files and pins. They
+leave the consumer’s `pyproject.toml` and `uv.lock` unchanged. To record a
+Python dependency, follow [Develop a Python bundle](https://docs.dreamlake.ai/bundles/develop).
+
 ```bash cli-help="bundle install"
 dl bundle install 'your-team/tabletop@v1.0.0#pick-block:mjlab'
 ```
@@ -310,6 +320,12 @@ Install a task already added to the project. The selected backend can provide an
   }
 }
 ```
+
+Here, uv runs in the downloaded `tasks/pick-block` directory. Include
+that project’s `pyproject.toml` and `uv.lock` in the entry’s files. Review
+the commands before running them. They can modify files and environments.
+If neither the selected backend nor the task declares an installer, the
+command stops. A local `@workspace` reference has no published installer.
 
 For the manifest fields for physics and render component refs, see [Python backends](https://docs.dreamlake.ai/bundles/reference#python-backends).
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Bundles
 
@@ -76,6 +76,10 @@ for individual entries by text or kind.
 <a id="refer-to-a-bundle-in-memos-and-chats"></a>
 
 [Find and share bundle assets](https://docs.dreamlake.ai/bundles/find-assets) · Browse the registry, search by asset, or share a pinned entry.
+
+[Bundle security model](https://docs.dreamlake.ai/bundles/security) · Understand installation trust, isolation, and the proposed secure lifecycle.
+
+[Bundle release overview](https://docs.dreamlake.ai/bundles/release) · Learn about reproducible environments and the secure installation lifecycle.
 
 ## Bundle lifecycle
 

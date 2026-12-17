@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -725,6 +725,15 @@ Use `dreamlake_threads_list` for the signed-in owner’s cloud backups across na
 Use `dreamlake_threads_save` with the complete workspace and its current revision. For a new UUID use revision 0. The relative workspace href must include the matching `thread` query parameter. Use `dreamlake_threads_delete` with the latest layout revision to remove the cloud backup. A browser can still have a local copy. On conflict read the latest layout before applying changes.
 
 With explicit permission, `dreamlake_threads_share` publishes an immutable snapshot using a public panel tree and a separate private workspace. Anyone with the link can see the arrangement and supported references. Resource permissions still apply. Use the **share UUID** with `dreamlake_threads_shared`, `dreamlake_threads_shared_context`, `dreamlake_threads_shared_artifacts` or the owner-only `dreamlake_threads_shared_workspace`. The hosted MCP uses these names without the `dreamlake_` prefix.
+
+## Sessions created from a Thread
+
+When DreamBot starts a native session from a Thread, the start command retains
+that Thread ID. A confirmed completion adds the session to the original
+Thread's resources even when the command outlives the tool's wait. Opening
+another Thread while it runs does not redirect the affiliation. Existing tabs
+and resources remain in place. Deleted, archived and shared-copy Threads are
+not recreated or modified by a late completion.
 
 ## Saved Thread order
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.328 857576b81; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.333 9a6e1fe9; do not edit -->
 
 # Nymph permissions and commands
 
@@ -69,6 +69,14 @@ Define per-field semantics. Lowering a concurrent limit below current use should
 Acceptance must prove that reads cannot mutate, capacity changes cannot enable SSH or bypass local execution denial, stale/unauthorized/unsupported updates cannot apply, retries do not duplicate effects, and users can distinguish pending from effective settings. This proposal does not authorize a config command, broader control-plane IAM, or changes to an existing owner's policy.
 
 ## Operating procedure and release evidence
+
+Nymph's opt-in automatic update waits for idle work and terminal sessions to
+drain. A supervised restart can interrupt the very session used to request
+it. Check the selected enrollment, active connections and jobs first. Keep
+a separate recovery path and defer activation while a session depends on the
+daemon. Verify the running executable's version and checksum after activation.
+For a [blocked archive Source](https://docs.dreamlake.ai/sources#recovering-a-blocked-archive-source),
+verify collection independently. Updating Nymph grants no new upload consent.
 
 Inspect exact identities, deployed versions, local effective startup settings and active usage before changing anything. Keep private paths/keys stable. Use existing service supervision for an authorized restart and verify the new PID/version and capability afterward. Re-enrollment may regenerate config; preserve or explicitly restore reviewed custom settings through its supported procedure.
 

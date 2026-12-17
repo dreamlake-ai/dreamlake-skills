@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/reading.md at 0.188.1 0d3c5d96; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/reading.md at 0.190.0 7faac934; do not edit -->
 
 # Reading and changes
 
@@ -276,7 +276,12 @@ dl memos read "$MEMO_ID" --at "$REVISION" --tag s1.ul2.li3 --view markdown
 Lists and items use the shared section-local order above; a list or parent item
 includes its nested content. CLI 0.34.1 adds list-container hints to Markdown reads.
 The CLI inserts comments such as `<!-- s1.ul2.li3 chars=11:29 lines=3:4 -->` before
-original Markdown blocks. These hints are reading metadata, not article content;
+original Markdown blocks. The rich editor in the web app shows the same addresses:
+hovering a block's text shows its address (such as `s1.ul2.li3`) in the left
+gutter, so a reader can quote it as the `--tag` value. Addresses are local to
+one revision: resolve a quoted address against the current read, not an older
+`--at` snapshot.
+These hints are reading metadata, not article content;
 all offsets refer to the original source. Do not write annotated output back.
 The annotated view is the default text output of `memos read`; `--view source`
 prints the exact source bytes only, and `--json`, `--since` and `--lines` always
