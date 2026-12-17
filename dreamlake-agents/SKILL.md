@@ -1,6 +1,6 @@
 ---
 name: dreamlake-agents
-description: Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies). Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
+description: Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p (unreleased preview). Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
 ---
 
 # DreamLake agents
@@ -20,6 +20,7 @@ before using a new capability; a skill update does not deploy the product.
 | Run a command or interactive shell on an enrolled host from the built-in agent | [Remote execution](actions/remote-execution.md) |
 | Discover and execute an operation on a DreamLake resource | [Use resource APIs](actions/resource-api.md) |
 | Read Assistant connections (Slack DM routing, @mention history, DreamLake data, app access, tool policies), make a requested reduction, or hand an owner decision to the owner | [Assistant connections](actions/assistant-connections.md) |
+| From Claude Code, Codex or agy: hand the user's own DreamBot a task or read-only lookup with `dreambot -p`, follow it up, wait, cancel, or post a requested Slack completion report (unreleased preview) | [Delegate to DreamBot](actions/delegate-to-dreambot.md) |
 
 For setup or login, use the setup action of `dreamlake-cli`. Use SDKs when the
 user asks for an integration or the documented CLI does not support the task.
@@ -30,5 +31,6 @@ A missing capability must be reported; never invent a route, tool or flag.
 Product facts are in [agent authoring](reference/docs-agents-authoring.md), [the resource tools reference](reference/docs-agents-resource-tools.md),
 [Assistant connections for agents](reference/docs-agents-assistant-connections.md),
 [agent commands](reference/cli-agents.md), [agent apps](reference/cli-apps.md) and
-[the runnable API](reference/cli-runnable-api.md). These pages are fetched from
+[the runnable API](reference/cli-runnable-api.md). The unreleased `dreambot -p` guide is
+https://docs.dreamlake.ai/agents/dreambot-local-agents until it is published and fetched. These pages are fetched from
 docs.dreamlake.ai and cli.dreamlake.ai; never hand-edit `reference/`.
