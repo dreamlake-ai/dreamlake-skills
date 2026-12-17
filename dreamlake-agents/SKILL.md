@@ -1,6 +1,6 @@
 ---
 name: dreamlake-agents
-description: Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p (unreleased preview). Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
+description: Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p (unreleased preview). Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
 ---
 
 # DreamLake agents
