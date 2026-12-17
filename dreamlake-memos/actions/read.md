@@ -24,6 +24,13 @@ dl memos read "$MEMO_ID" --view markdown --at "$REVISION" --tag s1.1.p1
 dl memos read "$MEMO_ID" --view markdown --at "$REVISION" --tag s1.ul2.li3
 ```
 
+When the user quotes an address copied from the editor's hover label (such as
+`s1.ul2.li3`), pass it to `--tag` on a fresh outline read's revision; it names
+the block in the version they were viewing, not in an older `--at` snapshot.
+If the block's text differs from what they describe, re-read the outline
+instead of guessing a neighbouring address. See
+[block addresses](../reference/docs-notes-writing.md#block-addresses-and-handles).
+
 Use the smallest read that answers the question. The Markdown view adds
 address, character and line hints as comments before headings, paragraphs,
 lists and list items. Read the actual IDs from the snapshot: paragraphs `p`,
