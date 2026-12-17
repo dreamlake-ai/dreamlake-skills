@@ -137,6 +137,14 @@ target with its discovery cursor; registry list uses a separate cursor. Report
 missing indexes/Python or unavailable hosts rather than claiming complete fleet
 coverage. See the owning Sessions reference for scope and deployment gates.
 
+For an authorized [Nymph upgrade](../reference/cli-host-enrollment.md#upgrade-nymph-on-enrolled-hosts),
+inspect the exact enrollment with the documented dry run first. Check jobs,
+SSH connections and whether the current shell or terminal multiplexer runs
+under the service. Defer a disruptive restart while sessions depend on it.
+Keep a recovery path and verify the running version and service readiness
+after activation. For a blocked archive Source, use the archive action of
+`dreamlake-session-archives` to verify collection separately.
+
 For address inspection, start with the host listing and then select the exact
 host/enrollment in status. Read the network observation time and freshness before
 using an address, and keep each interface associated with its enrollment. Consult
