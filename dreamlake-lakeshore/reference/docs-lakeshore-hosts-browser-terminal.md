@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.327 872397f8a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.328 857576b81; do not edit -->
 
 # Browser terminal
 
@@ -14,7 +14,13 @@ support, and is bound to an enrollment you own in that namespace or one
 shared with you. In an organization namespace, membership alone does not list
 anyone else's machines.
 
-## Use the terminal on a phone
+## Use the terminal on a phone or tablet
+
+Swipe to scroll. Hold and drag for the app’s own selection, including
+selections within a conversation pane. To select visible characters on the
+device instead, tap **Select**, drag over the text, adjust the handles and
+tap **Copy**, then **Done**. Use the keyboard icon to open the soft keyboard.
+An iPad with a trackpad or mouse also supports Shift-drag.
 
 In a connected terminal, tap the double chevron immediately after **Tab** to show
 the additional keys. Tap it again to collapse them. Tap an arrow to navigate shell history, move the
@@ -48,11 +54,27 @@ refresh leaves an established terminal session open.
 
 ## Work with terminal output
 
-Switch tabs to move between connected shells. Drag across output to select
-text and choose **Copy**. **Ctrl+C** interrupts the running program. Click a
-printed HTTP or HTTPS link to open it in the browser. The mouse wheel and
-touch scrolling move through local history unless the running program
-requests mouse input. In tmux, use its copy mode for older history.
+Switch tabs to move between connected shells. Click a recognized HTTP or
+HTTPS link to open it locally. The mouse wheel and touch scrolling move through
+local history unless the running program requests mouse input.
+
+When tmux or a program such as Codex or Claude Code captures the mouse,
+dragging selects inside that program. Use tmux copy mode for older history.
+**Shift-drag** or use **Select** to override mouse capture and select the
+visible terminal grid. A grid selection across rows can include adjacent
+columns. Use **Copy**, Command+C on Mac or Ctrl+Shift+C on Windows and Linux
+to copy that local selection. **Ctrl+C** sends the key to the program, which
+decides whether to interrupt, copy or perform another action.
+
+If the active terminal receives a clipboard write (OSC 52), for example from
+`/copy`, choose **Copy once** or dismiss it. **Allow for session** lets any
+program on that connection write text to the device clipboard while the
+terminal is active and the page has focus. Only enable it for a trusted
+session. Turn it off in **Terminal mouse help**. The browser may still require
+a tap for each copy. Unconfirmed requests expire after 30 seconds. The
+terminal ignores clipboard read requests and text writes over 100,000 bytes.
+With multiple attached clients the request may reach a different terminal.
+If no request arrives, use local selection.
 
 ## View plots and images in shell output
 
@@ -83,7 +105,7 @@ print(header + b64encode(data).decode("ascii") + "\007")
 PY
 ```
 
-The image scrolls with the surrounding text. Drag to select text and use
+The image scrolls with the surrounding text. Shift-drag to select text and use
 **Copy** to copy it. Use **Screenshot** to capture pixels. Pasting a screenshot
 sends a file in the other direction. Anyone sharing the live terminal can see
 its output, so check the image before displaying it.
@@ -111,7 +133,9 @@ choose **Copy full image**. Press **Esc** to cancel. Screen sharing stops as
 soon as the frame is captured. Large captures are scaled to about 2 megapixels
 before cropping.
 
-Use the system paste shortcut in the connected terminal. With a gateway that
+Use **Paste** or your system paste shortcut for text or PNG. If the browser
+blocks clipboard access, paste text into the helper or choose **Insert image**
+to select a file or photo. Supported photos are converted to PNG. With a gateway that
 supports image paste, the PNG (up to 8 MiB) is saved as a private temporary file
 on the connected host using Python 3. Its path is inserted at the cursor.
 Press Enter when your prompt is ready to send.
@@ -133,7 +157,7 @@ Printed `codex resume <uuid>` and `claude --resume <uuid>` commands use the same
 lookup. Use the modifier to select the command for copying. Clicking an
 `agy --conversation <uuid>` or `dsh --resume session-<uuid>` command selects it
 for copying because these providers have no saved-session mapping. Clicking a
-command never submits it to the shell. Drag to select text as usual.
+command never submits it to the shell. Shift-drag to select text locally.
 
 ## Threads and native sessions
 

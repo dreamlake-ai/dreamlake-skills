@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.188.0 fc648595; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.188.1 0d3c5d96; do not edit -->
 
 # Release notes
+
+## 0.188.1 — Offline artifact source reference
+
+The embedded CLI skill now documents the required Git remote and project-relative source directory. Read the reference offline with `dl skill read dreamlake-cli --local --file reference/cli-artifacts.md`. [Artifact source association](cli-artifacts.md#artifact-source-association)
 
 ## 0.188.0 — Artifact source association
 

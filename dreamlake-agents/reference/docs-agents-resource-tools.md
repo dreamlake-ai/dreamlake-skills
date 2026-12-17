@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.327 872397f8a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.328 857576b81; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -122,7 +122,7 @@ The agent cannot change these, because they would widen its own authority:
 
 A task sent from web chat uses your current resource permissions and the capabilities enabled for that message. With Full access, a Project administrator can create a Memo, file it in the open Project, create a Bindr and add the filed Memo. The server checks the Project and referenced resources for each operation. Editing the body requires write access to the Memo itself.
 
-Chat captures the open Project ID when you send the message. If a step fails, the agent should report what it completed in that Project. To resume filing, pass the existing Memo ID to `dreamlake_memo_file_in_bindr`. It resolves the existing project mount, reuses a matching top-level Bindr and reads the mount back to confirm membership.
+Chat captures the open Project ID when you send the message, and that turn changes only that Project. A Project ID, path or link written in a message is never a destination: to change another Project, open or select it and ask there (`agent_project_target_mismatch` otherwise; nothing changes). If a step fails, the agent should report what it completed in that Project. To resume filing, pass the existing Memo ID to `dreamlake_memo_file_in_bindr`. It resolves the existing project mount, reuses a matching top-level Bindr and reads the mount back to confirm membership.
 
 Use `dreamlake_agent_project_access` with the namespace and Project ID to inspect caller authority and enabled capabilities. An ordinary permission denial does not request persistent access.
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.327 872397f8a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.328 857576b81; do not edit -->
 
 # Assistant connections for agents
 
@@ -80,6 +80,49 @@ your own @mention. In a channel @mention, the read leaves out app labels and the
 Slack workspace name, because others can see the reply. `dreamlake_owner_settings`
 lists these tools under `assistant_connections`.
 
+### Calls that always need your exact approval
+
+Some DreamBot calls wait for your approval of that exact call in every
+permission mode, **Auto** and **Bypass** included: saving, updating or deleting
+one of your memories, and typing text into a Codex or Claude Code session
+(`dreamlake_session_send`, `dreamlake_sessions_broadcast`, a session start or
+resume with a first prompt, and DreamBot's tmux send). A memory body with a
+credential is refused before anything is recorded. Nothing written in a
+message, quote or document approves these; approve them in DreamLake or with
+`/approvals` in the `dreambot` terminal.
+
+### Relaying a message from Slack
+
+In your DM with DreamBot, or with `@DreamBot` in a conversation, ask DreamBot to
+pass a message to one other person, now or at a later time: for example
+"tell @Bob standup moved to 10" or "at 21:50 PST remind @Bob to head home".
+DreamBot decides from your request; no wording or keyword triggers a relay.
+
+- **Who.** Mention exactly one other person in the same Slack workspace. You
+  both need your Slack linked to DreamLake and both accounts must be able to use
+  DreamBot; the recipient must have DreamBot answering their Slack DMs and be a
+  different DreamLake account from yours. DreamBot must have your DreamLake data
+  (`dreamlake_data` on).
+- **What they see.** One message in their DreamBot DM, shown as relayed from
+  you, in DreamBot's wording for them or your exact words if you ask. Their
+  replies there go only to their own DreamBot.
+- **When.** Now, or once at a time from one minute to 7 days ahead, in your
+  Slack time zone unless you name another. A passed time is refused, never moved.
+- **What you see.** Only private notices: delivered (Slack accepted it, not
+  necessarily read), scheduled, not sent with the reason, or unconfirmed. An
+  unconfirmed relay is never sent again.
+- **Scheduled relays** are confirmed only after they are stored, with the time,
+  zone, recipient, exact text and a **Cancel** button. Only you can cancel, and
+  only before it is sent. At the time both of you are checked again; if either
+  changed, nothing is sent and you're told. A relay more than 15 minutes late is
+  skipped and you're told.
+- **Limits.** Up to 2,000 characters, 10 relay requests an hour, 20 pending
+  scheduled relays per account, one relay per Slack message.
+
+A relay can't wait for an approval. In **Manual** DreamBot refuses it, records
+nothing (no approval request appears) and tells you to switch to **Auto** to
+relay from Slack. **Auto** and **Bypass** relay as described above.
+
 ### Choosing who answers Slack DMs
 
 `dreamlake_slack_dm_set` is an existing, separate tool. It sets
@@ -125,12 +168,13 @@ In a DM with another person, only your default can change. There, `model` and
 `effort` go to your default and the reply says so. `reset` there needs
 `/dreambot default reset`.
 
-You can also write the whole message `@DreamBot model fable-5.2` in a channel or
-thread, or just `model fable-5.2` in your DM with DreamBot. The **DreamBot
-Settings** message shortcut opens the same window. A message is a command only
-when it is exactly one of these; anything else is an ordinary message. Commands
-never start a DreamBot turn, and every reply is visible only to you. Higher
-effort thinks longer: it is slower and uses more tokens, so it costs more.
+The **DreamBot Settings** message shortcut opens the same window. Messages are
+never settings commands: anything you write to DreamBot, in your DM or with
+`@DreamBot`, is an ordinary request it answers. Every settings reply is visible
+only to you. `/dreambot permissions` shows links to your DreamBot permission
+settings; if you ask DreamBot for them in your own words, it sends you the same
+links privately. Higher effort thinks longer: it is slower and uses more tokens,
+so it costs more.
 
 ### Unlink Slack from the DreamBot terminal
 
