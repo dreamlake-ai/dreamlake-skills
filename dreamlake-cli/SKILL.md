@@ -38,7 +38,7 @@ Use the first table for CLI tasks and the second to find a domain skill.
 | Configure local session Sources, archive destinations, upload consent and historical coverage | `dreamlake-session-archives` |
 | Read, edit, version, attach, inline images, references, transfer a Memo | `dreamlake-memos` |
 | Task folders, subtasks, progress, events, linked Memos | `dreamlake-tasks` |
-| Create agent definitions or discover resource APIs | `dreamlake-agents` |
+| Create agent definitions, discover resource APIs, or delegate a task or lookup to your own DreamBot with `dreambot -p` | `dreamlake-agents` |
 | Author, remix and validate bundles | `dreamlake-bundles` |
 | Curate, search and pull asset libraries | `dreamlake-libraries` |
 | Scenes and MJCF/URDF packaging | `dreamlake-scenes` |
