@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.336 2061e5e53; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.337 f7b990616; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -200,9 +200,15 @@ Your report setting decides what happens to a report. You change it only in the
 
 | Setting | What happens |
 | --- | --- |
-| **Manual** (default) | The report waits up to 24 hours. Approve or cancel it in `/reports`, which shows the exact text and channel. |
-| **Auto** | Reports to the channels in your Auto list are sent at once. Reports to other channels wait as in Manual. |
+| **Manual** (default) | A new report is sent at once, without a separate report approval. |
+| **Auto** | Reports to the channels in your Auto list are sent at once. A report to any other channel waits up to 24 hours. Approve or cancel it in `/reports`, which shows the exact text and channel. |
 | **Disabled** | Nothing is sent, and waiting reports can't be approved. |
+
+DreamLake still checks your Slack identity, that you and DreamBot are in the
+channel, and that you can write there. Your DreamBot permission mode and other
+approvals still apply to the call that submits the report. Switching a setting
+never sends a report that is already waiting, and rerunning the same command
+doesn't either: approve it in `/reports`.
 
 ```text
 /reports                        reports waiting for you, with their text
@@ -230,7 +236,7 @@ stored.
 | `status` | Exit | Meaning |
 | --- | --- | --- |
 | `completed` | 0 | Sent. `report.permalink` links to the message, when Slack returned one. |
-| `needs_approval` | 4 | Waiting for you in `/reports`. Rerun the same command afterwards for the receipt. |
+| `needs_approval` | 4 | Waiting for you in `/reports` (Auto, channel not listed). Rerun the same command afterwards for the receipt. |
 | `running` | 5 | Being sent. Rerun the same command. |
 | `uncertain` | 7 | Slack did not confirm the post. It may or may not be in the channel. DreamLake never sends it again on its own. Check the channel. To post it anyway, submit it with a new `--request-id`. |
 | `failed` | 3 | Refused, expired or rejected by Slack, with the reason in `error.code`. |

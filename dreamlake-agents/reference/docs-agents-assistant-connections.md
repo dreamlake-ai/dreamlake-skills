@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.336 2061e5e53; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.337 f7b990616; do not edit -->
 
 # Assistant connections for agents
 
@@ -126,6 +126,39 @@ DreamBot decides from your request; no wording or keyword triggers a relay.
 A relay can't wait for an approval. In **Manual** DreamBot refuses it, records
 nothing (no approval request appears) and tells you to switch to **Auto** to
 relay from Slack. **Auto** and **Bypass** relay as described above.
+
+### Who sends to Slack
+
+When you ask DreamBot, on the web, in the `dreambot` terminal, through
+`dreambot -p` or in Slack, to put something in Slack, it chooses the sender from
+what you're asking for:
+
+| You ask for | Sent as |
+|---|---|
+| Something for yourself ("send the result to my Slack"), a task result, an update in a channel | **DreamBot**, as a "DreamBot report for @you" in your DM with DreamBot or in a channel you and DreamBot are both in |
+| A message to another person | **DreamBot**, by [relay from Slack](#relaying-a-message-from-slack): mention that person to your DreamBot in Slack |
+| Speaking as yourself ("reply to Ge for me", "send it as me") | **Your own Slack account**, through your connected Slack app and its own approval rules |
+
+A DreamBot post uses the same report rules as `dreambot -p --report` (see
+[Report a finished task to Slack](docs-agents-dreambot-local-agents.md#report-a-finished-task-to-slack)):
+your report setting alone decides delivery. Under **Manual** (the default) the
+post is sent at once, without a separate report approval. Under **Auto** it is
+sent at once only to the destinations on your Auto list. Any other destination
+waits until you run `/reports approve <id>` in the `dreambot` terminal. Under
+**Disabled** nothing is sent. Your DreamBot permission mode still applies
+to the call itself, and on the web the tool needs **Full access** with app
+writes allowed. DreamBot tells you the outcome, the report id and the next step.
+It doesn't say a post was sent unless Slack confirmed it.
+
+DreamBot never falls back to another sender. If its own post can't be sent
+(Slack not linked, DreamBot not in the channel, waiting for approval, refused or
+failed), it tells you why and stops. Within one request it won't switch between
+DreamBot and your own account. Ask again if you want the other sender. Reactions,
+canvas and list edits aren't messages, so they don't affect this.
+
+A Slack copy of a reminder for later can be scheduled only from your own
+account, and only after you agree to that. DreamBot has no scheduled post of its
+own, and it never posts now in place of a later reminder.
 
 ### Choosing who answers Slack DMs
 
