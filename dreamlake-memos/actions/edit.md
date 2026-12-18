@@ -100,6 +100,13 @@ baseline labels are presentation only. Uncited definitions and their suggestions
 must not be discarded. Use `\(...\)` for inline math and `\[...\]` for display
 math, not `\{`. Retain the normal revision guard and acknowledged readback.
 
+Ordered-list numbers are display-only: the editor and rendered Memos number
+each list from its first item (see
+[nested ordered lists](../reference/docs-notes-markdown.md#nested-ordered-lists)).
+When adding, removing or moving items, change only those items' lines. Do not
+renumber the rest of a list just to make its source numbers sequential; that
+rewrites lines collaborators may be editing.
+
 ## Versions and availability
 
 When changing technical implementation or availability claims, add or update one
