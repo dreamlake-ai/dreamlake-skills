@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.190.0 7faac934; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.191.0 700858e1; do not edit -->
 
 # Host enrollment
 
@@ -1071,7 +1071,7 @@ CLI 0.167.0 and later says so in the receipt of an `--ssh` enrollment, with
 the command that installs it:
 
 ```text
-DreamLake CLI on the target: not checked or installed by this run (the host does not need it; dl commands typed on the target do). To install it if it is missing, rerun with --install-cli (an existing one is kept), or run there: curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s <version>
+DreamLake CLI on the target: not checked or installed by this run (the host does not need it; dl commands typed on the target do). To install it if it is missing, rerun with --install-cli (an existing one is kept), or run there: curl -fsSL https://dl.dreamlake.ai/install.sh | DREAMLAKE_INSTALL_CLI_ONLY=1 bash -s <version>
 ```
 
 A real run without `--install-cli` does not look for a CLI on the target, so
@@ -1098,7 +1098,7 @@ with `cli.status: "failed"` and `cli.command`. Rerunning the printed retry
 command repeats only the remaining steps.
 
 ```text
-DreamLake CLI on the target: INSTALLATION FAILED. The enrollment itself succeeded and is unchanged; only --install-cli failed, so this command exits non-zero. Install the CLI there with: curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s <version>
+DreamLake CLI on the target: INSTALLATION FAILED. The enrollment itself succeeded and is unchanged; only --install-cli failed, so this command exits non-zero. Install the CLI there with: curl -fsSL https://dl.dreamlake.ai/install.sh | DREAMLAKE_INSTALL_CLI_ONLY=1 bash -s <version>
 ```
 
 The installer adds `~/.local/bin` to the account's shell startup files, as it

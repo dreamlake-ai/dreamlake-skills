@@ -1,9 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/installation.md at 0.190.0 7faac934; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/installation.md at 0.191.0 700858e1; do not edit -->
 
 # Installation
 
 The CLI is a single native binary. There is no runtime to install first,
-and it keeps itself up to date.
+and it keeps itself up to date. The same command also installs DreamBot
+(`dreambot`), which signs in with your CLI login; see
+[DreamBot](#dreambot) below, or add `--cli-only` to install the CLI alone.
 
 **macOS, Linux, WSL:**
 
@@ -25,11 +27,66 @@ Open a new terminal and confirm:
 dl --version
 ```
 
+## DreamBot
+
+> **Note:** The installers published with this CLI version install DreamBot by default.
+> Installers from earlier CLI releases install only the CLI and reject
+> `--cli-only`; `DREAMLAKE_INSTALL_CLI_ONLY=1` works with both.
+
+By default the installer places the CLI (`dl`, `dreamlake`) and then DreamBot
+(`dreambot`) into `~/.local/bin`. DreamBot is a native binary too: it needs
+no Node or other runtime.
+
+- **One login.** DreamBot uses your DreamLake CLI login and profiles; there is
+  no separate DreamBot account. Run `dl login`, then `dreambot`. When you are
+  not signed in, interactive `dreambot` offers to run `dl login --env prod`;
+  `dreambot -p` (for coding agents) never prompts and reports a sign-in
+  error instead. DreamBot needs CLI 0.140.0 or later.
+- **Coding-agent mode needs server support.** `dreambot -p` requests (tasks,
+  `--read-only` lookups and `--report`) work only once the DreamBot and
+  DreamLake services support them. Until then each request ends with an error
+  (`delegate_tasks_unsupported`, or `report_unsupported` for `--report`) and
+  nothing is sent. Interactive `dreambot` is not affected.
+- **CLI only.** Add `--cli-only` (PowerShell: `-CliOnly`, or set
+  `DREAMLAKE_INSTALL_CLI_ONLY=1`) to skip DreamBot:
+
+  ```bash file="terminal"
+  curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s -- --cli-only
+  ```
+
+  ```powershell file="terminal"
+  & ([scriptblock]::Create((irm https://dl.dreamlake.ai/install.ps1))) -CliOnly
+  ```
+
+- **Add DreamBot later.** Run the default install command again. An
+  installed CLI is kept exactly as it is — its version, channel, and pin do
+  not change. A target (`stable`, `latest`, or a version), `--cli-only`, or
+  `--with-nymph` reinstalls the CLI as before.
+- **Separate updates.** DreamBot has its own versions, release channel, and
+  updates: `dreambot --version`, `dreambot self-update [latest|stable|VERSION]`,
+  `dreambot self-update --rollback`, and `dreambot self-update --status`.
+  `dl self-update` never changes DreamBot, and DreamBot never changes the CLI.
+  A channel passed to the installer (`stable`, `latest`) also applies to
+  DreamBot; a CLI version number does not. There is no `dl` command for
+  DreamBot.
+- **Existing `dreambot`.** If `~/.local/bin/dreambot` exists and was not
+  created by the installer (a development link or wrapper, for example), it
+  is left unchanged and the installer explains how to switch over.
+- **Failures keep the CLI.** If the CLI installs but DreamBot does not (no
+  build for the platform, a download or checksum failure, or an existing
+  `dreambot`), the CLI and your login are unaffected; the installer prints the
+  reason and the fix and exits with status 3. Rerun it to retry, or use
+  `--cli-only`.
+- Builds: macOS (Apple Silicon and Intel), Linux x86-64 and arm64 (glibc and
+  musl), and Windows x64. Windows on Arm installs the x64 build. On musl Linux
+  (such as Alpine), DreamBot needs `libstdc++` and `libgcc`
+  (`apk add libstdc++ libgcc`).
+
 ## Installing Nymph with the CLI
 
 > **Note:** `--with-nymph` requires CLI 0.134.0 or later. Earlier releases reject the flag.
 
-By default the installer places only the CLI. Add `--with-nymph` to also
+By default the installer does not install Nymph. Add `--with-nymph` to also
 install the Nymph binary into `~/.local/bin` as the current user:
 
 ```bash file="terminal"

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.333 9a6e1fe9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.335 740a750eb; do not edit -->
 
 # Files and attachments
 
@@ -39,7 +39,56 @@ existing metadata permission and retain the body and live collaboration.
 
 ## Files
 
-Files inherit the memo's permissions.
+### Reference a project file
+
+Project media can stay in the project's file tree. Use a qualified path to
+keep an image, video, or download pointing at the same project when the Memo is
+opened elsewhere:
+
+```markdown
+![Storyboard frame](project://acme/jan-demos/frames/shot-01.png)
+
+:video[project://acme/jan-demos/clips/launch.mp4]{title="Launch film"}
+
+[Evaluation results](project://acme/jan-demos/results/evaluation.pdf)
+```
+
+When reading the Memo under a selected project, `./` starts at that project's
+root, not at the Memo's folder or the web page URL:
+
+```markdown
+![Frame](./frames/shot-01.png)
+
+:video[./clips/launch.mp4]{title="Launch film"}
+
+[Results](./results/evaluation.pdf)
+```
+
+An unscoped Memo does not guess which project to use, even if it is filed in
+multiple projects. Use `project://namespace/project/path` for portable content,
+including a public or shared Memo that readers may open outside its project.
+`files/…` continues to mean the Memo's own attachments. Encode spaces as `%20`;
+parent traversal (`..`), empty path segments and URL query strings are rejected.
+
+SVG and raster images can be embedded this way. File links download the original
+with its filename; supported image, video and audio files retain their media type.
+
+The app resolves these paths using the reader's existing project/file access
+and obtains temporary storage URLs. Making a Memo public does not expose a
+private project file. Missing or unreadable files remain unavailable. Video
+links renew after expiration while retaining playback position; ordinary file
+links recheck access when clicked. Saved Markdown never contains signed URLs.
+This addresses files in the project tree; it does not treat arbitrary mounted
+source paths as project files.
+
+### Memo attachments
+
+Attachments inherit the memo's permissions.
+
+The default attachment limit is **200 MiB per file (209,715,200 bytes)**.
+Operators can override the limit with `NOTE_FILES_MAX_BYTES`. The API checks bytes received
+while streaming and returns HTTP 413 (`payload_too_large`) above the limit.
+This is the Memo files limit; project/source uploads use separate limits.
 
 **CLI**
 

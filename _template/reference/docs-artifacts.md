@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.333 9a6e1fe9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.335 740a750eb; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -443,6 +443,25 @@ the artifact creator and each version’s author and time, newest first.
 The picker includes older versions automatically. Hover or keyboard-focus a row
 to see its author before the time.
 Selecting a version loads its content.
+
+## Discuss an artifact
+
+The chat bubble opens the artifact’s ongoing conversation. Opening it only looks
+up an existing conversation; the first sent message creates one. Renaming the
+artifact or registering another version keeps the same conversation. See
+[Shared conversations](https://docs.dreamlake.ai/shared-conversations) for threaded replies, reviewed
+invitations and DreamBot request recovery.
+
+The conversation follows current artifact permissions. Readers can read;
+editors can post. Adding someone to another conversation does not grant access
+to this artifact. A share limited to the latest or one pinned version cannot
+open the conversation’s full history.
+
+The API uses `/namespaces/:slug/artifacts/:artifactId/chat`: `GET` looks up the
+room without creating it and `POST` opens it for first send. The route accepts an
+artifact identifier, URL slug or immutable catalog ID; the room binds to the
+catalog ID. Every request checks current access, including after a share is
+revoked or the artifact is deleted.
 
 ## Share it
 

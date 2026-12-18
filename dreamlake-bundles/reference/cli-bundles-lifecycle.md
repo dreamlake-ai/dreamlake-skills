@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.190.0 7faac934; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.191.0 700858e1; do not edit -->
 
 # Bundle lifecycle
 
@@ -310,7 +310,7 @@ Python dependency, follow [Develop a Python bundle](https://docs.dreamlake.ai/bu
 dl bundle install 'your-team/tabletop@v1.0.0#pick-block:mjlab'
 ```
 
-Install a task already added to the project. The selected backend can provide an install declaration. Otherwise the command uses the task’s declaration. Each hook is an argument array, executed in the specified bundled project directory. The optional `preInstall` array runs before `command`.
+Install a task already added to the project. The CLI contacts the registry to confirm that the locked installer and the restored file list match the published snapshot before executing it. Install commands run with your local privileges. The selected backend can provide an install declaration. Otherwise the command uses the task’s declaration. Each hook is an argument array, executed in the specified bundled project directory. The optional `preInstall` array runs before `command`.
 
 ```json
 {

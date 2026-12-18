@@ -1,6 +1,12 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.190.0 7faac934; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.191.0 700858e1; do not edit -->
 
 # Release notes
+
+## 0.191.0 — DreamBot in the installers
+
+The installers now install DreamBot (`dreambot`) after the CLI. DreamBot signs in with your CLI login and updates separately with `dreambot self-update`. Add `--cli-only` (PowerShell: `-CliOnly`, or set `DREAMLAKE_INSTALL_CLI_ONLY=1`) to install only the CLI. Rerun the default command to add DreamBot later; an installed CLI keeps its version and pin. If DreamBot cannot be installed, the CLI stays and the installer exits with status 3. `irm … | iex` no longer closes the PowerShell window, and `install.ps1` accepts running with no target under PowerShell 7.7. `dl hosts enroll --install-cli` installs only the CLI. `dreambot -p` needs server support that is not available yet; until then it sends nothing. [DreamBot](cli-installation.md#dreambot)
+
+`dl bundle install` checks the locked installer and the restored file list and hashes against the published snapshot before any hook runs. [Install](https://cli.dreamlake.ai/bundles/lifecycle#install)
 
 ## 0.190.0 — Artifact tags
 
