@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.335 740a750eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.336 2061e5e53; do not edit -->
 
 # Markdown authoring
 
@@ -351,11 +351,16 @@ stay separate, the editor gives the new one the other marker of its family
 (`-` and `*` for bullets, `.` and `)` for numbers), so they remain distinct
 lists. Both still display the same bullet or `.` delimiter.
 
-Consecutive items form a tight list. A blank line between items or between
-blocks within an item makes that list loose, with extra space between its
-items. Indent continuation paragraphs and child lists to the parent's text
-column (three spaces for `1. `; two for `- `). Their text remains aligned,
-including under a checkbox. The last block has no extra trailing margin.
+A list has one item spacing. A blank line between items (a "loose" list in
+CommonMark) does not add space between them; paragraphs within one item keep
+paragraph spacing. Indent continuation paragraphs and child lists to the
+parent's text column (three spaces for `1. `; two for `- `). Every kind of
+marker (bullet, number, checkbox) takes the same width, so every list's
+content starts at the same column and each nested level indents by the same
+step. A checkbox takes the marker's place; a numbered checklist keeps its
+number in the marker column and its checkbox starts the content, with the text
+after it. Numbers of three or more digits extend to the left. The last block
+has no extra trailing margin.
 
 Collapse an item with its chevron to keep its first line. Expand it to recover
 its paragraphs and nested lists; sibling items and nested fold states are

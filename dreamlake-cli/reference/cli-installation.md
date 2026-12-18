@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/installation.md at 0.191.0 700858e1; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/installation.md at 0.191.0 bf71cc77; do not edit -->
 
 # Installation
 
@@ -42,11 +42,15 @@ no Node or other runtime.
   not signed in, interactive `dreambot` offers to run `dl login --env prod`;
   `dreambot -p` (for coding agents) never prompts and reports a sign-in
   error instead. DreamBot needs CLI 0.140.0 or later.
-- **Coding-agent mode needs server support.** `dreambot -p` requests (tasks,
-  `--read-only` lookups and `--report`) work only once the DreamBot and
-  DreamLake services support them. Until then each request ends with an error
-  (`delegate_tasks_unsupported`, or `report_unsupported` for `--report`) and
-  nothing is sent. Interactive `dreambot` is not affected.
+- **Coding-agent mode.** Production supports `dreambot -p` for coding
+  agents: tasks, `--read-only` lookups and `--report`. It needs the released
+  DreamBot 0.1.0 or newer. The installer leaves existing development builds
+  and links in place, and a development build can also print 0.1.0. If
+  `dreambot --help` does not mention `dreambot -p`, check which `dreambot`
+  comes first on your `PATH`. A DreamBot or DreamLake service that does not
+  accept a request answers `delegate_tasks_unsupported` or
+  `report_unsupported`, and nothing is sent. See
+  [Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents).
 - **CLI only.** Add `--cli-only` (PowerShell: `-CliOnly`, or set
   `DREAMLAKE_INSTALL_CLI_ONLY=1`) to skip DreamBot:
 

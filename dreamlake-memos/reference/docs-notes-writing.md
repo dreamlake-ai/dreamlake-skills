@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.335 740a750eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.336 2061e5e53; do not edit -->
 
 # Writing and formatting
 
@@ -30,10 +30,13 @@ heading spaces and line breaks; raw Markdown keeps the source visible.
 ### Stable prefixes and structural Backspace
 
 List items show their marker in a fixed marker column: bullets, and ordinals
-right-aligned with tabular digits, so text starts at the same position for
-`1.` and `10.`. The column widens for a list that shows three-digit numbers,
-and task items have their own checkbox column. Bulleted, numbered and task
-items use the same spacing, and each nested level indents by the same step.
+right-aligned with tabular digits. Every kind of marker takes the same width,
+so content starts at the same position in every list, and each nested level
+indents by the same step whatever the kinds: a checkbox takes the marker's
+place, a numbered checklist keeps its number in the marker column with its
+checkbox at the content position, and numbers of three or more digits extend
+to the left. Every list uses one item spacing, even with blank lines between
+items.
 The source prefix of a list item (`-`, `1.`, `[ ]`) is hidden. A heading's `#`
 or a quote's `>` prefix shows in the left gutter while you edit that line.
 Activating a line keeps its body text in the same position and preserves its
@@ -53,6 +56,10 @@ item. In a list:
   numbers (in `1. 2. 3.`, the third item still shows 3). A second Backspace
   joins that paragraph to the end of the item above. Backspace on an empty
   item after the first deletes it.
+- **Option+Backspace** and **Cmd+Backspace** (Ctrl+Backspace on Windows and
+  Linux deletes a word) delete back to the start of the item's visible text,
+  never its marker or checkbox. At the text start they act as Backspace: an
+  empty item is removed and the list stays as it was.
 - Pasting a Markdown list with the caret at the end of an item's text, or in
   an empty item, adds the pasted items at that item's level.
 - Copying a selection that starts at an item's text includes its marker.
@@ -80,7 +87,8 @@ under the pointer or caret:
 - **Hovering a block's text** shows the block's address, such as `s1.p4` or
   `s1.ul2.li3`, in a small monospace label. A deep address that does not fit is
   cut from its start; the label's tooltip has the full address.
-- **Hovering the gutter** shows the block's drag handle.
+- **Hovering the gutter** shows the block's drag handle. Between blocks it
+  belongs to the nearer one; below a list, that is the list's last item.
 - **Editing a block** shows its drag handle, or, for a heading, its `#` prefix.
 
 The address, the handle and a heading's prefix never show together. Viewers
