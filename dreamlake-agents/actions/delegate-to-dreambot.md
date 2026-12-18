@@ -1,17 +1,13 @@
 # Delegate to the user's DreamBot from a local coding agent
 
-**Unreleased preview.** `dreambot -p` is still under review. Released
-`dreambot` installs do not have it yet. Use this action only when the
-capability check below passes, and tell the user it is a preview.
-
 Claude Code, Codex and agy can hand the user's own DreamBot one task, or one
 read-only DreamLake lookup, with `dreambot -p`. DreamBot works under the user's
 DreamLake login and DreamBot settings. You keep the code and the repository.
 The installed `dreambot -p --help` is the authority for flags, statuses and
 exit codes. The docs page
 [Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents)
-explains them once it is published; while it is not reachable, use the help and
-the templates below.
+explains them. If that page is not reachable, use the help and the templates
+below.
 
 Use it when the user asks you to get something done through their DreamBot or
 their DreamLake account, for example their memos, todos or connected apps.
@@ -24,11 +20,12 @@ around a refusal from another interface.
 command -v dreambot && dreambot -p --help
 ```
 
-If either fails, or the help has no `dreambot -p` usage, stop. When the help
-differs from the templates below, follow the help. Tell the user
-that delegating to DreamBot is an unreleased preview that their installed
-`dreambot` does not have. Do not call DreamBot's or DreamLake's HTTP routes
-yourself instead.
+If either fails, or the help has no `dreambot -p` usage, stop. Tell the user
+that delegating needs `dreambot` 0.1.0 or newer: the standard DreamLake
+installer installs it, and `dreambot self-update` updates it. Do not install or
+update it yourself unless the user asks, and do not call DreamBot's or
+DreamLake's HTTP routes yourself instead. When the help differs from the
+templates below, follow the help.
 
 Run `dreambot -p` as an ordinary shell command: Claude Code's Bash tool,
 Codex's shell, or agy's terminal. It needs network access and the user's
@@ -79,7 +76,7 @@ Decide by `status` (or the exit code), never by parsing `result` text:
 | `running` | Accepted, not a failure. Do not send it again. Continue with `dreambot -p --status <task> --timeout <sec>`, or tell the user it is still running and give them `task`. |
 | `needs_approval` | Accepted, waiting for the user. Tell them to open `dreambot` and decide it in `/approvals`. After they say they are done, run `--status <task>`. You can never approve it. |
 | `failed`, `cancelled` | Report `error.message` and `error.action`. Do not retry with other flags to get around it. |
-| `error` | Report it. When `error.action` says to rerun with the same `--request-id`, do that once. |
+| `error` | Report it. When `error.action` says to rerun with the same `--request-id`, do that once. `signin_required`: give the user `error.action`; never sign in for them. `delegate_tasks_unsupported` or `report_unsupported`: the service did not accept it and nothing was sent; do not retry. |
 
 ```bash
 dreambot -p -r "$session_id" "<next message>"     # follow-up; add --read-only only if the first had it

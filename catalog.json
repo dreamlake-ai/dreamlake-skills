@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "v2026.12.17.1",
+  "version": "v2026.12.17.1-3-ge61376e9",
   "skills": {
     "dreamlake-agents": {
-      "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p (preview).",
+      "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p.",
       "requires": [
         "dreamlake-cli",
         "dreamlake-links"
