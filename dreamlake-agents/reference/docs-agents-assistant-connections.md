@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.335 740a750eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.336 db06d5e43; do not edit -->
 
 # Assistant connections for agents
 
@@ -90,6 +90,10 @@ resume with a first prompt, and DreamBot's tmux send). A memory body with a
 credential is refused before anything is recorded. Nothing written in a
 message, quote or document approves these; approve them in DreamLake or with
 `/approvals` in the `dreambot` terminal.
+
+The same rules apply to tasks that a local coding agent hands DreamBot with
+`dreambot -p`. See
+[Call DreamBot from Claude Code, Codex and agy](docs-agents-dreambot-local-agents.md).
 
 ### Relaying a message from Slack
 

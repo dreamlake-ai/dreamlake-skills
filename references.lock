@@ -28,23 +28,30 @@
       {
         "url": "https://docs.dreamlake.ai/agents/authoring",
         "file": "reference/docs-agents-authoring.md",
-        "version": "0.1.335 740a750eb",
-        "source_sha256": "be603455f515019d6ab2442a771b4a4fa8539a8d48a6cec2f65b835b00af57f8",
-        "sha256": "9660c4c7aee39d2f38ab98a2e1177e801441d2e3db5a276c6b97e7941551e874"
+        "version": "0.1.336 db06d5e43",
+        "source_sha256": "9027b87cf34259cd861a84b96710ea6fc79366f3fe79952b25ca68e4bace97e9",
+        "sha256": "6f9682b14bdda5d6e6e2c05ca16a85b94699a28b51f6c93e3eedf4334eacf2ac"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/assistant-connections",
         "file": "reference/docs-agents-assistant-connections.md",
-        "version": "0.1.335 740a750eb",
-        "source_sha256": "d688ed2f4aeb8e90d37afab84227b0105d72a1a5f46f57afcbad0d7a975d5c12",
-        "sha256": "32d64c6a2b97d331b1ee2f97f7717466e55f28835248b9f9846ad8a18c155f2c"
+        "version": "0.1.336 db06d5e43",
+        "source_sha256": "ec6e5d386e4a50887253d465499f4a65c2edc1feb53380e5df5fca949172cb94",
+        "sha256": "9bc1fa96226826fca7fc041e9fd1a37b4d302fe65618fd8e585cf2f3a7c0c255"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/resource-tools",
         "file": "reference/docs-agents-resource-tools.md",
-        "version": "0.1.335 740a750eb",
-        "source_sha256": "f3d38d0c0e1036b93a3db634946c534fc83b761d6e9957840442e81cc415acf2",
-        "sha256": "58d441dd924e765456df7af99effe46d369d538f8446c895c40c6c3f403ab03d"
+        "version": "0.1.336 db06d5e43",
+        "source_sha256": "d1d3eaa5984924574566fb2d0462049b7dc3c104dc08406ed2a6bc77964341be",
+        "sha256": "f115c9edfea278990748f65cc8ff34d8c0b7c5ab82c4fd17fc2196e7ea25ba23"
+      },
+      {
+        "url": "https://docs.dreamlake.ai/agents/dreambot-local-agents",
+        "file": "reference/docs-agents-dreambot-local-agents.md",
+        "version": "0.1.336 db06d5e43",
+        "source_sha256": "6869ea6ad96ec644336e1266e797588c2f02cb076a815d7bcfd8a1db3748fa83",
+        "sha256": "241edf6539e1c033d9c5843820199c3889f4c3d75c8457ff33b58334c8721f69"
       },
       {
         "url": "https://cli.dreamlake.ai/agents",

@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "version": "v2026.12.15.1-1-g17f1b494",
+  "version": "v2026.12.18-4-g146524d6",
   "skills": {
     "dreamlake-agents": {
-      "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, and read or reduce its Assistant connections.",
+      "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p.",
       "requires": [
         "dreamlake-cli",
         "dreamlake-links"
       ],
       "tools": null,
-      "files": 8
+      "files": 9
     },
     "dreamlake-annotations": {
       "description": "Create, extend, revise and read DreamLake annotations with the Python SDK; manage titles, URL slugs, visibility and signed-in sharing through the metadata API or CLI while preserving resource identity.",

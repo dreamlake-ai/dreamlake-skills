@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.335 740a750eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.336 db06d5e43; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -117,6 +117,7 @@ The agent cannot change these, because they would widen its own authority:
 | DreamBot permission mode | `/permissions` in the `dreambot` terminal |
 | DreamBot connection access | `/tools reconnect` in the `dreambot` terminal |
 | Pending approvals | `/approvals` in the `dreambot` terminal |
+| Slack completion reports | `/reports` in the `dreambot` terminal (see [Call DreamBot from Claude Code, Codex and agy](docs-agents-dreambot-local-agents.md#approval-and-settings)) |
 
 ## Diagnose Project access
 
