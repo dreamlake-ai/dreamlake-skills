@@ -1,4 +1,18 @@
-# List artifacts
+# List or find artifacts
+
+To find a specific artifact, search instead of listing the whole catalog:
+
+```bash
+dl artifact search <text> [--namespace <slug>] [--limit <n>] [--cursor <n>]
+dl artifact search <text> --scope me     # yours plus shared with you
+```
+
+It matches the title, artifact ID or a tag (not descriptions or content), one
+page at a time; follow `more: --cursor <n>` only when the artifact was not on
+the first page. Options: `dl artifact search --help`. An older CLI has no `artifact search`, and a server without the search route
+answers 404; in either case fall back to `dl artifact list`.
+
+To browse a namespace:
 
 ```bash
 dl artifact list [--namespace <slug>]
