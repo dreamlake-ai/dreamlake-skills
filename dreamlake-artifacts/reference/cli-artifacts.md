@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.196.0 9a63052e; do not edit -->
 
 # Artifacts
 
@@ -50,7 +50,7 @@ dl artifact push ./chart.jsx --id sales-chart   # v2 of the same artifact
 Use `--tags docs,guide` to replace the full list on a push or with
 `dl artifact meta set`. Omit both tag options to keep existing tags.
 Use `--clear-tags` to remove them all. Metadata edits keep the content version.
-Inspect tags with `dl artifact meta show` or `dl artifact list`.
+Inspect tags with `dl artifact meta show` or `dl artifact list`; `dl artifact search <tag>` finds them.
 
 Tags are visible to artifact readers. Changing them requires namespace management
 access. Supply up to 32 comma-separated labels of up to 64 characters each.
@@ -418,6 +418,22 @@ and the default card, and what the gallery and list wells are cut for. Keep
 the subject in the middle — some platforms crop the edges (a 16:9 chat card
 shows the middle band of a 4:3 image). Platforms cache a card for days, so a
 changed cover or a revoked share link can keep showing in old messages.
+
+## Searching
+
+```bash cli-help="artifact search"
+dl artifact search dashboard
+dl artifact search release --kind html --limit 20
+dl artifact search --scope me --json        # yours plus shared with you
+dl artifact search report --cursor 50       # the next page
+dl artifact search draft --deleted          # the Trash (members only)
+```
+
+`search` matches the text, case-insensitively, inside an artifact's title, ID
+or tags; it does not search descriptions or content. It reads one page (50 by
+default, at most 200) and prints `more: --cursor <n>` when another follows.
+Outside your own namespaces it returns public artifacts only, the same as the
+catalog. It needs a server that serves `GET /artifacts/search`.
 
 ## Listing, deleting, restoring
 

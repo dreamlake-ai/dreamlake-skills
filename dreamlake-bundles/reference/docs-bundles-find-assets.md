@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.340 87b3c3340; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.345 d5ef9d0cf; do not edit -->
 
 # Find and share bundle assets
 

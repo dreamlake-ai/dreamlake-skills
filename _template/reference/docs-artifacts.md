@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.340 87b3c3340; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.345 d5ef9d0cf; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -365,7 +365,9 @@ creation or modification controls. Profile uses an avatar rail; the application
 uses resource navigation for the namespace in the URL.
 
 Your personal **Artifacts** catalog offers
-namespace selection, search, file kind, and Trash. It shows matching artifacts
+namespace selection, search, file kind, and Trash. Search matches an artifact's title,
+ID or tags, case-insensitively; it does not search descriptions or content.
+The catalog loads 50 artifacts at a time and loads more as you scroll. It shows matching artifacts
 regardless of who created or edited them.
 
 In an organization you belong to, the person filter starts at **all**.

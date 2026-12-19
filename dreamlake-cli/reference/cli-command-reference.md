@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.196.0 9a63052e; do not edit -->
 
 # Command reference
 
@@ -24,7 +24,7 @@ teams, artifacts, scenes,
 libraries, provider/storage/queue definitions, provider registrations,
 service accounts, queues, infrastructure stacks, layouts, installed skills,
 Vault metadata, ownership transfer requests, and nested groups whose help identifies a default list action. For Harbor,
-use the explicit commands `dl benchmarks list` and `dl benchmarks jobs list`.
+use the explicit commands `dl benchmarks list` (benchmark releases), `dl benchmarks distributions list` (registry packages) and `dl benchmarks jobs list`.
 `auth env` also lists saved login environments. Groups without a `list`
 operation retain their existing behavior.
 
@@ -321,6 +321,7 @@ See [Agent skills](cli-skills.md).
 | `artifact push <file> [--title] [--kind] [--id]` | Push a new version; kind is auto-detected from the extension |
 | `artifact push <file> [--visibility <v>] [--share]` | Make it public, or issue a `?share=` token |
 | `artifact list [--namespace <ns>] [--json]` | List artifacts in a namespace |
+| `artifact search [query] [--scope me] [--kind] [--limit] [--cursor] [--json]` | Search titles, IDs and tags a page at a time |
 | `artifact delete <id> [--yes]` | Soft-delete (restorable) |
 | `artifact delete <id> --permanent` | Purge storage and catalog — irreversible |
 | `artifact restore <id>` | Restore a soft-deleted artifact |

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/benchmarks.md at 0.196.0 9a63052e; do not edit -->
 
 # Benchmarks
 
@@ -9,7 +9,7 @@
 The namespace commands below (CLI 0.183.0+) use the same signed-in profile, authorization and run records as the [Harbor web application](https://dreamlake.ai/fortyfive/harbor). Start at the command menu or open the [Harbor product guide](https://docs.dreamlake.ai/harbor/).
 
 ```bash cli-help="benchmarks"
-dl benchmarks benchmarks --help
+dl benchmarks list --help
 dl benchmarks participants --help
 dl benchmarks runs --help
 dl benchmarks jobs --help
@@ -20,6 +20,18 @@ To [link a release or trial in Chat or a Memo](https://cli.dreamlake.ai/notes/ri
 copy the benchmark’s full `ref` or the recorded run’s `id`. Keep the release tag and entry together.
 
 ### Find a released benchmark or test
+
+List the benchmark releases you can read, then resolve one reference to its exact snapshot and hashes. Each listed row carries `ref` and `title`. Pass `--query` to filter and the returned `nextCursor` to `--cursor` for the next page.
+
+```bash cli-help="benchmarks list"
+dl benchmarks list --namespace fortyfive --json
+```
+
+```bash cli-help="benchmarks resolve"
+dl benchmarks resolve 'fortyfive/harbor-cookbook-baselines@v1.0.0#cookbook-baselines' --json
+```
+
+`dl benchmarks benchmarks list` and `dl benchmarks benchmarks resolve` remain as aliases with the same options and output.
 
 ```bash cli-help="benchmarks benchmarks list"
 dl benchmarks benchmarks list --namespace fortyfive --json
@@ -86,8 +98,8 @@ Use a signed-in DreamLake profile to read the official task release and its cont
 dl benchmarks show fortyfive/harbor-offline-ledger@v1.0.0#accepted-units --json
 ```
 
-```bash cli-help="benchmarks list"
-dl benchmarks list --namespace fortyfive --limit 20 --json
+```bash cli-help="benchmarks distributions list"
+dl benchmarks distributions list --namespace fortyfive --limit 20 --json
 ```
 
 The released CPU worker accepts one local Docker trial at a time. The worker owns its service address, private token and durable job state. Start it from the published [worker guide](https://github.com/dreamlake-ai/dreamlake-pipeline-examples/tree/main/harbor/worker). Use `HARBOR_API_KEY` for that worker and `--worker` or `DREAMLAKE_HARBOR_WORKER` to select its address. The default is `http://127.0.0.1:8390`. Remote workers require HTTPS. Registry and Source requests use the signed-in DreamLake profile.
@@ -114,6 +126,18 @@ dl benchmarks jobs artifacts JOB_UUID --output ./new-result-directory
 ```
 
 The artifact command creates a new directory and writes the original job lock and rollout files. Completion state and individual rewards remain separate in the job and rollout models.
+
+## Migrate from CLI 0.194.0 and earlier
+
+From CLI 0.195.0, `dl benchmarks list` lists benchmark releases and `dl benchmarks resolve REF` resolves one. Through 0.194.0, `dl benchmarks list` listed registry distributions.
+
+| Before | Now |
+| --- | --- |
+| `dl benchmarks benchmarks list` | `dl benchmarks list` (the old spelling still works) |
+| `dl benchmarks benchmarks resolve REF` | `dl benchmarks resolve REF` (the old spelling still works) |
+| `dl benchmarks list` (registry distributions) | `dl benchmarks distributions list` |
+
+A script that read distributions from `dl benchmarks list` must switch to `dl benchmarks distributions list`. That command keeps the options, defaults, JSON fields (`items`, `bundles`, `nextCursor`, `viewerIsMember`), text output and exit status of the old command. The new `dl benchmarks list` returns `benchmarks` and `nextCursor` instead. Cursors from one command do not apply to the other, so restart pagination after switching.
 
 ## TypeScript client
 

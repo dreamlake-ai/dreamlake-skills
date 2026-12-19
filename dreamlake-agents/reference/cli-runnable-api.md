@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.196.0 9a63052e; do not edit -->
 
 # Runnable registry API
 
@@ -153,3 +153,32 @@ an explicit schema before implementation. See [workflows](https://cli.dreamlake.
 Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
+
+## Rename or retire a runnable
+
+These commands require a CLI build containing the head-management commands.
+Use the exact name or full ID. A rename keeps the ID, module, qualname, filings
+and immutable versions. Update callers that address the old name.
+
+```bash cli-help="runnable rename"
+dl runnable rename old-reviewer reviewer --namespace lab
+```
+
+Retirement archives the catalog entry. The name remains reserved and direct
+ID reads remain available. Archiving does not revoke access or stop running jobs.
+
+```bash cli-help="runnable update"
+dl runnable update reviewer --retire --namespace lab
+dl runnable list --include-retired --namespace lab
+dl runnable update reviewer --restore --namespace lab
+```
+
+The CLI reads the head and sends a PATCH by ID with `expectedUpdatedAt`.
+After a conflict, inspect the current record before deciding whether to retry.
+
+For `dl declare`, a file containing `{"kind":"agent","name":"demo-bot"}`
+keeps its plain name. The CLI fills in `agents` and `demo_bot` as the module
+and qualname. Undotted session and UDF names default to `sessions` and `udfs`
+respectively. Explicit module and qualname pairs and dotted names keep their
+existing behavior. A file containing only a name requires
+`--collection runnables` and defaults to UDF. Declaration creates a head only.

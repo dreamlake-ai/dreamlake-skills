@@ -1,6 +1,24 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.196.0 9a63052e; do not edit -->
 
 # Release notes
+
+## 0.196.0 — Artifact search
+
+`dl artifact search [query]` finds artifacts by a case-insensitive substring of the title, artifact ID or a tag, one page at a time, through the server's `GET /artifacts/search`. It takes `--namespace`, `--scope namespace|me` (`me`: yours plus shared with you), `--kind`, `--sort`, `--limit`, `--cursor`, `--deleted` (the Trash, members only) and `--json`, and prints the cursor for the next page after a full page. The TypeScript SDK adds `artifacts(ns).search()`. `dl artifact list` is unchanged. [Artifacts](cli-artifacts.md)
+
+## 0.195.0 — Benchmark release names (breaking)
+
+`dl benchmarks list` now lists benchmark releases and `dl benchmarks resolve REF` resolves one to its snapshot and hashes. `dl benchmarks benchmarks list` and `resolve` remain as aliases with identical output. The registry-distribution listing that `dl benchmarks list` printed through 0.194.0 is now `dl benchmarks distributions list`, with the same options, JSON fields, output and exit status; scripts that read distributions must switch to it and restart pagination. `dl benchmarks run` and `dl benchmarks jobs` now report an unreachable worker in one line naming its address instead of printing a stack. [Migration table](https://cli.dreamlake.ai/benchmarks#migrate-from-cli-01940-and-earlier) · [Harbor Framework CLI](https://cli.dreamlake.ai/harbor)
+
+## 0.194.0 — Unified Memo search (breaking)
+
+`dl memos search`, `dl memos grep`, `dl agents memos` and the TypeScript SDK search through the unified `GET /memos/search`. The removed search routes are not used, so this version requires a server that serves `/memos/search`. `memos(ns).search` and `memos.search({namespace, q})` require a nonblank query and refuse a nonzero offset together with a cursor; `memos(ns).list()` takes no query; `searchAllMemos` searches every readable namespace and returns typed groups and coverage. [Create and find memos](cli-notes-getting-started.md) · [TypeScript API](https://cli.dreamlake.ai/dev/typescript-api)
+
+## 0.193.0 — Runnable names and agent references
+
+Use `dl runnable rename old-name new-name` to keep the same ID and history. Retire a runnable with `dl runnable update new-name --retire` and bring it back with `--restore`. Declaration files now accept a name without a module. [Runnable API](cli-runnable-api.md)
+
+Run `dl agents memos <agent-id>` to find visible memos that link to an agent. [Agent references](cli-agents.md#find-memos-linking-an-agent)
 
 ## 0.192.0 — DreamBot 0.1.1
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.196.0 9a63052e; do not edit -->
 
 # Create and find memos
 
@@ -60,6 +60,10 @@ the owner's namespace. Use IDs, slugs, or exact titles; prefer full IDs in scrip
 because titles can repeat. Slug/title lookup includes archived memos and follows
 catalog pages.
 Search matches titles and indexed bodies by case-insensitive substring.
+`search` and `grep` both call the unified `GET /memos/search`; the catalog
+listing (`dl memos list`) takes no query. The table asks only for matching
+sections (`include=snippets`); `--json` returns full rows with matching sections,
+Projects and bindrs.
 
 ## Create or follow a memo
 

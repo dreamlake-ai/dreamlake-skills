@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.340 87b3c3340; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.345 d5ef9d0cf; do not edit -->
 
 # Memos
 
@@ -82,9 +82,10 @@ and visibility. In an organization you belong to, DreamBot can use `creatorName`
 For “today,” specify a time zone if the conversation has not established one.
 The tools `dreamlake_notes_list` and `dreamlake_notes_search` pass
 `createdBy`, `createdSince` (inclusive) and `createdBefore` (exclusive)
-to `GET /namespaces/:slug/notes`. Both timestamps require a UTC offset.
+to `GET /namespaces/:slug/notes` (listing) and `GET /memos/search` (search).
+Both timestamps require a UTC offset.
 The API applies the filters before counting and paginating visible Memos.
-Rows include the creator’s user ID and creation timestamp. Cross-namespace text search through `GET /me/notes/search` also accepts creator IDs, handles and creation-time bounds. Name lookup requires one organization namespace. Check the returned coverage and follow the cursor to continue a federated search.
+Rows include the creator’s user ID and creation timestamp. Cross-namespace search (`GET /memos/search?scope=all`) also accepts creator IDs, handles and creation-time bounds. Name lookup requires one organization namespace. Check the returned coverage and follow the cursor to continue a federated search.
 
 ## In this section
 

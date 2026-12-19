@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.196.0 9a63052e; do not edit -->
 
 # Rich content and HTML
 
@@ -120,7 +120,7 @@ supported app syntax. Replace the sample values with records you can read.
 | --- | --- |
 | Task | Copy the [Task directive](cli-tasks.md#copy-a-task-reference-for-a-memo) with its Project slug. |
 | Agent | Use the full definition ID from [Agents](cli-agents.md). A session ID addresses a different resource. |
-| Benchmark | Copy the released `ref` from `dl benchmarks benchmarks list`. Keep the immutable tag and entry. |
+| Benchmark | Copy the released `ref` from `dl benchmarks list`. Keep the immutable tag and entry. |
 | Evaluation | Use the trial UUID from `dl benchmarks runs list`, or copy the installation and job ID pair from [CI/CT runs](https://cli.dreamlake.ai/cict). |
 
 The app also reads `:evaluation[acme-robotics/12345-987654321]`. Keep the

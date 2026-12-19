@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.192.0 ba3844c7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.196.0 9a63052e; do not edit -->
 
 # Agents
 
@@ -606,3 +606,16 @@ materialize context or grant resource access. The execution identity must
 resolve and authorize all required resources before starting. Mutable context
 cannot promise exact replay. A reusable named execution workspace is proposed;
 it is distinct from namespace/account ownership and is not resolved by this CLI.
+
+## Find memos linking an agent
+
+```bash cli-help="agents memos"
+dl agents memos 507f1f77bcf86cd799439012 --namespace lab --json
+```
+
+Use the full ID, including for a retired agent. The namespace selects the memos
+to search. This is a text lookup for `:agent[namespace/id]` and
+`/namespace/agents?agent=id`. It can include quoted examples and code. It
+returns each visible memo once with the first matching line. Add
+`--include-archived` to search archived memos. Check `truncated`, `partialNotes`
+and `staleNotes` before relying on a negative result.

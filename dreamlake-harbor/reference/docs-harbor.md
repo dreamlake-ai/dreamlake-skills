@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.340 87b3c3340; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.345 d5ef9d0cf; do not edit -->
 
 # Harbor
 
@@ -8,7 +8,7 @@ The catalog lists released benchmarks by namespace and entry name. Select a row 
 
 [Get started with a public benchmark](https://docs.dreamlake.ai/harbor/getting-started) · [Benchmark schema and YAML example](https://docs.dreamlake.ai/harbor/benchmark-schema) · [All DreamLake CLI commands](https://cli.dreamlake.ai/benchmarks/commands/)
 
-**Compatibility.** With Harbor 0.28.0, all 128 command help pages and five version, discovery and invalid-argument checks produced identical terminal output and exit status through the DreamLake wrapper and the upstream binary. Native Harbor runs upstream task directories and job configs. DreamLake also catalogs released tasks in Bundles, resolves dependencies to content hashes, admits namespace runs on authorized workers and archives results. These are DreamLake extensions. The enrolled-worker API supports the protocols it advertises. A release in the catalog does not establish that every upstream agent, sandbox or hosted API operation is available through that worker. [Command-by-command verification](https://docs.dreamlake.ai/harbor/cli-compatibility-0.28.0.json) · [Scored Docker runs](https://docs.dreamlake.ai/harbor/verified-docker-runs.json)
+**Compatibility.** With Harbor 0.30.0, all 153 command help pages and five version, discovery and invalid-argument checks produced identical terminal output and exit status through the DreamLake wrapper and the upstream binary. The earlier Harbor 0.28.0 check covered 128 help pages. Native Harbor runs upstream task directories and job configs. DreamLake also catalogs released tasks in Bundles, resolves dependencies to content hashes, admits namespace runs on authorized workers and archives results. These are DreamLake extensions. The enrolled-worker API supports the protocols it advertises. A release in the catalog does not establish that every upstream agent, sandbox or hosted API operation is available through that worker. [Command-by-command verification](https://docs.dreamlake.ai/harbor/cli-compatibility-0.30.0.json) · [Scored Docker runs](https://docs.dreamlake.ai/harbor/verified-docker-runs-0.30.0.json)
 
 ## Share a release or trial
 
@@ -64,7 +64,7 @@ Expand **Evaluation runs** on a pinned participant to see runs associated with t
 
 ## Reproduce the Cookbook baselines
 
-The [public upstream Cookbook](https://github.com/harbor-framework/harbor-cookbook/tree/2700bb28301ca93b191899c88d1cd10384024a81/harbor_cookbook/recipes) provides a greeting task and an email deduplication task with two rewards. The [DreamLake benchmark release](https://dreamlake.ai/fortyfive/bundles/harbor-cookbook-baselines/v/1/entries/cookbook-baselines) fixes those recipes at upstream commit `2700bb2`. Run the released tasks on a Docker host with Harbor 0.28.0, the DreamLake CLI signed in, and `uv` available. The original verifiers need outbound package access.
+The [public upstream Cookbook](https://github.com/harbor-framework/harbor-cookbook/tree/2700bb28301ca93b191899c88d1cd10384024a81/harbor_cookbook/recipes) provides a greeting task and an email deduplication task with two rewards. The [DreamLake benchmark release](https://dreamlake.ai/fortyfive/bundles/harbor-cookbook-baselines/v/1/entries/cookbook-baselines) fixes those recipes at upstream commit `2700bb2`. Run the released tasks on a Docker host with Harbor 0.30.0, the DreamLake CLI signed in, and `uv` available. The original verifiers need outbound package access.
 
 ```sh
 dl bundle pull fortyfive/harbor-cookbook-examples@1 -o cookbook
@@ -83,7 +83,7 @@ Inspect the native job and trial receipts alongside the verifier output. The [ar
 ## CLI, agent skill and MCP
 
 - [Benchmarks CLI reference](https://cli.dreamlake.ai/benchmarks/) — run `dl benchmarks --help` with DreamLake CLI 0.183.0 or later. Use `dl benchmarks jobs` for upstream Harbor jobs and `dl benchmarks runs` for namespace web-run profiles, submissions and results.
-- [Harbor agent skill (preview)](https://github.com/dreamlake-ai/dreamlake-skills/blob/3128093573f2763773fa0d86846684a4474a056d/dreamlake-harbor/SKILL.md) — read the submitted evaluation instructions at this fixed revision. Installation will be available after the skill is published.
+- [Harbor agent skill](https://github.com/dreamlake-ai/dreamlake-skills/tree/main/dreamlake-harbor) — install it for Claude Code and Codex with `dl skill install dreamlake-harbor --global --agent all`. It covers the publish, run, compare and tools procedures.
 - [Connect an MCP client](docs-mcp.md) — configure the hosted endpoint at `https://mcp.dreamlake.ai/mcp` using your account's OAuth or bearer-token setup. Discover the tools in your client and use the same namespace grants and enabled workers as in the web app.
 
 To browse participants, use `dl benchmarks participants list --help` and `dl benchmarks participants resolve --help` for the supported arguments. In an MCP client that lists the participant tools, use `harbor_participants_list` to browse the catalog and `harbor_participant_resolve` to inspect an entry. Both use the caller’s namespace and Source permissions. Published agents, checkpoints and policies can have fixed revisions. Serving aliases and draft agents are mutable.
