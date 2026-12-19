@@ -38,7 +38,8 @@ command. Never copy or pass tokens yourself.
    sent verbatim. Put no secrets, tokens or credentials in it.
 2. Choose its kind:
    - A question that only reads DreamLake: add `--read-only`.
-   - Anything that acts: the default task.
+   - Anything that acts: the default task. For a change to DreamLake data,
+     follow [Change DreamLake data](#change-dreamlake-data) as well.
 3. Pick a `--request-id` for this one logical request, and reuse it if you have
    to retry the same request. It makes the retry safe.
 4. Add options only on request:
@@ -88,6 +89,36 @@ When `--cancel` answers with `error.code` `cancel_needs_decision`, the task is
 waiting for approval of one action and could not be stopped. Only that action
 is held; what the task did before it has already run. Tell the user to decline
 it in `dreambot` → `/approvals`.
+
+## Change DreamLake data
+
+Use this when the user asked for one specific change in DreamLake, for example
+a memo's visibility, a project's access or a workflow run.
+
+1. Send it as a task. Never add `--read-only`, because a lookup cannot change
+   anything.
+2. Name the exact target and the end state in the message. Give the namespace,
+   the project when there is one, the resource by name or ID, and the change
+   the user wants. When the user did not say which one, ask them before you
+   send.
+3. Ask DreamBot to say for each change whether DreamLake confirmed it or only
+   staged it, with its receipt.
+4. Keep the default permission mode unless the user chose another. See
+   [Permissions](../reference/docs-agents-dreambot-local-agents.md#permissions).
+
+Act on the result:
+
+- **Confirmed.** Report the change as done, with what DreamBot said changed.
+- **Staged or not confirmed.** Report exactly that. Do not call it done.
+- **`needs_approval`.** The user approves the exact call in `dreambot` →
+  `/approvals`. Some changes always need it, whatever the mode. Never resend
+  with another mode or `--dangerously-skip-permissions` to avoid it.
+- **DreamBot cannot use DreamLake, or may not change it.** Report the error
+  and its `action`. The user decides DreamBot's DreamLake access in their own
+  settings. Do not change that access or try another interface.
+- **Running, timed out or uncertain.** Never send the change again as a new
+  task or with a new `--request-id`. Continue with `--status`, or ask in the
+  same session with `-r` whether the change is in place.
 
 ## 4. Report to Slack, only when asked
 
