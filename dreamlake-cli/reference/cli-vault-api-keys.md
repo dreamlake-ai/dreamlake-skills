@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/vault-api-keys.md at 0.191.0 bf71cc77; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/vault-api-keys.md at 0.192.0 ba3844c7; do not edit -->
 
 # Third-party API keys in pass and Vault
 

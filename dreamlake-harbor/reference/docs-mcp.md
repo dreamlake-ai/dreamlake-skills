@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.337 f7b990616; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.340 87b3c3340; do not edit -->
 
 # MCP
 
@@ -10,8 +10,8 @@
 https://mcp.dreamlake.ai/mcp
 ```
 
-**66 tools** — 48 read, 18 write — each authorized by your own DreamLake
-permissions. Source: [dreamlake-ai/dreamlake-mcp](https://github.com/dreamlake-ai/dreamlake-mcp).
+Read and write tools, each authorized by your own DreamLake permissions. Your
+client's tool list is the live catalog. Source: [dreamlake-ai/dreamlake-mcp](https://github.com/dreamlake-ai/dreamlake-mcp).
 
 ## Install with an agent
 
@@ -103,7 +103,10 @@ JSON. Still rolling out; tools without a view just return structured data.
 
 ## Tools
 
-### Read — 48
+The read and write lists show examples. Your client's tool list has every
+tool the server currently offers.
+
+### Read
 
 - **Identity** — `whoami`
 - **Memos** — `memos_list` · `memos_search` · `memos_read` · `memos_sections`
@@ -118,10 +121,26 @@ JSON. Still rolling out; tools without a view just return structured data.
 - **Bindrs** — `bindrs_list` · `bindrs_read` · `bindrs_project_list`
 - **Namespaces** — `namespaces_list` · `namespace_stats`
 
-### Write — 18
+### Write
 
 - **Memos** — `memos_create` · `memos_write_body` · `memos_patch_body` · `memos_section_replace` · `memos_section_delete` · `memos_update_metadata` · `memos_tag_version`
 - **Catalog** — `projects_create` · `projects_update` · `datasets_create` · `datasets_update` · `datasets_add_bindrs` · `episodes_create` · `episodes_update` · `bindrs_create` · `bindrs_update` · `bindrs_tag_node` · `bindrs_mount_resource`
+
+### Business writes
+
+These 29 operations are the complete set. Each one calls a single DreamLake
+route with your login, and that route's own permission checks apply. They're
+marked destructive, so your client may ask before it runs one.
+
+- **Memos** — `memos_create_with_visibility` · `memos_change_settings` · `memos_delete` · `memos_set_share_link` · `memos_rotate_share_link` · `memos_revoke_share_link` · `memos_revoke_share_access`
+- **Projects** — `projects_create_with_access` · `projects_change_settings` · `projects_set_access` · `projects_set_grant` · `projects_revoke_grant`
+- **Datasets & episodes** — `datasets_rename` · `datasets_delete` · `datasets_remove_bindrs` · `episodes_create_with_settings` · `episodes_change_settings`
+- **Bindrs** — `bindrs_change_visibility` · `bindrs_attach_member` · `bindrs_mount_with_grant`
+- **Workflows** — `workflows_create` · `workflows_update` · `workflows_delete` · `workflows_trigger` · `workflows_approve_run`
+- **Pipelines & runs** — `pipelines_create` · `pipelines_update` · `pipelines_delete` · `runs_cancel`
+
+DreamBot runs them only under your DreamBot permissions. See
+[DreamLake MCP business writes](https://docs.dreamlake.ai/agents/assistant-connections#dreamlake-mcp-business-writes).
 
   Call a chat model with your DreamLake token instead of a provider key.
   Give DreamLake access to a bucket or service, then use it from a Source.

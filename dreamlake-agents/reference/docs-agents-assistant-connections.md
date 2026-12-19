@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.337 f7b990616; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.340 87b3c3340; do not edit -->
 
 # Assistant connections for agents
 
@@ -94,6 +94,37 @@ message, quote or document approves these; approve them in DreamLake or with
 The same rules apply to tasks that a local coding agent hands DreamBot with
 `dreambot -p`. See
 [Call DreamBot from Claude Code, Codex and agy](docs-agents-dreambot-local-agents.md).
+
+### DreamLake MCP business writes
+
+DreamBot can also run the 29 named [business writes](https://docs.dreamlake.ai/mcp#business-writes) of
+the hosted MCP server. Examples are memo and project settings, share links,
+project grants, and workflow, pipeline and run changes. They add to DreamBot's
+native tools and don't replace them. Memo content, memories, Slack and the other
+native tools work as before, and DreamBot uses a native tool when one covers the
+same job.
+
+- **Where.** Your own DreamBot turns in the `dreambot` terminal, in your
+  verified Slack DM with DreamBot and in `dreambot -p` tasks. Web chat keeps
+  DreamLake's built-in tools and doesn't offer them. A `dreambot -p --read-only`
+  lookup never reaches them.
+- **As whom.** As you, the DreamBot's owner, through your existing DreamBot tool
+  grant. They're offered only when that grant includes writes.
+- **Permissions.** DreamLake decides each call like the matching native
+  operation, under your permission mode. A `dreambot -p` task uses the mode
+  pinned on it, **Auto** unless you choose another. In **Manual** you approve
+  the exact call. Your own access still applies, so changing a project's
+  access still needs project admin. A business write adds no permission, and
+  other MCP write tools stay unavailable to DreamBot.
+- **Projects.** A project operation is bound to one project and checked against
+  your access to it.
+- **One exact call.** An approval, and the two-minute token behind it, covers
+  that tool with those arguments only.
+- **Receipts.** A finished write returns `completed` with its execution
+  receipt. `staged` means DreamLake recorded an action that still waits for
+  review, not a finished change. A retry of the same call returns the earlier
+  receipt and doesn't write twice. A write DreamLake can't confirm is reported
+  as unconfirmed, never as done, and isn't run again.
 
 ### Relaying a message from Slack
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.337 f7b990616; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.340 87b3c3340; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -74,9 +74,12 @@ The corresponding authenticated API surfaces are:
   starting an external agent turn may also supply `actingNamespace` directly
   to the existing chat API. Every admission independently checks membership.
 
-These endpoints retain the deployment's built-in-agent access policy. Direct
-resource APIs retain their own authorization; an identity response grants no
-additional access.
+The deployment can enable interactive built-in agent chat for individual
+accounts outside the designated team. A personal namespace alone does not
+enable chat. A response of `403 agent_team_access_required` on a signed-in
+chat request means the account lacks access. Individual chat access grants
+no organization membership, private Project access, DreamBot terminal sign-in
+or Slack delegation. Resource APIs check the caller's own permissions.
 
 ## Choose tool permissions
 

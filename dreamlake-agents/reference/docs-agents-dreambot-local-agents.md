@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.337 f7b990616; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.340 87b3c3340; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -104,7 +104,10 @@ dreambot -p --cancel "$task"
 
 Each task runs under a permission mode that is pinned on its message when it is
 sent. Every retry, approval and resume of that message keeps the same mode.
-`dreambot -p` never uses or changes your saved DreamBot permission mode.
+`dreambot -p` never uses or changes your saved DreamBot permission mode. The
+pinned mode also decides the hosted MCP server's
+[business writes](docs-agents-assistant-connections.md#dreamlake-mcp-business-writes)
+that a task runs.
 
 ```sh
 dreambot -p --permission-mode manual "Rename my memo 'Q3 plan' to 'Q3 plan (draft)'."
@@ -121,6 +124,28 @@ Bypass does not skip shared Ask rules, approvals that are always required,
 approvals of an exact call, grants, or access checks. Calls that need one of
 those still wait for you: the result is `needs_approval`, with references in
 `approvals`.
+
+## Ask for a change
+
+Name the exact target and the end state you want, for example "Make the memo
+'Q3 plan' in project ml-ops private." DreamBot may then use one of the hosted
+MCP server's [business writes](docs-agents-assistant-connections.md#dreamlake-mcp-business-writes)
+under the task's pinned mode.
+
+- If DreamBot reports that its grant lacks write access, check DreamBot's
+  access to your DreamLake data in
+  [Assistant connections](docs-agents-assistant-connections.md#settings). A refusal can
+  also mean your own role on the target isn't enough, or the call waits for your
+  approval in `dreambot` → `/approvals`. A higher `--permission-mode` adds
+  neither a grant nor a role.
+- Only a `completed` receipt confirms that a write ran. A `staged` receipt
+  records an action that still waits for review, and an unconfirmed write is
+  reported as such. A task that ends doesn't by itself confirm any write.
+- Follow a task that's still running or waiting with
+  `dreambot -p --status TASK`. Don't send the request again with a new
+  `--request-id`, because that starts new work and can repeat the change. After
+  an unconfirmed write, check the target with a `--read-only` lookup before
+  asking again.
 
 ## Model and effort
 
@@ -141,7 +166,8 @@ dreambot -p --read-only "Which of my memos mention the vendor contract renewal?"
 ```
 
 `--read-only` creates a lookup session. DreamBot only reads DreamLake there, under
-your saved DreamLake permission mode. It takes no `--permission-mode` or
+your saved DreamLake permission mode. It never reaches the hosted MCP server's
+business writes. It takes no `--permission-mode` or
 `--dangerously-skip-permissions`. `sources` lists the memos the answer read, with
 their `https://dreamlake.ai` links.
 

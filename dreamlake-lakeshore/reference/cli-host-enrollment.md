@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.191.0 bf71cc77; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.192.0 ba3844c7; do not edit -->
 
 # Host enrollment
 

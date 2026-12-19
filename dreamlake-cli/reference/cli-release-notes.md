@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.191.0 bf71cc77; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.192.0 ba3844c7; do not edit -->
 
 # Release notes
+
+## 0.192.0 — DreamBot 0.1.1
+
+New installs and `dreambot self-update` get DreamBot 0.1.1. The default Manual setting now sends new Slack reports immediately, including from older clients. Auto sends immediately only to listed destinations. Existing pending reports still require approval. [DreamBot](cli-installation.md#dreambot)
 
 ## 0.191.0 — DreamBot in the installers
 
