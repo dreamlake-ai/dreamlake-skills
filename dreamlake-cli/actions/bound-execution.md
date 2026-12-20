@@ -7,6 +7,21 @@ in advance, as the docs describe. Check `dl --version` and
 `dl runnable bind --help` first. See
 [the complete contract](../reference/cli-bound-execution.md).
 
+For an inspection or SDK-only request, stop before the execution steps below.
+Read the installed client's capabilities and the
+[Runnable registry API](../reference/cli-runnable-api.md); select the requested
+binding by its exact digest. Keep the source version, execution digest and
+attempt identity separate. Do not create a replacement registry or invent a
+partner `job` command when the requested authority is missing.
+
+When working through Embr, discover the canonical Runnable operation and read
+its schema and required scope. Use the gateway it advertises, with the caller's
+current authority. Register only a binding the user asked to store; an inspection
+request does not authorize registration or execution. Keep private binding
+details out of a shared reply to people who cannot read them. If a requested SDK
+method or gateway operation is unavailable, report the installed capability gap;
+do not switch identities or grant host access to make it work.
+
 1. Register the UDF version and keep its immutable full SHA-256 reference
    (the runnable-register action). The code must be a configured snapshot whose
    project carries `pyproject.toml`, `uv.lock` and an exact `.python-version`:
