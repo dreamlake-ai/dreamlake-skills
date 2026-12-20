@@ -158,37 +158,37 @@
       {
         "url": "https://viz.dreamlake.ai/",
         "file": "reference/viz-index.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "9bf1bb0811836faf54a9d4116f06c8becc77ff67ae8940dd972e6ab7b93d4d69",
-        "sha256": "399f2853d104cd48b89080b61a591f71b686afb72acac6311f0e067f67095d63"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "df80a6f59ddca07f4853b67a307edf24701f1b2105aa832d61492f5e1368c1d4",
+        "sha256": "33cdf2fb3d1ef8ab54a8b0137402146149bf6734af89383dde682370fe44acc6"
       },
       {
         "url": "https://viz.dreamlake.ai/components/episode-line-chart",
         "file": "reference/viz-components-episode-line-chart.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "4a84c643098be123310bc4c5c34b99d47dee9d32041a36e8edf105cb37573e8e",
-        "sha256": "c2fb50405ad5f8739a33be4fa38e44742abef119c64b31fe1c90d07ce09cd890"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "cb389f0646747196948fa90bf8cd1f6bba7d9dc7bc3d695d21338ff13b0a087c",
+        "sha256": "970c6eb5f492db9e059cd2df5d8ed85a068b662f4a0437470d3492efa2270866"
       },
       {
         "url": "https://viz.dreamlake.ai/components/parallel-coordinates",
         "file": "reference/viz-components-parallel-coordinates.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "785cda6dec77f2b2c121eac310fc67964282e7cf4380a2444fed1e976d48dee9",
-        "sha256": "4935e33e3efd77c28772791238c0b7c64479dd34b94a474cc2fdf81c7e20f92e"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "ef43e4a9622328b04337b8ad349db169a7c218d4750577761491559b7b10ac82",
+        "sha256": "27b16075e23c6bc81f26776d8d73866fb1474be4e3a5a3071e46708117a02cc3"
       },
       {
         "url": "https://viz.dreamlake.ai/components/episode-timeline",
         "file": "reference/viz-components-episode-timeline.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "7595238bd49cfb2104d8778c52007bd2f55ff16702338e0a375e0da64c096aa4",
-        "sha256": "c797a50544ee2155d8fdcd940b8e40c3f6c4e94f4923d9144ff15984ea68c75b"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "d239dc73e1d5d6c319509a1eae9b0a8c3d10995bec6cb1244e16a5f61964c18d",
+        "sha256": "747b67ca89c8151f440ec4994167e2df324131b9cfb583f2de5bf59a227937e8"
       },
       {
         "url": "https://viz.dreamlake.ai/components/staging",
         "file": "reference/viz-components-staging.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "3ae6e17aeb99f4e728ee7870cce1beec7fdf19021e21e9b2bf23c22564f015ae",
-        "sha256": "04f20a883de8ddb27537a71e3085e620903672ea33a9d59d418b638a73cc54a5"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "53b70f4f031ef9dc03cfea313926a7451f59a23ef81110b6773f8c182ea14293",
+        "sha256": "323f704d9dc06ba5a57cea76c1d09aa76da00666513280d739d1d1e3596b3114"
       }
     ],
     "dreamlake-bundles": [
@@ -745,79 +745,79 @@
       {
         "url": "https://viz.dreamlake.ai/",
         "file": "reference/viz-index.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "9bf1bb0811836faf54a9d4116f06c8becc77ff67ae8940dd972e6ab7b93d4d69",
-        "sha256": "8218ac301d7005ce4e43ac5b04bffd9d191bbb575941bcd506292ecd89f8b2e7"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "df80a6f59ddca07f4853b67a307edf24701f1b2105aa832d61492f5e1368c1d4",
+        "sha256": "3ce6bb347cf7775b1ef810bcca313ed727d58dfda10f228ba74b20e1a5e4b49c"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/start",
         "file": "reference/viz-dataset-viz-start.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "4bef8df66257da843132d0cbfed5e008d5f8b29635a1e516ee4d5d948192b6bd",
-        "sha256": "0820039c54fbb4479080eef4e655505c546a0f2cb12088dc5db74fcfb92cfced"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "998408281d09090572d12bdedc100b22896a2a121dd4eb5e9cd2a44dec6f32ee",
+        "sha256": "63633b98d95ba917ed78bf7b584b160dcb5f40c2b5a97d337f4d70e25f1d0326"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/requirements",
         "file": "reference/viz-dataset-viz-requirements.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "6f173924004e7c3483bb8440ce2503dc904e18ec043cd95d819c806b4dcd3436",
-        "sha256": "74d82c90fb4b9f5be6a8af9fb0112a714640f447412eaf037ebe19349fa9880a"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "8c828cec171c5bd4cc1b0360de77334ad213e34583e02f10af1fe85895d2b580",
+        "sha256": "b10d04aa8456cae02301db752c9c2b8d56e0ae355684fb5e68d9310d58cc309b"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/views",
         "file": "reference/viz-dataset-viz-views.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "af0843c06d2e8208f5a9e3cb928e4044cbdddee7740372dea1cd58f133c0acf6",
-        "sha256": "c25f4ce6ae2b46098be16cc42548a11be869e0fdec931fb416b17153e34588e3"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "8942feb163145db8fbbcc1aa9056a55a18e2cfb45413807375363e2458efe9ec",
+        "sha256": "5ed7516c17c16cd26149f30156d0faa284c84db047e4773f968c6456ae4cfb05"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/robots",
         "file": "reference/viz-dataset-viz-robots.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "fef7615c863591e1a9c0356144e1a2e86a2540846247f02280ee0afb57eee7c4",
-        "sha256": "ae760dc30ebd762d9dbebb5110afa31a50d9705587c25ee3c587ca8e2bef1453"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "696a421404731e732e391004a4bcf46745723e73dd1f6901da5077dfc355b337",
+        "sha256": "8fb539e4afa3bff60fdef75ad3d16d94d59308ca889eb976be973a4227366e64"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/templates",
         "file": "reference/viz-dataset-viz-templates.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "4db2dfd5e6dfb3b03abbe30637f644b7671e059ff8796cd29c652f5f6ec493c9",
-        "sha256": "1ef4070a2d1a8c268f2f9d33cebb03bc141d354a8852dc77eabadf10029f4b18"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "b8fd0f33b74595698d96ec58e4efb646819c1b395100fb92feba5b8607315493",
+        "sha256": "5423ce5f9af808b8755c67dc77dfc4ad714ea3cdff88cc155c30c70a6a934f0c"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/overview",
         "file": "reference/viz-dataset-viz-overview.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "76785e651dcae09956dea267375865302edd639bdb9e00c3451695ac808166e5",
-        "sha256": "269e5b386dccf4baf72db9f6ad42cdaa7593f03180388861f6320764f0829b5c"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "ee345eeb32ff98deb40f144a1ec1dd11c6eef0e16e98b856f7050ef214cdb667",
+        "sha256": "16f3c94d136689e0937e3be6ca4db94c5ef041a94b14f550e49331588c1a7feb"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/gallery",
         "file": "reference/viz-dataset-viz-gallery.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "92859da84845d0847234fb0d1cdcc56ecca97e72626da25d9ab4867c0afdd6c5",
-        "sha256": "c5f24f43b1704a053c5bac0e03e1817ad48dae33c16481ebf2fb0914028a2ebd"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "290b5d0782631d24a06b2e945a630420c7f2df8813638d2349200fb86dae44c5",
+        "sha256": "ed167793c658ba7905011119c5956bee268414e0e457a2c241b64ecf495e2019"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/spec",
         "file": "reference/viz-dataset-viz-spec.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "2a59f139dc015d76bb2228417abebc615d24ad3d3373eb5fe125eae6c0a0fce6",
-        "sha256": "e3af81573b1e6154ad7c7627558b1d5cc9b9bd7411a8081f9ebe9455e3b6440b"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "e8e826e99f147d549d3c180b5633a220fcb88a8ac5b3c152fef3bccbccb16b0d",
+        "sha256": "f7262129bccb5702ab2232feb502c5f8f795859c43567456aee1badf7c997edb"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/reference",
         "file": "reference/viz-dataset-viz-reference.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "15791acb86a4a27e4f8d57ab0471148fc026f4ed517adc32bf167da7965b2224",
-        "sha256": "22c8ad426f2366714a7d4777f085797425926427cea89a846325f66e7380aad7"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "d737746b269b97891cbfb68bc8adf73a2079886056ba4cc8c528247e99db534e",
+        "sha256": "38efbcd250318fa3c5cce85333a6e1cae7558ee26733cb9ca39b238a85e90603"
       },
       {
         "url": "https://viz.dreamlake.ai/components/staging",
         "file": "reference/viz-components-staging.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "3ae6e17aeb99f4e728ee7870cce1beec7fdf19021e21e9b2bf23c22564f015ae",
-        "sha256": "04f20a883de8ddb27537a71e3085e620903672ea33a9d59d418b638a73cc54a5"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "53b70f4f031ef9dc03cfea313926a7451f59a23ef81110b6773f8c182ea14293",
+        "sha256": "323f704d9dc06ba5a57cea76c1d09aa76da00666513280d739d1d1e3596b3114"
       }
     ],
     "dreamlake-experiments": [
@@ -1040,9 +1040,9 @@
       {
         "url": "https://viz.dreamlake.ai/components/staging",
         "file": "reference/viz-components-staging.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "3ae6e17aeb99f4e728ee7870cce1beec7fdf19021e21e9b2bf23c22564f015ae",
-        "sha256": "04f20a883de8ddb27537a71e3085e620903672ea33a9d59d418b638a73cc54a5"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "53b70f4f031ef9dc03cfea313926a7451f59a23ef81110b6773f8c182ea14293",
+        "sha256": "323f704d9dc06ba5a57cea76c1d09aa76da00666513280d739d1d1e3596b3114"
       }
     ],
     "dreamlake-links": [
@@ -1356,9 +1356,9 @@
       {
         "url": "https://viz.dreamlake.ai/components/staging",
         "file": "reference/viz-components-staging.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "3ae6e17aeb99f4e728ee7870cce1beec7fdf19021e21e9b2bf23c22564f015ae",
-        "sha256": "04f20a883de8ddb27537a71e3085e620903672ea33a9d59d418b638a73cc54a5"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "53b70f4f031ef9dc03cfea313926a7451f59a23ef81110b6773f8c182ea14293",
+        "sha256": "323f704d9dc06ba5a57cea76c1d09aa76da00666513280d739d1d1e3596b3114"
       }
     ],
     "dreamlake-session-archives": [
@@ -1464,30 +1464,30 @@
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/reference",
         "file": "reference/viz-dataset-viz-reference.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "15791acb86a4a27e4f8d57ab0471148fc026f4ed517adc32bf167da7965b2224",
-        "sha256": "22c8ad426f2366714a7d4777f085797425926427cea89a846325f66e7380aad7"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "d737746b269b97891cbfb68bc8adf73a2079886056ba4cc8c528247e99db534e",
+        "sha256": "38efbcd250318fa3c5cce85333a6e1cae7558ee26733cb9ca39b238a85e90603"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/spec",
         "file": "reference/viz-dataset-viz-spec.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "2a59f139dc015d76bb2228417abebc615d24ad3d3373eb5fe125eae6c0a0fce6",
-        "sha256": "752cbc629052e37e86df980133b29f32c6d7b1ec156b7d4eb595fe70fee8c818"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "e8e826e99f147d549d3c180b5633a220fcb88a8ac5b3c152fef3bccbccb16b0d",
+        "sha256": "d32a07ab131d094df14aa5bec34c924f13e7258dd8dcfb27afba6b46ef2a9583"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/views",
         "file": "reference/viz-dataset-viz-views.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "af0843c06d2e8208f5a9e3cb928e4044cbdddee7740372dea1cd58f133c0acf6",
-        "sha256": "c25f4ce6ae2b46098be16cc42548a11be869e0fdec931fb416b17153e34588e3"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "8942feb163145db8fbbcc1aa9056a55a18e2cfb45413807375363e2458efe9ec",
+        "sha256": "5ed7516c17c16cd26149f30156d0faa284c84db047e4773f968c6456ae4cfb05"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/robots",
         "file": "reference/viz-dataset-viz-robots.md",
-        "version": "0.35.25 39f8ad04",
-        "source_sha256": "fef7615c863591e1a9c0356144e1a2e86a2540846247f02280ee0afb57eee7c4",
-        "sha256": "ae760dc30ebd762d9dbebb5110afa31a50d9705587c25ee3c587ca8e2bef1453"
+        "version": "0.35.26 7493baab",
+        "source_sha256": "696a421404731e732e391004a4bcf46745723e73dd1f6901da5077dfc355b337",
+        "sha256": "8fb539e4afa3bff60fdef75ad3d16d94d59308ca889eb976be973a4227366e64"
       }
     ],
     "video-labeling-workflow": [

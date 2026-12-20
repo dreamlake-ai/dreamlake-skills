@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.35.25 39f8ad04; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.35.26 7493baab; do not edit -->
 
 # Parallel coordinates
 
@@ -299,10 +299,11 @@ and renders a window of rows while keeping its active accessible option mounted.
 Hovering or focusing a run raises its trace without moving the pointer targets.
 The example toggles use UIKit’s `Checkbox`: an accent-color checkmark at rest, with the box visible on hover or keyboard focus.
 
-Selection remains controlled by stable IDs. Traces stay fully bright at rest
-and during hover or keyboard preview. Selecting a visible run dims background
-curves to 16% opacity while selected and previewed traces stay bright. Clearing
-the selection restores full brightness; IDs outside the visible data do not dim
+Selection remains controlled by stable IDs. Traces stay fully bright at rest.
+Hover or keyboard preview dims background curves to 20% opacity, close to the
+16% opacity used when a visible run is selected. Selected and previewed traces
+stay bright. Clearing selection and preview restores full brightness immediately;
+IDs outside the visible data do not dim
 the chart. Emphasis changes immediately, without a fade animation. Width and a
 contrast halo distinguish the active trace. Recorded positions and
 missing-value gaps update immediately, without interpolating research data.
