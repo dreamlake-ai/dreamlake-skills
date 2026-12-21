@@ -1,6 +1,12 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.196.0 9a63052e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.197.0 07c29165; do not edit -->
 
 # Release notes
+
+## 0.197.0 — Runnable execution binding API
+
+The TypeScript API adds `runnables(namespace).executionBindings(runnable)`, `executionBinding(runnable, digest)` and `registerExecution(runnable, {binding, executionDigest?})`. These use the existing authenticated registry and preserve immutable binding records. Listing is limited to the newest 200 records; exact reads accept a full execution digest. Registration stores prepared binding metadata without uploading code or starting an attempt. [Runnable API](cli-runnable-api.md)
+
+Python SDK 0.70.0 provides matching list/read/register methods. Partner run-only grants and customer execution are separate capabilities. This release retains the existing embedded skill; the revised inspection procedure will ship separately after its acceptance checks.
 
 ## 0.196.0 — Artifact search
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.196.0 9a63052e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.197.0 07c29165; do not edit -->
 
 # Runnable registry API
 
@@ -14,6 +14,57 @@ All routes are authenticated and namespace-scoped under
 | `GET/PATCH /runnables/{runnable}` | Read/save a definition. |
 | `GET/POST /runnables/{runnable}/versions` | List/register immutable source versions. |
 | `GET /runnables/{runnable}/versions/{sha256}` | Read exact source bytes and version metadata. |
+| `GET/POST /runnables/{runnable}/executions` | List/register immutable execution bindings. |
+| `GET /runnables/{runnable}/executions/{digest}` | Read one complete binding by its full execution digest. |
+
+## Execution bindings in TypeScript and Embr
+
+The API already stores execution bindings. The typed client methods below are
+available in CLI/TypeScript SDK **0.197.0** or newer; check your installed package before using them.
+A source version identifies one module. An execution binding additionally pins
+its repository snapshot, complete archive, entrypoint, locked runtime and runner.
+An invocation is an attempt to execute that binding; registration does not run it.
+
+```typescript
+import {createClient} from '@dreamlake/dreamlake-cli/api';
+
+const client = createClient({remote: 'https://api.dreamlake.ai', token});
+const runnables = client.runnables('acme');
+const {executions} = await runnables.executionBindings('recipes.process');
+const pinned = await runnables.executionBinding('recipes.process', executionDigest);
+// Only when asked to register this already-prepared binding:
+const stored = await runnables.registerExecution('recipes.process', {
+  binding: pinned.binding, executionDigest: pinned.executionDigest,
+});
+```
+
+Supply your configured bearer and the full lowercase digest returned by a prior
+bind/registration. The listing returns at most 200 records, newest first; it has
+no pagination and must not be presented as a complete history. An exact read
+can find a known older digest even when it is outside that listing.
+`RunnableExecutionRecord` retains the returned `canonical` bytes and typed
+`binding`. The client does not silently select the first/latest binding.
+
+Registration validates existing references on the server and is idempotent by
+canonical content. The optional expected digest must match. It does not upload
+the archive, install dependencies, choose a host, submit an attempt or retry a
+failed mutation. A different binding creates a different digest. Current
+Runnable/read and registration permissions still apply; these endpoints expose
+private code/runtime metadata and are not partner run-only APIs. See
+[bound execution](../bound-execution/) for preparation, actual submission and receipts.
+
+Embr discovers these canonical routes with `dreamlake_resource_api_discover`.
+Read a binding using the returned `dreamlake_resource_api_read` operation.
+In the matching gateway release, registration uses `dreamlake_resource_api_write`;
+attempt submission retains `dreamlake_resource_api_control`. Always inspect the
+discovered operation and required scope rather than hard-coding its opaque ID.
+The gateway calls the same authenticated API and does not grant host or code
+access. Older gateway releases may classify registration as control.
+
+For Python, use `DreamLakeClient.runnables.execution_bindings`,
+`execution_binding` and `register_execution` in **Python SDK 0.70.0** or newer;
+the same routes, exact digest and no-launch boundary apply. See the
+[Python SDK example](https://github.com/fortyfive-labs/dreamlake/blob/main/docs/api/runnables.md#immutable-execution-bindings).
 
 Snapshot registration is idempotent by repository plus commit. Source registration
 is idempotent by runnable plus SHA-256 of source. A 200 existing receipt is not

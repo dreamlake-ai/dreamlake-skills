@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.345 d5ef9d0cf; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.351 9c75daa84; do not edit -->
 
 # Collaboration and review
 
@@ -72,6 +72,24 @@ already acknowledged edit. Its returned revision may not yet have a retained
 baseline if storage failed; fetch current Memo state and reconcile if that
 revision cannot be read. These checks protect database bindings; they do not
 prove complete RTC/storage exclusion or make cross-workspace moves available.
+
+## Chat participants and agent labels
+
+Pending rollout: opening a visible Memo conversation admits the signed-in human
+to that conversation's presentation roster. Reading its metadata, receiving an
+invitation, or merely having Memo access does not join it. Closing the panel or
+going offline retains participation; an explicit leave removes it, and people
+without current source read access are excluded. Joining grants no permission
+and does not ask an agent to respond. Admission carries a per-person generation;
+a leave advances it, so delayed opens or retries cannot undo the leave. Reopening
+uses the fresh generation.
+
+Once two distinct humans have joined, an agent with a verified associated user
+can display `geyang · Embr`. With one human it displays `Embr`. The association
+belongs to that agent's recorded creator, independently of who is viewing the
+conversation. Older agents without a verified creator retain their ordinary
+name. Other open views refresh the roster within their normal 20-second room
+refresh interval.
 
 ## Suggested edits
 

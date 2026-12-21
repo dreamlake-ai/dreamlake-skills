@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.345 d5ef9d0cf; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.351 9c75daa84; do not edit -->
 
 # Linked memo items
 
@@ -87,11 +87,25 @@ invocations.
 
 ## Chat and Memo references
 
-Paste the same Markdown into a Memo, regular Chat or the built-in agent.
-Type `:` and the resource name, press Enter to search, then choose a result
-with the arrow keys and Enter. Choose a Project first if the task picker asks.
-Press Escape to dismiss the menu. Selecting a reference leaves the message in
-the composer.
+People and agents use one conversation in the native agent interface. Inviting
+someone keeps the same composer and transcript.
+
+In the chat composer, type `@` to search people and common sources: Memos,
+Artifacts and Bindrs. Choose **Source types…** to narrow the search to one kind,
+including Assets, Bundles, 3D previews, Tasks, agent definitions, Benchmarks
+or Evaluations. Project-scoped Assets require a Project context. Memo files
+and comments are relative to their owning Memo and are not offered in this
+picker.
+
+Click a result, or use the arrow keys and Enter. The selection replaces the
+`@` query at the caret and keeps the surrounding draft. Selecting a source
+inserts its reference; it does not navigate, send the message or grant access
+to that source. Press Escape to dismiss the picker.
+
+Colon directives remain supported. Paste the same reference Markdown into a
+Memo or the chat composer. Type `:` and the resource name, press Enter to
+search, then choose a result with the arrow keys and Enter. Choose a Project
+first if the task picker asks. Selecting a reference leaves it in the composer.
 
 These examples show supported syntax with sample IDs. Use the picker to get
 addresses you can open.
@@ -118,7 +132,7 @@ The source contains the address. Each reader needs access before a title or
 link appears. Missing and inaccessible targets show **Unavailable**. Code
 spans and fenced examples stay literal. Reopening a built-in conversation
 resolves references again. Passive session archives keep their read-only
-display. These examples use the released chat interface. A redesigned chat layout is still under review.
+display. Referencing a source never grants another participant access to it.
 
 ## Task references
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.345 d5ef9d0cf; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.351 9c75daa84; do not edit -->
 
 # Agent workspace files
 
@@ -134,3 +134,52 @@ Python and TypeScript SDK reads return the complete bounded file. Neither SDK
 creates a browser session or claims to access the legacy Project Node tree.
 Use the browser adapter only through an active browser turn; Project operations retain their own API. Publishing
 clients and deploying the backend/UI are separate release steps.
+
+## Leased browser execution (v2)
+
+This is an opt-in native-session API. Use it only when
+`GET /agent/capabilities` returns `browserLease.version: 2`; the response also
+lists the supported action kinds (`workspace-file`, `library-view`, and `layout`). A
+client sends `browserClient: {version: 2, clientId: "<UUID>"}` alongside
+`capabilities.browserExecution: 1` on `/agent/chat`. The client ID identifies
+one browser instance and grants no resource permissions. Existing clients keep
+the v1 behavior. Shared conversations do not offer browser execution. A client
+must support every browser executor it enables; require `layout` in the advertised
+kinds before moving existing layout actions and macros to v2.
+
+The `browser_lease` event supplies a lease ID, generation, turn ID and expiry.
+The lease lasts 30 seconds; renew it before expiry using
+`POST /agent/sessions/:id/browser-lease/renew` with
+`{turnId, lease: {clientId, leaseId, generation}}`. Read its current state with
+`GET /agent/sessions/:id/browser-lease?turnId=...`. These operations require the
+same authenticated session owner and a live, unstopped turn.
+
+A `browser_action_v2` event is only a notification. Before executing an action,
+the browser must call `POST /agent/sessions/:id/browser-actions/:actionId/claim`
+with that turn ID and lease proof. Execute only when the response contains
+`execute: true`. A repeated claim returns `execute: false`; a lost claim
+response is uncertain and must not cause an effect to be replayed. The existing
+file, Library, or layout result endpoint takes the usual ACK plus
+`browserLease: {clientId, leaseId, generation}`. It rejects an ACK before dispatch,
+a stale lease, and a repeated ACK that changes the result.
+
+Layout events use `kind: "layout"`, `operation: "apply"`, and
+`args: {pathname, layoutId, request}`. After claiming, execute through the existing
+layout registry and acknowledge at
+`POST /agent/sessions/:id/actions/:actionId/result`. Keep the ordinary layout
+receipt (`sessionId`, `turnId`, `actionId`, `status`, `reason`, and applicable
+`revision`, `tabId`, `panelId`, `snapshot`) and add `browserLease`; do not wrap
+the receipt in `{ok, data}`. The server validates and normalizes snapshots.
+Macros invoke the same layout plugin for each step, so every effect requires
+its own claim and ACK. A later step uses only the preceding acknowledged
+snapshot revision; an unconfirmed step stops the macro without replay.
+
+After a disconnect, read the lease and action receipts first. Only an expired
+lease may be explicitly reclaimed through
+`POST /agent/sessions/:id/browser-lease/reclaim` with
+`{turnId, lease: <old proof>, clientId: "<new instance UUID>"}`. Reclaim produces
+a new generation for future actions; it never reopens an old dispatch. A result
+already acknowledged before expiry remains confirmed while its owner and exact
+unstopped turn retain authority; reclaim does not permit a late ACK. Inspect
+the browser state before retrying an uncertain write. Private browser results
+remain in the owner's session and do not publish into a shared conversation.

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.345 d5ef9d0cf; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.351 9c75daa84; do not edit -->
 
 # Agent presence and activity
 
@@ -342,7 +342,10 @@ An inactive memo returns an empty roster with `status: "inactive"` and
 `status: "available"` and `selectionStatus: "not_requested"` by default. An active room whose connection fails
 or times out returns 503 `presence_unavailable`, not an empty roster. Responses
 are not cached. This requires a server with the GET endpoint and an RTC server
-supporting awareness rosters; a 404 can also mean the caller lacks access.
+supporting awareness rosters and read-only `sync-check` acknowledgements. An
+empty roster is confirmed only after room admission, not merely a WebSocket pong.
+An unavailable or unacknowledged room returns 503 rather than claiming nobody is
+present. A 404 can also mean the caller lacks access.
 The CLI exposes `memos presence`; Python exposes `dl.memos(memo_id).presence()`.
 The roster is an
 observation of presence, not a lock or a guarantee that another editor is idle;
@@ -524,6 +527,17 @@ label. Without an agent ID, valid session context supplies a stable presence ID.
 Built-in agents use their existing saved conversation ID. Arbitrary presence
 labels and mentions never establish a conversation identity. Set
 `X-DreamLake-Session-Affiliation: 0` to suppress durable attribution.
+
+When valid native session headers identify Codex or Claude, agent awareness and
+the JSON presence roster include `user.runtime: "codex" | "claude"`. This remains
+independent of a saved-session binding and of durable-attribution opt-out. Clients
+use it for the agent icon; a display name or selected model does not identify the
+runtime. Older or unidentified agents omit the field and use a generic icon.
+Agent awareness and JSON presence also expose `user.agentId`, the validated
+agent identity before the owner-scoped participant prefix is added. Clients can
+use it for a stable avatar color across surfaces; older payloads may omit it.
+Presence metadata is client-declared display information, not an authorization
+claim. Neither field grants access or establishes a session binding.
 
 `GET /namespaces/:slug/notes/:noteId/contributors` lists the same authorized,
 paginated sessions as the resource-session catalog. It accepts `pageSize` (1–50),
