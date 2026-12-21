@@ -51,4 +51,4 @@ Fetch these when you need option-level detail — never invent keys:
   full corpus: https://viz.dreamlake.ai/llms-full.txt
 
 When the file is clean, place it at the dataset root with no `storage:` block
-([connect](connect.md)).
+([connect](connect.md)), and update the folder README ([readme](readme.md)).

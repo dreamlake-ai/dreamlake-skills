@@ -16,11 +16,12 @@ its end.
 | A Source plus paths that a workflow spec will name | [check](actions/check.md) — prove browse **and** fetch; reject URLs and local paths |
 | A Source needing a custom HTML/React/static application instead of preset views | [custom-visualization](actions/custom-visualization.md) — inspect, build, publish and verify |
 | A dataset layout to create or repair, or a selected MCAP that shows unexpected views | [dreamrc](actions/dreamrc.md) — match `format`, read the field inventory, bind views |
+| A Source folder to document, or data just uploaded / a `.dreamrc` just written | [readme](actions/readme.md) — what the data is, provenance, what to open in Visualize, gaps, license |
 | A draft `.dreamrc` to validate | [validate](actions/validate.md) — write → validate → fix loop, playground, option-level references |
 | MuJoCo qpos logs or URDF joint trajectories | [sim-playback](actions/sim-playback.md) — convert to the sim-playback layout, bind `mujoco` / `urdf` |
 
 Order for new data: prepare → upload → connect → check (only when a workflow
-will read it) → dreamrc → validate. Sim playback plugs into prepare (layout) and
+will read it) → dreamrc → validate → readme. Sim playback plugs into prepare (layout) and
 dreamrc (views).
 
 ## Rules that hold across actions
@@ -32,6 +33,8 @@ dreamrc (views).
 - A `.dreamrc` at a dataset root carries no `storage:` block; only a standalone
   draft adds one for local validation.
 - Fetch the reference page for option-level detail; never invent `.dreamrc` keys.
+- A browsed folder gets a `README.md` in the same change that uploads its data
+  or writes its `.dreamrc` ([readme](actions/readme.md)).
 - Report what you verified (source, path, size, verdict), never the short-lived
   URL that `fetch` mints.
 
