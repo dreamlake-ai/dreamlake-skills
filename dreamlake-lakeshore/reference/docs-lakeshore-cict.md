@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -84,7 +84,7 @@ because it may create a Source. Each run writes with that person's edit right
 on the Source: if they leave the namespace or lose it, jobs wait in the queue
 and Setup says so until another namespace admin chooses **Re-authorize**.
 Then add credit: DreamLake GPU is paid from the namespace's prepaid credit.
-A namespace owner opens **Settings → Billing**, sets up billing (one click)
+A namespace owner opens **Settings → Usage & billing → plan & billing**, sets up billing (one click)
 and buys a credit pack ($10, $50 or $100); waiting jobs start automatically
 once the purchase is credited.
 Billing currently runs on Stripe and Metronome sandboxes: pay with a Stripe
@@ -204,7 +204,7 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   at, so a later price change does not change past jobs. A machine type
   priced at 0 is free.
 - **Paying for a job.** Every DreamLake GPU job is paid from the namespace's
-  prepaid credit (Settings → Billing). Before Slurm is asked for a node, the
+  prepaid credit (Settings → Usage & billing → plan & billing). Before Slurm is asked for a node, the
   most the job can cost — its machine type's time limit, on every GPU it
   holds, at its price — is held from the credit (for example $5.50 for a
   2-hour RTX 5090 job). When the job ends, the GPU time Slurm measured is
@@ -226,7 +226,7 @@ These labels route to DreamLake's existing GPU providers. The ordinary
   granted as credit. Only customer-initiated DreamLake GPU usage counts
   against it; jobs tagged `initiator: fortyfive` are paid from FortyFive's
   own credit (see [usage tags](#usage-tags-task-activity-initiator)). From 80%
-  used, Settings → Billing and the Evaluations pages show a notice. When the
+  used, Settings → Usage & billing → plan & billing and the Evaluations pages show a notice. When the
   remaining credit is not enough to start the next job, new jobs wait — this
   can happen before 100%, because a job holds its time limit at its price —
   and they start automatically once a namespace owner buys credits. Every
@@ -562,10 +562,10 @@ Two ways are supported by design:
 | Routing `unmatched` | No pool or DreamLake GPU label covers every `runs-on` label. Check the machine catalog and `dl cict pools list`. |
 | Waiting for a GPU | The namespace or the machine type is at its limit; the job starts when a slot frees. |
 | Waiting for re-authorization | The person who authorized result writes can no longer edit the Source. A namespace admin chooses **Re-authorize** in Setup (or runs `dl cict platform source`); waiting jobs then start. |
-| Waiting: remaining credit is not enough to start the next job | The remaining credit cannot cover what the job holds while it runs (its time limit at its price); this can happen before the allowance shows 100%. A namespace owner buys credits in Settings → Billing; waiting jobs start automatically once the purchase is credited. After 24 hours of waiting GitHub cancels the job; re-run it. |
+| Waiting: remaining credit is not enough to start the next job | The remaining credit cannot cover what the job holds while it runs (its time limit at its price); this can happen before the allowance shows 100%. A namespace owner buys credits in Settings → Usage & billing → plan & billing; waiting jobs start automatically once the purchase is credited. After 24 hours of waiting GitHub cancels the job; re-run it. |
 | Waiting: FortyFive credit | A FortyFive-initiated job is paid by FortyFive, whose credit cannot cover it right now. FortyFive adds credit; nothing is needed from the namespace. |
-| Waiting: a namespace budget is used up | The job would go over a budget in Settings → Billing → Budgets. A namespace owner raises it; the job then starts. |
-| Waiting: billing not set up | The namespace has no billing account. A namespace owner sets it up and buys credit in Settings → Billing. |
+| Waiting: a namespace budget is used up | The job would go over a budget in Settings → Usage & billing → plan & billing → Budgets. A namespace owner raises it; the job then starts. |
+| Waiting: billing not set up | The namespace has no billing account. A namespace owner sets it up and buys credit in Settings → Usage & billing → plan & billing. |
 | Waiting: billing unavailable | DreamLake could not reach Metronome to check the credit; the job starts once it can. |
 | Waiting: machine type has no price | The DreamLake team has not priced that machine type yet. |
 | Not started: DreamLake GPU not enabled | Ask the DreamLake team to enable it for the namespace. |

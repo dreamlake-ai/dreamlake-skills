@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Enroll a host
 
@@ -496,6 +496,29 @@ read it. Namespace membership alone grants no access. The response identifies
 distinguish reported, missing, stale, inactive, disabled, and unavailable states.
 Stale and disabled responses contain `snapshot: null`, so cached names should
 not remain visible. Responses are private and must not be cached.
+
+For an older enrollment or a transferred computer, the current connection may
+lack the original registration record. In this case the owner can grant read-only
+access to **Sessions** using the enrolled machine's signature. The owner can
+inspect the current grant with
+`GET /namespaces/:slug/hosts/:hostId/enrollments/:enrollmentId/multiplexer-sessions/metadata-consent`.
+The response identifies the worker, enrollment, active SSH grant, consent
+revision and enabled state. A `PUT` to the same path accepts `enabled`, a Unix
+`timestamp` in seconds within five minutes, and a base64url Ed25519 `signature`
+without padding. Sign these UTF-8 fields joined with a single newline and no
+trailing newline using the current daemon key on that machine.
+
+1. `lakeshore:multiplexer-metadata:v1`
+2. `enrollmentId`
+3. `workerId`
+4. `grantId`
+5. `revision` or `-` for the first change
+6. `enable` or `disable`
+7. The decimal timestamp
+
+The grant applies only to the owner's inventory read. It gives no access to
+shared users, configuration changes, or terminal references. Replacing the SSH
+grant requires fresh consent. Files and Agents have separate permissions.
 
 A reported snapshot has `version`, `reportId`, `configRevision`, `collectedAt`,
 and exactly two provider results. Each provider identifies `kind`, `scope`,

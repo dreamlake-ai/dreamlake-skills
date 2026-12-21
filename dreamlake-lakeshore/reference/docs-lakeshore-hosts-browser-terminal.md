@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Browser terminal
 
@@ -430,6 +430,22 @@ DreamLake daemon identity. To keep people apart, create a separate Unix
 account for the member, [enroll](docs-lakeshore-hosts-enroll.md) that account, and
 share that enrollment instead.
 
+### Find agent sessions on a shared host
+
+A host owner can explicitly include live Codex or Claude sessions in a **person**
+grant. On the host's access-grants API, send the usual person grant body with
+`"openAgentSessions": true`. This also upgrades that person's existing grant
+for the same enrollment, without creating individual session shares. Previous
+grants and team grants do not acquire this permission automatically.
+
+The recipient opens the organization's composer, types `/session <title>`,
+and selects the saved session. Only active sessions bound to the exact shared
+Unix enrollment in that namespace are eligible. This does not share the
+uploaded conversation archive or allow renaming, deleting, or resharing the
+session. Use a named history share for the archive. Revoking the person grant
+removes discovery and blocks further attaches; delegated connections stay
+subject to the host grant's normal closure rules.
+
 ### Manage grants without Compute
 
 The same owner-only grant is available through the API and its clients. Each
@@ -623,7 +639,7 @@ SSH target. Resolve the caller-selected host/session explicitly; refuse ambiguit
 
 | Interface | Core read/search contract | Boundary |
 | --- | --- | --- |
-| REST | `GET /namespaces/:ns/terminal-sessions`, `/terminal-sessions/available`, `/:id/metadata`, and owner `/sessions/attention` | `q`, `searchIn=title|all`, provider/machine filters and bounded cursors; read authority unchanged |
+| REST | `GET /namespaces/:ns/terminal-sessions`, `/terminal-sessions/available`, `/:id/metadata`, and owner `/sessions/attention` | `q`, `searchIn=title|all`, provider/machine filters and bounded cursors; host grant access is title-only |
 | GUI | Session registry and `/session` command results | Search/panel opening does not start a provider; terminal connection is explicit |
 | CLI / TypeScript | Existing `sessions` command and `client.sessions` API; companion release adds search scope and CLI aliases | Exact registry IDs and existing target resolution; no implicit host |
 | Python | Companion SDK `DreamLakeClient().sessions`: list/search/available/get/attention/targets/target/reference | Read-only; no PTY or provider start |
@@ -1326,7 +1342,7 @@ observed, and saving/opening a bookmark does not automatically inspect a host.
 ## Limits
 
 - At most 12 terminal connections per account across browser windows and CLI SSH, and 48 per gateway.
-- Settings → Compute → Concurrent web terminals defaults to 12 and can lower the limit for this account in this browser. The frontend counts connecting and connected terminals across panels on the page; lowering the setting preserves existing connections.
+- Settings → Compute & sessions → Concurrent web terminals defaults to 12 and can lower the limit for this account in this browser. The frontend counts connecting and connected terminals across panels on the page; lowering the setting preserves existing connections.
 - When a limit is reached, disconnect an unused terminal and retry. Disconnect and quota reasons remain visible in the terminal banner.
 - A renewable session closes after five minutes without input, output or resize.
   Activity renews its existing relay session; it has no additional thirty-minute

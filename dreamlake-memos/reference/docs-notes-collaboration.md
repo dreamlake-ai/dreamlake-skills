@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Collaboration and review
 
@@ -171,7 +171,7 @@ view the borderless editor and its Save action share the comment container;
 Save waits for the latest save before closing. Comments have no replies; conversations belong in chats.
 
 The sidebar starts with Comments when review annotations are present. In
-**Settings → Sidebar suggestions**, Automatic learns a small preference model
+**Settings → Appearance → Sidebar suggestions**, Automatic learns a small preference model
 from comment use and corrections; fixed Comments and Contents modes disable
 that automatic choice. The model makes at most one decision per memo visit,
 when preview is enabled and the pane has room. Choosing a tab or collapsing the

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Writing and formatting
 
@@ -15,6 +15,8 @@ commands, comments and suggestions, references, folding and section navigation,
 Vim mode, audio controls, and collaborator cursors and selections. Memos keep
 their existing save, sync, version history, and recovery controls. Switching
 between rich presentation and raw Markdown does not change the memo source.
+**Settings → Appearance → Memo editor** sets whether memos open in live preview and
+whether Vim keys are on; the memo header's controls change the same settings.
 
 In rich presentation, native headings align with the surrounding prose: the
 heading marker and its separator whitespace do not add a visual indent. Paragraphs
