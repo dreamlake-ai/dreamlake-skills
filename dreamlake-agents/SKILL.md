@@ -19,6 +19,7 @@ before using a new capability; a skill update does not deploy the product.
 | Publish a draft or activate an older agent release | [Agent releases](actions/releases.md) |
 | Run a command or interactive shell on an enrolled host from the built-in agent | [Remote execution](actions/remote-execution.md) |
 | Discover and execute an operation on a DreamLake resource | [Use resource APIs](actions/resource-api.md) |
+| Arrange an open Thread window through live layout tools, or test their availability | [Live Thread layout control (unreleased)](actions/live-thread-layout.md) |
 | Read Assistant connections (Slack DM routing, @mention history, DreamLake data, app access, tool policies), make a requested reduction, or hand an owner decision to the owner | [Assistant connections](actions/assistant-connections.md) |
 | From Claude Code, Codex or agy: hand the user's own DreamBot a task or read-only lookup with `dreambot -p`, follow it up, wait, cancel, or post a requested Slack completion report | [Delegate to DreamBot](actions/delegate-to-dreambot.md) |
 
