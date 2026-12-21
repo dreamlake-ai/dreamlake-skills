@@ -1,8 +1,8 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Assistant connections for agents
 
-The **Assistant connections** page holds these settings:
+The **Connections** category of your personal **Settings** holds these settings:
 
 - who answers your Slack DMs;
 - whether DreamBot may read @mention conversation history;

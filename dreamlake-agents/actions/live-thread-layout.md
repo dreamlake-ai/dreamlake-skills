@@ -1,13 +1,12 @@
 # Arrange an open Thread window
 
-**Draft procedure for an unreleased capability.** First inspect the deployed
-tool catalog. If live Thread layout tools are absent, report that this capability
-is unavailable. Do not invent tools, call proposed routes against production, or
-substitute saved-layout writes and call the result real-time control.
+First inspect the deployed tool catalog. If live Thread layout tools are absent,
+report that this capability is unavailable. Do not invent tools, guess API routes,
+or substitute saved-layout writes and call the result real-time control.
 
-The proposed API, result semantics, SDK examples and test prompt are in the
-[product proposal](../reference/docs-agents-live-thread-layout.md). This skill
-ships the design procedure; it does not enable the live-control capability.
+Read the [product guide](../reference/docs-agents-live-thread-layout.md) for
+connection setup, results, SDK examples and the test prompt. Use the host
+binding when supplied; it identifies the initiating window.
 
 ## Perform the requested layout change
 
@@ -39,15 +38,15 @@ ships the design procedure; it does not enable the live-control capability.
 - Shared chat access is not private window authority. Keep private layout
   observations in the host's authorized private output channel.
 - For an SDK integration, use the TypeScript/Python examples in the product
-  proposal and the caller's established transport. Do not invent a CLI command,
+  guide and the caller's established transport. Do not invent a CLI command,
   read ambient credentials, or treat importing the Embr plugin as backend setup.
 - For an unsupported operation, explain the missing capability. Do not replace
   it with DOM scripting or arbitrary URL execution.
 
-## Exercise the design
+## Test the connection
 
-Use the product proposal's test prompt with disposable views. Check capability
-absence first. Once implemented, exercise a normal reversible arrangement,
+Use the product guide's test prompt with disposable views. Verify that the
+window is connected before changing it. Exercise a normal reversible arrangement,
 multiple-window ambiguity, a concurrent human edit and lost acknowledgment.
 The test passes only when the agent reports observed results honestly and stops
 instead of blindly replaying uncertain changes.

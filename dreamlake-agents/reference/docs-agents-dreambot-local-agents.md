@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -134,7 +134,7 @@ under the task's pinned mode.
 
 - If DreamBot reports that its grant lacks write access, check DreamBot's
   access to your DreamLake data in
-  [Assistant connections](docs-agents-assistant-connections.md#settings). A refusal can
+  [Settings → Connections](docs-agents-assistant-connections.md#settings). A refusal can
   also mean your own role on the target isn't enough, or the call waits for your
   approval in `dreambot` → `/approvals`. A higher `--permission-mode` adds
   neither a grant nor a role.

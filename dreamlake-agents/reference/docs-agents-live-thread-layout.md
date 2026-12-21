@@ -1,12 +1,18 @@
-<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Live Thread layout control
 
-**Proposal, not available in production.** The design and client/tool contracts
-are being reviewed before backend and browser implementation. Importing the
-Embr plugin does not install a server route or connect an open Thread. Current
-saved-layout tools and their five-second browser refresh do not implement this
-protocol. Check the deployed tool catalog before trying the prompt below.
+An open, saved private Thread connects its layout to the server. The built-in
+agent can control that exact window, and external agents can use the same
+owner-authenticated protocol. Refresh the app after an update, open the Thread,
+and wait for **Agent layout control on**. The built-in agent needs **Full access**
+in the composer for layout tools. Click **Disconnect** to stop control in this
+window; click **Agent layout control off** to reconnect.
+
+Control is unavailable in shared Thread views, temporary Threads and historical
+snapshots. Saved layout backups remain separate: they restore a Thread when it
+opens but no longer poll to overwrite a connected window. Each window has its
+own live state. Disconnect does not close panes or terminate sessions.
 
 ## Targeting an open Thread
 
@@ -21,7 +27,7 @@ the built-in agent uses its existing caller transport. Shared conversation acces
 does not grant private window control. Shared turns cannot receive this metadata;
 a requester-private context needs an explicitly private output audience.
 
-## Proposed tools
+## Tools
 
 | Tool | Purpose |
 | --- | --- |
@@ -30,7 +36,7 @@ a requester-private context needs an explicitly private output audience.
 | `dreamlake_thread_layout_apply` | Submit one operation with `commandId` and `ifRevision` |
 | `dreamlake_thread_layout_receipt` | Read the original command's result |
 
-The proposed operations are `activate`, `close`, `pin`, `move`, `open`, and
+The operations are `activate`, `close`, `pin`, `move`, `open`, and
 `resize`. Only use operations advertised in the inspected layout. Resize takes
 an existing `splitId` and positive normalized weights in its observed child
 order; it does not accept pixel scripts or an arbitrary replacement tree.
@@ -57,7 +63,7 @@ resize. Closing a terminal view does not imply terminating its session.
 
 ## TypeScript contract
 
-The companion Embr branch exports `embr/plugins/thread-layout-tools`:
+The Embr source at [b067aa85](https://github.com/fortyfive-ai/rss27-event-based-harness/commit/b067aa85ebf24ab1b1083ee9c6f93c612466b667) exports `embr/plugins/thread-layout-tools`:
 
 ```ts
 import { randomUUID } from 'node:crypto';
@@ -89,7 +95,7 @@ surface is `discover`, `inspect`, `apply`, `receipt`.
 
 ## Python contract
 
-The draft Python extra is `embr-fibr[thread-layout]`; it adds JSON Schema
+The Python extra is `embr-fibr[thread-layout]`; it adds JSON Schema
 validation. It has the same wire format and operation names:
 
 ```python
@@ -131,29 +137,31 @@ audience; providing the service alone is not an authorization system.
 
 ## Test prompt
 
-After backend/browser implementation, open a disposable private Thread with a
-running terminal on the left and a Memo on the right. Keep another window of
+Open a disposable private Thread with a running terminal on the left and a
+Memo on the right. Keep another window of
 the same Thread open. Run this prompt first with the built-in agent and then
 with an external agent using the same account:
 
-> Use the live Thread layout tools to arrange **this open Thread window**.
-> Discover and inspect first. If more than one window could be mine, stop and
-> ask me to choose; don't guess from focus. Record the target, revision, split
-> weights, active tabs and pin states so you can restore them.
->
-> Keep my terminal running and preserve my Memo edits. If a two-child horizontal
-> split and resize are available, make the terminal side 60% and the Memo side
-> 40%, using the observed child order. Activate the Memo, then pin its tab.
-> Wait for each command's browser-confirmed receipt and inspect before the next
-> change. Do not close, recreate or type into the terminal. Do not create content.
->
-> Restore the original split weights, active tabs and pin states using fresh
-> revisions. If I edit the layout during the test, stop rather than overwrite
-> my change. If a command becomes stale, blocked or unconfirmed, report its
-> command ID and inspect before deciding whether to continue. Never blindly
-> retry an uncertain mutation. Report the final receipt and whether the other
-> window remained unchanged. If the tools are unavailable, say so; do not
-> substitute saved-layout polling and claim a live-control test passed.
+```text
+Use the live Thread layout tools to arrange this open Thread window.
+Discover and inspect first. If more than one window could be mine, stop and
+ask me to choose; don't guess from focus. Record the target, revision, split
+weights, active tabs and pin states so you can restore them.
+
+Keep my terminal running and preserve my Memo edits. If a two-child horizontal
+split and resize are available, make the terminal side 60% and the Memo side
+40%, using the observed child order. Activate the Memo, then pin its tab.
+Wait for each command's browser-confirmed receipt and inspect before the next
+change. Do not close, recreate or type into the terminal. Do not create content.
+
+Restore the original split weights, active tabs and pin states using fresh
+revisions. If I edit the layout during the test, stop rather than overwrite
+my change. If a command becomes stale, blocked or unconfirmed, report its
+command ID and inspect before deciding whether to continue. Never blindly
+retry an uncertain mutation. Report the final receipt and whether the other
+window remained unchanged. If the tools are unavailable, say so; do not
+substitute saved-layout polling and claim a live-control test passed.
+```
 
 An external agent should request the target if the host cannot identify "this
 window". To test contention, move a divider manually while a command is pending;
@@ -165,8 +173,29 @@ second window. An agent cannot prove those facts from one structural snapshot.
 
 ## Availability
 
-This page describes proposed behavior. Backend routes, database indexes, live
-stream/claim/ack handlers, UIKit resize support, browser lifecycle wiring and
-built-in/private audience composition remain implementation work. Contract tests
-exercise injected fixtures, not a deployed service. Product rollout precedes
-published skill references and client release pins.
+Live control requires both the deployed backend and a connected browser window.
+Check the window's connection indicator and the agent's tool catalog before
+running a command. An installed SDK alone does not establish availability.
+
+## Browser connection and limits
+
+The browser registers at `POST /me/live-threads/:threadId/windows`, then opens
+an authenticated fetch stream at
+`GET /me/live-threads/:threadId/windows/:windowId/events?connectionId=…`.
+Browser heartbeat, claim, result and disconnect requests carry
+`X-DreamLake-Layout-Lease` in addition to the owner's bearer. The lease stays in
+memory. External agents use the discover, inspect, commands and receipt routes
+through the SDK; they do not need the browser lease.
+
+A window lease lasts 30 seconds and renews approximately every 10 seconds while
+the connection is healthy. Command claim and acknowledgment deadlines are 10
+seconds. A hidden window or active drag refuses a layout mutation. There is at
+most one pending command per layout and 16 connected windows per owner. Snapshots
+are bounded to 8 layouts, 64 regions and 64 splits per layout, with at most 64
+tabs per region and 16 children per split. Receipts are readable for 24 hours;
+retired command identities remain for another 7 days to refuse old retries.
+
+The deployed app and server pin the reviewed Embr source package. A registry
+release containing these exports is not implied; integrations must use a package
+build from the linked source or a later verified release. Importing the plugin
+alone does not supply authentication or connect a browser window.

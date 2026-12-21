@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.351 9c75daa84; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.354 27fb6e9e6; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -162,7 +162,7 @@ With **Full access**, `dreamlake_slack_dm_set` chooses who answers your Slack DM
 back. It reports a change only when the read-back confirms it. Your DreamBot
 permission mode applies as for any other tool call.
 
-The whole **Assistant connections** page is also available to the agent:
+The whole **Settings → Connections** page is also available to the agent:
 DM chat, @mention history, DreamLake data, and per-app access and tool policies.
 `dreamlake_assistant_connections` reads it. `dreamlake_assistant_connections_change`
 applies only narrowing changes and returns a private review link for everything
@@ -172,7 +172,7 @@ The agent cannot change these, because they would widen its own authority:
 
 | Setting | Where you change it |
 | --- | --- |
-| Slack sign-in, app installation and assistant consent | **Assistant connections** in DreamLake |
+| Slack sign-in, app installation and assistant consent | **Settings → Connections** in DreamLake |
 | DreamBot permission mode | `/permissions` in the `dreambot` terminal |
 | DreamBot connection access | `/tools reconnect` in the `dreambot` terminal |
 | Pending approvals | `/approvals` in the `dreambot` terminal |
@@ -889,6 +889,15 @@ An agent definition can allow only `dreamlake_evaluation_trials_query` to analyz
 The model receives the same trial IDs, metrics, null values and selection provenance as the CLI. The tool receipt includes the Source ID, trial snapshot and query digests, view and total rows, so the caller can replay the selection independently.
 
 ## Private work in a shared conversation
+
+**In development:** eligible interactive agent users can receive the compact
+native tool capability without a manually configured requester/room pair. The
+API rechecks existing agent access and current source/room authority, and requires
+compatible Chat and runtime versions. Only an explicit agent request carrying
+captured native settings can admit this work; human-only messages and delegated
+requests cannot. Existing bounded canaries retain their own profile and budget;
+invalid canary configuration or an expired canary replay never falls back to
+broader native work. Browser support remains separately negotiated.
 
 When a conversation advertises `agent.capabilities.privateWork: 1`, its agent can
 start requester-private work using that requester's admitted native tool settings.
