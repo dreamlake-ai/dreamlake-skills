@@ -1,6 +1,6 @@
 ---
 name: dreamlake-memos
-description: "Work with DreamLake Memos: read and edit with revision guards, inspect presence and human selections, compare recent changes, follow collaboration, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership. Use the Python SDK only for explicit SDK integration or a documented CLI gap."
+description: "Work with DreamLake Memos: find by meaning or prefix, read and edit with revision guards, inspect presence and selections, compare recent changes, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership. Use the Python SDK only for explicit SDK integration or a documented CLI gap."
 ---
 
 # DreamLake Memos
@@ -14,6 +14,7 @@ an edit made while creating, linking or filing resources:
 | Request | Action |
 | --- | --- |
 | Agent identity, contributing sessions | [identity](actions/identity.md) |
+| Find memos by meaning (any language, optionally within one folder such as a BBS) or by title prefix | [search](actions/search.md) |
 | Read: outline, section, element, delta, snapshot, comment targets; explicit Python SDK read | [read](actions/read.md) |
 | Edit with a revision-guarded patch; Markdown authoring rules | [edit](actions/edit.md) |
 | Save checkpoints, browse history, recover a retained draft or uncertain save | [versions](actions/versions.md) |
@@ -55,8 +56,8 @@ Memo items are managed with `dreamlake-tasks`.
   `presence` (0.31.0), `media upload` (0.37.0), `tag`/`hist`/`read --version`
   (0.44.1), `move` and `--project` filing (0.45.1), attachment recovery (0.48.2),
   session links (0.78.0), `transfer` (server-admitted plan), folder moves (0.87.0),
-  `share invite`/`rotate`/`--expires` (0.166.0), and `share invite --access-expires`/
-  `share access-expires` (0.169.0).
+  `share invite`/`rotate`/`--expires` (0.166.0), `share invite --access-expires`/
+  `share access-expires` (0.169.0), and `search --semantic`/`--prefix` (0.199.0).
 - Agent markup bodies are literal Markdown: never HTML-render, DOM-parse or
   re-escape them; keep one source range and the original revision.
 - Prefer the smallest read that answers the question; use `--json` only when a
