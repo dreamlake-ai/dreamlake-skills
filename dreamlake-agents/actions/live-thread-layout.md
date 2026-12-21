@@ -6,10 +6,8 @@ is unavailable. Do not invent tools, call proposed routes against production, or
 substitute saved-layout writes and call the result real-time control.
 
 The proposed API, result semantics, SDK examples and test prompt are in the
-[companion product proposal](https://github.com/dreamlake-ai/dreamlake-workspace/blob/feat/thread-live-control-20261220/docs/pages/agents/live-thread-layout/+Page.mdx).
-Until that page is published, it is deliberately not added to `skill.json`'s
-generated docs references. Product rollout and published documentation must
-precede making this procedure generally available.
+[product proposal](../reference/docs-agents-live-thread-layout.md). This skill
+ships the design procedure; it does not enable the live-control capability.
 
 ## Perform the requested layout change
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.345 d5ef9d0cf; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.351 9c75daa84; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -81,12 +81,68 @@ chat request means the account lacks access. Individual chat access grants
 no organization membership, private Project access, DreamBot terminal sign-in
 or Slack delegation. Resource APIs check the caller's own permissions.
 
+## Start privately from a source
+
+Deployments advertising `nativeSourceOrigin: 1` in
+`GET /agent/capabilities` support a separate **New private conversation** action
+on Memo, Artifact, Bindr and Bundle headers. **Here** uses the original agent
+composer in the current workspace; **New tab** opens the source and that
+composer together. Opening either creates only a local draft. It does not send,
+create a server session, join the source conversation or change access.
+
+The existing source avatar continues its source conversation. A message fork
+keeps its selected conversation context. A new private source conversation
+starts without either history, selected layout, other open sources or a quoted
+selection. Its initial context is the canonical source reference and title;
+content reads use the normal authorized tools. A source reference does not grant
+access to the source, its Project or contained items.
+
+`POST /agent/chat` accepts an optional strict `sourceOrigin` on a fresh private
+session: `{ namespace, kind, id }` for `note`, `artifact` or `bindr`, or
+`{ namespace, kind: "bundle", name, version }`. Artifact `id` is its public route
+slug; Note and Bindr IDs are canonical resource IDs. The server resolves and
+pins a separate immutable resource ID, checks current read access on every send
+and refuses replacement or retargeting. It replaces supplied page context with
+the canonical reference. The acting namespace remains a separate authorized
+native preference.
+
+The owner's session response returns `sourceOrigin` with `version`, `source`
+and `resourceId`. Resuming an existing unbound session cannot add this origin;
+older Bundle conversations continue with their original behavior. A clean
+launch keeps its own local draft and admitted-session pointer. A copied pointer
+for another source is refused without sending or dropping the newer draft.
+
 ## Choose tool permissions
 
 Open the **Permissions** popover in agent chat, or the matching control in
 **Built-in agent** settings. **Read only** lets the agent inspect accessible DreamLake resources and connected accounts. It can draft text in the conversation. **Full access** enables changes and administrative tools within your existing permissions, including commands on authorized enrolled hosts and authorized actions in connected apps. The selected level applies to your next message. Your browser remembers the choice for your signed-in account across chat and settings.
 
 Arrow keys move focus in the popover. Enter, Space or a click selects the level. Each call still requires the relevant Project permission, host permission or provider authorization. App tool policies can require approval or block an action. See [Connected agent apps](https://docs.dreamlake.ai/agents/apps).
+
+## Compact tool discovery
+
+Native web turns negotiate `webRunToolCatalogVersion: 1` with Embr before
+admission. A supporting runtime receives three provider tools:
+`dreamlake_tools_search`, `dreamlake_tools_describe`, and
+`dreamlake_tools_invoke`. Search pages contain at most 12 authorized tool names
+and short descriptions; describe returns the complete input schema and its
+revision. Invoke requires that revision and the frozen catalog revision.
+This reduces repeated schema declarations without removing canonical plugins.
+Runtimes without this capability keep the existing canonical declarations.
+
+The catalog is fixed before turn admission from the same scopes, agent
+definition, browser capabilities and allowlist used by canonical dispatch.
+Embr retains exact discovery results and schemas across rounds. Every response
+must echo the admitted catalog identity; mismatches stop continuation. The
+gateway resolves invocation back to the canonical plugin, retaining the actor,
+call ID, current ACL/grant checks, browser lease, approvals and durable receipt.
+Discovery itself grants no authority and creates no effect receipt.
+
+Discovery and schema lookup consume ordinary tool calls. Complete requests,
+including discovered schemas and history, remain subject to the existing size
+and usage limits. Oversized exact schema results are refused, never truncated.
+Bounded private-work profiles and delegated turns retain their existing schemas
+and budgets; compact discovery does not activate private work or increase limits.
 
 ## Your own settings
 
@@ -195,6 +251,42 @@ there are at most 32 steering messages per turn. The chat SSE stream emits
 `{type:"steering", messageIds:[...]}` when the messages enter model context.
 Admission and the final queue check share a transaction, including across
 server replicas. Capability and namespace changes require a new turn.
+
+In a shared conversation, a sent message is saved before execution admission.
+A follow-up addressed to the active agent can enter its next safe boundary when
+it comes from the same requester with the same model, effort and permissions.
+Public discussion since the prior boundary accompanies that follow-up. A
+request from another person, or with different settings, stays queued for a
+separate turn under its own requester's authority. A message arriving after the
+final boundary also stays queued. Human-only discussion does not trigger a run.
+
+The room reports `agent.capabilities.steering` only when the API and chat service
+support this path. Older services keep follow-ups queued. Failures preserve the
+sent messages and expose failed request status; they do not silently repeat a
+run. Private activity remains private, and only the completed agent answer is
+published to the shared conversation. Shared execution currently offers the
+bound Memo tools; this capability does not imply browser or Apps tool support.
+
+**In development:** shared Artifact execution uses the same resource dispatcher
+with a source-bound catalog. It reads only the bound Artifact's complete text,
+then permits an edit at Full access using the exact version and immutable
+resource ID just read. Access settings and other resources are excluded. A
+changed version or an uncertain write requires a fresh read. This profile does
+not grant Apps, host or browser access, and private outputs are not publication
+consent.
+
+The accompanying `GET /namespaces/:slug/artifacts/:artifactId/content` API
+returns `resourceId`, `artifactId`, `version`, `kind` and UTF-8 `text` after
+current content authorization. It requires sign-in and full version access;
+share credentials are not returned. Text is bounded to 48 KiB; chunked snapshots
+are limited to 128 chunks and 2 MiB of compressed chunk downloads. The reader
+cancels outstanding storage reads when the client disconnects. There are smaller
+limits when needed to retain an intact tool result. Static-site descriptors,
+invalid encodings and larger sources fail explicitly. Plain and chunked
+single-file snapshots are supported. `POST …/:artifactId/apply` adds optional
+`expectedVersion` and `expectedResourceId` preconditions, checked again under
+the storage mutation lease; a mismatch returns `artifact_version_conflict`.
+With these preconditions, omitted kind and title preserve the current values.
 
 Memo tool writes commit after their complete arguments arrive; the built-in
 agent does not stream partially generated text into the Memo. Read activity
@@ -730,6 +822,13 @@ Use `dreamlake_threads_save` with the complete workspace and its current revisio
 
 With explicit permission, `dreamlake_threads_share` publishes an immutable snapshot using a public panel tree and a separate private workspace. Anyone with the link can see the arrangement and supported references. Resource permissions still apply. Use the **share UUID** with `dreamlake_threads_shared`, `dreamlake_threads_shared_context`, `dreamlake_threads_shared_artifacts` or the owner-only `dreamlake_threads_shared_workspace`. The hosted MCP uses these names without the `dreamlake_` prefix.
 
+Named tmux panels are restored from the private snapshot only after checking the
+reader's current access to the exact machine enrollment. Session names are not
+included in the public layout. Opening a shared layout does not connect a
+terminal until the reader chooses **Open session**. Connecting still requires
+terminal permission and the original named session; an unavailable reference
+does not open a different shell. Existing saved links use the same restoration.
+
 ## Sessions created from a Thread
 
 When DreamBot starts a native session from a Thread, the start command retains
@@ -747,6 +846,16 @@ The `thread` query parameter keeps a Thread active on its saved resource page.
 Choose Leave Thread to remove that context. The layout history records the
 browser's panel tree, including layouts that exceed the share-link size limit.
 Sync Thread saves the layout and refreshes the built-in agent's description.
+
+Open a Thread entry's actions menu and choose **Time travel** to see its retained
+workspace snapshots, with panel previews and saved times. Select a snapshot to
+restore its panels and page. The open Thread's **Layout history** control uses
+the same history; named layouts keep their own history. Each history retains up
+to 12 snapshots.
+
+These snapshots describe the workspace layout. Source contents and access checks
+remain current; choosing a snapshot does not rewind files, replay an agent turn
+or start a terminal session.
 
 A Thread keeps its position when opened. The order is personal to the caller and the namespace. New browser-registered Threads go to the top. Drag Threads in the list or use Move up and Move down in the row menu. The order API carries IDs and names. Signed-in browsers also back up layouts to the owner account.
 
@@ -778,3 +887,96 @@ the entry on a conflict. Registry-level archive controls are a separate action.
 An agent definition can allow only `dreamlake_evaluation_trials_query` to analyze a pinned trial snapshot. The tool accepts the Source ID and the [evaluation query](https://docs.dreamlake.ai/api/evaluation-trials) as JSON. It uses the acting namespace and the signed-in caller's Source permissions. The default page size is four and the maximum is ten. Use the returned cursor for more results or narrow the filter if a response exceeds 24,000 bytes.
 
 The model receives the same trial IDs, metrics, null values and selection provenance as the CLI. The tool receipt includes the Source ID, trial snapshot and query digests, view and total rows, so the caller can replay the selection independently.
+
+## Private work in a shared conversation
+
+When a conversation advertises `agent.capabilities.privateWork: 1`, its agent can
+start requester-private work using that requester's admitted native tool settings.
+The activity appears inside the existing conversation. Private tool context,
+approvals and results remain visible only to the requester; ordinary shared
+replies remain visible to the conversation. Full access does not authorize
+publishing private material to other readers. Private browser tools require a
+bound lease and are not included in this capability.
+
+Private work reuses the native session activity, Stop and connected-app approval
+APIs. Finishing the shared answer does not stop its ongoing private work. Current
+source access, room write authority and the frozen audience are checked during
+execution. A retry uses the original immutable request settings and admission.
+
+The requester may select completed assistant text for publication. The review
+shows the selected text and the server-resolved current audience, including
+source readers who have never posted. Explicit agent readers are listed separately
+from humans, using their registered name or exact principal. A bound agent is not
+an additional access recipient unless it has a room read grant. Confirmation
+appends one canonical message
+without automatically waking another agent. Tool output, reasoning and input
+messages are not selectable publication material.
+
+Under the conversation's existing API prefix:
+
+- `POST /:id/agent-requests/:requestId/private-work/:workId/publication/preview`
+  accepts optional `messageIds` and returns selected text, audience and a
+  five-minute `reviewToken`.
+- `POST /:id/agent-requests/:requestId/private-work/:workId/publication` accepts
+  a stable `id`, the same selection and `reviewToken`.
+- `GET /:id/agent-requests/:requestId/private-work/:workId/publication/:id`
+  returns `published` with canonical `messageId` and `parentId`, or `not_found`.
+  After an uncertain confirmation, retain the publication ID and check this
+  receipt. An expired review token does not invalidate an existing receipt.
+- `POST /:id/messages/:messageId/reconcile` with `{}` and optional `parentId`
+  recovers an uncertain original send. It returns `admitted` with the canonical
+  requester-authored message, or durably fences that original ID and returns
+  `cancelled`. Only the latter permits reviewing and resending under a new ID.
+
+These endpoints recheck requester and source authority. They do not return
+private settings to other readers. Clients must leave private work unavailable
+when the capability is absent; deployment of routes alone does not enable it.
+
+### Private browser receipt recovery (unreleased)
+
+The separate `agent.capabilities.privateBrowser: 1` contract remains disabled
+until the canonical browser consumer and deployment checks pass. When available,
+requester-private browser work uses the existing native file, Library and layout
+executors inside the same conversation. Every effect requires an authorized
+one-use claim; a lost claim response never permits replay.
+
+Under the private-work path above, `GET /browser/receipts?after=cursor` returns
+`{ sessionId, turnId, receipts, cursor, hasMore }`. Each page has at most 32
+content-free action receipts with original `actionId`, session/turn and
+`browserLease` identity, state, `claimed`, `acknowledged` and expiry. Pass the
+opaque owner/session/turn-scoped cursor unchanged for another page. Individual
+receipts are available at `GET /browser/actions/:actionId`. Both reads remain
+authorized against the current requester, source, room and frozen audience even
+after the native work completes; neither returns arguments, results or events.
+
+These reads allow recovery after a lost ACK and full page reload without another
+effect. Lost authority leaves recovery unavailable. A receipt is never permission
+to execute, renew, reclaim or acknowledge a terminal action. Route deployment alone
+does not enable this capability.
+
+### Bounded private tool profile (unreleased)
+
+The next canary policy requires a trusted versioned tool profile. The initial
+`browser-file-read@1` profile offers only the canonical
+`dreamlake_browser_files_read` plugin. Its normalized declaration revision is
+fixed at message admission and retained in the requester-private native archive.
+The same tool set limits both model advertisement and dispatch, intersected with
+the requester's scopes, any selected AgentDefinition, and browser lease. Missing
+browser capability or a changed plugin contract refuses execution; Full access
+cannot widen the profile. Normal native conversations keep their existing tools.
+
+The profile is server-selected, never a message, model-tool argument or client
+permission preference. Old canary policy versions do not authorize new execution;
+existing terminal receipts still require current requester/source/audience
+access and do not restart work. The profile remains disabled by default. This
+stage does not change execution budgets. New private profile lanes additionally
+require the signed runtime capability `webRunToolBudgetGuardVersion: 1` and opt
+into `toolBudgetGuardVersion: 1` in their immutable create request. The runtime
+refuses a known-impossible next model request before releasing tools, using the
+complete serialized input lower bound. Missing support fails before new native
+admission; completed receipt recovery does not upgrade or restart older runs.
+Ordinary public and native runs do not opt in automatically.
+
+The check cannot guarantee that unknown tool results, later context, elapsed
+time or actual reported usage permit a later model answer. Genuine provider
+usage and broader tool parity remain separate acceptance requirements.

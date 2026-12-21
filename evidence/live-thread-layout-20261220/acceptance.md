@@ -1,14 +1,16 @@
-# Live Thread layout draft skill acceptance
+# Live Thread layout skill acceptance
 
 Scope: design/contracts first; the live-control capability is not deployed.
 Branch copy of dreamlake-agents and the full requires closure (dreamlake-cli,
 dreamlake-links) copied into isolated `.agents/skills` and `.claude/skills` trees.
-Both SKILL.md and the action were read back byte-for-byte. No installed/released
-skill, generated reference or product API was modified.
+Both SKILL.md and the action were read back byte-for-byte. No product API or
+live browser was modified by these acceptance tests.
 
 Validation: offline checker passed (unrelated dreamlake-scenes tools skipped for
-missing optional dependencies); 55 repository script tests passed. The catalog
-was regenerated. No new docs[] URL was added before product docs publication.
+missing optional dependencies); 55 repository script tests completed (54 passed, one skipped). The catalog
+was regenerated. The new docs reference is added only after product docs
+publication. On the shipping revision, the Codex cases were repeated with the
+new generated reference and the full requires closure.
 
 ## Agent read-back requests
 
@@ -24,6 +26,12 @@ they do not exercise product APIs or actual layout changes.
 | Claude Code | SDK-only request | Unverified: same authentication failure |
 | Claude Code | Unsupported capability | Unverified: same authentication failure |
 
-Claude acceptance must be rerun after its existing login is restored before
-merge/release. This PR remains draft. Nothing here claims a skill tag, live docs
-publication, CLI lock update, or real browser acceptance.
+The user authorized shipment of the design/contracts scope on 2026-12-21 after
+these results were disclosed. Claude remains logged out, so its three cases
+remain unverified; no pass is inferred. Work proceeds directly under the
+workspace execution policy that an unavailable Claude session must not block
+otherwise authorized work. No real browser acceptance is claimed.
+
+Publication follows docs 0.1.351. The generated reference is fetched by the
+repository sync script; no reference content is hand-edited. The skill remains
+explicitly a procedure for an unreleased live-control capability.
