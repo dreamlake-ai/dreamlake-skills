@@ -13,6 +13,12 @@ the payload you expected. One catch: a root-arranged draft (no `storage:`)
 cannot resolve standalone — temporarily add a `storage:` line while
 validating, drop it before upload.
 
+For a depth overlay, compare a moving frame to its depth tile and check
+left/right, scale and orientation. Seek backward, scrub across tracking gaps,
+and confirm that old points and untracked joints disappear. Compare playback
+with the 3D view alone and with all cameras enabled. Record any stalls and
+distinguish local checks from the hosted Source.
+
 The gallery ([reference/viz-dataset-viz-gallery.md](../reference/viz-dataset-viz-gallery.md))
 is a **playground**: complete `.dreamrc` files over public data. Pick the
 entry closest to the dataset, edit the YAML in the left pane, and the
