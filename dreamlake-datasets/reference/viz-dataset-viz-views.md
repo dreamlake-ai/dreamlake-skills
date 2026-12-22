@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.36.2 10b224bc; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.37.0 71382515; do not edit -->
 
 <span id="view-components" />
 
@@ -275,9 +275,12 @@ Use `tracks: []` to skip field discovery. Sidecar tracks in `trackFiles` still l
 Use `presentation: transport` for one play button, seek slider and clock readout.
 This skips both track sources and the ruler.
 
-Source List view (`browser.layout: row`) hides timelines by default. Set
-`showInList: true` on each timeline you want to include alongside the charts.
-Grid and standalone views keep their configured timelines.
+Source List view (`browser.layout: row`, or the reader's List toggle) hides
+timelines by default. Set `showInList: true` on each timeline you want to
+include alongside the charts. Grid and standalone views keep their configured
+timelines. `browser.layout.timeline: footer | inline` places a timeline in List
+only when that timeline also sets `showInList: true`; without it the timeline
+is not shown in List whichever placement you choose.
 
 ```yaml
 - view: timeline
@@ -461,8 +464,10 @@ views:
 
 Bind scene files to `geometry` and motion fields to `tracks`. A rigid pose,
 deforming mesh, and point set use `as: transform3d`, `vertices3d`, and `pose3d`
-respectively. Object tracks join named geometry nodes. Set `up` for the data
-frame; `trail` controls how much motion appears around the cursor.
+respectively. Use `as: pointcloud` for a frame of packed positions, optionally
+with colour, already in the same coordinate system. Object tracks join named
+geometry nodes. Set `up` for the data frame. Use `trail` to show motion around
+the cursor.
 
 Each pose track shows its last recorded sample at or before the cursor, never a
 later one and never a blend of two. When that sample is older than the gap
@@ -475,6 +480,46 @@ hole instead of a frozen or jumping pose. Timestamps are used as recorded.
 | `sampling`     | `hold`, `nearest`            | `hold`   | `hold`: last sample at or before the cursor. `nearest`: the closer neighbour, possibly a future one; never reports gaps (the earlier rule). |
 | `gapThreshold` | `auto`, seconds, `false`     | `auto`   | Age after which a held sample counts as a gap. `auto` is max(0.05 s, 3 × the track's median sample interval); `false` never reports gaps.    |
 | `gapStyle`     | `ghost`, `hide`              | `ghost`  | Draw a track in a gap dimmed at its last sample, or not at all. Both list it in the marker.                                                 |
+
+### Quest depth and hands
+
+Use one calibrated eye for a single surface. A second eye in the same scene
+can double the outline at depth discontinuities. Here the left eye and both
+hands share one orbitable view.
+
+```yaml
+- view: recon3d
+  up: y
+  height: 560
+  originMarker: none
+  gapThreshold: 0.15
+  gapStyle: hide
+  trail: { behind: 0.8, ahead: 0 }
+  tracks:
+    - { field: "/depth::left", as: pointcloud }
+    - { field: "/hands::left", as: pose3d }
+    - { field: "/hands::right", as: pose3d }
+    - { field: /head, as: transform3d, marker: headset, axes: true, label: false }
+```
+
+Check the recording's field list. Multiplexed inputs use names such as
+`/vr/input::hands::left`. A calibrated Quest cloud with tracked hands follows
+the wrists until you take control of the camera. The left hand is turquoise
+and the right hand is orange. The headset outline shows its pose.
+
+The cloud uses the last frame at or before the cursor, even with nearest
+pose sampling. It disappears on missing calibration or missing eye data.
+An explicit `gapThreshold` in seconds hides older clouds regardless of
+`gapStyle`. For clouds, `auto` allows three nominal frame intervals with a
+250 ms minimum. Set it to `false` to disable age filtering.
+
+A `depthStack` can show the same eye alongside the scene. Both views share
+decoded depth. Maximize the `recon3d` tile with an explicit
+`as: pointcloud` track for faster playback. While it fills the window, hidden
+camera and depth tiles in this episode stop requesting display frames. They
+resume at the current time when you close the viewer. See the
+[MCAP reference](viz-dataset-viz-reference.md)
+for projection requirements and limits.
 
 ### Origin and track markers
 

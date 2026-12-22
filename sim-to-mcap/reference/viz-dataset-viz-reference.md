@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.36.2 10b224bc; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.37.0 71382515; do not edit -->
 
 <span id="reference" />
 
@@ -197,6 +197,18 @@ be read or bound.
   in metres (`depth`). Poses are read from `/head`, `/controllers` and
   `/hands`, or multiplexed on `/vr/input`; depth is read from `/depth`.
   Their fields state `meta.questStream`.
+- **Quest depth as points.** An eye such as `/depth::left` also offers
+  `pointcloud` when its first depth message declares `quantity: axial_depth`,
+  metres, float32 with zstd, top-first or bottom-first rows, and the Unity
+  world to GL clip column-major convention with a usable per-eye
+  `world_to_clip` matrix. Legacy depth without that calibration stays
+  available as `depth`. Each frame uses its own projection and pixel centres.
+  The reader converts Unity world coordinates to the right-handed, Y-up Vuer
+  frame by reversing Z. It samples up to 160 × 160 pixels per eye and keeps
+  finite depths from 0.1 to 3 metres. The colours indicate depth, independent
+  of RGB video and of the depth tile's colour scale. This is the visible
+  environment, including background objects. No segmentation or point file
+  is required. See [Quest depth and hands](viz-dataset-viz-views.md#quest-depth-and-hands).
 - **Pose sets.** `foxglove.PosesInFrame` reads as `pose3d`: each message's
   positions in its own pose order, in the frame it states (`meta.frameId`),
   with no transform applied.

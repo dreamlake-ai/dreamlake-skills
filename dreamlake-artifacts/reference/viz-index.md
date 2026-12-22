@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/index.md at 0.36.2 10b224bc; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/index.md at 0.37.0 71382515; do not edit -->
 
 <span id="overview" />
 <span id="visualizing-an-episode" />
@@ -98,10 +98,19 @@ Dataset readers support specific layouts and encodings. Check the
 
 ## Install the package
 
-Install the public npm release into a React application:
+The hosted viewer and public npm package ship separately. Check the
+[registry](https://www.npmjs.com/package/@dreamlake/viz?activeTab=versions)
+for the latest published release. To install it in a React application, run
 
 ```bash
-npm install --save-exact @dreamlake/viz@0.36.2 @dreamlake/uikit@0.3.2
+npm install --save-exact @dreamlake/viz@latest @dreamlake/uikit@0.3.2
+```
+
+The documentation below covers the hosted version. For an exact match, use
+the following pin once this version appears in the registry.
+
+```bash
+npm install --save-exact @dreamlake/viz@0.37.0 @dreamlake/uikit@0.3.2
 ```
 
 The package includes ESM and TypeScript declarations. React, React DOM and

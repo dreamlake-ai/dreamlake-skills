@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.36.2 10b224bc; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.37.0 71382515; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -418,7 +418,7 @@ Readers can switch between List and Grid in the UI without editing YAML.
 ### Compare episode rows and open a recording
 
 In a DreamLake Source, use one directory configuration to compare recordings vertically.
-This example gives each MCAP a preview and keeps its full timeline when the file opens.
+This example starts each MCAP in List and keeps its full timeline in Grid.
 
 ```yaml
 version: 1
@@ -442,8 +442,8 @@ views:
 
 | Layer | Effect in this example |
 | --- | --- |
-| `browser.layout: row` | The Source host puts matching plots in authored order in a 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. List view hides timelines by default. Set `showInList: true` on a `timeline` view to include it. |
-| `split: row` in `views` | Opening the MCAP uses the authored 240 px chart row and the full timeline. Files with the corresponding track data show the events and states. |
+| `browser.layout: row` | The Source host starts each recording, in the episode list and in a file's own pane, in List: matching plots in authored order in one 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. List hides timelines unless the `timeline` view sets `showInList: true`. |
+| `split: row` in `views` | Switching to Grid shows the authored 240 px chart row and the full timeline. Files with the corresponding track data show the events and states. List replaces the authored 240 px with its strip height. |
 
 A recording with only a yaw signal shows one left-aligned plot. A recording with
 both signals shows both plots side by side. Scroll the strip horizontally on a
@@ -458,27 +458,29 @@ piece is a `browser` key; omitting a key keeps the behaviour described above.
 browser:
   layout: { mode: grid, timeline: inline }
   gridColumns: 3
-  row: { height: 200, compactHeight: 120, itemWidth: 280 }
+  row: { height: 200, itemWidth: 280 }
   keepAuthoredSizes: true
   chrome: { metaPanel: false, fieldsDisclosure: false, transport: auto }
 ```
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. The default is `footer` in grid and `inline` for timelines with `showInList: true` in row. |
-| `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CT evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups the grid — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
-| `row.height` | first authored `split: row` height, else `160` | Strip height of the row layout. |
-| `row.compactHeight` | `144` | Strip height of a single-row list preview. |
-| `row.itemWidth` | `320` | Width of plot and inline timeline tiles in the row layout. Media stacks keep their aspect ratios. |
-| `keepAuthoredSizes` | `false` | Keep each leaf's `height`, `width`, `aspectRatio`, `flex` and `minWidth` when the host regroups views, instead of replacing them with the shared slot sizing. |
+| `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `mode` is the arrangement a recording starts in; readers can switch it. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. The default is `footer` in grid and `inline` in row. In List (row), `timeline` currently places only timelines whose view sets `showInList: true`; the others are not shown. |
+| `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CT evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups a grid with more than one visual panel — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
+| `row.height` | `144` | Height in px of the one List strip each recording gets. An authored `split: row` height does not set it. |
+| `row.compactHeight` | unset | Older name for the strip height, still accepted. Used only when `row.height` is unset. |
+| `row.itemWidth` | `320` | Width in px of every List tile except `metaPanel` and media stacks (`frameStack`, `videoStack`, `depthStack`), which keep their aspect ratios. Opted-in inline timelines use it too. |
+| `keepAuthoredSizes` | `false` | Keep the authored leaf sizes the host would otherwise remove when it regroups views: `height`, `width`, `aspectRatio` and `flex` in List; `width`, `minWidth` and `flex` in a regrouped grid. The shared sizing then fills in only what is unset. |
 | `chrome.metaPanel` | `auto` | `false` stops the host from adding a name/duration header above a single file that has no authored `metaPanel`. |
 | `chrome.fieldsDisclosure` | `auto` | `false` removes the closed **Fields** disclosure a detail player adds under a message log whose views omit `fields`. |
 | `chrome.transport` | `auto` | `false` removes the compact play/scrub bar a detail player adds when the views have no `timeline`. |
 
-`DatasetBrowser` passes `chrome` to each `DatasetViz`. Legacy picker settings
-such as `open` and `selection` do not add an index. `layout`, `gridColumns`, `row`,
-`keepAuthoredSizes` and `chrome.metaPanel` are read by the host that regroups the
-views. Unknown sub-keys and out-of-range values are rejected by `validateDreamrc`.
+`DatasetBrowser` passes `chrome` to each `DatasetViz`. The Source page renders
+each recording directly, with no collection index; a file's own pane uses the
+same List strip as the episode list. `validateDreamrc` still accepts the legacy
+picker settings `open` and `selection` for older files, but the Source host
+does not act on them. `layout`, `gridColumns`, `row`, `keepAuthoredSizes` and
+`chrome.metaPanel` are read by the host that regroups the views. Unknown sub-keys and out-of-range values are rejected by `validateDreamrc`.
 
 ### Folder clicks and initial index layout
 
