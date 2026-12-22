@@ -19,8 +19,12 @@ entry closest to the dataset, edit the YAML in the left pane, and the
 render follows every valid edit — point its `storage:` at your data to
 tune against the real thing.
 
-For a multi-MCAP Source, open **Visualize** and check that each expected
-episode appears. Then select two different recordings in **Files** and
+For a multi-episode Source, open **Episodes** without a file selection.
+Compare the episodes with the expected inventory through the last page.
+Verify that the configured panels appear without a second search box, task
+filter or card click. For multi-chart episodes, switch List/Grid in the UI
+and confirm the episode membership and saved configuration stay unchanged.
+For MCAP, select two different recordings in **Files** and
 verify that each preview uses its own duration, frames and signal traces.
 If only one file differs, check for a sibling override before changing the
 shared layout. For a large recording that fails to open, inspect the actual
