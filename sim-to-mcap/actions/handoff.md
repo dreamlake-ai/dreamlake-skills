@@ -11,10 +11,11 @@ skill:
    `episodes: auto`) that binds `/tf`, `/robot` (or `models:`), and
    `/metrics`; start from [`assets/dreamrc/`](../assets/dreamrc/README.md).
    Validate with `check-dreamrc.mts` until `all N binding(s) decoded`, then
-   open the folder in DreamLake.
+   open the folder in DreamLake. Check that every rollout appears in the
+   episode list before opening an individual recording.
 
 Config file name: `.dreamrc` covers a whole folder; **`<file>.mcap.dreamrc`**
-scopes a config to one mcap (use this when the folder will hold several).
+scopes a config to one MCAP. Reserve it for a recording that needs different views.
 The end-to-end walkthrough: [reference/docs-sim-rollouts.md](../reference/docs-sim-rollouts.md).
 
 ## Gotchas

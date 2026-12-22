@@ -37,6 +37,12 @@ layout. For an exception, follow the lookup order in
 [Single MCAP files](../reference/docs-sources.md#single-mcap-files).
 Inspect existing sibling and folder configs before editing the root.
 
+Show matching episodes directly. Omit `browser.mode` and leave List/Grid
+to the reader. Use the Source file pane for navigation and search. When
+repairing a legacy collection, remove the mode and obsolete picker settings.
+Preserve discovery, field bindings, folder actions and per-file overrides.
+Check that switching chart layouts leaves the same episodes visible.
+
 ## 2. Drop in a minimal `.dreamrc`
 
 At the dataset root, with your `format` (copy
@@ -148,7 +154,7 @@ from the [compact Row and full recording example](../reference/viz-dataset-viz-s
 Inspect the existing directory layouts and any file-specific overrides first.
 
 - Pick two recordings from the same list, one with a single matching plot and one with several plots and dense labels. Verify the actual field matches in both.
-- Open Episodes fresh, then toggle Grid and Row. Measure the settled heights, chart widths and order. At narrow width, scroll the plots horizontally.
+- Open Episodes fresh, then toggle Grid and List. Measure the settled heights, chart widths and order. At narrow width, scroll the plots horizontally.
 - Drag the preview slider and check that its time changes. Inspect the network while jumping past several screens. Check the peak number of active recordings, and verify that the comparison preview skips label assets.
 - Open the dense recording itself. Zoom to closely spaced events, select each, and check their timestamps and details. Capture the list and detail views for review.
 
@@ -163,9 +169,9 @@ warnings, materials, camera framing and resource cleanup. Verify both the
 individual file preview and the collection's Visualize view before reporting
 completion. Do not infer successful rendering from a valid configuration.
 
-Choose collection presentation explicitly from the configuration reference;
-do not infer browsing UI from the file format or attribute search to a single
-view. For independent consumers, follow the resource API reference and run the
+Open Episodes and verify that visible scenes render without selecting a card.
+Scroll to a later scene and check that only nearby viewers mount.
+For independent consumers, follow the resource API reference and run the
 built-package example, including emitted worker, WASM and CSS assets. Hosts
 inject scoped authorization; they do not replace the public renderer.
 
@@ -178,7 +184,7 @@ Publish into a fresh managed prefix, verify representative image readback,
 then switch the root config to the documented index. Preserve source scenes and
 unrelated files. Regenerate previews after scene content or framing changes.
 
-Validate keyword/task filters, empty results, selected items outside filters,
+Validate file search, empty folders, episode content after folder navigation,
 thumbnail failures, keyboard access, narrow screens and dark theme. Check rapid
 switching and sustained browsing for overlapping workers, scene downloads or
 retained GPU resources. Verify standalone, Libraries, Project and Source entry
