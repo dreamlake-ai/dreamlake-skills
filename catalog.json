@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.21",
+  "version": "v2026.12.22",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p.",
@@ -29,7 +29,7 @@
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 17
+      "files": 18
     },
     "dreamlake-bundles": {
       "description": "Initialize, author, remix, validate and publish DreamLake bundles for models, scenes, sensors, backends and tasks. Find and pin entries, restore locked projects, and test Python authoring source and staged releases.",
