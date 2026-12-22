@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.200.0 da997d2b; do not edit -->
 
 # Artifacts
 
@@ -615,6 +615,16 @@ new namespace/name. An upload crossing the server upgrade can receive
 credentials, reupload to the returned target, then register. Retrying that same
 registration alone cannot select a safe target. Existing issued credentials and
 signed URLs retain their original finite TTL; transfer does not revoke them.
+
+## Change a display title
+
+```bash cli-help="artifact title"
+dl artifact title session-work-map "Session work map" --namespace my-team
+```
+
+The command reads the existing artifact by its ID or URL slug and submits a
+title-only edit guarded by its catalog ID. The TypeScript SDK exposes the edit
+as `client.artifacts(namespace).setTitle(id, {title, expectedResourceId})`.
 
 ## Rename the URL slug
 

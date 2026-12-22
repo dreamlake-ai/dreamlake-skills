@@ -1,6 +1,23 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.200.0 da997d2b; do not edit -->
 
 # Release notes
+
+## 0.199.0 — Memo search by meaning and title prefix
+
+- `dl memos search QUERY --semantic` ranks the memos you can read by how well they answer the query and prints each one's best-matching section, line range, relevance and passage. `--folder` limits it to one `project/folder` subtree; `--limit` is 1–50 (default 10). Memos not yet indexed that contain the query literally are listed after the table.
+- `dl memos search PREFIX --prefix` finds memos by title, slug or title-word prefix; `--include-archived` and `--limit` (1–50, default 20) apply.
+- `dl sessions --prefix TEXT` lists your saved sessions by title prefix, honoring `--namespace`, `--archived include`, `--page-size` (1–50) and `--json`.
+- The TypeScript API adds `memos(ns).semanticSearch()`, `searchMemosSemantic()` and `searchNamespacePrefix()`.
+
+These modes need a server that provides `GET /memos/semantic-search` and `GET /namespace-search/prefix`. See [Create and find memos](cli-notes-getting-started.md) and [Terminal sessions](cli-sessions.md). This release keeps the embedded skill at v2026.12.16.
+
+## 0.198.0 — USD references and Bundle validation
+
+- `dl bundle usd-ref` prints a USDA reference token from an installed numeric pin. Use `--release` for the layout of a pulled dependency.
+- `dl bundle check --strict-usd` requires OpenUSD and checks the stage, payloads and referenced files. The default smoke check is unchanged.
+- `dl bundle push` and `--dry-run` report oversized stored manifests before upload and suggest how to split them.
+
+See the [Bundle CLI reference](https://cli.dreamlake.ai/bundles/reference). This release keeps the embedded skill at v2026.12.16.
 
 ## 0.197.0 — Runnable execution binding API
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.200.0 da997d2b; do not edit -->
 
 # Terminal sessions
 
@@ -466,6 +466,9 @@ existing descriptor. A successful registration alone is not execution proof.
 
 ```bash cli-help="sessions list"
 dl sessions list --namespace geyang --json
+# Your sessions by title prefix (0.199.0+).
+dl sessions --prefix rel --namespace geyang
+dl sessions --prefix release --archived include --page-size 10 --json
 ```
 
 ```bash cli-help="sessions show"
@@ -479,6 +482,15 @@ dl sessions open SESSION_ID --namespace geyang
 `list` and `show` read saved metadata, not live process state. The terminal service
 rechecks authorization and the enrollment binding when opening. `open` does not
 accept `--json` because it is interactive.
+
+`--prefix TEXT` (CLI 0.199.0+, with a server that provides it) lists your own
+sessions whose title starts with TEXT, then those with a later title word that
+does, ignoring case and spacing. It prints ID, title and last activity;
+`--archived include` adds archived sessions and an ARCHIVED column, and
+`--page-size` is 1–50 (default 20). `--json` prints the server response. It
+reads titles only and returns one page, so it cannot be combined with
+`--query`, `--search-in`, `--scope available`, `--owner`, `--team`,
+`--machine`, `--sort`, `--cursor` or `--archived only`.
 
 ## Managed runtime lifecycle (0.75.0+)
 

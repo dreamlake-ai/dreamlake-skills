@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.200.0 da997d2b; do not edit -->
 
 # Command reference
 
@@ -391,6 +391,7 @@ See [Terminal sessions](cli-sessions.md). Requires CLI 0.74.1+ and matching API 
 | --- | --- |
 | `sessions targets` | Discover authorized targets and exact enrollments |
 | `sessions list` / `sessions show ID` | Read saved descriptors |
+| `sessions --prefix TEXT [--archived include] [--page-size N]` | Your sessions whose title starts with TEXT |
 | `sessions create --target ID --cwd PATH --codex-session UUID` | Save without executing; discover or explicitly pin `--enrollment` |
 | `sessions resume UUID --target ID --cwd PATH` | Save/find and attach interactively; `--json` saves only |
 | `sessions open ID` | Reattach in this terminal; Ctrl-] detaches |

@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.36.1 3a62b4f2; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.36.2 10b224bc; do not edit -->
 
 <span id="view-components" />
 
@@ -71,6 +71,64 @@ appears. A slower stream in a view that sets `pairRates: same` is not held.
 
 With `pairScope: episode`, the episode's views that pair share one tolerance:
 the smallest `pairTolerance` any of them sets (else half a frame interval).
+
+**Pairing by capture time.** The pairing above compares the times frames were
+*logged*. Two encoders do not log one capture together: on the Quest the left
+and right images of one capture reach the log up to ±240 ms apart (median
+1 ms, p90 11 ms). On `20261219-192130.mcap`, log-time pairing showed the eyes of
+two different captures 42% of the time at 1×, 27.78 ms apart at 7.30 s. When the
+recording states when each frame was **captured**, a `frameStack` pairs by that
+instead (`pairBy`):
+
+- `meta`: a pairing-records channel. Each message is a map with one member per
+  camera: an object with an integer `timestamp_ns` (that camera's capture time,
+  equal to its frame's MCAP `publishTime`) or `null` (the recorder has no frame
+  of that camera for this capture). The Quest's `/cameras/rgb_stereo/meta` is
+  one: `{ frame_id, timestamp_ns, left: { timestamp_ns, … }, right: null,
+  missing: right }`. The record logged last at or before the cursor is the
+  pair on screen. Members are matched to cameras by their timestamps, not by
+  name; when two members tie (stereo eyes usually share capture times) the one
+  whose name appears in the camera's topic wins.
+- `captureTime`: the frames' own capture times (MCAP `publishTime`) on one
+  sensor clock. Frames whose capture times agree within `pairTolerance`
+  (default here: a quarter frame interval) are one pair. The stack shows the
+  newest capture whose frames have all been logged by the cursor. A partner
+  that was recorded but is logged later is waited for, for up to `pairWait`. A
+  partner that was never recorded (a dropped frame) is not waited for.
+- `logTime`: the pairing above.
+- `auto` (default): `meta` when a pairing-records channel is found and
+  validates, else `captureTime` when the capture times validate, else
+  `logTime`.
+
+Neither capture mode is assumed. They are first checked against the
+recording's own first frames. Capture times must differ from the log times,
+increase frame by frame, and match across the cameras: at least half of the
+frames find a partner within the tolerance. Pairing records must name these
+cameras' frames. A recording that fails the check (no `publishTime`, cameras
+on different clocks) pairs on log time. An explicit `meta` / `captureTime` that
+fails logs a console warning saying why.
+
+Where a camera has no frame at the capture on screen, its tile keeps its last
+earlier frame, dimmed and labelled *no frame at this capture*. The partner's
+tile is labelled *partner missing*. Their surfaces carry
+`data-pair-state="missing"` / `"unpaired"` (`"paired"` otherwise), so a check
+can assert the state. `data-pair-by` says what the stack ended up pairing by
+(`meta`, `captureTime`, or `logTime` after a fallback). Playback, seeking, frame stepping and the readiness
+checks all read the same pairing. Each step press moves to the next recorded
+capture, so frame numbers may differ between the eyes after a drop.
+
+| option | default | meaning |
+|---|---|---|
+| `pairBy` | `auto` | `auto`, `meta`, `captureTime` or `logTime` (above). `frameStack` only. |
+| `pairMeta` | found by shape | The pairing-records topic, e.g. `/cameras/rgb_stereo/meta`. Without it, `auto` / `meta` use the first msgpack or json channel whose messages are record-shaped and that has a record for about every frame. |
+| `pairWait` | `0.25` | Seconds (0–2). With `captureTime`, the longest a capture waits for a partner frame that was recorded but logged later. Past it, the capture is shown with that partner `missing`. The default covers the worst lag between the Quest's eyes (241 ms). |
+
+```yaml
+- view: frameStack
+  cameras: [/cameras/rgb_left, /cameras/rgb_right]
+  pairBy: meta                        # default auto finds it too
+  pairMeta: /cameras/rgb_stereo/meta
+```
 
 ```yaml
 - view: frameStack
@@ -215,7 +273,17 @@ views:
 The default `presentation: full` displays the timeline. Omit `tracks` to discover interval fields.
 Use `tracks: []` to skip field discovery. Sidecar tracks in `trackFiles` still load.
 Use `presentation: transport` for one play button, seek slider and clock readout.
-This skips both track sources and the ruler. The Source list Row preview keeps the full time ruler and playback controls and suppresses only label tracks.
+This skips both track sources and the ruler.
+
+Source List view (`browser.layout: row`) hides timelines by default. Set
+`showInList: true` on each timeline you want to include alongside the charts.
+Grid and standalone views keep their configured timelines.
+
+```yaml
+- view: timeline
+  showInList: true
+```
+
 The ruler appears when duration is available while interval data loads.
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode
@@ -251,9 +319,11 @@ trackFiles:
 
 ### Topic waterfall
 
-Under the ruler, the timeline lists one row per recorded stream (an MCAP
-topic: cameras, depth, `/head`, `/hands`, controllers). All rows share the
-ruler's playhead and zoom, which charts also use. A collapsed row is a coverage
+By default the timeline shows the ruler and any annotation tracks. It skips
+per-topic timestamp queries, including during playback and scrubbing.
+
+Set `waterfall: true` on a timeline to inspect one row per MCAP topic under
+the ruler. All rows share the ruler's playhead and zoom. A collapsed row is a coverage
 strip: message density, with each interval longer than the gap threshold
 drawn in red. Expand a row to see a tick for every message, the length of
 each long interval, and the stream's stats: count, median Δt, the longest
@@ -273,9 +343,9 @@ the 535 MB Quest 3 recording, that was 123 small reads totalling 97 KB.
 Expanding a row of an unchunked file finishes its index by walking the record
 headers.
 
-The waterfall is on by default wherever the format provides per-message times
-(MCAP). A Row tile keeps the original timeline. Set `waterfall: false` to keep
-the original timeline anywhere, or set an object to configure it:
+An options object also enables the waterfall. Use `topics` to limit the rows
+to streams you want to inspect. Omit `waterfall` or set it to `false` to
+remove the rows and their timestamp queries.
 
 | Option           | Values                                  | Default   | Effect                                                                                                                                              |
 | ---------------- | --------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -405,6 +475,47 @@ hole instead of a frozen or jumping pose. Timestamps are used as recorded.
 | `sampling`     | `hold`, `nearest`            | `hold`   | `hold`: last sample at or before the cursor. `nearest`: the closer neighbour, possibly a future one; never reports gaps (the earlier rule). |
 | `gapThreshold` | `auto`, seconds, `false`     | `auto`   | Age after which a held sample counts as a gap. `auto` is max(0.05 s, 3 × the track's median sample interval); `false` never reports gaps.    |
 | `gapStyle`     | `ghost`, `hide`              | `ghost`  | Draw a track in a gap dimmed at its last sample, or not at all. Both list it in the marker.                                                 |
+
+### Origin and track markers
+
+`originMarker` says what the data origin is. Each `transform3d` track that no
+geometry claims is drawn with a marker, set per track entry.
+
+| Option         | Values                               | Default | Effect                                                                                                                                                                  |
+| -------------- | ------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `originMarker` | `auto`, `camera`, `axes`, `none`     | `auto`  | `camera`: the origin is the recording camera (white frustum plus axes). `axes`: a world origin, axes only. `none`: nothing. `auto`: `axes` when a track is a viewer (`marker: headset` or `frustum`), else `camera`. |
+
+Per `tracks:` entry (`transform3d` only):
+
+| Key          | Values                                       | Default                                  | Effect                                                                                                                       |
+| ------------ | -------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `marker`     | `auto`, `headset`, `frustum`, `axes`, `none` | `auto`                                   | `headset`: goggles and a facing pyramid. `frustum`: the pyramid alone. `axes`: the RGB triad. `auto`: what the reader declares, else `axes`. |
+| `label`      | text or `false`                              | the field label on `headset` / `frustum` | Text drawn above the marker; `false` hides it.                                                                               |
+| `forward`    | `-z`, `+z`, `-x`, `+x`, `-y`, `+y`           | `-z`                                     | The local axis a `headset` / `frustum` faces. `-z` is the WebXR / OpenGL view axis; an OpenCV camera faces `+z`.            |
+| `axes`       | `true`, `false`                              | `true` only for `marker: axes`           | Also draw the RGB debug triad.                                                                                               |
+| `markerSize` | metres > 0                                   | `0.2`                                    | Depth of the facing pyramid; the goggles scale with it.                                                                      |
+
+A headset marker shows where a head is and which way it faces. It is a head
+pose, not a calibrated camera: it claims no field of view and no stereo
+geometry.
+
+`marker: auto` uses what the reader states about the payload, never a topic
+name. The Quest decoder marks the `HEAD_MOVE` stream (`/head`,
+`/vr/input::head`) as a head, so it draws as a labeled headset and, with
+`originMarker` unset, the floor origin shows axes instead of a camera. A view
+without a viewer track renders as before: an unset `originMarker` still draws
+the camera frustum, and tracks still draw triads. An explicit `originMarker`
+is always used as written.
+
+```yaml
+- view: recon3d
+  up: y
+  tracks:
+    - { field: "/head", as: transform3d }          # headset by default (Quest head stream)
+    - { field: "/hands::left", as: pose3d }
+    - { field: "/hands::right", as: pose3d }
+    - { field: "/rig/camera", as: transform3d, marker: frustum, forward: "+z", label: wrist cam }
+```
 
 `auto` gives 50 ms on Quest 3 pose streams (about 74 Hz), the threshold their
 gap reports use, and scales for slower streams (300 ms at 10 Hz) so regular

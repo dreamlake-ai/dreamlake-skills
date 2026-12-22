@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.36.1 3a62b4f2; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.36.2 10b224bc; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -200,7 +200,8 @@ episode's `frameStack`, `depthStack`, `pointCloud` and `videoStack` views
 (see [frameStack](viz-dataset-viz-views.md#framestack)) step pair by pair: each
 press lands where the next stereo pair is first shown, so a 60 fps stereo
 recording of 180 pairs takes 180 presses, not the 90 a fixed 1/30 s step
-reached. Streams without timestamps step on their own frame grid (frame i at
+reached. A `frameStack` paired by capture time (`pairBy`) steps capture by
+capture, through the same pairing playback and seeking use. Streams without timestamps step on their own frame grid (frame i at
 i / fps; for a video, the timeline's fps), so each press shows the next frame
 rather than drifting by 1/fps from wherever the cursor stood. A slower stream
 held to faster ones (`pairRates: all`, see frameStack) steps through what it
@@ -441,7 +442,7 @@ views:
 
 | Layer | Effect in this example |
 | --- | --- |
-| `browser.layout: row` | The Source host puts matching plots in authored order in a 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. The playback controls, time ruler and zoom remain available. Label rows and their data reads are skipped. |
+| `browser.layout: row` | The Source host puts matching plots in authored order in a 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. List view hides timelines by default. Set `showInList: true` on a `timeline` view to include it. |
 | `split: row` in `views` | Opening the MCAP uses the authored 240 px chart row and the full timeline. Files with the corresponding track data show the events and states. |
 
 A recording with only a yaw signal shows one left-aligned plot. A recording with
@@ -464,7 +465,7 @@ browser:
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. Default `footer` in grid, `inline` in row. |
+| `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. The default is `footer` in grid and `inline` for timelines with `showInList: true` in row. |
 | `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CT evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups the grid — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
 | `row.height` | first authored `split: row` height, else `160` | Strip height of the row layout. |
 | `row.compactHeight` | `144` | Strip height of a single-row list preview. |

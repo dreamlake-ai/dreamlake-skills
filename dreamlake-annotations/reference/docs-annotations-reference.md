@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.355 fb1427a57; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.359 9c8021c3a; do not edit -->
 
 # Annotations Reference
 
@@ -473,6 +473,11 @@ starting with a letter or digit. The server does not trim, lowercase or otherwis
 normalize them. Names and historical slugs are reserved within the annotation's
 namespace, including deleted resources and previously used slugs. No additional
 keyword blacklist applies. Other namespaces can use the same spelling.
+
+In the web app, use **Edit** on a row in the namespace's Annotations list
+to change its display title or URL slug. The annotation detail, including the
+expanded viewer in a Project, has a **Rename URL** action for namespace members.
+The detail API reports this capability as `permissions.renameSlug`.
 
 A namespace owner or organization member can rename a slug. A signed-in edit-link
 recipient can edit the title but cannot rename the URL or change visibility.

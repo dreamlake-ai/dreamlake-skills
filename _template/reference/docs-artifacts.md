@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.355 fb1427a57; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.359 9c8021c3a; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -864,8 +864,9 @@ sharing and released Project-derived content access remain available.
 
 ## Rename an artifact title
 
-Artifact managers can choose **Rename title** in the artifact menu, or **Rename**
-on its project-tree row. The display title and every live project filing update
+Artifact managers can choose **Rename title** in the artifact menu, use the
+title edit action on an Artifacts list or grid row, or choose **Rename** on its
+project-tree row. The display title and every live project filing update
 atomically, including filings in other namespaces. A title already used by a
 sibling in any filing causes a 409 conflict and leaves the entire edit unchanged.
 Project write access alone does not grant permission to rename the artifact.
@@ -878,9 +879,9 @@ catalog then returns 409 instead of creating an empty artifact. This optional
 guard applies to title-only edits; older metadata creation clients remain supported.
 Blank titles are rejected.
 This metadata-only edit preserves the URL, immutable identity, content, every
-version, visibility, grants, Session links and sharing settings. Existing CLI,
-TypeScript and agent callers of this endpoint receive the same filing updates;
-no content upload or replacement artifact is needed.
+version, visibility, grants, Session links and sharing settings. The CLI exposes this edit as `dl artifact title`. TypeScript and Python expose
+`setTitle` and `set_title`, respectively. The built-in resource API discovers
+the same catalog endpoint.
 
 ## Rename an artifact URL
 
@@ -892,7 +893,9 @@ version and share links. Every alias resolves the same catalog and its current
 access policy. Rename does not change the title, visibility, grants, share token,
 latest-only sharing, Session links, project filings, or stored content.
 
-Members can use **Rename URL** in the artifact menu or the CLI `artifact rename`.
+Members can use **Rename URL** in the artifact menu or on an Artifacts list or
+grid row. The CLI exposes `dl artifact rename`, and the Python SDK exposes
+`client.artifacts.rename(namespace, artifact, slug)`.
 The API is `PATCH /namespaces/:namespace/artifacts/:id-or-slug/slug`:
 
 ```json
