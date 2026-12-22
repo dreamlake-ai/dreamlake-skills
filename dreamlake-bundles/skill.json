@@ -6,13 +6,14 @@
   ],
   "docs": [
     "https://docs.dreamlake.ai/bundles",
-    "https://docs.dreamlake.ai/bundles/publish",
-    "https://docs.dreamlake.ai/bundles/develop",
-    "https://docs.dreamlake.ai/bundles/learning-tasks",
     "https://docs.dreamlake.ai/bundles/use",
+    "https://docs.dreamlake.ai/bundles/publish",
+    "https://docs.dreamlake.ai/bundles/cookbook",
+    "https://docs.dreamlake.ai/bundles/develop",
+    "https://docs.dreamlake.ai/bundles/security",
+    "https://docs.dreamlake.ai/bundles/migration",
     "https://docs.dreamlake.ai/bundles/find-assets",
     "https://docs.dreamlake.ai/bundles/reference",
-    "https://docs.dreamlake.ai/bundles/migration",
     "https://cli.dreamlake.ai/bundles/lifecycle",
     "https://cli.dreamlake.ai/bundles/reference"
   ],

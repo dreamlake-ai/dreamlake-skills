@@ -37,7 +37,7 @@
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 13
+      "files": 14
     },
     "dreamlake-cli": {
       "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",

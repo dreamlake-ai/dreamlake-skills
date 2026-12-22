@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.200.0 da997d2b; do not edit -->
 
 # Bundle CLI reference
 
@@ -124,6 +124,31 @@ effective hash.
 
 See [Bundle lifecycle](cli-bundles-lifecycle.md) for init, add, locked sync, link and unlink, update, and local install.
 
+### Generate a USD reference
+
+From the project root, use a numeric entry pin already installed by
+`dl bundle add` or `dl bundle sync --locked`. The consuming layer may be new.
+
+```bash cli-help="bundle usd-ref"
+dl bundle usd-ref 'your-team/dryers@1#front-load' --from rooms/laundry.usda
+dl bundle usd-ref 'your-team/dryers@1#front-load' --from rooms/laundry.usda --release --json
+```
+
+The default output is a USDA asset token, including delimiters. Paste it after
+`prepend references =`. With `--json`, use `assetPath` for OpenUSD APIs or
+`usda` for USDA text. The command verifies the locked download and its USD
+`model` locally. It leaves the layer and manifest unchanged. Linked checkouts,
+tags and backend selectors are unsupported.
+
+| Mode | Meaning of `--from` | Target |
+| --- | --- | --- |
+| Default | Layer relative to project root | Project installation, including custom directories |
+| `--release` | Layer relative to the proposed release root | Dependency under `.dreamlake/refs/namespace/name@N/` after pull |
+
+For a release, declare the same pin in the consuming entry's `deps` and check
+the assembled entry. A path-only reference requires a usable default prim.
+Regenerate the path after moving the layer or updating the pin.
+
 ## Build a Python wheel
 
 ```bash cli-help="bundle build"
@@ -148,6 +173,12 @@ generate authoring assets before packaging. Run the command on source you trust.
 consumer installation runs separately through `dl bundle install`.
 
 ## Push
+
+Since 0.198.0, push and dry run check each stored manifest before uploading
+blobs. The maximum is **1,048,576 UTF-8 bytes per file** after conversion to
+stored form. For a large root manifest, move each inline entry value to
+`entries/<name>.json` and remove its inline key. For one oversized entry,
+move large data into a payload file and include its prefix in `uses`.
 
 ```bash cli-help="bundle push"
 dl bundle push ./kitchen -m "add a red mug"     # name: manifest "name", else the directory name
@@ -462,6 +493,7 @@ to find such errors before CI does.
 
 ```bash cli-help="bundle check"
 dl bundle check ./kitchen#mug-red
+dl bundle check ./dryers#front-load --strict-usd --json
 dl bundle check fortyfive/kitchen@4#mug-red
 dl bundle check fortyfive/kitchen@4 --release-readiness
 dl bundle check ./kitchen#pick-mug -- python -c "import mujoco, os; mujoco.MjModel.from_xml_path(os.environ['DREAMLAKE_BUNDLE_MODEL'])"
@@ -478,6 +510,15 @@ dl bundle check ./kitchen#pick-mug -- python -c "import mujoco, os; mujoco.MjMod
 3. warns when a `uses` prefix matches no file. Local checks also suggest the standard layout when the checkout uses separate entry files, legacy `refs`, or a Python package outside the usual `src/` layout. These suggestions are advisory;
 4. runs the smoke command after `--` in the temporary directory, with
    `DREAMLAKE_BUNDLE_DIR` and `DREAMLAKE_BUNDLE_MODEL` set. Its exit code counts.
+
+For a USD model, `--strict-usd` requires Python with OpenUSD (`pxr`).
+Set `DREAMLAKE_PYTHON` to its executable or put `python3` on PATH. Python
+runs in isolated mode, so install the module in the chosen environment.
+The check loads payloads, scans dependencies and fails on missing files,
+paths outside the declared files, composition errors or an unavailable loader.
+A shader supplied by a simulator can fail this portability check. Verify
+material bindings, variant selections and physics separately. Run
+`--release-readiness` in a separate command.
 
 ```bash cli-help="bundle deps"
 dl bundle deps --suggest ./kitchen#pick-mug -- python run_smoke.py

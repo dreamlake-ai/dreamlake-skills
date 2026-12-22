@@ -26,14 +26,7 @@ Check that the project manifest and lock remain unchanged. A bundle link
 changes file resolution. The editable install changes Python imports.
 Restore the released wheel as well when testing the published version again.
 
-| Explicit command | Hook |
-| --- | --- |
-| `dl bundle build` | `build.preBuild` prepares author-side inputs before uv builds the wheel. |
-| `dl bundle install` | `install.preInstall` prepares the consumer before `install.command` runs. |
-
-Read hook argument arrays before running them. A failed hook stops the
-sequence. Push, add, and sync leave build and install execution to the
-explicit commands. Put generated wheel inputs in the author build.
-
-See [Python development](../reference/docs-bundles-develop.md) and
-[learning tasks](../reference/docs-bundles-learning-tasks.md).
+Review [build and install hooks](../reference/docs-bundles-develop.md#build-and-install-hooks)
+and their argument arrays before running code. Keep generated wheel inputs
+in the author build. Verify [task registration](../reference/docs-bundles-develop.md#bundle-a-learning-task)
+in the consumer.

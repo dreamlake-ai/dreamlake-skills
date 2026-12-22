@@ -1,9 +1,9 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.355 fb1427a57; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.359 9c8021c3a; do not edit -->
 
 # Bundles Reference
 
-  The machine contract of [Bundles](docs-bundles.md). This page gives the manifest
-  fields, the hashing algorithm and the REST API.
+Use this reference to write a [Bundle](docs-bundles.md) manifest, check how a
+version is hashed or call the REST API.
 
 Use DreamLake CLI 0.157.0 or later for the project workflow and backend selectors.
 On CLI versions that support the bundle shortcut, `dlb <command>` is
@@ -52,6 +52,14 @@ the keys, serializes it again with the same rule and compares the bytes. If the 
 are not equal, it returns 400 `{error: "manifest not in stored form", path}`.
 The server does not parse comments.
 
+Each stored manifest has a **1 MiB (1,048,576 byte)** limit. This applies to
+the entire `bundle.json` including inline entries, and separately to each
+`entries/<name>.json`. The limit applies after conversion to stored UTF-8.
+If registration fails after uploading a large catalog, move individual entry
+objects into separate files, remove their inline definitions and keep the root
+metadata. Each file contains the entry object itself. Preserve filenames and
+dependency slugs. Formatting alone cannot reduce the stored size.
+
 Tools for source manifests:
 
 - `dl bundle fmt <dir>` normalizes whitespace (2-space indent, LF, one final
@@ -83,7 +91,7 @@ checkouts can still use the singular filename.
 | `description` | string | Description of the bundle. |
 | `sourceRepo` | string | Optional HTTP(S) URL of the source repository. Readers of the bundle can see the link. Use a URL without credentials. |
 | `tags` | string[] | Search tags. |
-| `license` | string | License of the bundle content. |
+| `license` | string | Default license identifier for entries in this Bundle. [Include the license files](docs-bundles-cookbook.md#share-license-files). |
 | `attribution` | string | Attribution text. |
 | `entries` | object | Inline entry definitions by slug. Use this map to point backend entries to Python files. |
 | `name` | string | Optional bundle name for `dl bundle push`. Default: the directory name. |
@@ -101,12 +109,12 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 | `title` | string | Display title. |
 | `description` | string | Description. Search reads it. |
 | `tags` | string[] | Search tags. |
-| `license` | string | License of the entry, when it is not the bundle license. |
+| `license` | string | License identifier for this entry. Overrides the Bundle default for this entry only. |
 | `attribution` | string | Attribution text. |
 | `uses` | string[] | Path prefixes that the entry uses. Default `["/"]`. `[]` means no files. Refer to [Uses grammar](#uses-grammar). |
 | `deps` | object | Dependencies keyed by entry ref. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. |
 | `refs` | string[] | Legacy dependency field. Existing entries can use this form. Declare only one of `deps` or `refs`. |
-| `model` | string | Path in the bundle of the entry file of an authored robot, part, object or scene (for example an MJCF or URDF file). |
+| `model` | string | Bundle-relative path to the entry file, such as a USD root layer, MJCF model or URDF model. |
 | `readme` | string | Optional bundle-root-relative Markdown path in the entry's declared `uses`. See [Bundle READMEs](#bundle-readmes). |
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
@@ -171,8 +179,96 @@ can also use USD metadata and converts supported quantities to SI units.
 | `env-set` | `generator` | `{env, objects, distribution, count, seed}`: `env` is the env entry; `objects` is `{prefix, ref?}`, an object prefix and, for objects of another bundle, a bundle ref (`ns/bundle@N`); `distribution` is the variation distribution. An env-set has `generator` or `envs`, not both. |
 | `env-set` | `envs` | A list of fixed envs. Use it to freeze an evaluation set. |
 
-The server validates manifests against the JSON Schema only. It does not
-parse MJCF, URDF or USD files.
+The server checks the manifest and its declarations. It does not open a
+USD stage to validate the authored asset paths during manifest validation.
+
+### USD paths and dependencies
+
+| Field or path | What resolves it |
+|---|---|
+| `manifest.model` | The consumer joins this path to the entry checkout directory. |
+| `uses` | The CLI selects files within this snapshot. Include shared layers and textures outside the model directory. |
+| `deps` or legacy `refs` | The CLI follows the resolved entry dependencies recursively. Entries in the same snapshot share a tree. External snapshots go under `.dreamlake/refs/<namespace>/<bundle>@<version>/` in an entry pull. |
+| USD references, payloads, sublayers and texture paths | The USD resolver interprets the paths authored in each layer. A relative path such as `./materials.usda` starts beside the layer that contains it. |
+
+Declaring a dependency downloads its files. It leaves the USD layers
+unchanged. For example, if `scenes/bench.usda` references an external arm
+at `robots/arm.usda` in `lab/arms@4`, the relative path from that scene is
+`../.dreamlake/refs/lab/arms@4/robots/arm.usda`. Moving the scene or
+changing the pin can require a corresponding path change. A scene can
+also reference a local export of the arm. In that case the export stays
+the same until someone regenerates it.
+
+When writing USDA by hand, enclose an asset path containing `@` in triple
+delimiters, as in `@@@../.dreamlake/refs/lab/arms@4/robots/arm.usda@@@`.
+See the [USD Asset Reuse Cookbook](docs-bundles-cookbook.md) for a tested release
+layout and a separate project checkout.
+
+**Project path calculation.** From the project root, join the project
+`directory` (default `bundles/`), `targets[pin].directory` and the entry's
+`model`. Make that file relative to the directory of the layer containing
+the reference. Use forward slashes. In OpenUSD APIs pass the plain asset
+path without USDA delimiters. A path-only reference selects the asset's
+`defaultPrim`. Set a prim path explicitly when the asset requires it.
+
+| Goal | USD mechanism |
+| --- | --- |
+| Compose an external asset while retaining its source | [Reference](https://openusd.org/release/api/class_usd_references.html) and local overrides |
+| Load detail selectively | Payload. Include the files in the declared dependencies even when unloaded. |
+| Share deliberate group edits | [Inherits](https://openusd.org/release/api/class_usd_inherits.html) from a class. Keep unique cloth points on each state. |
+| Keep weaker defaults for a derived model | Specializes |
+| Layer edits at the same prim paths | Sublayers, ordered by strength |
+| Select compatible configurations | Variant sets, with the chosen variant recorded by the task |
+| Share identical subtrees in memory | [Scenegraph instancing](https://openusd.org/release/api/_usd__page__scenegraph_instancing.html). Avoid instance proxies when editing children. |
+
+**Generate and validate a reference.** With [CLI 0.200.0](https://cli.dreamlake.ai/bundles/reference/)
+or later, run these commands from the project root after installing the
+numeric pin in the [Cookbook](docs-bundles-cookbook.md#use-the-dryer).
+
+```bash
+ref='your-team/dryers@1#front-load'
+dl bundle usd-ref "$ref" --from rooms/laundry.usda
+dl bundle usd-ref "$ref" --from rooms/laundry.usda --release --json
+dl bundle check "$ref" --strict-usd --json
+```
+
+The first command prints a USDA token for the installed model. For
+`--release`, supply the path the consuming layer will have relative to
+the release root. Use `assetPath` in code and `usda` in text. Declare the
+pin in `deps` separately. Push and dry run also check stored manifest
+sizes before upload.
+
+Strict checking runs Python in isolated mode and requires OpenUSD
+installed in that environment. Set `DREAMLAKE_PYTHON` to the interpreter if needed. It loads
+payloads and fails on missing dependencies, paths outside the declared
+files and composition errors. A runtime-only shader may need a separate
+simulator check. A valid binding, plausible mass or stable reset still
+needs its own test.
+
+For USD, the default `dl bundle check` opens and traverses the stage when its Python
+interpreter can import `pxr`. Check `smokeLoad.status` in the JSON result.
+A skipped load can still pass, and a stage can open with unresolved assets.
+The following example compares the smoke test with OpenUSD's dependency
+scan. Use an empty destination and a Python environment with `usd-core`.
+
+```bash
+ref='fortyfive/wuji@1#hand1-right-usd-5c4dfa1'
+dl bundle check "$ref" --json
+dl bundle pull "$ref" -o hand
+python3 - <<'PY'
+from pxr import UsdUtils
+
+model = "hand/wuji-hand1-right-usd-5c4dfa1/model.usda"
+layers, assets, unresolved = UsdUtils.ComputeAllDependencies(model)
+print(len(layers), len(assets), unresolved)
+PY
+```
+
+With stock OpenUSD 26.11, this hand opened and the scan reported
+`OmniPBR.mdl` as unresolved. Check whether the target runtime supplies
+the shader. For a missing local file, compare its authored path with the
+snapshot tree and the entry's `uses`. Test physics and articulation in
+the target simulator separately.
 
 ## Bundle READMEs
 
@@ -258,7 +354,7 @@ The task entry points to the backend. Its common model and sensor dependencies s
 
 DreamLake resolves and locks refs from the manifest. The consuming integration uses the resolved files to compose the backend and launch the task in the native framework. Select CPU or CUDA when you launch. The selected backend can provide its own install declaration.
 
-See the [bundle lifecycle](docs-bundles.md#bundle-lifecycle) for build and install
+See the [Python hooks](docs-bundles-develop.md#build-and-install-hooks) for build and install
 sequences. An install declaration uses argument arrays. During explicit
 installation, DreamLake runs the optional `install.preInstall` before
 `install.command` in `install.directory`.
@@ -473,15 +569,26 @@ tokens, delete and restore operate as for scenes. The Swagger tag is
 
 | Route | Returns |
 |---|---|
-| `GET /namespaces/:ns/bundles?kind=&tag=&q=&cursor=` | Bundles, with an entry summary by kind. |
+| `GET /namespaces/:ns/bundles?kind=&tag=&q=&cursor=&limit=` | `{viewerIsMember, bundles, nextCursor}`. Default 50 bundles, maximum 200 per page. |
 | `GET /namespaces/:ns/bundles/:name` | Detail: `latestVersion` and the entries at the latest version. 404 when the bundle does not exist. |
-| `GET /namespaces/:ns/bundles/:name/versions` | `[{version, rootHash, message, createdBy, createdAt, changedEntries}]` |
+| `GET /namespaces/:ns/bundles/:name/versions` | `{versions: [{version, rootHash, message, createdBy, createdAt, changedEntries}]}` |
 | `GET /namespaces/:ns/bundles/:name/versions/:v` | `{version, rootHash, entries: [{name, kind, effectiveHash, displayedVersion, uses, refs}]}` |
-| `GET /namespaces/:ns/bundles/:name/versions/:v/tree?prefix=&cursor=` | `{items: [{path, hash, size}], nextCursor?}` |
+| `GET /namespaces/:ns/bundles/:name/versions/:v/tree?prefix=&cursor=&limit=` | `{items: [{path, hash, size}], nextCursor}`. Default 1,000 files, maximum 5,000 per page. |
 | `POST /namespaces/:ns/bundles/:name/versions/:v/presign` | Body `{paths?: [], prefixes?: []}`. Returns `{urls: [{path, hash, url}]}`: signed GET URLs, in one batch. |
-| `GET /namespaces/:ns/bundles/:name/entries/:entry?version=` | `{name, kind, manifest, effectiveHash, displayedVersion, version, uses, refs: [{ref, bundle, version, entry, effectiveHash}], thumbnailUrl, previews: [{role, url, mime, width, height}]}` |
-| `GET /namespaces/:ns/bundles/:name/entries/:entry/versions` | `[{version, effectiveHash, changedPaths}]`. `version` is the displayed version. |
-| `GET /bundle-search?q=&kind=&ns=` | Search results, one for each entry. |
+| `GET /namespaces/:ns/bundles/:name/entries/:entry?version=` | `{name, kind, manifest, ref, rootHash, effectiveHash, displayedVersion, version, uses, refs: [{ref, bundle, version, entry, effectiveHash}], thumbnailUrl, previews: [{role, url, mime, width, height}]}` |
+| `GET /namespaces/:ns/bundles/:name/entries/:entry/versions` | `{versions: [{version, untilVersion, effectiveHash, changedPaths}]}`. `version` is the displayed version. |
+| `GET /bundle-search?q=&kind=&ns=&cursor=&limit=` | `{hits, facets, nextCursor}`. Default 20 entries, maximum 100 per page. |
+
+For a complete listing, pass each nonempty `nextCursor` back as `cursor`
+with the same filters until it is null. Each version's tree has its own
+cursor. In CLI 0.197.0, `dl bundle list --json` returns one page.
+
+For an entry without a backend selector, `version` and `rootHash` identify
+the requested snapshot. The returned `ref` uses the entry's
+[displayed version](#displayed-version). For example, snapshot 5 can
+return a ref at 4 when the entry's effective hash stayed the same.
+Use `version` for the snapshot tree and retain `effectiveHash` when
+comparing entries.
 
 Search uses keywords over title, description and tags, with a `kind` facet.
 List and search rows also return `thumbnailUrl` (a signed URL, or `null`).
@@ -665,7 +772,7 @@ The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 | `dl bundle push <dir> [-m] [--dry-run] [--no-previews]` | Convert manifests to the stored form and push a new version. `--dry-run` shows the effective hashes and uploads nothing. A push without a change prints `unchanged @N`. |
 | `dl bundle fmt <dir> [--check]` | Normalize source manifest whitespace. Keeps comments and key order. |
 | `dl bundle cat <ref\|dir#entry\|dir\|file> [--strip-comments]` | Print a manifest: the source as written for a local path, the stored form for a remote reference. `--strip-comments` prints plain JSON. |
-| `dl bundle pull <ns/name[@v]>[#entry] [-o dir] [--full] [--lazy]` | Get a bundle version, or one entry and its closure. `--full` gets the full bundle plus the refs of the entry. `--lazy` writes only the manifests and `.dreamlake/bundle-index.json`; files load on first use. The client verifies each file by its BLAKE3 hash. |
+| `dl bundle pull <ns/name[@v]>[#entry] [-o dir] [--full] [--lazy]` | Get a bundle version, or one entry and its closure. `--full` gets the full bundle plus the refs of the entry. `--lazy` writes only the manifests and `.dreamlake/bundle-index.json`. Use `dl bundle fetch` or a bundle file API for individual files. The client verifies each file by its BLAKE3 hash. |
 | `dl bundle preview <ref> --render \| --file <img> [--gallery] [--video <clip.mp4>]` | Add a preview to an entry or a bundle. |
 | `dl bundle rename <ns/bundle> <new-name>` | Rename a bundle and retain the previous name for reads. Requires namespace admin authority. |
 | `dl bundle info <ref>` | Show a bundle or an entry. |
@@ -675,7 +782,8 @@ The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 | `dl bundle entry <ref> --versions` | List the displayed versions of an entry. |
 | `dl bundle search <q> [--kind]` | Search entries. |
 | `dl bundle lock <refs...>` | Write `dreamlake.lock`. |
-| `dl bundle check <ref\|dir#entry> [-- smoke cmd]` | Materialize the declared prefixes only and do a smoke load. |
+| `dl bundle usd-ref <ref> --from <layer> [--release] [--json]` | Generate a USD reference from a locked numeric pin for a project or pulled release. |
+| `dl bundle check <ref\|dir#entry> [--strict-usd] [-- smoke cmd]` | Materialize the declared files and smoke test the model. Strict mode requires OpenUSD and checks dependencies. |
 | `dl bundle deps --suggest <ref\|dir#entry> -- <cmd>` | Trace opened files and suggest `uses`. |
 | `dl bundle import-library <ns/lib> \| --batch <n> [--map migration/map.yml] [--dry-run]` | Import libraries. Resumable; one status line for each item. |
 | `dl bundle import-scene <ns/scene> [--to <ns/bundle#entry>] \| --batch <n> [--map migration/map.yml]` | Import scenes; replays each scene version. Resumable; one status line for each item. |
@@ -717,38 +825,42 @@ recorded returns no `physicalEvidence`. The built-in tool projects each hit's
 
 Use a lazy checkout when you need only some files from an entry. The first
 step gets the manifests and index. The second step gets and verifies one
-indexed file.
+indexed file. Each example reads the same public USD root layer. Run
+each in a fresh directory. Opening that one file does not fetch its
+sublayers, references or textures for a native USD loader.
 
 Use a CLI that includes `dl bundle fetch`. The Python example also needs
-`dreamlake.bundles`. The TypeScript example uses the Node.js bundle file API.
+`dreamlake.bundles`. The TypeScript example runs the CLI from Node.js.
 
 **Python**
 
 ```python
 from dreamlake import bundles
 
-view = bundles.fetch("fortyfive/kitchen@5#mug", "scratch/mug", lazy=True)
-with bundles.open_file(view, "models/mug.xml") as file:
-    xml = file.read()
+view = bundles.fetch("fortyfive/wuji@1#hand1-right-usd-5c4dfa1", "scratch/hand", lazy=True)
+with bundles.open_file(view, "wuji-hand1-right-usd-5c4dfa1/model.usda") as file:
+    layer = file.read()
 ```
 
 **TypeScript**
 
 ```ts
-import { openBundleFile, prepareBundle } from "@dreamlake/dreamlake-cli/bundle-files";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
-const view = await prepareBundle("fortyfive/kitchen@5#mug", "scratch/mug", {
-  lazy: true,
-});
-const stream = await openBundleFile(view, "models/mug.xml");
-for await (const chunk of stream) process.stdout.write(chunk);
+const ref = "fortyfive/wuji@1#hand1-right-usd-5c4dfa1";
+const root = "scratch/hand";
+const model = "wuji-hand1-right-usd-5c4dfa1/model.usda";
+execFileSync("dl", ["bundle", "pull", ref, "--lazy", "-o", root]);
+execFileSync("dl", ["bundle", "fetch", root, model]);
+const layer = readFileSync(`${root}/${model}`);
 ```
 
 **CLI**
 
 ```bash
-dl bundle pull 'fortyfive/kitchen@5#mug' --lazy -o scratch/mug
-dl bundle fetch scratch/mug models/mug.xml
+dl bundle pull 'fortyfive/wuji@1#hand1-right-usd-5c4dfa1' --lazy -o scratch/hand
+dl bundle fetch scratch/hand wuji-hand1-right-usd-5c4dfa1/model.usda
 ```
 
 Use a full entry pull for a simulator that opens its meshes and textures

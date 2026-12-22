@@ -1,20 +1,19 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/develop.md at 0.1.355 fb1427a57; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/develop.md at 0.1.359 9c8021c3a; do not edit -->
 
-# Develop a Python bundle
+# Python bundles
 
-A simulation consumer may load a model from disk and import its sensors or
-backend from Python. Ship the files and the wheel in the same release so
-the import and the model use the same calibration. During development, link
-the local model files and install the Python source in editable mode so you
-can test changes together.
+A Python Bundle can carry the model files and the code that loads them.
+This lets you release a camera calibration with the Python package that
+interprets it.
+
+**Downloading and installing are separate steps.** DreamLake restores the
+files in your project. Your Python environment determines which package
+you import. [Check what runs during installation](docs-bundles-security.md)
 
 ## What gets installed?
 
-`dl bundle init hand --python` creates a Python project with `pyproject.toml`
-and a package under `src/`. Adding or syncing a bundle downloads the files
-selected by its entries. A downloaded project can include its own
-`pyproject.toml` and `uv.lock`. DreamLake leaves the consumer’s Python
-dependencies unchanged.
+`dl bundle init ./hand --python` creates a Python project with `pyproject.toml`
+and a package under `hand/src/`. Create your consumer directory beside `hand/`.
 
 To record a dependency in a uv project, run **one** of these commands from
 the consumer directory. Use the actual package path or wheel filename.
@@ -32,7 +31,7 @@ Verify the import with `uv run --locked python -c "import hand; print(hand.__fil
 
 ## Install the source into your Python project
 
-For an environment-only install, clone the [bundle-example repo](https://github.com/dreamlake-ai/bundle-example) and run the following command in the consumer’s Python environment. This leaves `pyproject.toml` and `uv.lock` unchanged.
+To try a source checkout, clone [bundle-example](https://github.com/dreamlake-ai/bundle-example) beside your consumer project. Run this command from the consumer’s Python environment. This leaves `pyproject.toml` and `uv.lock` unchanged.
 
 ```bash
 uv pip install -e '../bundle-example[mujoco]'
@@ -56,8 +55,10 @@ build uses the Python backend declared in `pyproject.toml`.
 
 ## Build a wheel for the release
 
+From the Python Bundle’s source directory, build the wheel.
+
 ```bash
-dl bundle build . --output dist/bundle-example
+dl bundle build . --output dist/wheels
 ```
 
 Stage the bundle manifest and payload files alongside the wheel before
@@ -69,18 +70,82 @@ than 0.158.0, run asset preparation and `uv build --wheel` separately.
 An editable install controls Python imports. Use a bundle link when your app
 also opens assets through its downloaded bundle path.
 
-From a clean `bundle-example` checkout, run `./scripts/build_bundle.sh` to
-prepare the complete payload. Then run these commands from a separate
-consumer project next to that checkout.
+Try this in a fresh project directory. You can change a local copy of
+the towel scene and test it through the path your Python code already
+uses.
 
 ```bash
-ref='dreamlake/bundle-example@v1.0.0#arm'
+ref='fortyfive/usd-laundry-examples@1#pile-a'
+dl bundle pull "$ref" -o ../local-pile
 dl bundle add "$ref"
-dl bundle link "$ref" ../bundle-example/dist/bundle-example
+dl bundle link "$ref" ../local-pile
 dl bundle sync
 ```
 
 Open the model or run your task against the local tree. The tracked pin stays
 the same. When you finish, run `dl bundle unlink "$ref"` to restore the
-published files. The [publishing guide](docs-bundles-publish.md#build-a-publishable-payload)
+published files. The [publishing guide](docs-bundles-publish.md#prepare-an-existing-project)
 covers reviewing and releasing the candidate.
+
+## Bundle a learning task
+
+A task defines how to reset the environment, how to interpret actions,
+and how to compute observations and rewards. The backend connects that
+task to a simulator. You can use the same model in several tasks.
+
+### Use a bundled model in your task
+
+Start by [adding the model](docs-bundles-use.md) and opening the file the CLI reports.
+In mjlab, use its MJCF when you build the task’s scene. In Isaac Lab, use
+a model entry in a format your scene supports. Check that the model’s
+joint names and sensor frames match what your task expects.
+
+### Package a task and register it explicitly
+
+Keep the task project, its lockfile, and launch code together. This example uses mjlab.
+
+```text
+tabletop/
+├── objects/block/
+├── sensors/overhead/calibration.json
+├── backends/register_mjlab.py
+├── tasks/pick-block/
+│   ├── pick_block/
+│   │   ├── __init__.py
+│   │   ├── env_cfgs.py
+│   │   ├── rl_cfg.py
+│   │   └── mdp/
+│   ├── pyproject.toml
+│   └── uv.lock
+└── bundles.json                     # Declares the task, backends, and component refs
+```
+
+The task declares its supported backend and common dependencies. The backend entry in `bundles.json` points to a Python file and names the physics and render components. Multiple tasks can use the same backend. Keep measured camera intrinsics and the mount-relative transform with the reusable sensor. The task chooses how to read that sensor.
+
+The consuming app calls the backend’s registration function before looking
+up the task. For example, an mjlab backend can expose a function like this.
+
+```python file="backends/register_mjlab.py"
+def register_tasks(task_id, env_cfg, play_env_cfg, rl_cfg):
+    from mjlab.tasks.registry import register_mjlab_task
+
+    register_mjlab_task(task_id, env_cfg, play_env_cfg, rl_cfg)
+```
+
+From a separate project, add your published task. Replace the example ref with your own.
+Review the installer before you run it.
+
+```bash
+ref='your-team/tabletop@v1.0.0#pick-block:mjlab'
+dl bundle add "$ref"
+dl bundle install "$ref"
+```
+
+Open the task directory that `add` reports. Import the backend, call its registration function with your task configs, and launch through mjlab. Run one reset and one step before training. Check the observation and action shapes, control rate, and sensor frames.
+
+See [Python backends](docs-bundles-reference.md#python-backends) for the manifest.
+
+<a id="read-a-released-task-through-the-harbor-package-api"></a>
+
+For an evaluation task, you can [publish a Harbor benchmark](https://docs.dreamlake.ai/harbor#publish-a-test-and-benchmark)
+or [read the release with the Harbor SDK](https://docs.dreamlake.ai/harbor#read-a-released-task-through-the-harbor-package-api).

@@ -16,14 +16,15 @@ git diff -- bundles.json bundles.lock.json
 Read the path printed by the CLI and verify the model or task files there.
 Commit `bundles.json` and `bundles.lock.json`. If this checkout also publishes
 entries, keep their settings in the same `bundles.json`. Ignore the
-materialized download directory. On a fresh checkout, run `dl bundle sync`
+materialized download directory. On a fresh checkout, run `dl bundle sync --locked`
 to restore the lock. For an older two-manifest checkout, see
 [migration](init.md#migrate-an-existing-checkout).
 
-Install a shipped wheel into the consumer's Python environment. If the
-entry declares an installer, review its steps, then run
-`dl bundle install "$ref"` explicitly. Call native task registration when
-the entry requires it. Smoke-test the import or simulator load.
+If the user needs only model files, stop after checking the download.
+Before installing a wheel or running an entry’s installer, inspect its
+commands and dependencies. Confirm where it can run under the
+[security model](../reference/docs-bundles-security.md#before-you-run-code).
+For an approved install, verify imports and any explicit task registration.
 
 To upgrade, choose an exact version, the latest snapshot, or the highest
 stable release. Run one of these commands:
