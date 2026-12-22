@@ -130,7 +130,7 @@ Three things carry the whole grammar:
   `geometry`) decides how a field is decoded;
 - **`as:`** settles it when a slot could read the field two ways
   (`keypoints` vs `segments` on `overlays`; `transform3d` / `vertices3d` /
-  `pose3d` on `recon3d`) — the validator tells you when it is required;
+  `pose3d` / `pointcloud` on `recon3d`) — the validator tells you when it is required;
 - **globs** (`*`) bind whole families at once; names are never split on
   dots.
 
@@ -141,6 +141,13 @@ every view's options, next to a live demo:
 [reference/viz-dataset-viz-views.md](../reference/viz-dataset-viz-views.md);
 robots, frame trees and URDF animation:
 [reference/viz-dataset-viz-robots.md](../reference/viz-dataset-viz-robots.md).
+
+For a Quest depth and hand overlay, inspect the actual fields for each
+recording layout. Check one eye's projection metadata and the hands' frame
+against the [MCAP reference](../reference/viz-dataset-viz-reference.md).
+Follow the [recon3d example](../reference/viz-dataset-viz-views.md#recon3d)
+with that eye and the tracked hands in one scene. Keep the original recordings
+in place. If calibration is missing, use a depth tile and explain the limit.
 
 Next: [validate](validate.md) until every binding decodes, then place the file
 at the dataset root ([connect](connect.md)) and update that folder's README with
