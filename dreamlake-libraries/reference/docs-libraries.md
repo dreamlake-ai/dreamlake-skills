@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.354 27fb6e9e6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/libraries.md at 0.1.355 fb1427a57; do not edit -->
 
 # Asset Libraries
 
@@ -661,19 +661,10 @@ can use the same component with public HTTP resources or their own resolver.
 See the [view parameters and live example](https://viz.dreamlake.ai/dataset-viz/views#usd)
 and [resource API](https://viz.dreamlake.ai/dataset-viz/reference#usd-resources).
 
-Collection search belongs to `DatasetBrowser`, not to `view: usd`. Opt in
-explicitly in `.dreamrc`:
-
-```yaml
-browser: { mode: collection, groupBy: directory, pageSize: 50 }
-```
-
-This presentation works with any dataset format and view. It searches only the
-enumerated names, paths and task metadata, and renders one selected episode.
-Task counts, filename details and selection state remain visible while filtering;
-filters do not silently change the current scene. The Source Visualize tab hides
-file navigation to give the scene more room; Files restores file browsing.
-The collection browser collapses on narrow screens.
+A Source shows the configured views for every matching episode. Scroll to
+load nearby scenes. Use the file pane to search, browse folders or open a
+single file. Set `dataset.thumbnail` to associate covers with files in that
+pane. Missing covers do not prevent scene rendering.
 
 For tabletop robotics, `framing: workbench` offers a closer default view; Reset
 view and Show full scene remain available. Large scenes are loaded on demand in

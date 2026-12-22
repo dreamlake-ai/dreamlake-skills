@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.35.26 7493baab; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.36.1 3a62b4f2; do not edit -->
 
 <span id="view-components" />
 
@@ -15,7 +15,8 @@ time while keeping the scene pointer for orbiting.
 ## videoStack
 
 Compare camera streams at the same episode time. Bind video or image fields to
-`cameras`; use `columns` to arrange the tiles. This example adds hand keypoints
+`cameras`; use `columns` (default 3) to arrange the tiles and `tileAspect` (a
+number or a ratio like `"16 / 9"`) to give every tile one ratio. This example adds hand keypoints
 and interval captions through `overlays`. `as` selects the annotation type,
 and `on` associates an overlay with a particular camera.
 
@@ -37,6 +38,45 @@ views:
 Use `frameStack` when each camera is stored as encoded frames. The cursor selects
 a frame to load, with nearby frames prefetched. The recording's fps maps frame
 indices to seconds. Check image-codec support in the browser used to view it.
+
+Cameras of one rig are rarely triggered at the same instant (a Quest's right
+eye records 3.1 ms after its left). On timestamped streams (MCAP) the cameras
+of one frame rate are therefore **paired**: the stack shows the frames of one
+capture instant together, instead of each camera's own last frame — which put
+left frame k beside right frame k−1 for most of every frame interval during
+playback. A pair is shown once all of its frames have been recorded, so no
+camera ever shows a frame from after the cursor; a camera that has not started
+yet does not hold the others back.
+
+| option | default | meaning |
+|---|---|---|
+| `pair` | `true` | `false` shows each camera's last frame at or before the cursor, independently. |
+| `pairTolerance` | half a frame interval | Seconds (0–1). How far apart two frames of one pair may be; also bounds how far a camera that dropped frames can hold the others back. |
+| `pairScope` | `episode` | `episode`: pair with the same-rate streams of every pairing view of the episode — a `frameStack` camera and a `depthStack` stream of one rate agree on the capture instant too. `view`: pair only within this view. |
+| `pairRates` | `all` | `all`: a slower stream is also held to the next faster one of its scope — it shows its latest frame recorded at or before the faster picture on screen, never one recorded after it. `same`: only streams of one rate agree; a slower stream shows its own last frame at or before the cursor. |
+| `pairHold` | one frame interval of the slower stream | Seconds (0–1). With `pairRates: all`, the longest a slower stream waits for a faster one that stalls (drops frames, a gap). Not applied once the faster stream has shown its last frame. |
+
+Cameras pair only with cameras of the same frame rate (within 10%). Streams of
+different rates (the Quest's ~20–30 fps depth beside its ~60 fps cameras) are
+**aligned** instead (`pairRates: all`): each slower rate shows the latest frame
+recorded at or before the capture time of the next faster rate's picture on
+screen (the oldest frame of that pair). Without it, a depth frame recorded a few
+ms after a camera pair showed up before the next pair did — for part of every
+camera interval the depth was from a later instant than the cameras beside it.
+The slower stream is delayed by at most one frame interval of the faster one
+(or `pairHold` when the faster one stalls); the faster stream is never held.
+Frame stepping keeps the faster stream as its reference, and a slower stream
+chosen as `playback.stepReference` steps to where each of its frames first
+appears. A slower stream in a view that sets `pairRates: same` is not held.
+
+With `pairScope: episode`, the episode's views that pair share one tolerance:
+the smallest `pairTolerance` any of them sets (else half a frame interval).
+
+```yaml
+- view: frameStack
+  cameras: [/cameras/cam_high_left, /cameras/cam_high_right]
+  pairTolerance: 0.004   # pair frames recorded up to 4 ms apart
+```
 
 ```yaml file=".dreamrc.yaml"
 version: 1
@@ -65,6 +105,26 @@ active traces use 1.65 times that base. These options pass through to
 [`EpisodeLineChart`](https://viz.dreamlake.ai/components/episode-line-chart#line-width-and-active-emphasis),
 including `highlightOnHover: true` when pointer identification is wanted.
 Keep reference traces readable with `dash` and `opacity` instead of hairline widths.
+
+`autoFill` completes a curve that was only partly loaded before anyone
+interacted with the episode (MCAP's
+[loading before interaction](viz-dataset-viz-reference.md#mcap)).
+While the chart is on screen, the rest of its series loads in the background
+after the page's first paint, without a click. A chart that scrolls out of
+view stops, and an off-screen chart never starts. `autoFill: true` is the
+default and `false` turns it off. An object sets limits:
+
+| Key           | Default | Meaning                                                                                                                       |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `maxMB`       | `256`   | MiB of the episode's file read for on-screen charts. Above it, chunks spread evenly over the episode are read. `0` disables. |
+| `quietMs`     | `750`   | How long the page's MCAP reads must have been idle before a background read starts.                                          |
+| `concurrency` | `1`     | Background reads in flight across the page (1–4).                                                                             |
+
+```yaml
+- view: lineChart
+  series: ["/state"]
+  autoFill: { maxMB: 64 }
+```
 
 ```yaml file=".dreamrc.yaml"
 version: 1
@@ -160,6 +220,8 @@ The ruler appears when duration is available while interval data loads.
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode
 duration still gives you a ruler. `controls: false` hides the playback bar.
+`trackRowHeight` sets each track row's height (default 22 px); `minZoom` and
+`maxZoom` bound the zoom (default 1 to unbounded, 1 = whole episode).
 
 The playback bar's speed menu offers 0.25× to 2× in quarter steps, then 2.5×,
 3× and 4×. A speed applies to the whole episode: cameras, charts and 3D views
@@ -185,6 +247,56 @@ trackFiles:
   {"start":1,"end":3,"label":"E-stop active","color":"#fa8a7e"},
   {"start":4,"end":4,"marker":true,"label":"Reset","detail":"Operator reset"}
 ]}]
+```
+
+### Topic waterfall
+
+Under the ruler, the timeline lists one row per recorded stream (an MCAP
+topic: cameras, depth, `/head`, `/hands`, controllers). All rows share the
+ruler's playhead and zoom, which charts also use. A collapsed row is a coverage
+strip: message density, with each interval longer than the gap threshold
+drawn in red. Expand a row to see a tick for every message, the length of
+each long interval, and the stream's stats: count, median Δt, the longest
+interval and how many intervals exceed the threshold. Hover a tick for its
+timestamp and the Δt to the previous message, or hover a gap for its span.
+Click a tick to seek to it, or click a gap to seek to the message before it.
+The row header is a button, and Enter or Space toggles the row. In a focused
+row, the arrow keys step from message to message. Shift+arrows, Page Up and
+Page Down jump between gaps. Home and End go to the first and last message.
+
+The times come from the file's index (MCAP `log_time`), not from decoded
+messages. They load lazily. Until you play, seek, or expand a row, a row shows
+only what the reader already holds. For a chunked file, that is the chunk
+counts. For an unchunked file, it is the part already indexed. After that,
+the reader fetches the MessageIndex records, about 16 bytes per message. For
+the 535 MB Quest 3 recording, that was 123 small reads totalling 97 KB.
+Expanding a row of an unchunked file finishes its index by walking the record
+headers.
+
+The waterfall is on by default wherever the format provides per-message times
+(MCAP). A Row tile keeps the original timeline. Set `waterfall: false` to keep
+the original timeline anywhere, or set an object to configure it:
+
+| Option           | Values                                  | Default   | Effect                                                                                                                                              |
+| ---------------- | --------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `topics`         | list of topics, `*` matches any text    | all       | Which rows appear, in this order. By default every topic appears in catalog order, except topics the file states are empty.                        |
+| `labels`         | `{ topic: label }`                      | —         | Row labels. Falls back to `dataset.labels`, then the topic.                                                                                       |
+| `expand`         | `none`, `all`, list of topics           | `none`    | Rows expanded at first render.                                                                                                                    |
+| `multiple`       | `true`, `false`                         | `true`    | When `false`, expanding one row collapses the others.                                                                                              |
+| `gapThreshold`   | `auto`, seconds, `false`                | `auto`    | Intervals longer than this are gaps. `auto` is max(0.05 s, 3 × the stream's median interval), the same rule as recon3d's `gapThreshold`.     |
+| `rowHeight`      | pixels, 4–400                           | `12`      | Collapsed strip height.                                                                                                                           |
+| `expandedHeight` | pixels, 4–400                           | `40`      | Expanded tick lane height.                                                                                                                        |
+| `load`           | `engaged`, `eager`, `manual`            | `engaged` | When timestamps are read: once the episode is played, sought or a row expanded; at once; or only for an expanded row.                             |
+| `maxMessages`    | positive integer                        | `200000`  | Most timestamps a row holds. A longer stream loads only the visible window once you zoom in far enough.                                          |
+
+```yaml
+view: timeline
+tracks: []
+waterfall:
+  topics: ["/cameras/*", "/hands", "/head"]
+  labels: { "/hands": hands }
+  expand: ["/hands"]
+  gapThreshold: auto
 ```
 
 ```yaml file=".dreamrc.yaml"
@@ -217,8 +329,25 @@ views:
 
 Bind depth fields explicitly to `cameras`. Values are colorized; zero and invalid
 readings are transparent. Set `min` and `max` to compare frames on the same
-color scale. Otherwise, each frame uses its own valid range. `colormap` accepts
-`turbo` or `gray`.
+color scale (`min` must be below `max`). Otherwise, each frame uses its own
+valid range. `colormap` accepts `turbo` (default) or `gray`. `columns` (default
+3) and `tileAspect` (a number or `"4 / 3"`) arrange the tiles as in `videoStack`.
+
+Timestamped depth streams (MCAP) pair exactly like
+[frameStack](#framestack)'s cameras, with the same `pair`, `pairTolerance`,
+`pairScope`, `pairRates` and `pairHold` options: depth streams of one frame
+rate show the frames of one capture instant together, and — with the default
+`pairScope: episode` — so do a depth stream and a camera of the same rate in
+another view. A depth stream of a slower rate than the cameras (the Quest's
+depth beside its 60 fps cameras) shows its latest frame recorded at or before
+the camera pair on screen (`pairRates: all`, the default); `pairRates: same`
+leaves it on its own last frame at or before the cursor.
+
+```yaml
+- view: depthStack
+  cameras: [/depth::left, /depth::right]
+  pairTolerance: 0.004
+```
 
 ```yaml file=".dreamrc.yaml"
 version: 1
@@ -265,6 +394,37 @@ deforming mesh, and point set use `as: transform3d`, `vertices3d`, and `pose3d`
 respectively. Object tracks join named geometry nodes. Set `up` for the data
 frame; `trail` controls how much motion appears around the cursor.
 
+Each pose track shows its last recorded sample at or before the cursor, never a
+later one and never a blend of two. When that sample is older than the gap
+threshold, the track has no current sample: it is drawn dimmed (or hidden) and
+named in a "No current sample" marker, so a hole in the recording reads as a
+hole instead of a frozen or jumping pose. Timestamps are used as recorded.
+
+| Option         | Values                       | Default  | Effect                                                                                                                                       |
+| -------------- | ---------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sampling`     | `hold`, `nearest`            | `hold`   | `hold`: last sample at or before the cursor. `nearest`: the closer neighbour, possibly a future one; never reports gaps (the earlier rule). |
+| `gapThreshold` | `auto`, seconds, `false`     | `auto`   | Age after which a held sample counts as a gap. `auto` is max(0.05 s, 3 × the track's median sample interval); `false` never reports gaps.    |
+| `gapStyle`     | `ghost`, `hide`              | `ghost`  | Draw a track in a gap dimmed at its last sample, or not at all. Both list it in the marker.                                                 |
+
+`auto` gives 50 ms on Quest 3 pose streams (about 74 Hz), the threshold their
+gap reports use, and scales for slower streams (300 ms at 10 Hz) so regular
+sampling never reads as a gap. A track with a single sample, such as a static
+transform, is held without going stale.
+
+A gap is reported only where the data is known to be loaded. While a seek or
+the background fill has not yet delivered the time between the held sample and
+the cursor, the track is loading, not in a gap: it keeps its held sample at
+full opacity and is not named in the marker. Once that span has landed, a hole
+in it is a gap as above.
+
+```yaml
+- view: recon3d
+  tracks:
+    - { field: "/hands::left", as: pose3d }
+  gapThreshold: 0.1   # seconds
+  gapStyle: hide
+```
+
 ```yaml file=".dreamrc.yaml"
 version: 1
 storage: { driver: hf, repo: live9080/dreamlake-hand-object }
@@ -304,6 +464,11 @@ Inspect field addresses, types, and shapes before writing bindings. The field
 name is what goes into `cameras`, `series`, or another slot. Display labels can
 be changed without changing that address.
 
+Choose `view: fields` to show the inventory expanded. Select its heading to
+collapse it. Set `defaultOpen: false` to start with just the heading and field
+count. Use `title` to rename the heading. Closing and reopening the panel
+preserves your search and expanded rows.
+
 ```yaml file=".dreamrc.yaml"
 version: 1
 storage: { driver: hf, repo: live9080/dreamlake-lerobot-annotated }
@@ -311,6 +476,51 @@ dataset: { format: lerobot, episodes: auto }
 views:
   - view: fields
 ```
+
+### Recording topics
+
+An MCAP detail player automatically adds a closed **Fields** panel below the
+other views when the layout omits `fields`. Each topic groups the streams
+that share its address before the first `::`. Expand **/controllers** below
+to see both streams, or search for `right` to narrow the list. A shared
+message count appears once on the collapsed topic.
+
+```tsx file="FieldsDisclosureSpec.tsx"
+
+// Sample catalog only. For a recording, use the result of episode.fields().
+const fields: CatalogField[] = [
+  {
+    ref: '/cameras/left',
+    label: 'Left RGB',
+    kind: 'video',
+    meta: { schema: 'foxglove.CompressedVideo', encoding: 'protobuf', count: 759, fps: 53.4 },
+  },
+  ...['left', 'right'].map((side) => ({
+    ref: `/controllers::${side}`,
+    kind: 'tensor',
+    meta: {
+      encoding: 'msgpack',
+      questStream: 'controller',
+      count: 885,
+      fps: 62.3,
+      dims: ['position.x', 'position.y', 'position.z', 'quaternion.x', 'quaternion.y', 'quaternion.z', 'quaternion.w'],
+    },
+  })),
+]
+
+export function FieldsDisclosureSpec() {
+  return <FieldsDisclosure fields={fields} defaultOpen />
+}
+```
+
+Search matches addresses, names, types and dimension names. Expand a field to
+copy its exact address and inspect its schema, encoding, dimensions and any
+unsupported reason. The inventory uses the loaded catalog and reads no live values.
+
+In React, import `FieldsDisclosure` or `FieldsExplorer` from
+`@dreamlake/viz/dataset-viz` and pass the array returned by `episode.fields()`
+as `fields`. `FieldsDisclosure` starts closed unless you pass `defaultOpen`.
+Use `FieldsExplorer` when your page already provides a heading and toggle.
 
 For a camera and chart in one row, see [layout](viz-dataset-viz-spec.md#layout).
 For a URDF driven by tf or joint states, see [robot motion](viz-dataset-viz-robots.md).
@@ -328,7 +538,6 @@ version: 1
 name: USD robot preview
 storage: { driver: http, url: /examples/usd }
 dataset: { format: usd, index: scene-index.json }
-browser: { mode: collection, groupBy: none, pageSize: 50 }
 views:
   - view: usd
     scene: [scene]
@@ -357,8 +566,8 @@ the configured framing. Focus workbench / Show full scene changes framing
 without reloading geometry. Loading reports layers, geometry and textures;
 failures offer Retry and unsupported content is listed in warnings.
 
-Search is **not** part of this view. The example explicitly selects the public
-collection browser; see [collection configuration](viz-dataset-viz-spec.md#collection-browser)
+Use the file pane to find scenes. See the
+[episode browsing guide](viz-dataset-viz-spec.md#browse-episodes)
 and [resource injection API](viz-dataset-viz-reference.md#usd-resources).
 
 USD is a static preview, not a simulator or animation player. Renderer support

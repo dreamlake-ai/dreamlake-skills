@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.35.26 7493baab; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.36.1 3a62b4f2; do not edit -->
 
 <span id="reference" />
 
@@ -162,14 +162,44 @@ are omitted with warnings.
 
 ### `mcap`
 
-Requires indexed MCAP v1 with uncompressed, lz4, or zstd chunks. Supported
-messages include Foxglove protobuf/JSON, ROS 1 `ros1` with `ros1msg`, and ROS 2
-`cdr` with `ros2msg`. `ros2idl`, flatbuffers, grids, calibration messages, and
-video codecs other than H.264 are unsupported.
+Reads MCAP v1 with uncompressed, lz4, or zstd chunks. An unchunked file (bare
+records with no chunk or message indexes) is read when its summary is valid
+and states its channels and message statistics. Its index is built
+progressively: opening reads a contiguous prefix of at least 8 MiB, until every
+channel with a nonzero statistics count has appeared or 32 MiB has been read.
+Further 4 MiB windows are read contiguously only on demand (playback, a seek,
+a frame lookup, or buffering of an episode that has been played or sought),
+and their bytes go into the shared chunk buffer. The reader checks on every
+record that each channel's log times do not decrease in file order. While that
+holds, a lookup before a channel's last record read is exact, and a lookup past
+it waits for the index to reach it. The rest of the file is indexed by walking
+record headers when a channel's log times go backwards, when a reader asks for
+a channel that has not appeared yet but has a nonzero count (or the statistics
+give no per-channel counts), or when a reader needs a whole channel at once.
+Those header reads target header ranges and skip payloads where possible, but
+a probe can overlap payload bytes. Supported
+messages include Foxglove protobuf/JSON, ROS 1 `ros1` with `ros1msg`, ROS 2
+`cdr` with `ros2msg`, and schema-less MessagePack. `ros2idl`, flatbuffers,
+grids, calibration messages, and video codecs other than H.264 and H.265 are
+unsupported. A channel that cannot be decoded is still listed in the `fields`
+inventory, as a `file` entry whose `unsupported` metadata states why; it cannot
+be read or bound.
 
-- **Video.** Bind a `foxglove.CompressedVideo` topic carrying H.264 Annex B
-  packets to `frameStack.cameras`. Playback requires browser WebCodecs support
-  for the stream. Seeking starts at a preceding keyframe.
+- **Video.** Bind a `foxglove.CompressedVideo` topic carrying H.264 or H.265
+  Annex B packets to `frameStack.cameras`. Playback requires browser WebCodecs
+  support for the stream; H.265 needs a platform (hardware) decoder. Seeking
+  starts at a preceding keyframe.
+- **MessagePack.** A schema-less MessagePack map is read as its numeric and
+  boolean fields (dot paths, at most 4 levels and 64 fields, from its first
+  message); arrays, byte strings and text are not read. Vuer Unity Quest
+  recordings are recognized by what their messages declare: head and
+  controller poses (`transform3d`), 25-joint hands (`pose3d`) and depth maps
+  in metres (`depth`). Poses are read from `/head`, `/controllers` and
+  `/hands`, or multiplexed on `/vr/input`; depth is read from `/depth`.
+  Their fields state `meta.questStream`.
+- **Pose sets.** `foxglove.PosesInFrame` reads as `pose3d`: each message's
+  positions in its own pose order, in the frame it states (`meta.frameId`),
+  with no transform applied.
 - **Synchronized playback.** The playhead stays at the last ready time while
   the reader fetches chunks or a mounted camera, point cloud, or numeric track
   prepares its sample. Playback resumes when these views can advance together.
@@ -201,8 +231,8 @@ video codecs other than H.264 are unsupported.
   A channel is reported as having no frames only when the recording states
   it: the file holds no messages, or its statistics list that channel with
   a count of zero. A channel missing from the per-channel counts, or a
-  camera without message indexes, is unknown rather than empty: it cannot
-  be synchronized and reports that instead.
+  camera in a chunked file without message indexes, is unknown rather than
+  empty: it cannot be synchronized and reports that instead.
 - **Loading before interaction.** An episode that has only been rendered
   loads a bounded amount: the data under the cursor, a short warm-up from
   the playhead, and a few chunks spread across the episode, so charts show
@@ -214,6 +244,15 @@ video codecs other than H.264 are unsupported.
   playhead up to 60 seconds ahead, for buffered bytes and decoded frames
   alike, rather than continuing through the episode while paused. Timeline
   text tracks are the exception: they are read whole when mounted.
+  A `lineChart` that is on screen completes its series without a click
+  (its [`autoFill`](viz-dataset-viz-views.md#linechart) option). These reads never
+  delay first paint. They start only after the page's MCAP reads have been
+  idle for 750 ms and run one at a time in a tier that waits behind every
+  other transfer. Any new read, such as a card scrolled into view or a seek,
+  cancels a background read in progress; it is retried once the page is idle
+  again. They stop when the chart leaves the screen.
+  They are limited to 256 MiB per episode by default. Off-screen episodes stay
+  at the budget above.
 - **Numeric protobuf arrays.** Select the repeated field with
   `<topic>::<field>` and its zero-based dimension by name. For example,
   `field: ["/joints::positions", "positions.0"]` draws the first position
@@ -231,13 +270,84 @@ video codecs other than H.264 are unsupported.
   File size alone does not determine startup cost; index size, chunk layout
   and the distance to a keyframe affect how much data a view needs.
   All episodes in a page share two MCAP transfer slots, with at most one
-  background transfer.
+  background transfer. An unchunked file's prefix and window reads use those
+  slots; its small header reads run in parallel outside them.
 
 <span id="the-default-mcap-view" />
 
-`defaultMcapViews(fields)` generates an initial layout from supported schemas;
-`mcapDreamrcYaml(views)` serializes it. Inspect or edit that layout to choose the
+`defaultMcapViews(fields, options?)` generates an initial layout from what the channels
+declare (schemas, Quest streams) and decode to; `mcapDreamrcYaml(views, { labels? })`
+serializes it. Channels stated empty or listed as unsupported get no view. Inspect or edit that layout to choose the
 topics relevant to your recording.
+
+<span id="mcappreview-options" />
+
+#### `mcapPreview` options
+
+A `.dreamrc` with `mcapPreview: true` renders each MCAP file with this
+generated layout (`views:` stays required and is ignored there). Replace
+`true` with a mapping to tune it; omitted keys keep their defaults, so `true`
+and `{}` generate the same layout. `dataset.labels` still renames the
+generated panes' fields.
+
+```yaml
+version: 1
+dataset:
+  format: mcap
+  episodes: auto
+  labels:
+    "/head": head
+mcapPreview:
+  maxCharts: 4
+  columns: 3
+  depth: { colormap: gray, max: 3 }
+  rulers: first
+  tracks: ["/task"]
+views: [{ view: fields }]
+```
+
+| Key             | Default                            | Meaning                                                                                                    |
+| --------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `maxCharts`     | `6`                                | Most chart panes, busiest (messages × dims) first; `0` draws none.                                         |
+| `maxChartDims`  | `48`                               | Topics wider than this never chart.                                                                        |
+| `maxMergedDims` | `12`                               | A path-prefix group (`/plan` + `/plan/oracle`) shares one chart up to this combined width; `0` never merges. |
+| `maxClouds`     | `4`                                | Most point-cloud panes, busiest first.                                                                     |
+| `columns`       | `2`                                | Columns of the grids the media row, clouds and charts fold into.                                           |
+| `depth`         | `{ colormap: turbo, min: 0.1, max: 5 }` | Display scale of declared depth maps in metres (`turbo` or `gray`); data is untouched.                |
+| `rulers`        | `each`                             | Rulers under 3D panes: `each` (only the first keeps the transport), `first`, or `none` (one transport closes the page). |
+| `fields`        | `true`                             | End the page with the `fields` inventory.                                                                  |
+| `tracks`        | `text`                             | Span rows on the rulers: every text field, `none`, or listed topics/refs (text fields only; missing ones are skipped). |
+
+`validateDreamrc` rejects unknown keys and bad values by path, for example
+`.dreamrc: mcapPreview.depth.colormap must be turbo or gray (got "jet")`.
+`MCAP_PREVIEW_DEFAULTS` and `resolveMcapPreviewOptions` are exported for hosts.
+
+<span id="mcappreview-with-browser" />
+
+#### `mcapPreview` with `browser`
+
+Use `mcapPreview` to generate panels from the channels of each visible MCAP.
+Optional browser settings control paging and presentation.
+
+```yaml
+version: 1
+name: Quest 3 local recordings
+dataset:
+  format: mcap
+  episodes: auto
+  labels: { "/head": head }
+mcapPreview: { rulers: first, depth: { colormap: turbo, min: 0.1, max: 5 } }
+browser:
+  layout: row
+  pageSize: 24
+views: [{ view: fields }]   # required placeholder; the generated layout replaces it
+```
+
+With a mode-free browser block, `DatasetBrowser` applies the generated
+layout and labels to each recording as it mounts. Hosts can arrange these
+views with `arrangeGeneratedViews`. Without a browser block, the Source
+host can supply its own automatic MCAP listing. Legacy explicit modes use
+the authored `views` in `DatasetBrowser`. All these paths show content directly.
 
 <span id="data-the-library-does-not-know" />
 <span id="view-components" />
@@ -258,13 +368,29 @@ the DreamLake app supplies their playback implementations.
 
 ## Collection API
 
-`DatasetBrowser({ ds, config, ...episodeBrowserProps })` chooses the configured
-presentation. `CollectionBrowser({ ds, views, labels?, pageSize = 50,
-groupBy = 'directory', selectedPath?, onSelect?, onClose? })` is also available directly.
-`selectedPath` makes selection controlled; `onSelect(info)` reports the original
-EpisodeInfo. Pass `selectedPath={null}` to show the grid in controlled mode,
-and clear the path in `onClose()` when the preview close button is pressed.
-Since 0.31.1, uncontrolled collections start with no selection. Selecting a thumbnail shrinks
+`DatasetBrowser({ ds, config, ...episodeBrowserProps })` renders episodes
+directly through `EpisodeBrowser`. Pass the result of `validateDreamrc`.
+Sources use `searchable={false}` because the file pane already provides search.
+
+The following React component is available to standalone hosts. No `.dreamrc`
+setting activates it.
+
+`CollectionBrowser({ ds, views, labels?, pageSize = 50,
+groupBy = 'directory', selectedPath?, onSelect?, onClose? })` renders a selectable catalog.
+Without `onSelect`, `selectedPath` is a controlled value: pass `selectedPath={null}`
+to show the grid, and clear the path in `onClose()` when the preview close button is pressed.
+With `onSelect(info, via)`, the host owns the selection, for example in its URL:
+`selectedPath={undefined}` means the default (the first episode), a pick shows at once
+and yields to the host's next `selectedPath`, and a close stays closed until the host
+names an entry again. `via` is `'pointer'` or `'keyboard'`, so a host can push a history
+entry for clicks and replace it while arrow keys step through episodes.
+While a preview is open, ArrowUp/ArrowDown (one grid row), ArrowLeft/ArrowRight,
+Home and End move the selection through the shown entries. Focus stays in the index,
+and the index keeps its element, scroll position, filters and loaded pages.
+`selection: 'navigate'` shows no preview pane and only
+reports picks to `onSelect`; without `onSelect` it previews in place.
+Uncontrolled scene grids start with no selection. Uncontrolled grids using
+`itemKind="episode"` select the first entry by default. Selecting a thumbnail shrinks
 the grid into a narrower, multi-column grid alongside one preview; closing it unmounts the
 preview and restores the full grid, filters and grid scroll position. No episode
 is materialized before selection. The collection owns metadata search, task filtering, scroll-triggered incremental
@@ -368,8 +494,8 @@ catalogs populate `EpisodeInfo.meta.thumbnail`, `tasks`, `bytes` and `filename`.
 
 ### Interactive collection cards
 
-`CollectionBrowser` accepts `preview="interactive"`; `DatasetBrowser` forwards
-`config.browser.preview`. It materializes one activated inline episode, spanning
+Standalone hosts can pass `preview="interactive"` to `CollectionBrowser`.
+The component materializes one activated inline episode, spanning
 the collection width, and keeps every other card as a lazy poster. A shared
 `TimelineClock` carries the first held poster drag into the newly mounted
 `DatasetViz`; a released/canceled drag cannot seek after an asynchronous timeline
@@ -379,6 +505,6 @@ load. Native media gestures and playback controls continue on that same clock.
 gesture to the renderer. It enables the same held-frame policy as native camera
 scrubs without changing clock ownership. Set it false on release/cancel.
 
-See [interactive collection configuration](viz-dataset-viz-spec.md#interactive-episode-cards)
+See [interactive grid configuration](viz-dataset-viz-spec.md#interactive-episode-cards)
 for the distinction between episode discovery, browser presentation, and custom
 views, plus a downloadable `.dreamrc` example.

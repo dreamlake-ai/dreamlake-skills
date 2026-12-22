@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.35.26 7493baab; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.36.1 3a62b4f2; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -77,6 +77,177 @@ children cannot fit. `column` stacks children; `grid` uses `columns` (default 2)
 A view can set `width`, `height`, or `aspectRatio`, such as `'16 / 9'`. Row
 children may also set `flex` and `minWidth`. `tileAspect` gives camera tiles a
 common ratio. Other options are passed to the registered view.
+
+A `frameStack`, `depthStack` or `videoStack` sized by a `height` (authored,
+or a reader's resize) lays its tiles side by side at that height. Outside a
+`row`, `overflow` decides what happens when that strip would be wider than its
+box — a narrow `split: grid` cell, or a `width:`:
+
+| `overflow`      | Behaviour                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `fit` (default) | The height is a maximum: the tiles shrink until the strip spans the box, so every tile is seen in full |
+| `scroll`        | The height is exact and the strip scrolls sideways, as in a `row`                          |
+
+### Validated view options
+
+`validateDreamrc` checks these keys and names the bad key in its error, so a
+typo such as `colormap: jet` or `maxZoom` below `minZoom` fails instead of
+silently rendering the default.
+
+| Key | Where | Accepts | Default |
+| --- | --- | --- | --- |
+| `columns` | `split: grid` | integer ≥ 1 | `2` |
+| `collapseMissing` | `split: row` | `true` / `false` — drop children with no data instead of reserving their width | `false` |
+| `height` | `split: row` | positive pixels (strip height) | `280` |
+| `columns` | `videoStack`, `frameStack`, `depthStack` | integer ≥ 1 | `3` |
+| `tileAspect` | `videoStack`, `frameStack`, `depthStack` | positive number (width / height) or a ratio string like `"16 / 9"` | each stream's own ratio |
+| `colormap` | `depthStack` | `turbo` or `gray` | `turbo` |
+| `min`, `max` | `depthStack` | numbers in the depth field's units, `min` < `max` | each frame's valid range |
+| `controls` | `timeline` | `true` / `false` — show the playback bar | `true` |
+| `trackRowHeight` | `timeline` | positive pixels per track row | `22` |
+| `frameHeight` | `timeline` | positive pixels for thumbnail frames | fit 12 frames to the width |
+| `minZoom`, `maxZoom` | `timeline`, `lineChart` | number ≥ 1 (1 = whole episode), `maxZoom` ≥ `minZoom` | `1`, unbounded |
+
+`columns` on a `row` or `column` split and `collapseMissing` on a `grid` or
+`column` split are rejected: those layouts ignore them.
+
+<span id="playback" />
+
+## Playback: start, autoplay, speed and camera size
+
+```yaml
+playback:
+  startAt: first-frame      # first-frame | earliest-frame | zero | <seconds>
+  startTopics: ["/cameras/*"] # optional: which streams define the first frame
+  rememberSize: session     # session | none
+  autoplay: false           # play an opened episode once its start is shown
+  loop: false               # wrap to the start at the end instead of stopping
+  rate: 1                   # initial speed — one of `speeds`
+  speeds: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]
+  step: frame               # frame | <seconds> — what ‹ / › and the arrow keys move
+  stepReference: /cameras/cam_high_left # optional: the camera `step: frame` follows
+  afterHold: resume         # resume | skip — after playback waited for data
+```
+
+Every key is optional; the defaults above are the behaviour without a
+`playback:` block. Unknown keys and wrong values are rejected with the key's
+path (`playback.rate must be one of playback.speeds (…)`).
+
+**Where an episode opens.** The episode clock starts at the recording's first
+message, but a camera's first image is usually later (a Quest MCAP: depth at
+0.04 s, both RGB eyes at 0.78 s). Parked at 0, every camera tile would show
+"First frame at +0.78 s" instead of a picture. When an episode is opened or
+switched to, `startAt` decides where the playhead parks:
+
+| `startAt`        | Playhead                                                              |
+| ---------------- | --------------------------------------------------------------------- |
+| `first-frame`    | First instant at which every start topic has a frame (the default)     |
+| `earliest-frame` | Earliest first frame of any start topic                               |
+| `zero`           | The recording's start                                                 |
+| a number         | That many seconds into the episode                                    |
+
+Start topics default to every camera bound by a `frameStack` or `depthStack`
+view; `startTopics` (field names or globs) narrows them — for example only the
+RGB cameras, when depth starts much later. A topic must be shown by one of
+those views to be measured. When a stream only states a lower bound for its
+start, its first frame is fetched and decoded to learn the exact time. The
+park is an ordinary paused seek: frames, poses and the timeline land on it
+together. A reader who seeks or presses Play first always wins. If a camera
+view never reports (for example it is scrolled out of view), the decision is
+made with the streams that did after `settleTimeoutMs`.
+
+**Camera size.** A drag handle under each `frameStack`, `depthStack` and
+`videoStack` view resizes its height (Arrow Up/Down step 16 px; double-click
+or Escape returns to the authored size). The reader's height behaves exactly
+like an authored `height:`, including `overflow`: with `fit` the handle stops
+where the strip reaches its box's width (in the Quest layout, where the eyes sit
+beside the depth maps in a two-column grid, that is the width of the cell).
+Set `resizable: false` on a view to remove the handle. Views inside a `split: row` strip take the strip's height and have no
+handle.
+
+With `rememberSize: session` (the default) the size is kept in
+`sessionStorage` — for the rest of the browser tab's session, across episode
+switches and reloads — keyed by the layout (a hash of the `views:` tree, which
+includes the bound topics) and the view's position in it. Every episode of a
+dataset shares the layout, so the size follows the reader from episode to
+episode; a different `.dreamrc` layout never inherits it. `none` keeps a
+resize only while the episode stays open.
+
+**Autoplay.** With `autoplay: true` an episode opened on its own — the
+collection's selected episode, a host's episode page
+(`mediaPresentation="detail"`) — starts playing once it is *presented* at its
+start position: after `startAt` has parked the playhead and every synchronized
+view can draw that instant. A list row, a grid card or a hover/inline preview
+never autoplays. A reader who presses Play or Pause first wins, and each
+episode autoplays at most once (switching to another episode autoplays that
+one). Browser autoplay rules only restrict media with sound; every
+clock-driven `<video>` here is muted, and if a browser still refuses to play,
+the episode falls back to paused and the transport says "The browser blocked
+playback — press Play to start".
+
+**Loop, rate and speeds.** `loop: true` wraps playback to the start at the
+end. `rate` is the speed the episode clock starts at; a speed the reader picks
+afterwards stays when they switch episodes. `speeds` is the list the speed
+menu offers (ascending, each from 0.0625 to 16 — the range a browser media
+element accepts); `rate`, or the default 1 when `rate` is unset, must be in
+it.
+
+**Stepping.** The transport's ‹ / › buttons and the ←/→ keys pause and move
+one frame. With `step: frame` (the default) that is the next / previous frame
+of the reference stream — by default the most frequent stream of the
+episode's `frameStack`, `depthStack`, `pointCloud` and `videoStack` views
+(ties: the first bound), or the one `stepReference` names. Streams that pair
+(see [frameStack](viz-dataset-viz-views.md#framestack)) step pair by pair: each
+press lands where the next stereo pair is first shown, so a 60 fps stereo
+recording of 180 pairs takes 180 presses, not the 90 a fixed 1/30 s step
+reached. Streams without timestamps step on their own frame grid (frame i at
+i / fps; for a video, the timeline's fps), so each press shows the next frame
+rather than drifting by 1/fps from wherever the cursor stood. A slower stream
+held to faster ones (`pairRates: all`, see frameStack) steps through what it
+shows: with it as `stepReference`, each press lands where its next frame first
+appears beside the faster streams. With no such
+stream, and past the reference's first or last frame, a step is one frame at
+the timeline's fps (1/30 s when it is unknown).
+
+The transport's `· f` readout is the reference stream's frame on screen,
+1-based like the tiles' `N/count` labels (`f–` before its first frame); with
+no reference it is time × the timeline's fps. `step: <seconds>`
+(greater than 0, at most 60) always steps by that fixed amount.
+
+**Waiting for data (`afterHold`).** Playback of a synchronized episode (MCAP)
+never draws an instant some view cannot draw yet: while a frame or chunk is
+still loading the clock waits, and the transport shows it as buffering. With
+`afterHold: resume` (the default) playback continues from where it waited, one
+normal-speed step at a time — every frame that loads is shown, and playback
+falls behind wall-clock time instead of jumping (a cold 60 fps episode played
+at 1× while it is still loading shows all of its frames). `skip` is the
+earlier behaviour: the clock jumps to where the stalled step was headed, which
+on a busy page drops a few frames after each wait. Either way, when frames are
+loaded but drawing itself is slower than real time (a high speed such as 4×,
+a slow machine), frames may be dropped to keep up.
+
+Hosts that render `` directly pass the block as the `playback`
+prop; `DatasetBrowser`, `EpisodeBrowser`, `EpisodeList` and the collection
+browser pass `config.playback` through. A collection host that draws the
+selected episode itself (`renderSelected(info, options)`) receives the block
+as `options.playback`. The generated MCAP player has no `.dreamrc` of its own:
+hosts hand it the governing config's block as
+`` (MCAP files only).
+
+**Start-time override (hosts).** `` parks
+the first episode the component shows at that time instead of at `startAt` —
+for a shareable link such as `?t=12.5`. It is read once: later episodes, or a
+change after the start is resolved, follow `startAt` again. A time past the
+episode's end parks at the end (after `settleTimeoutMs`); a value that is not
+a finite number ≥ 0 is ignored. With `autoplay`, playback starts from it.
+
+The same override exists wherever an episode is opened: `` for the generated MCAP player, and `` for a collection. A
+collection gives it to the **first** episode it opens on its own — the
+auto-opened first episode, or the host's `selectedPath` on mount (a link's
+`?episode=`) — and to `renderSelected` as `options.initialTime`. Opening
+another episode or closing the preview spends it: every later episode,
+including a return to the first, opens at `startAt`. Grid and hover previews
+and episode list rows never use it.
 
 <span id="dataset--which-episodes-parsed-how" />
 
@@ -163,6 +334,31 @@ views:
     tracks: [subtasks]
 ```
 
+## Custom visualization
+
+A Source host can open a custom HTML visualization stored in the Source
+instead of, or next to, the dataset views:
+
+```yaml
+visualize:
+  type: custom
+  entry: .dreamlake/visualization/index.html
+  title: Teleop review
+  sourceFiles: [runs/2026-12-20.mcap]
+  defaultView: episodes
+```
+
+| Key | Accepts | Default |
+| --- | --- | --- |
+| `type` | `custom` (required) | — |
+| `entry` | an `.html` / `.htm` path under `.dreamlake/visualization/` with no `..`, `?`, `#` or `%` (required) | — |
+| `title` | non-empty string | the top-level `name`, then "Visualization" |
+| `sourceFiles` | list of relative Source paths the visualization offers to open | none |
+| `defaultView` | `episodes` — land on the episode list (needs a valid `dataset` and `views`) | the visualization |
+
+Unknown keys under `visualize` are rejected. `validateVisualization(value)`
+checks the block on its own, for files that carry no dataset.
+
 ## USD scene collections
 
 Use one USD file per episode with `format: usd` and an explicit file glob.
@@ -184,10 +380,9 @@ views:
     height: 640
 ```
 
-The `usd` view accepts exactly one file in its `scene` binding. It renders in any app using the package-owned USD renderer, also used by DreamLake Libraries. The optional collection browser
-supports search over scene names and task paths and opens one scene at a time.
-The selected scene loads in a worker; switching scenes cancels the old load
-and releases its GPU resources. Static scenes render on demand.
+The `usd` view accepts exactly one file in its `scene` binding. It renders in any app using the package-owned USD renderer, also used by DreamLake Libraries. Each nearby episode mounts its scene as it enters view.
+The renderer loads scene data in a worker and releases resources on unmount.
+Static scenes render on demand.
 
 While layers and textures download, the viewer shows received bytes and file
 counts. A percentage covers the currently requested downloads when their sizes
@@ -202,44 +397,22 @@ external URLs are refused. USDZ packages resolve their own embedded resources.
 This is a static visual preview, not a physics simulation. Unsupported USD
 primitives, materials and missing dependencies appear as viewer warnings.
 
-## Collection browser
+<span id="collection-browser" />
 
-Collection browsing is independent of `dataset.format` and `view: usd`. Add:
+<span id="episode-list-and-grid" />
 
-```yaml
-browser:
-  mode: collection
-  groupBy: directory
-  pageSize: 50
-```
+## Browse episodes
 
-Pass this config to `DatasetBrowser`. Absent `browser` (or `mode: list`) keeps
-the existing paged `EpisodeBrowser`. `collection` starts with the authored index layout and no selected episode. The default is a responsive thumbnail grid.
-Selecting an item narrows the index and opens one preview. Closing the preview
-restores the chosen index layout and releases its rendering resources. It displays one selected episode
-at a time using **any** configured views. `groupBy` is `directory` by default,
-or `none`; `pageSize` defaults to 50 and must be an integer from 1 to 200.
-Since 0.31.2, scrolling within 400px of the browser's bottom automatically reveals
-another page of metadata, until every matching scene is shown. `pageSize` is the
-append size, not a total scene limit. Load more remains a keyboard-accessible
-fallback. Search, task selection and clearing filters reset the displayed page.
-The compact list/grid control changes the **episode index**, independently of
-`browser.layout`, which arranges charts inside each episode. List rows retain a
-single thumbnail, identity, task and filename. Switching presentation preserves
-search, task filtering and selection; it does not load every episode.
+`DatasetBrowser` renders the configured `views` for each matching episode.
+Set `dataset.episodes` to control discovery. Omit `browser` for the default
+behavior. Episodes mount near the viewport and load in pages. An optional
+`browser.pageSize` controls the page size (1–200), independently of the
+episode limit.
 
-An explicit `dataset.episodes` declaration labels this index **Episodes** even
-when each episode is a USD asset. The authored `name` remains the index heading.
-Collections without an episode declaration retain **Scenes** terminology. Counts
-show displayed versus matching entries and the end of the collection.
-
-A USD scene is not necessarily a recording. The current USD adapter and viewer
-render its initial scene and support orbit/zoom; they do not expose authored USD
-time samples as playback. A collection of settled initial states has no recorded
-time sequence to play. Use a recording adapter with a real timeline for playback;
-adding a `timeline` view cannot create missing frames.
-Only visible/nearby thumbnails resolve URLs; distant thumbnail images unmount.
-Appending metadata never downloads USD or creates additional renderers.
+DreamLake Sources keep search and navigation in the file pane. Opening
+Episodes shows the content directly, including for older configurations
+that specify `mode: collection` or `mode: list`. Omit the mode in new files.
+Readers can switch between List and Grid in the UI without editing YAML.
 
 ### Compare episode rows and open a recording
 
@@ -249,7 +422,7 @@ This example gives each MCAP a preview and keeps its full timeline when the file
 ```yaml
 version: 1
 dataset: { format: mcap, episodes: auto }
-browser: { mode: list, layout: row }
+browser: { layout: row }
 views:
   - view: metaPanel
   - split: row
@@ -268,13 +441,43 @@ views:
 
 | Layer | Effect in this example |
 | --- | --- |
-| `browser.mode: list` | Browse episodes vertically. Previews mount near the viewport. |
 | `browser.layout: row` | The Source host puts matching plots in authored order in a 144 px horizontal strip. Plot tiles are 320 px wide. Media stacks use their aspect ratios. The playback controls, time ruler and zoom remain available. Label rows and their data reads are skipped. |
 | `split: row` in `views` | Opening the MCAP uses the authored 240 px chart row and the full timeline. Files with the corresponding track data show the events and states. |
 
 A recording with only a yaw signal shows one left-aligned plot. A recording with
 both signals shows both plots side by side. Scroll the strip horizontally on a
 narrow screen. Both examples use the same directory configuration.
+
+### Page structure and sizing
+
+The Source host and the detail player add structure around your `views`. Every
+piece is a `browser` key; omitting a key keeps the behaviour described above.
+
+```yaml
+browser:
+  layout: { mode: grid, timeline: inline }
+  gridColumns: 3
+  row: { height: 200, compactHeight: 120, itemWidth: 280 }
+  keepAuthoredSizes: true
+  chrome: { metaPanel: false, fieldsDisclosure: false, transport: auto }
+```
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. Default `footer` in grid, `inline` in row. |
+| `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CT evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups the grid — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
+| `row.height` | first authored `split: row` height, else `160` | Strip height of the row layout. |
+| `row.compactHeight` | `144` | Strip height of a single-row list preview. |
+| `row.itemWidth` | `320` | Width of plot and inline timeline tiles in the row layout. Media stacks keep their aspect ratios. |
+| `keepAuthoredSizes` | `false` | Keep each leaf's `height`, `width`, `aspectRatio`, `flex` and `minWidth` when the host regroups views, instead of replacing them with the shared slot sizing. |
+| `chrome.metaPanel` | `auto` | `false` stops the host from adding a name/duration header above a single file that has no authored `metaPanel`. |
+| `chrome.fieldsDisclosure` | `auto` | `false` removes the closed **Fields** disclosure a detail player adds under a message log whose views omit `fields`. |
+| `chrome.transport` | `auto` | `false` removes the compact play/scrub bar a detail player adds when the views have no `timeline`. |
+
+`DatasetBrowser` passes `chrome` to each `DatasetViz`. Legacy picker settings
+such as `open` and `selection` do not add an index. `layout`, `gridColumns`, `row`,
+`keepAuthoredSizes` and `chrome.metaPanel` are read by the host that regroups the
+views. Unknown sub-keys and out-of-range values are rejected by `validateDreamrc`.
 
 ### Folder clicks and initial index layout
 
@@ -283,19 +486,15 @@ Keep the current Source folder visible on the left.
 Use **Browse folder** in the folder menu to enter that folder.
 A folder without a matching configured view keeps normal folder navigation.
 
-Set `browser.indexLayout` to `grid` or `list`.
-It sets the initial presentation of both the Source file/folder index and the
-collection episode index. The default is `grid`.
-A reader's explicit layout choice takes precedence.
-Search, folder preview selection, and episode selection preserve that choice.
-Defaults apply before explicit reader or saved layout choices.
-The setting does not change global browser preferences.
+The file pane starts in Grid by default. An optional `browser.indexLayout`
+sets its initial layout to `grid` or `list`. Readers can change the layout
+in the pane. A saved or explicit choice takes precedence.
 
 These examples use sample metadata and schematic posters.
 The Source shell illustrates host navigation. The right panel runs `DatasetBrowser`.
 The YAML uses the current folder's authorized storage.
 
-**Preview a folder. Start both indexes as grids.**
+**Preview a folder. Start the file pane in Grid.**
 
 ```yaml file=".dreamrc.yaml"
 version: 1
@@ -304,15 +503,13 @@ dataset:
   format: folder
   episodes: "tasks/*/*/"
 browser:
-  mode: collection
   folderClick: preview
   indexLayout: grid
-  groupBy: directory
 views:
   - view: metaPanel
 ```
 
-**Browse into a folder. Start both indexes as lists.**
+**Browse into a folder. Start the file pane in List.**
 
 ```yaml file=".dreamrc.yaml"
 version: 1
@@ -321,48 +518,48 @@ dataset:
   format: folder
   episodes: "tasks/*/*/"
 browser:
-  mode: collection
   folderClick: browse
   indexLayout: list
-  groupBy: directory
 views:
   - view: metaPanel
 ```
 
-`folderClick` defaults to `browse`. The host app implements this action;
-`DatasetBrowser` does not navigate Source folders.
-`DatasetBrowser` applies `indexLayout` when `browser.mode` is `collection`.
-The continuous `browser.mode: list` episode view has no separate thumbnail index.
-`browser.layout` still arranges charts inside an episode as `grid` or `row`.
-Custom HTML tabs keep their authored layout.
+The Source host handles folder clicks and file layout. The default action
+is `browse`. Use `folderPreview: stack` and `foldersFirst: true` in `browser`
+to show folder stacks above files. The optional `browser.layout` sets the
+initial arrangement of charts within each episode. List puts charts in a
+horizontal row. Grid uses the authored layout. The toggle appears for
+multiple visual charts, excluding `metaPanel` and `timeline`.
 
-For a host that supplies filtered dataset handles, retain the index choice in
-host state. Pass `indexLayout` and `onIndexLayoutChange` to `DatasetBrowser`.
-Scope that state to the original Source and authored default.
-Without these props, a new dataset handle or a changed default resets the index.
-Recreating the config object alone does not reset it.
+### Folder README
 
-### Interactive episode cards
-
-Use a collection for the **episode grid** and opt into lazy interactive previews:
+The Source host shows the browsed folder's README by default. It looks for
+`README.md`, `README.markdown`, `README.mdown`, `README` or `README.txt` (any
+case) directly in the folder, preferring Markdown. Browse renders it below the
+file list. Visualize shows it in a panel beside the playback, with a show/hide
+button in the view's tab row. Relative links and images resolve against the
+folder, inside the Source.
 
 ```yaml
 browser:
-  mode: collection
-  preview: interactive
-  folderPreview: stack
-  foldersFirst: true
-  layout: grid
-  groupBy: directory
-views:
-  - view: videoStack
-    cameras: [observation.image]
-    height: 200
-  - view: lineChart
-    series: [action]
-    height: 200
-  - view: timeline
+  readme: collapsed      # auto (default) | collapsed | hidden
+  readmePlacement: end   # end (default): below the list, right of playback | start
+  readmeWidth: 420       # side panel width in CSS px, 200–960 (default 360)
 ```
+
+| Key | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `browser.readme` | `auto`, `collapsed`, `hidden` | `auto` | `auto` opens the README. `collapsed` shows only its name and the toggle. `hidden` shows no README. The file stays in the list. |
+| `browser.readmePlacement` | `end`, `start` | `end` | `end` puts the README below the list and to the right of the playback. `start` puts it above the list and to the left. |
+| `browser.readmeWidth` | integer 200–960 | `360` | Width of the README panel in Visualize. The panel is never wider than half the view. |
+
+A reader's show/hide choice applies to the current folder only and never
+changes the `.dreamrc`.
+
+### Playback and file previews
+
+The camera and charts in an episode share a clock. Include a `timeline`
+view to seek and control playback.
 
 <a href="/examples/interactive-episodes/dreamrc.yaml" download=".dreamrc">
   Download a complete runnable PushT <code>.dreamrc</code>
@@ -371,34 +568,8 @@ views:
 download. In a Source, omit `storage` to use the current folder's authorized
 storage. Keep the field names appropriate to the actual dataset format.
 
-Cards start as cheap posters. Press a poster to open its configured views inline;
-the active episode occupies the grid's full width so a chart row or a tall USD
-viewer has room. **Hold and drag horizontally to scrub recorded time.** The first
-drag continues when the real timeline arrives; releasing or canceling before
-then discards the pending seek. Hover never loads an episode or starts playback.
-Only one inline episode renders at a time. Use its native play controls for
-continuous playback, its title to open the dedicated preview, or its close
-button to return to the poster. Keyboard users can activate a poster with
-Enter/Space and then use the rendered player's controls.
-
-The dedicated episode detail and maximized media use a timeline for seeking;
-dragging across their images leaves playback unchanged. Their borderless transport
-shares play/pause, speed and frame position with the episode. An authored `timeline`
-view supplies that transport; otherwise the detail adds a compact timeline when
-the data has a duration. Play at the displayed end restarts from the beginning.
-Static scenes without recorded time keep their spatial controls and receive no
-playback timeline.
-
-`preview` defaults to `thumbnail`, preserving the existing select-to-open browser.
-`folderPreview: stack` and `foldersFirst: true` tell the Source host to place
-folder stacks above files; they do not manufacture additional datasets or change
-file membership. `layout` specifies the host's initial chart arrangement. The
-host can expose a row/grid toggle when more than one visual chart is configured;
-`timeline` and `metaPanel` do not count as charts. It changes the active episode's
-charts, not the outer episode grid.
-
 File browsers can reuse the public `InteractivePreview` without nesting another
-collection browser. Feed it a discovered `EpisodeInfo` and the existing dataset
+episode grid. Feed it a discovered `EpisodeInfo` and the existing dataset
 handle; keep one active identity in the host. `onOpen` preserves ordinary click
 and keyboard opening, while a held horizontal drag activates the inline view.
 The host must put this primitive beside its file-opening button, not inside it.
@@ -430,7 +601,7 @@ There are three separate decisions:
 | Configuration      | Meaning                                                                                           |
 | ------------------ | ------------------------------------------------------------------------------------------------- |
 | `dataset.episodes` | Which current files or records are episodes; the reader may enumerate automatically when omitted. |
-| `browser`          | How to browse those episodes: a list or collection grid, folder covers, and preview activation.   |
+| `browser`          | Optional folder covers, folder actions, page size and initial layout.   |
 | `views`            | What to render **inside each episode**, using its current data and shared clock.                  |
 
 A custom HTML tab is an optional host extension for content outside this model.
@@ -440,25 +611,12 @@ is needed only when the recorded format or its relationships cannot be read by
 an existing adapter; it does not replace `views` or `browser`.
 
 An episode can be a static environment. The current USD reader returns no
-timeline, so activation opens an orbitable scene and dragging does **not** invent
+timeline, so the viewer opens an orbitable scene and dragging does **not** invent
 motion. Playback needs a recorded video/trajectory, or animated USD with a reader
 that exposes time samples. Adding `timeline` alone cannot make a static scene play.
 
-Search matches case-insensitive substrings in enumerated names, full paths and
-task metadata; underscores match spaces. It does not search mesh contents,
-textures, embeddings or files excluded by the episode glob/limit. Task selection
-filters by parent directory. Counts describe the current metadata filter.
-Filtering preserves the loaded selection and says when it is outside the filter.
-Scene numbers follow enumeration order; the original filename/path remains
-available. Since 0.31.3, when the collection panel is 680px wide or narrower, the visible
-two-column grid sits above the preview. Layout follows the available panel width,
-including when it is embedded beside native navigation. Closing the preview
-restores the full grid.
-
-For a root `.dreamrc`, omit storage and let the host inject its authorized root.
-Use an explicit glob and adequate episode limit to cover all task directories;
-`**` is unsupported. For large scenes prefer `browser.mode: collection` over a
-scrolling list of independent viewers, which may mount multiple visible episodes.
+Use an explicit glob and adequate episode limit to cover all task directories.
+The glob syntax does not support `**`. Several visible scenes can mount at once.
 
 ## Indexed USD catalogs and thumbnails
 
@@ -471,7 +629,6 @@ dataset:
   format: usd
   index: .dreamlake/usd-scenes/index.json
   episodes: { limit: 10000 }
-browser: { mode: collection, groupBy: directory, pageSize: 50 }
 views:
   - view: usd
     scene: [scene]
@@ -504,12 +661,9 @@ external URL strings are refused. The reader caps indexes at 8 MiB and 100,000
 entries. Use auto enumeration (omit `episodes` or set a limit without a glob);
 a glob selects storage enumeration instead of the index.
 
-The browser resolves thumbnail URLs through `DatasetHandle.resolveAssetUrl`,
-which uses the same authorized storage as scene files. Only thumbnails near the
-viewport resolve/download, and image decoding is asynchronous. A broken image
-shows Preview unavailable; it does not prevent opening the scene. Missing
-thumbnails remain text-only entries. Search reads the index metadata, never USD
-geometry. Changing the filter does not initiate scene downloads.
+The Source file pane resolves covers through the same authorized storage as
+scene files. Missing thumbnails do not prevent the configured `usd` view
+from loading scenes in Episodes.
 
 Generate thumbnails outside the interactive page with bounded concurrency,
 using the same camera/material settings as the preview. Publish images before

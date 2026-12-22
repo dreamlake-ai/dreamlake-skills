@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.354 27fb6e9e6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.355 fb1427a57; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -518,7 +518,9 @@ its options, a live gallery of finished files —
 ## Single MCAP files
 
 In **Visualize**, a root `.dreamrc` with `format: mcap` and `episodes: auto`
-lists each root MCAP as an episode. In **Files**, selecting a recording
+renders each matching recording directly in **Episodes**. No browser setting
+is required. See [Episodes and playback](https://docs.dreamlake.ai/sources/views/episodes)
+for shared layouts and per-file overrides. In **Files**, selecting a recording
 reuses the configured panels and pins the dataset to that one file for the
 preview. This leaves the saved configuration and episode list intact.
 The **Views** menu switches Source panels. The `views:` entries in a
@@ -792,8 +794,8 @@ package expansion limits are also enforced.
 
 For a collection, place a `.dreamrc` at its root using the
 [USD collection configuration](https://viz.dreamlake.ai/dataset-viz/spec#usd-scene-collections).
-Visualize provides a searchable scene catalog and one active 3D viewport,
-so browsing a large collection does not load all scenes. Orbit and zoom use
+Use the Source file pane to search or open a folder. The Episodes pane
+renders the scenes as you scroll. Orbit and zoom use
 the same controls, lighting and theme as Libraries. Previews show static
 geometry, not physics execution; inspect viewer warnings for unsupported
 content or missing dependencies.
@@ -807,30 +809,10 @@ can use the same component with public HTTP resources or their own resolver.
 See the [view parameters and live example](https://viz.dreamlake.ai/dataset-viz/views#usd)
 and [resource API](https://viz.dreamlake.ai/dataset-viz/reference#usd-resources).
 
-Collection search belongs to `DatasetBrowser`, not to `view: usd`. Opt in
-explicitly in `.dreamrc`:
-
-```yaml
-browser: { mode: collection, groupBy: directory, pageSize: 50 }
-```
-
-This presentation works with any dataset format and view. It searches only the
-enumerated names, paths and task metadata, and renders one selected episode.
-Task counts, filename details and selection state remain visible while filtering;
-filters do not silently change the current scene. The Source Visualize tab retains the native file-navigation column and its
-resize controls; changing views does not automatically hide that column.
-Collections open as a responsive thumbnail grid without loading a USD scene.
-Scrolling near the bottom automatically reveals another page until all matching
-items are shown; `pageSize` is the append size, not a total scene limit.
-A displayed/total count and an end-of-list message make progress explicit.
-Search and task filters apply to the complete indexed catalog, including items
-not yet displayed. Thumbnails stay lazy and offscreen images are released.
-Selecting an item narrows the grid alongside the preview while retaining multiple
-columns of thumbnail cards.
-Close preview restores the grid, search filters and scroll position, and releases
-the renderer. When the available preview panel is narrow, the visible two-column
-grid sits above the selected preview. Native mobile List/Detail navigation remains
-available through the existing application layout.
+A Source shows the configured views for every matching episode. Scroll to
+load nearby scenes. Use the file pane to search, browse folders or open a
+single file. Set `dataset.thumbnail` to associate covers with files in that
+pane. Missing covers do not prevent scene rendering.
 
 For tabletop robotics, `framing: workbench` offers a closer default view; Reset
 view and Show full scene remain available. Large scenes are loaded on demand in
@@ -840,8 +822,8 @@ remain documented preview limitations, not simulation support.
 For collections with preview images, use the documented
 [indexed USD catalog](https://viz.dreamlake.ai/dataset-viz/spec#indexed-usd-catalogs-and-thumbnails).
 The Source can hold the index and JPEG thumbnails in its managed layer while
-original USD files remain in external storage. The list reads only metadata and
-nearby thumbnails; selecting an entry starts the USD download. Indexes are
+original USD files remain in external storage. The file pane reads metadata and nearby
+thumbnails. Episodes loads the scenes as they come into view. Indexes are
 snapshots and must be refreshed when the underlying scene collection changes.
 
 ## Custom applications
