@@ -16,6 +16,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Charts using shared Viz components | [charts](actions/charts.md) |
 | Slides, tabs, deep links, back/forward | [routing](actions/routing.md) |
 | Publish with a Git remote and project-relative source directory, update a version, tags, metadata or cover | [publish](actions/publish.md) |
+| Change an existing display title or URL slug | [rename](actions/rename.md) |
 | Slow or stuck loading | [performance](actions/performance.md) |
 | List or find (search) artifacts | [list](actions/list.md) |
 | Visibility, share links, customer access to the latest or one version | [share](actions/share.md) |
