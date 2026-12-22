@@ -10,8 +10,8 @@ Choose the search by what the user knows:
 
 ```bash
 dl memos search --help   # --semantic and --prefix need CLI 0.199.0+
-dl memos search "who decided Codex runs inside the one chat?" --semantic \
-  --folder dreamlake/product-design/unified-agent-sessions/bbs --namespace acme
+dl memos search "which camera calibration did we settle on?" --semantic \
+  --folder robot-arm/bbs --namespace acme
 dl memos search "部署失败怎么回滚" --semantic --namespace acme --limit 5
 dl memos search "R0 / " --prefix --namespace acme
 ```
