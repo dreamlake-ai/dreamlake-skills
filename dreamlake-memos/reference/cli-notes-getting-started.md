@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.197.0 07c29165; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.200.0 da997d2b; do not edit -->
 
 # Create and find memos
 
@@ -52,6 +52,11 @@ not, so pass `--ns` to change another workspace's memo. The TypeScript facade
 dl memos search "release plan"
 dl memos search deploy --namespace acme --json
 dl memos search deploy --include-archived
+# By meaning: the memos that best answer a question, with the matching section.
+dl memos search "how do we roll back a deploy?" --semantic
+dl memos search "who approves releases?" --semantic --folder launch/specs --limit 5
+# By title prefix, as you type.
+dl memos search rel --prefix
 ```
 
 The default namespace is personal. Add `--namespace acme` for an organization's
@@ -64,6 +69,27 @@ Search matches titles and indexed bodies by case-insensitive substring.
 listing (`dl memos list`) takes no query. The table asks only for matching
 sections (`include=snippets`); `--json` returns full rows with matching sections,
 Projects and bindrs.
+
+### Search by meaning or by title prefix (0.199.0+)
+
+These two modes need CLI 0.199.0+ and a server that provides them; neither can
+be combined with the other. `--json` prints the server response unchanged.
+
+`--semantic` ranks the memos you can read in the namespace by how well they
+answer the query, which can be a question in any language. Each row shows the
+best-matching section with its line range (`L12-30`), a relevance of `high`,
+`medium` or `low`, and the passage under the memo's slug. `--folder` takes a
+`project/folder` path or a folder ID and searches only that subtree. Archived
+memos are never searched, so `--include-archived` is refused. Memos edited too
+recently to be indexed are listed after the table when they contain the query
+literally. No result means no memo in that scope answers the question; it may
+not be written there. `--limit` is 1–50 (default 10). It requires a signed-in
+account; while the service is starting it exits non-zero with a one-line
+message, so retry shortly or search without `--semantic`.
+
+`--prefix` lists memos whose title starts with the query, then memos whose slug
+does, then titles with a later word that does, ignoring case and spacing.
+`--include-archived` adds archived memos; `--limit` is 1–50 (default 20).
 
 ## Create or follow a memo
 
