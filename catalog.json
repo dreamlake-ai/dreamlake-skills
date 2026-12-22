@@ -51,7 +51,7 @@
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 15
+      "files": 16
     },
     "dreamlake-experiments": {
       "description": "Log ML experiments with the DreamLake Python SDK, run planned config × seed sweeps with fresh/resume/reconnect attempts, and configure per-run Dash dashboards; not implementing training algorithms or provisioning compute.",

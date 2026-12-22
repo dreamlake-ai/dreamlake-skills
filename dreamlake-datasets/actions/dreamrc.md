@@ -137,7 +137,8 @@ robots, frame trees and URDF animation:
 [reference/viz-dataset-viz-robots.md](../reference/viz-dataset-viz-robots.md).
 
 Next: [validate](validate.md) until every binding decodes, then place the file
-at the dataset root ([connect](connect.md)).
+at the dataset root ([connect](connect.md)) and update that folder's README with
+what to open in Visualize ([readme](readme.md)).
 
 ## Compare recordings vertically
 

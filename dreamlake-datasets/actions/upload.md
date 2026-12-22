@@ -50,4 +50,6 @@ list:
 Don't list `index.json` itself; `.dreamrc` need not be listed. Manifest
 contract: [reference/viz-dataset-viz-reference.md](../reference/viz-dataset-viz-reference.md).
 
+Upload the folder's `README.md` with the data ([readme](readme.md)).
+
 Next: [connect](connect.md) the storage as a Source and verify it.
