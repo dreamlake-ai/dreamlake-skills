@@ -1,6 +1,31 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.201.0 b92e4681; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.201.3 d12a7aec; do not edit -->
 
 # Release notes
+
+## 0.201.3 — Separate runner state and standalone Codex sessions
+
+- `dl sessions serve --state-dir <directory>` runs a separate runner with its own private identity and command journal. The path must be absolute, and one runner at a time holds the directory's lock. Without the flag, the runner keeps using `~/.dreamlake`.
+- Malformed or incomplete state, such as a journal without its identity file, is refused before the runner registers and is left unchanged. After a crash the lock stays: check that the old runner has ended, then delete `session-runner.lock` yourself. Keep the other files.
+- `dl sessions serve --codex-standalone` launches Codex tmux sessions with `--no-daemon`, so each runs in its own managed pane instead of the shared Codex app-server. It needs tmux and a Codex CLI that supports `codex resume --no-daemon`. Live sessions launched without the flag are refused, not replaced. The default is unchanged.
+- On Linux with tmux, `--codex-standalone` provides the hosting that `--native-inbox` needs. It does not make a session ready by itself: the existing permission checks still apply, sessions bound to a native chat are still refused, and a new or relaunched session needs one ordinary turn first.
+
+See [Separate runner state](cli-sessions-control.md#separate-runner-state) and [Codex outside the shared app-server](cli-sessions-control.md#codex-outside-the-shared-app-server). The embedded skill remains v2026.12.16.
+
+## 0.201.2 — Codex native inbox
+
+- `dl sessions control send <session-id> "message" --native-inbox` queues a message in the inbox of a live Codex session with `codex queue`, instead of typing it into tmux or running a headless turn. A busy session takes it later; an idle live session may start a turn at once.
+- A `completed` receipt means Codex acknowledged the message, not that it was read or answered. An unclear outcome is reported as `uncertain`, and the message is never sent again automatically; check the conversation before you resend.
+- The runner must be on Linux with tmux, and Codex must run the thread inside the session's managed tmux pane. Threads hosted by the shared Codex app-server, sessions bound to a native chat, and permission policies the runner cannot verify are refused before anything is queued. `--resume` is refused for now.
+- The TypeScript API adds `nativeInbox` to the `send` command input and `codexQueueVersion` to runner capabilities.
+
+This needs a server that accepts native inbox commands. See [Codex native inbox](cli-sessions-control.md#codex-native-inbox) for the full conditions. The embedded skill remains v2026.12.16.
+
+## 0.201.1 — Bundle layers and preview rendering
+
+Unpublished; these changes are included in 0.201.2.
+
+- `dl scene compose` works with `bundle:` layers. It needs Python SDK 0.70.2 or newer; with an older SDK it stops before any download and prints the upgrade command. A layer `src` that selects a backend (`#entry:backend`) is refused.
+- `dl bundle preview --render` and `dl bundle push` render thumbnails for MJCF `robot` and `scene` entries. The format is read from the model file, and a skipped entry names its real format.
 
 ## 0.201.0 — Saved environments and native chat runner
 
@@ -9,7 +34,7 @@
 - `dl sessions serve` can carry Claude CLI and Codex CLI turns into canonical web chat. It advertises native chat support only after the local provider CLI passes the required stream-format probe. Public output contains assistant text, tool names/status and terminal state; provider reasoning, tool arguments and raw output stay out of chat events.
 - Native event receipts are ordered and durable. A lost lease or ambiguous restart does not start another provider process; unresolved runner state requires inspection.
 
-These features require the matching server environment/command APIs and canonical native chat gateway. Provider installation, existing authentication, and repository access must already be available to the selected runner. No Claude SDK or Codex app-server is used. See [Session control](https://cli.dreamlake.ai/sessions/control). The embedded skill remains v2026.12.16.
+These features require the matching server environment/command APIs and canonical native chat gateway. Provider installation, existing authentication, and repository access must already be available to the selected runner. No Claude SDK or Codex app-server is used. See [Session control](cli-sessions-control.md). The embedded skill remains v2026.12.16.
 
 ## 0.199.0 — Memo search by meaning and title prefix
 
@@ -1070,7 +1095,7 @@ Move a personally owned Host into another namespace without changing its Host ID
 
 ## 0.99.0 — Sessions: live state, restart with a raise rule, wrappers; skills read
 
-Sessions control plane, batch 2 ([control plane](https://cli.dreamlake.ai/sessions/control),
+Sessions control plane, batch 2 ([control plane](cli-sessions-control.md),
 [hooks](https://cli.dreamlake.ai/dev/claude-code-hooks)). The server routes these commands use ship
 separately; against an older server they answer 404.
 

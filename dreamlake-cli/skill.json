@@ -48,6 +48,7 @@
     "https://cli.dreamlake.ai/runnable-upload",
     "https://cli.dreamlake.ai/scenes",
     "https://cli.dreamlake.ai/sessions",
+    "https://cli.dreamlake.ai/sessions/control",
     "https://cli.dreamlake.ai/skills",
     "https://cli.dreamlake.ai/snapshot-launch",
     "https://cli.dreamlake.ai/sources",

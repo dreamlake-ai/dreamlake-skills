@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Project access
 
@@ -96,7 +96,7 @@ TypeScript uses `client.projects("acme")`; Python uses the existing
 `client.projects` interface. New settings calls take named fields. Existing grant
 methods retain compatibility, rather than migrating unrelated collection APIs.
 Model tools receive explicit namespace and stable `projectId`; there is no hidden
-current Project. See the [shared API conventions](https://docs.dreamlake.ai/notes/api).
+current Project. See the [shared API conventions](https://docs.dreamlake.ai/memos/api).
 
 ## Inspect effective access
 
@@ -214,11 +214,11 @@ dreamlake_project_access_set({ namespace: "acme", projectId, accessMode: "worksp
 ```
 
 Restoring an organization baseline is refused with
-`FOREIGN_NOTE_RESHARING_UNSUPPORTED` when the Project retains a foreign-owned Note
+`FOREIGN_NOTE_RESHARING_UNSUPPORTED` when the Project retains a foreign-owned Memo
 without an external mount grant authorizing its future audience. This preserves
 the existing redistribution boundary; the policy remains unchanged. Grant-admitted
 external mounts follow their existing owner consent. Making a Project public does
-not publish independently private Notes attached to it.
+not publish independently private Memos attached to it.
 
 ## Create Restricted from the start
 
@@ -530,7 +530,7 @@ client preflight alone. Turn fencing does not replace resource authorization.
 These calls do not accept document stdin. CLI stdout contains the policy/grant
 result, with structured JSON when requested or piped; stderr carries diagnostics.
 Tool results include stable Project identity and resolved policy fields rather
-than inferred permission. See [CLI outcomes](https://docs.dreamlake.ai/notes/api/cli).
+than inferred permission. See [CLI outcomes](https://docs.dreamlake.ai/memos/api/cli).
 
 Clients do not automatically retry policy or grant mutations. A transport timeout
 may follow acceptance. Inspect current policy/grants before deciding whether to

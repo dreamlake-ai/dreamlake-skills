@@ -111,3 +111,31 @@ terminal session identity are separate.
 For requests to remove a row from the user's own lists, look up the personal
 list revision in [Sessions](../reference/cli-sessions.md). Use an exact registry
 ID or source-bound native identity. If the revision changed, reread the record.
+
+## Set up a runner or deliver input to an existing session
+
+1. Resolve the user-configured launch server and exact saved session or intended
+   repository. Inspect `dl sessions --help`, the installed release, and the
+   [runner contract](../reference/cli-sessions-control.md#runner). Keep a host,
+   runner, saved session and provider-native session as separate identities.
+   Do not start a default runner against retained state just to make it online.
+2. For a separate runner, follow [separate runner state](../reference/cli-sessions-control.md#separate-runner-state)
+   and verify its own returned identity before work. Select the documented
+   [Codex launch option](../reference/cli-sessions-control.md#codex-outside-the-shared-app-server)
+   only when required by the intended operation. Preserve the user's provider
+   profile and permissions; do not change another session to pass a readiness check.
+3. Choose between [native chat](../reference/cli-sessions-control.md#native-chat-adapter)
+   and [saved-session control](../reference/cli-sessions-control.md#commands-and-receipts)
+   from the user's task. Follow the [Codex inbox prerequisites](../reference/cli-sessions-control.md#codex-native-inbox)
+   before attempting that route. Report a missing capability; do not substitute
+   terminal keystrokes, a new session or a different provider as proof of delivery.
+4. Persist the returned command identity and inspect its receipt. Distinguish
+   admission, native acceptance, observed reply and completion using the
+   documented receipt fields. After an uncertain submission, inspect the same
+   command and session before taking further action; do not resend to manufacture
+   a successful receipt. Apply [recovery and cancellation](../reference/cli-sessions-control.md#cancellation-children-and-recovery)
+   only to the exact owned work.
+5. For an explicitly SDK-only request, use only documented SDK operations for
+   this surface; if none is documented, report the gap without inventing a method
+   or silently switching to CLI/HTTP. Keep unsupported providers and broader
+   inter-session features distinct from the supported route.

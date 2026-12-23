@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/scenes.md at 0.201.0 b92e4681; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/scenes.md at 0.201.3 d12a7aec; do not edit -->
 
 # Scenes
 
@@ -109,12 +109,15 @@ dl scene compose --force                 # write into a non-empty out dir
   **composition itself** (Merge / Attach / Update / Remove / Patch, URDF
   import, compile validation) **runs in the reference engine** — Python,
   `dreamlake.envlayer`, shipped by the Python SDK:
-  `pip install "dreamlake[compose]"` (dreamlake ≥ 0.19.0 on PyPI). The CLI
+  `pip install "dreamlake[compose]"` (dreamlake ≥ 0.19.0 on PyPI). `bundle:`
+  layers need dreamlake 0.70.2 or newer; with an older one the command
+  stops before any download and prints the upgrade command. The CLI
   tries `python3`, then `python`; `DREAMLAKE_PYTHON` pins a specific
   interpreter.
 
 The composed directory carries a fully **pinned** copy of the stack as
-provenance, so anyone can re-open its composition later. Stack schema,
+provenance — `ns/name@N` for a scene, `bundle:ns/name@N#entry` for a bundle
+entry — so anyone can re-open its composition later. Stack schema,
 the five ops and worked examples:
 [Scene layers reference](https://docs.dreamlake.ai/scenes/layers).
 
