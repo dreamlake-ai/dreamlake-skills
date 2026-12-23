@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/migration.md at 0.1.367 b12c0e78; do not edit -->
 
 # Migrating to Bundles
 
@@ -155,5 +155,6 @@ Bundle share token. Set `share` to `false` to revoke it.
 
 Run `dl bundle cutover your-team/props --undo` to restore reads and
 writes on the original source. Changes published to the Bundle stay
-there. When you undo the last cutover, the old names stop resolving to
-the Bundle. [REST API](docs-bundles-reference.md#migration-cutover)
+there. When you undo the last cutover, the names of the imported sources
+stop resolving to the Bundle. Names that the Bundle had before a rename
+keep resolving. [REST API](docs-bundles-reference.md#migration-cutover)

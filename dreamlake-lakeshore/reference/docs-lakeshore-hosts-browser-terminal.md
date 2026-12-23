@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.367 b12c0e78; do not edit -->
 
 # Browser terminal
 
@@ -1761,3 +1761,26 @@ in other windows. Disconnect an unused viewer and retry. A detached managed tmux
 session keeps its runtime. A saved session can also exist with no running tmux;
 use its status and exact host enrollment to distinguish those cases. Terminal
 ticket capacity is separate from SSH worker and namespace usage.
+
+## Auto-connect from a shared Thread
+
+Ordinary Thread links do not start a terminal connection. A host owner can
+explicitly select one already running terminal and one signed-in recipient when
+creating a Thread link. The recipient must already have a direct grant for that
+exact host enrollment, with **Open agent sessions** enabled. The link itself
+does not grant access to any host, shell, file, or conversation archive.
+
+The optional `autoConnect: { recipientId, slot }` in
+`POST /thread-layout-shares` selects a zero-based leaf in the published layout.
+`GET /me/thread-layout-shares/:id/terminals` returns `autoConnectSlot` only to
+the selected recipient when the grant and exact terminal are still valid. For a
+saved Codex or Claude terminal it also returns
+`autoConnectSession: { namespace, sessionId }`. The unauthenticated layout
+includes neither the recipient nor the attach proof.
+
+Named tmux attachment is a read-only view of the exact reported running
+instance, not just its name. It cannot send terminal input or affect the
+owner's terminal size. If the grant is revoked or the target cannot be
+verified, the link
+does not automatically open a replacement terminal, start an agent, or create
+a new tmux session.

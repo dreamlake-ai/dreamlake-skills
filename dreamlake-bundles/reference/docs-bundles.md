@@ -1,16 +1,25 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.367 b12c0e78; do not edit -->
 
 # Bundles
 
-A **Bundle** lets you share a robot, a scene, or an entire task.
-You can use the same robot in different scenes or compare two policies
-from the same starting state.
+A **Bundle** lets you share a simulation in one piece. It also lets you take
+it apart. You can run the whole task or pick out a single object to use in
+your own scene.
 
-![A camera observes a robot that moves a towel into a tray. The agent selects the task. The policy turns observations into robot actions.](https://docs.dreamlake.ai/figures/bundles/towel-workcell.png)
+  In this live 3D simulation, a Franka Panda pours milk into a glass mug, adds one of three sugar cubes and returns the spoon to the plate after stirring. The agent selects the next action. The policy moves the arm and fingers. Choose Depth to overlay the simulated RealSense D435 stereo depth point cloud. You can drag the mug, pour milk by hand or switch to powdered sugar.
 
-Here, the task brings together the robot, camera calibration, tray and
-saved towel shapes. It can include the agent code and policy weights,
-too. An **entry** lets you load just the part you need.
+Press **Play** to run the task in your browser. The robot pours the milk,
+adds one sugar cube and stirs. How does the coffee end up on the table?
+Choose **Pull back** and watch the fingers pass the rim.
+
+To reproduce the spill you need the arm, the motion of the fingers and the
+position of the mug. To try the mug with your own robot, you only need the
+mug. Hover over a folder to see which pieces it contributes to the scene.
+
+Each part you can load by name is an **entry**. In the
+[coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/6),
+`#serve` gives you the task above. `#mug` gives you the glass and its
+collision shapes. Both come from the same version.
 
 <a id="bundle-and-entry"></a>
 <a id="a-bundle-is-a-unit-of-release"></a>
@@ -52,8 +61,4 @@ too. An **entry** lets you load just the part you need.
 <a id="bundle-lifecycle"></a>
 <a id="reference-and-migration"></a>
 
-- [Load your first entry](docs-bundles-use.md) or [find an asset](docs-bundles-find-assets.md).
-- [Publish a Bundle](docs-bundles-publish.md), [reuse assets in a scene](docs-bundles-cookbook.md) or [migrate a library](docs-bundles-migration.md).
-- [Package Python code](docs-bundles-develop.md) and [check what runs](docs-bundles-security.md).
-
-[Bundle reference](docs-bundles-reference.md) · [CLI reference](https://cli.dreamlake.ai/bundles/reference)
+[Load an entry](docs-bundles-use.md) · [Find an asset](docs-bundles-find-assets.md) · [Publish a Bundle](docs-bundles-publish.md) · [Compose a scene](docs-bundles-cookbook.md)

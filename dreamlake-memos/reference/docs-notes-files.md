@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.367 b12c0e78; do not edit -->
 
 # Files and attachments
 
@@ -84,6 +84,46 @@ source paths as project files.
 ### Memo attachments
 
 Attachments inherit the memo's permissions.
+
+#### Rename and reference attachments
+
+Unreleased: Files-panel rename and the root-path fallback below require the
+accompanying web app and server update.
+
+In a memo's **Files** panel, choose **Rename file** beside an attachment, enter
+its new filename and select **Rename**. The folder stays the same. Renaming
+preserves the attachment ID, original bytes and content type. It does not
+convert an image or video to another format when you change its extension.
+
+A conflicting filename is rejected without replacing either file. Previous
+paths remain aliases of the same attachment, so existing inline references keep
+working after reload without rewriting the collaborative memo body. Aliases
+cannot be reused by another attachment, including while their owner is in the
+trash; permanent deletion releases them. Rename history is limited to 128
+aliases per attachment.
+
+Use image syntax for images and a video directive for videos:
+
+```markdown
+![Profile screenshot](files/profile.png)
+
+:video[files/walkthrough.mov]{title="Walkthrough"}
+```
+
+An exact attachment path takes precedence. If no exact path matches,
+`files/profile.png` also resolves an attachment stored at `profile.png`, as
+CLI uploads commonly are. Previous paths use the same lookup. Older deployments
+require the literal stored path; bare root image filenames are supported, but
+bare root video filenames are not video-directive destinations.
+
+Put the video directive in its own paragraph with a nonempty, double-quoted
+`title`. Keep the `files/` prefix for memo videos; `./` refers to a project file.
+Encode spaces as `%20` and a literal percent sign as `%25`; empty, `.` and `..`
+path segments are invalid. Markdown image syntax does not create a video player.
+MOV files use native playback first. If decoding fails, the app can prepare a
+temporary local MP4 preview for MOV files up to 50 MiB, with a two-minute timeout;
+the original attachment stays unchanged. Preview failure leaves the original
+available to download.
 
 The default attachment limit is **200 MiB per file (209,715,200 bytes)**.
 Operators can override the limit with `NOTE_FILES_MAX_BYTES`. The API checks bytes received

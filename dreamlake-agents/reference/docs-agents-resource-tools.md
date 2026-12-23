@@ -1,6 +1,9 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.367 b12c0e78; do not edit -->
 
 # Resource APIs in the built-in agent
+
+For reusable runner configuration and revision-pinned launch tools, see
+[Session environments](https://docs.dreamlake.ai/agents/session-environments).
 
 The built-in agent's resource API catalog is collected from the
 server's registered routes, including routes enabled by deployment flags. It
@@ -577,6 +580,8 @@ to browser tool-event telemetry.
 | `agent_resource_tool_mismatch` | The operation uses another gateway, such as write instead of read or a project-granted gateway. Inspect `executionTool`; use it only if offered this turn. |
 | `agent_resource_schema_missing` | A supplied body/query has no declared canonical schema. Use the documented dedicated adapter or report the specific capability gap. |
 | `agent_resource_operation_unavailable` | Follow `dedicatedTools` and `guidance`; do not bypass an excluded transport or authorization boundary. |
+| `agent_delegation_not_authenticated` | DreamLake did not accept this delegated tool call on that route. This is an integration limit or fault, not evidence about the user's sign-in or the resource's permissions. Do not retry or ask the user to sign in again; report the code. Connection routes always answer this way for delegated runs. |
+| `agent_tool_unavailable_in_turn` | The tool is not offered in this run. Delegated clients such as the DreamBot terminal are not offered Harbor tools, credential entry, `dreamlake_notes_visit`, Project control operations, or session resume, sync, status, subagents and broadcast; do those in DreamLake. |
 | `agent_tool_scope_not_granted` | The current turn lacks the capability. This does not establish whether the underlying API exists. |
 | `NOTE_TRANSFER_UNAVAILABLE` | Use the reviewed transfer workflow when available; do not repeatedly call legacy move or remove access grants. |
 | `note_transfer_outcome_unknown` | The transfer may have changed state. Preserve the original review/key and inspect status before any further mutation. |
@@ -616,9 +621,17 @@ player. The returned links retain the publisher’s rendition labels. Choose a
 matching format and language within the Source size limit. Ambiguous blocks
 return `agent_web_read_media_unmatched`.
 
-Use `dreamlake_files_mcap_summary` on a managed uncompressed MCAP up to
-8 MiB to count messages, list topics and read the log-time span in nanoseconds.
-A malformed or incomplete recording produces an error. Empty recordings have
+Use `dreamlake_files_mcap_summary` on a managed MCAP of any size to count
+messages, list topics and read the log-time span in nanoseconds. `channels`
+gives each topic with its schema name and message encoding. `topicsTruncated`,
+`channelsIncomplete` and `schemasIncomplete` report what a long or partial
+recording index leaves out. It reads only
+the recording's index with bounded range requests, so the file can be
+compressed. The values are the ones the recorder wrote (`basis: "index"`). A
+file without an index is scanned in full only when it is uncompressed and at
+most 8 MiB (`basis: "scan"`). A larger one returns `agent_mcap_not_indexed`.
+When the storage does not serve ranges, only a file of at most 8 MiB can be
+read. A malformed or incomplete recording produces an error. Empty recordings have
 a zero count and null timestamps.
 
 ## Thread links in the local MCP adapter
@@ -662,7 +675,7 @@ is 1–50 targets (default 25).
 
 | Output | Meaning |
 | --- | --- |
-| `targets` | `targetNamespace`, `hostId`, `enrollmentId`, `name`, `machineId`, `unixUser` for each ready target |
+| `targets` | `targetNamespace`, `hostId`, `enrollmentId`, `name`, `machineId`, `unixUser`, `access` for each ready target. `access` is `owned` for the user's own machine and `shared` for another person's |
 | `namespaces` | Each namespace read by this call: `listed`, `more` (pages remain), `no_access` or `failed` |
 | `failures` | Namespaces that could not be listed, with the error `code` and `retry` inputs |
 | `partial` | `true` when any namespace failed; the other namespaces are still returned |
@@ -680,8 +693,20 @@ The agent selects a target as follows:
 
 - A specific host the user names is used exactly. A named organization or namespace restricts the candidate set. The agent asks only when it
   matches several targets or none, and never substitutes another machine.
-- Otherwise the agent chooses. Among interchangeable candidates it picks one
-  without asking and says which.
+- Otherwise the agent chooses among `owned` targets. When they are
+  interchangeable it picks one without asking and says which.
+- It never chooses a `shared` target itself. A new start there needs the
+  user's current message to contain that machine's full name, or its host,
+  enrollment or machine ID. The agent copies it into `sharedHostSelected`, and
+  DreamLake checks it against the message and the target. Otherwise the start
+  fails with `execution_shared_target_not_selected` and nothing runs. If the
+  name is not confirmed as unique, the start fails with
+  `execution_shared_target_ambiguous`; reply with the host ID. Reading,
+  writing to or cancelling a started execution, or repeating its `requestId`,
+  does not ask again. Scheduled work has no current message, so it cannot start
+  on a shared target.
+- In web chat with Full access, a task that needs no particular machine can run
+  in the [workspace sandbox](#workspace-sandbox) instead.
 - It prefers a host known to hold the needed checkout or GPU when verified
   inventory, an earlier result or the user's statement establishes that. A
   host name alone is not evidence.
@@ -699,6 +724,16 @@ failed:
 | A start failed and an earlier attempt of the task is uncertain | No switching. The agent recovers on the original target with the same `requestId`. |
 | A start failed, every attempt is known to have dispatched nothing, and the user named the host | The host is fixed. The agent reports the blocker. |
 | A start failed, every attempt is known to have dispatched nothing, and the agent chose the host | It may start on another listed target inside the user's original constraints, with a new `requestId`, and says which. |
+
+### Workspace sandbox
+
+`dreamlake_workspace_sandbox` runs bash or Python 3 in the conversation's own
+disposable sandbox. It is offered in the signed-in user's web chat with Full
+access when the deployment has the sandbox. It is not an enrolled host and has
+no credentials. It cannot read private Sources or files on any machine. Files
+in `/workspace` persist between commands of the conversation until about 30
+minutes idle. A command runs for at most 120 seconds. `action: "reset"`
+deletes the workspace.
 
 ### Targets in another namespace
 
@@ -989,3 +1024,40 @@ Ordinary public and native runs do not opt in automatically.
 The check cannot guarantee that unknown tool results, later context, elapsed
 time or actual reported usage permit a later model answer. Genuine provider
 usage and broader tool parity remain separate acceptance requirements.
+
+## Open a native session in web chat
+
+`dreamlake_session_chat_open` is the dedicated `sessions:control` tool for
+opening a canonical web chat with Claude or Codex. Supply `environmentId`,
+`environmentRevision`, `runtime` (`claude` or `codex`), and `title` (at most
+120 characters). The environment must already be saved in your personal
+namespace; the selected project or organization does not change the owner.
+The environment's exact runner must advertise support for that native provider.
+See [Session environments](https://docs.dreamlake.ai/agents/session-environments) for setup and readiness.
+
+Without `prompt`, the tool creates and binds an empty chat. With `prompt`
+(at most 4,000 characters), it sends that exact text to the bound agent through
+the shared chat message API. Connected assistants require the owner's exact
+session-input approval, including in Auto and Bypass modes. First-party web
+chat accepts a first prompt only when it is the complete current human request
+or appears as a JSON-quoted string in that request. For example, ask to open
+Codex with the prompt `"Run the tests and explain the failures"`. Omitting the
+prompt lets you type it directly in the new chat instead.
+
+The result contains `conversationId`, `agentId`, `binding`, `href`, `newTab`,
+`state`, `message`, and `note`. The launch result card's **Open chat** action
+opens the canonical chat in a new tab; the tool does not automatically switch
+tabs. The optional first-message response includes the durable command ID and its
+current status. Binding readiness and command admission do not prove a provider
+process started or completed. Observe progress in that chat.
+
+A partial failure retains the chat, pinned audience, environment revision,
+and stable binding/message identities in the tool receipt. The same tool call
+with identical arguments resumes that attempt. A fresh call ID in the same
+turn is refused with the existing recovery reference, so it cannot silently
+create another chat after an uncertain launch. A changed audience or blocked
+binding requires inspection; the tool never refreshes the audience to bypass
+a refusal. If a first-message acknowledgment was lost and the binding later
+became blocked, the same message can recover its already committed command;
+it cannot enqueue new input on that blocked binding. Generic resource calls cannot create these launches, bind native
+runtimes, or bypass session-input approval with a raw message request.

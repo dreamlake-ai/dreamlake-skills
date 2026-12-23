@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.37.0 71382515; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.0 5d15cc99; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -477,10 +477,31 @@ browser:
 
 `DatasetBrowser` passes `chrome` to each `DatasetViz`. The Source page renders
 each recording directly, with no collection index; a file's own pane uses the
-same List strip as the episode list. `validateDreamrc` still accepts the legacy
-picker settings `open` and `selection` for older files, but the Source host
-does not act on them. `layout`, `gridColumns`, `row`, `keepAuthoredSizes` and
+same List strip as the episode list. `layout`, `gridColumns`, `row`, `keepAuthoredSizes` and
 `chrome.metaPanel` are read by the host that regroups the views. Unknown sub-keys and out-of-range values are rejected by `validateDreamrc`.
+
+#### Ignored collection keys
+
+These `browser` keys configured the collection picker that `browser.mode: collection`
+used to open. Since 0.36.1 every matching episode renders directly, and neither
+`DatasetBrowser` nor the Source page reads them. Older files still validate, so
+nothing breaks, but each key produces a warning in the list above the episodes
+(and in `check-dreamrc` output). Delete the key to clear the warning.
+
+| Key | Warning |
+| --- | --- |
+| `open` | `browser.open is ignored by the Source page since 0.36.1 (every matching episode renders directly; none is pre-opened); remove it` |
+| `selection` | `browser.selection is ignored by the Source page since 0.36.1 (there is no collection selection to preview or navigate); remove it` |
+| `groupBy` | `browser.groupBy is ignored by the Source page since 0.36.1 (episodes are not grouped into directory sections); remove it` |
+| `preview` | `browser.preview is ignored by the Source page since 0.36.1 (episodes render as players, not thumbnail or interactive cards); remove it` |
+
+A malformed value is still an error, as before. `dreamrcWarnings(config)` returns
+the same messages for a host or tool that validates without opening the dataset;
+`openDataset` puts them first in its `warnings`. The standalone
+`` still takes `open`, `selection`, `groupBy` and `preview` as
+props — only the `.dreamrc` keys are ignored. `browser.mode` is not on this list:
+the host still reads it (`list` keeps a shared MCAP config, and any mode turns
+off the generated `mcapPreview` collection).
 
 ### Folder clicks and initial index layout
 

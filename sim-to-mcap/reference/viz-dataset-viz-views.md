@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.37.0 71382515; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.0 5d15cc99; do not edit -->
 
 <span id="view-components" />
 
@@ -505,7 +505,7 @@ hands share one orbitable view.
 Check the recording's field list. Multiplexed inputs use names such as
 `/vr/input::hands::left`. A calibrated Quest cloud with tracked hands follows
 the wrists until you take control of the camera. The left hand is turquoise
-and the right hand is orange. The headset outline shows its pose.
+and the right hand is orange. The visor and headband follow the head pose. The blue arrow points forward.
 
 The cloud uses the last frame at or before the cursor, even with nearest
 pose sampling. It disappears on missing calibration or missing eye data.
@@ -528,21 +528,33 @@ geometry claims is drawn with a marker, set per track entry.
 
 | Option         | Values                               | Default | Effect                                                                                                                                                                  |
 | -------------- | ------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `originMarker` | `auto`, `camera`, `axes`, `none`     | `auto`  | `camera`: the origin is the recording camera (white frustum plus axes). `axes`: a world origin, axes only. `none`: nothing. `auto`: `axes` when a track is a viewer (`marker: headset` or `frustum`), else `camera`. |
+| `originMarker` | `auto`, `camera`, `axes`, `none`     | `auto`  | `camera`: the origin is the recording camera (frustum plus axes). `axes`: a world origin, axes only. `none`: nothing. `auto`: `axes` when a track is a viewer (`marker: headset` or `frustum`), else `camera`. |
 
 Per `tracks:` entry (`transform3d` only):
 
 | Key          | Values                                       | Default                                  | Effect                                                                                                                       |
 | ------------ | -------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `marker`     | `auto`, `headset`, `frustum`, `axes`, `none` | `auto`                                   | `headset`: goggles and a facing pyramid. `frustum`: the pyramid alone. `axes`: the RGB triad. `auto`: what the reader declares, else `axes`. |
+| `marker`     | `auto`, `headset`, `frustum`, `axes`, `none` | `auto`                                   | `headset`: a visor, headband and forward arrow. `frustum`: the pyramid alone. `axes`: the RGB triad. `auto`: what the reader declares, else `axes`. |
 | `label`      | text or `false`                              | the field label on `headset` / `frustum` | Text drawn above the marker; `false` hides it.                                                                               |
 | `forward`    | `-z`, `+z`, `-x`, `+x`, `-y`, `+y`           | `-z`                                     | The local axis a `headset` / `frustum` faces. `-z` is the WebXR / OpenGL view axis; an OpenCV camera faces `+z`.            |
 | `axes`       | `true`, `false`                              | `true` only for `marker: axes`           | Also draw the RGB debug triad.                                                                                               |
-| `markerSize` | metres > 0                                   | `0.2`                                    | Depth of the facing pyramid; the goggles scale with it.                                                                      |
+| `markerSize` | metres > 0                                   | `0.2`                                    | Scales the headset or sets the depth of a frustum.                                                                      |
 
-A headset marker shows where a head is and which way it faces. It is a head
-pose, not a calibrated camera: it claims no field of view and no stereo
-geometry.
+Use `marker: headset` on any unbound `transform3d` track that records a
+head pose. Replace `/rig/hmd` with your field name. This works without a depth
+stream or a device-specific reader.
+
+```yaml
+- view: recon3d
+  tracks:
+    - { field: /rig/hmd, as: transform3d, marker: headset, forward: "-z", label: false }
+```
+
+The arrow follows the device's forward axis. A head pose alone cannot tell
+you eye gaze or a calibrated field of view. Set `axes: true` to inspect the
+local coordinate frame, or `marker: frustum` for a camera pyramid. The arrow,
+grid and generated depth colors follow the app theme. Recorded RGB stays
+unchanged.
 
 `marker: auto` uses what the reader states about the payload, never a topic
 name. The Quest decoder marks the `HEAD_MOVE` stream (`/head`,

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.367 b12c0e78; do not edit -->
 
 # Authoring and releases
 
@@ -309,6 +309,18 @@ Watch the camera orientation and initial pose before opening the model.
 
 :bundle-video[docs/bench/walkthrough.mp4]
 ```
+
+An interactive example lets readers try a task before they download the
+models. Publish it as an [artifact](https://docs.dreamlake.ai/artifacts) and put its reference on
+a line of its own. This is how the [Coffee Pick README](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/6#bundle-readme)
+lets you move the mug and run the task again.
+
+```md
+:artifact[fortyfive/coffee-pick-v6]{embed="true" height="520"}
+```
+
+Check that your readers have access to the artifact. For a public Bundle,
+open the README in a signed-out window and try the controls.
 
 For the complete syntax and scope rules, see [Bundle READMEs](docs-bundles-reference.md#bundle-readmes).
 Check the README and media in the published snapshot before sharing it.

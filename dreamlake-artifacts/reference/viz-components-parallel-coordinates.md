@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.37.0 71382515; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.39.0 5d15cc99; do not edit -->
 
 # Parallel coordinates
 
@@ -6,10 +6,11 @@ Compare experiment settings and outcomes in one plot. Each line is a run;
 its axes can mix continuous values such as learning rate with categories such
 as optimizer.
 
-## Experiment selection and table linkage
+## Compose a chart with a synced list
 
-Select a trace, experiment-list row, or table checkbox below. They share
-selected experiment IDs, which also survive hiding an axis.
+`ParallelCoordinates` renders only the chart. This example uses the existing
+UIKit `CollectionList` and `CollectionRow` alongside it. The example owns the
+shared selection, hover and focus state; Viz has no list component.
 
 ```tsx file="ExperimentComparisonSpec.tsx"
 
@@ -35,8 +36,8 @@ const axes: ParallelCoordinatesAxis[] = [
   },
   { id: "score", label: "Eval score", type: "continuous" },
 ];
-// Synthetic fixed observations, shared by the explicit table-only baseline and enhanced view.
-const experiments: ParallelCoordinatesSeries[] = [
+// Synthetic fixed observations, shared by the independent list and enhanced view.
+const experimentData: ParallelCoordinatesSeries[] = [
   {
     id: "run-a",
     label: "run-a",
@@ -104,6 +105,12 @@ const experiments: ParallelCoordinatesSeries[] = [
     },
   },
 ];
+const experiments = experimentData.map((row, i) => ({
+  ...row,
+  color: Object.values(EPISODE_LINE_CHART_PALETTE)[
+    i % Object.values(EPISODE_LINE_CHART_PALETTE).length
+  ],
+}));
 const controlClass =
   "rounded px-2 py-1 text-xs hover:bg-black/[0.04] dark:hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-[#3388aa]";
 
@@ -113,11 +120,27 @@ export function ExperimentComparisonSpec() {
     axes.map((axis) => axis.id),
   );
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const [onlySelected, setOnlySelected] = useState(false);
-  const rows = onlySelected
-    ? experiments.filter((row) => selectedIds.includes(row.id))
-    : experiments;
-  const toggleRow = (id: string) =>
+  const rows = useMemo(
+    () =>
+      (onlySelected
+        ? experiments.filter((row) => selectedIds.includes(row.id))
+        : experiments
+      ).map((row) => ({
+        ...row,
+        description: axes
+          .map((axis) => `${axis.label}: ${row.values[axis.id] ?? "Missing"}`)
+          .join("; "),
+      })),
+    [onlySelected, selectedIds],
+  );
+  const focus = (id: string | null) => {
+    setFocusedId(id);
+    if (id !== null) setHoveredId(null);
+  };
+  const toggle = (id: string) =>
     setSelectedIds((ids) =>
       ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id],
     );
@@ -186,12 +209,15 @@ export function ExperimentComparisonSpec() {
             selectedIds={selectedIds}
             onSelectionChange={setSelectedIds}
             visibleAxisIds={visibleAxisIds}
+            hoveredId={hoveredId}
+            onHoverChange={setHoveredId}
+            focusedId={focusedId}
+            onFocusChange={focus}
           />
         </>
       ) : (
         <p className="rounded bg-black/[0.025] px-3 py-4 text-xs dark:bg-white/[0.035]">
-          Table-only baseline — the same six synthetic experiments before adding
-          ParallelCoordinates.
+          The independent list stays usable when the chart is hidden.
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -207,92 +233,132 @@ export function ExperimentComparisonSpec() {
           Selected experiments only
         </label>
       </div>
-      <div className="overflow-x-auto">
-        <table
-          className="w-full whitespace-nowrap text-left text-[11px]"
-          aria-label="Experiment observations"
+      <section
+        aria-label="Synced experiment list"
+        className="border-t border-black/10 pt-3 dark:border-white/10"
+      >
+        <h3 className="mb-2 text-xs font-medium">Synced experiment list</h3>
+        <CollectionList
+          role="listbox"
+          aria-label="Experiments"
+          aria-multiselectable="true"
         >
-          <thead>
-            <tr className="border-b border-black/10 dark:border-white/10">
-              <th scope="col" className="px-2 py-2 font-medium">
-                Select
-              </th>
-              <th scope="col" className="px-2 py-2 font-medium">
-                Experiment
-              </th>
-              {axes.map((axis) => (
-                <th key={axis.id} scope="col" className="px-2 py-2 font-medium">
-                  {axis.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr
-                key={row.id}
-                className={`border-b border-black/[0.05] dark:border-white/[0.06] ${selectedIds.includes(row.id) ? "bg-black/[0.035] dark:bg-white/[0.05]" : ""}`}
-              >
-                <td className="px-2 py-2">
-                  <input
-                    type="checkbox"
-                    aria-label={`Select ${row.label} in table`}
-                    checked={selectedIds.includes(row.id)}
-                    onChange={() => toggleRow(row.id)}
-                  />
-                </td>
-                <th scope="row" className="px-2 py-2 font-mono font-normal">
-                  {row.label}
-                </th>
-                {axes.map((axis) => (
-                  <td key={axis.id} className="px-2 py-2 font-mono">
-                    {row.values[axis.id] == null
-                      ? "Missing"
-                      : axis.type === "continuous" && axis.formatValue
-                        ? axis.formatValue(Number(row.values[axis.id]))
-                        : String(row.values[axis.id])}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            {rows.length === 0 && (
-              <tr>
-                <td colSpan={7} className="px-2 py-4 text-center opacity-60">
-                  No selected experiments. Select a trace, experiment button, or
-                  table checkbox.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          {rows.map((row) => (
+            <CollectionRow
+              key={row.id}
+              compact
+              role="option"
+              tabIndex={0}
+              aria-selected={selectedIds.includes(row.id)}
+              aria-label={row.label}
+              data-experiment-id={row.id}
+              data-previewed={(hoveredId ?? focusedId) === row.id}
+              name={row.label}
+              meta={`Score ${row.values.score}`}
+              icon={
+                <span style={{ width: 12, height: 3, background: row.color }} />
+              }
+              style={{
+                background:
+                  (hoveredId ?? focusedId) === row.id
+                    ? "color-mix(in srgb, currentColor 8%, transparent)"
+                    : undefined,
+                boxShadow: selectedIds.includes(row.id)
+                  ? "inset 2px 0 var(--uikit-accent, #3388aa)"
+                  : undefined,
+              }}
+              onClick={() => toggle(row.id)}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch") setHoveredId(row.id);
+              }}
+              onPointerLeave={() => setHoveredId(null)}
+              onFocus={() => focus(row.id)}
+              onBlur={() => focus(null)}
+              onKeyDown={(event) => {
+                if (event.key === " " || event.key === "Enter") {
+                  event.preventDefault();
+                  toggle(row.id);
+                }
+              }}
+            />
+          ))}
+        </CollectionList>
+      </section>
       <p className="text-[11px] leading-relaxed opacity-65">
         Synthetic data. run-e has no recorded hidden-unit value: its trace
-        breaks at that axis. Axis visibility and table filtering preserve
-        selection. Each row checkbox works with the keyboard.
+        breaks at that axis. The chart and existing UIKit list share selection,
+        hover and keyboard focus. Axis visibility and list filtering preserve
+        selection.
       </p>
     </div>
   );
 }
 ```
 
-The example implements “Select top 2” and table filtering outside the chart.
-Reuse the reported IDs for your own table or detail view.
+Link the two views by passing the same selected IDs to the chart and rows.
+Publish row hover/focus to the chart, and use the chart's preview callbacks to
+highlight the matching row. The full example above also demonstrates filtering
+and hiding the chart while retaining selection.
 
-The experiment list uses `@dreamlake/uikit/list` (UIKit 0.2.11 or newer in the
-0.2 release line) for virtualization and the shared selection controller
-used by DreamLake's Experiments list. Click or tap selects one row. Cmd/Ctrl-click
-toggles a row; Shift-click replaces the selection with the range from its anchor.
-Drag with a mouse or pen to select a contiguous range. Cmd/Ctrl-drag adds the
-range to the selection present when the drag started. A press without movement
-is handled as a normal click. The list scrolls near the edges while dragging;
-touch keeps native vertical scrolling.
+```tsx
 
-Tab into the list, then use Up/Down, Home/End or Page Up/Page Down to navigate
-and preview values. Space or Enter toggles the active row. Shift plus navigation
-selects an anchored range; Ctrl/Cmd+A selects the current list. Escape clears the
-selection and dismisses the preview. The list uses 24px rows, grows to 288px high,
-and renders a window of rows while keeping its active accessible option mounted.
+const [selectedIds, setSelectedIds] = useState<string[]>([]);
+const [hoveredId, setHoveredId] = useState<string | null>(null);
+const [focusedId, setFocusedId] = useState<string | null>(null);
+const toggle = (id: string) => setSelectedIds((ids) =>
+  ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id],
+);
+const focus = (id: string | null) => {
+  setFocusedId(id);
+  if (id !== null) setHoveredId(null);
+};
+
+<>
+  <ParallelCoordinates
+    axes={axes}
+    series={experiments}
+    selectedIds={selectedIds}
+    onSelectionChange={setSelectedIds}
+    hoveredId={hoveredId}
+    onHoverChange={setHoveredId}
+    focusedId={focusedId}
+    onFocusChange={focus}
+  />
+  <CollectionList role="listbox" aria-label="Experiments" aria-multiselectable="true">
+    {experiments.map((row) => (
+      <CollectionRow
+        key={row.id}
+        compact
+        role="option"
+        tabIndex={0}
+        name={row.label}
+        icon={<span style={{ width: 12, height: 3, background: row.color }} />}
+        aria-selected={selectedIds.includes(row.id)}
+        style={{ background: (hoveredId ?? focusedId) === row.id
+          ? "color-mix(in srgb, currentColor 8%, transparent)" : undefined }}
+        onClick={() => toggle(row.id)}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch") setHoveredId(row.id);
+        }}
+        onPointerLeave={() => setHoveredId(null)}
+        onFocus={() => focus(row.id)}
+        onBlur={() => focus(null)}
+        onKeyDown={(event) => {
+          if (event.key === " " || event.key === "Enter") {
+            event.preventDefault();
+            toggle(row.id);
+          }
+        }}
+      />
+    ))}
+  </CollectionList>
+</>;
+```
+
+Pass explicit colors to keep chart and row colors stable when filtering or
+sorting. The shared state belongs to the parent; neither component renders the
+other. Use your application's existing list selection controller when you need
+range or drag selection.
 
 ## Smooth exploration of a larger comparison
 
@@ -371,10 +437,10 @@ export function DenseComparisonSpec() {
 }
 ```
 
-Use Tab to focus the experiment list, arrow keys to preview a run, Space or
-Enter to toggle it, and Escape to clear selection and dismiss its preview. Moving the pointer onto a different trace previews that trace even
-when the experiment list retains focus; moving away restores the focused run. A new
-keyboard focus takes over from a previous pointer preview. Touch users can tap experiment controls and axis labels. Set `minAxisSpacing`
+In this chart-only example, use Tab to focus a trace, Space or Enter to toggle
+it, and Escape to dismiss its preview. Pointer hover takes precedence over a
+focused trace; moving away restores the focused trace. Touch users can tap
+traces and axis labels. Set `minAxisSpacing`
 when you want a horizontally scrollable plot. Hovering never selects a run. Keep `axes` and `series` references
 stable when their contents have not changed so cached geometry can be reused.
 
@@ -868,8 +934,8 @@ Set a finite, increasing `domain` for a fixed scale. Invalid domains fall back
 to automatic fitting; constant and empty data still receive a finite range.
 
 Missing or non-finite values, unknown categories, and values outside a fixed
-domain break the trace. A lone valid value appears as a point. Experiment-list
-options retain the values in accessible text.
+domain break the trace. A lone valid value appears as a point. Each trace exposes its values as accessible text and supports keyboard focus.
+When composing a list, supply its row descriptions from the same observations.
 
 Wire both `selectedIds` and `onSelectionChange` to apply selection changes.
 Without the callback, selection is read-only. `visibleAxisIds` filters the axes
@@ -881,6 +947,8 @@ without changing their declared order.
 | ---------------------------------- | ------------------------- | ------------------------------------------------------------------------ |
 | `axes`, `series`                   | required                  | Stable-ID axis definitions and raw observations.                         |
 | `selectedIds`, `onSelectionChange` | `[]`, absent              | Controlled experiment multi-selection.                                   |
+| `hoveredId`, `onHoverChange`       | local state               | Controlled pointer preview and next-ID callback; null clears it.         |
+| `focusedId`, `onFocusChange`       | local state               | Controlled keyboard preview; pointer preview takes precedence.           |
 | `visibleAxisIds`                   | all                       | Visible subset, in declared axis order.                                  |
 | `axisModes`, `onAxisModesChange`   | uncontrolled              | Controlled mode map and next-map callback.                               |
 | `defaultAxisModes`                 | `{}`                      | Initial uncontrolled mode map.                                           |
@@ -902,6 +970,8 @@ without changing their declared order.
 or a function. Categories can be a typed string/number array or a function.
 All related types are exported from `@dreamlake/viz` and
 `@dreamlake/viz/parallel-coordinates`.
+
+Omit preview IDs for local chart behavior. Passing an ID (including `null`) makes that preview controlled; provide its callback to update it. Traces support Tab, Enter/Space selection, and Escape to dismiss preview without a list.
 
 Use at least two visible axes. Brushing and axis-reordering controls are not
 included. For dense studies, filter the comparison set in the host table.

@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/index.md at 0.37.0 71382515; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/index.md at 0.39.0 5d15cc99; do not edit -->
 
 <span id="overview" />
 <span id="visualizing-an-episode" />
@@ -110,7 +110,7 @@ The documentation below covers the hosted version. For an exact match, use
 the following pin once this version appears in the registry.
 
 ```bash
-npm install --save-exact @dreamlake/viz@0.37.0 @dreamlake/uikit@0.3.2
+npm install --save-exact @dreamlake/viz@0.39.0 @dreamlake/uikit@0.3.2
 ```
 
 The package includes ESM and TypeScript declarations. React, React DOM and

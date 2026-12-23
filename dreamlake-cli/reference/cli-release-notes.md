@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.200.0 da997d2b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.201.0 b92e4681; do not edit -->
 
 # Release notes
+
+## 0.201.0 — Saved environments and native chat runner
+
+- `dl sessions environments` creates, lists, reads, updates, archives and launches saved execution environments. Launch names an exact environment revision and a stable request ID; uncertain replies retain those identities for inspection.
+- The TypeScript API adds `sessions(namespace).environments` and the matching environment read/write/launch methods.
+- `dl sessions serve` can carry Claude CLI and Codex CLI turns into canonical web chat. It advertises native chat support only after the local provider CLI passes the required stream-format probe. Public output contains assistant text, tool names/status and terminal state; provider reasoning, tool arguments and raw output stay out of chat events.
+- Native event receipts are ordered and durable. A lost lease or ambiguous restart does not start another provider process; unresolved runner state requires inspection.
+
+These features require the matching server environment/command APIs and canonical native chat gateway. Provider installation, existing authentication, and repository access must already be available to the selected runner. No Claude SDK or Codex app-server is used. See [Session control](https://cli.dreamlake.ai/sessions/control). The embedded skill remains v2026.12.16.
 
 ## 0.199.0 — Memo search by meaning and title prefix
 

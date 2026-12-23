@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.37.0 71382515; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/reference.md at 0.39.0 5d15cc99; do not edit -->
 
 <span id="reference" />
 
@@ -66,7 +66,8 @@ precedes the host's injected storage or `rootStorage`.
 | `resolveDataset` | Materialize a fixed list; default cap 2,000 episodes |
 
 `openDataset` returns `infos`, `warnings`, `episodes(infos)`, and `release()`.
-Inspect warnings for truncated or empty enumeration. Use `maxEpisodes` to cap a
+Inspect warnings for truncated or empty enumeration, and for `.dreamrc` keys
+that validate but are ignored (`dreamrcWarnings(config)` returns those alone). Use `maxEpisodes` to cap a
 session. `release()` stops dataset prefetch and disposes supported reader
 resources; call it when changing datasets as well as on unmount.
 

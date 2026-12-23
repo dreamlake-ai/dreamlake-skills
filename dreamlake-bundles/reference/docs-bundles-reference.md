@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.359 9c8021c3a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.367 b12c0e78; do not edit -->
 
 # Bundles Reference
 
@@ -272,8 +272,7 @@ the target simulator separately.
 
 ## Bundle READMEs
 
-On workspace versions with bundle README support, a release can have two
-levels of documentation. The bundle page opens the published `README.md`
+The bundle page opens the published `README.md`
 from the root of the selected snapshot. An entry page opens the file named
 in its manifest's optional `readme` field. Use a portable bundle-root-relative
 path ending in `.md` (case-insensitive). In `uses`, include its directory
@@ -291,12 +290,20 @@ and fenced code preserve the literal text.
 | `:bundle-file[docs/setup.pdf]` | Open the published file at the given path. |
 | `:bundle-image[docs/media/bench.webp]` | Embed a published raster image. |
 | `:bundle-video[docs/media/bench.mp4]` | Embed a published video with playback controls. |
+| `:artifact[team/workcell]` | Open the artifact in DreamLake. |
+| `:artifact[team/workcell]{embed="4:3"}` | Run the interactive artifact inside the README at a 4∶3 aspect ratio. |
 
 Use paths relative to the bundle root in each file and media directive.
 In an entry README, those files must be in the entry's declared `uses`.
 The reader's existing access applies to the referenced entry or file.
-Directives resolve against the selected snapshot, so changes in a later
-release do not change what is displayed on a pinned page.
+The `:bundle-*` directives always resolve against the selected snapshot.
+
+**Interactive artifacts.** A reference opens the latest version of the
+artifact. The artifact has its own access settings. A Bundle share link
+only grants access to the Bundle. To keep an example tied to one release,
+give it a dedicated artifact ID and leave that artifact unchanged.
+Use `embed="true"` for 16∶9 or specify a ratio such as `embed="4:3"`.
+The first four embeds run inline. Further references appear as links.
 
 Use AVIF, GIF, JPEG, PNG, or WebP for image embeds and MP4, OGV, or WebM
 for video embeds. Each README can display up to 256 KiB of Markdown and
@@ -561,6 +568,19 @@ The bracket holds the reference grammar of `refs`:
 
 ## REST API
 
+The namespace bundle list and `GET /bundle-search` default to `archive=active`.
+Members can request `archive=archived` or `archive=all` for a namespace
+(set `ns` on entry search). Other searches stay active-only. Trash is a
+separate member list selected by `deleted=true` and excluded from all three views.
+The Harbor benchmark catalog also omits releases of archived Bundles; an exact
+release still opens.
+
+Members can send `PUT /namespaces/:ns/bundles/:name/archive` with
+`{"id":"<bundle id>","version":5,"archived":true}` using the canonical name and
+current version. A stale ID or version returns 409. Send `archived: false`
+to restore discovery. Archiving sets `archivedAt` without changing access,
+direct links, aliases, versions, or pinned dependencies.
+
 All routes are scoped to a namespace. Authentication, visibility, share
 tokens, delete and restore operate as for scenes. The Swagger tag is
 `Bundles`.
@@ -569,7 +589,7 @@ tokens, delete and restore operate as for scenes. The Swagger tag is
 
 | Route | Returns |
 |---|---|
-| `GET /namespaces/:ns/bundles?kind=&tag=&q=&cursor=&limit=` | `{viewerIsMember, bundles, nextCursor}`. Default 50 bundles, maximum 200 per page. |
+| `GET /namespaces/:ns/bundles?kind=&tag=&q=&archive=&cursor=&limit=` | `{viewerIsMember, bundles, nextCursor}`. Default 50 bundles, maximum 200 per page. |
 | `GET /namespaces/:ns/bundles/:name` | Detail: `latestVersion` and the entries at the latest version. 404 when the bundle does not exist. |
 | `GET /namespaces/:ns/bundles/:name/versions` | `{versions: [{version, rootHash, message, createdBy, createdAt, changedEntries}]}` |
 | `GET /namespaces/:ns/bundles/:name/versions/:v` | `{version, rootHash, entries: [{name, kind, effectiveHash, displayedVersion, uses, refs}]}` |
@@ -577,7 +597,7 @@ tokens, delete and restore operate as for scenes. The Swagger tag is
 | `POST /namespaces/:ns/bundles/:name/versions/:v/presign` | Body `{paths?: [], prefixes?: []}`. Returns `{urls: [{path, hash, url}]}`: signed GET URLs, in one batch. |
 | `GET /namespaces/:ns/bundles/:name/entries/:entry?version=` | `{name, kind, manifest, ref, rootHash, effectiveHash, displayedVersion, version, uses, refs: [{ref, bundle, version, entry, effectiveHash}], thumbnailUrl, previews: [{role, url, mime, width, height}]}` |
 | `GET /namespaces/:ns/bundles/:name/entries/:entry/versions` | `{versions: [{version, untilVersion, effectiveHash, changedPaths}]}`. `version` is the displayed version. |
-| `GET /bundle-search?q=&kind=&ns=&cursor=&limit=` | `{hits, facets, nextCursor}`. Default 20 entries, maximum 100 per page. |
+| `GET /bundle-search?q=&kind=&ns=&archive=&cursor=&limit=` | `{viewerIsMember, hits, facets, nextCursor}`. Default 20 entries, maximum 100 per page. |
 
 For a complete listing, pass each nonempty `nextCursor` back as `cursor`
 with the same filters until it is null. Each version's tree has its own
@@ -655,8 +675,10 @@ The default `sources` are all shadow sources of the bundle. After the
 cutover, the old `/scenes` and `/libraries` read routes answer from the
 bundle, their write routes answer `409 migrated_to_bundle`, and the old
 names (`old_name` in `bundle.json`) resolve to the bundle. `{undo: true}`
-reverses it. Returns `{migrated, shadow, aliases}`. The bundle detail returns
-the old names in `nameAliases`.
+reverses it: when no source stays cut over, the `old_name` names stop
+resolving. Names that the bundle had before a rename are not part of the
+cutover, so they keep resolving. Returns `{migrated, shadow, aliases}`. The
+bundle detail returns the old names in `nameAliases`.
 
 An old name can belong to one bundle only. When the cutover finds an old name
 of another bundle, it answers `409 name_taken`, except in one case: when
