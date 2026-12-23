@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.201.0 b92e4681; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.201.3 d12a7aec; do not edit -->
 
 # Terminal sessions
 
@@ -504,7 +504,7 @@ dl sessions status SESSION_ID --namespace geyang --json
 `status` reads the saved descriptor first (`/terminal-sessions/:id/metadata`)
 and prints what the session itself last reported: its **live state**
 (`running`, `waiting-for-user`, … from its hooks or runner, see
-[live state](https://cli.dreamlake.ai/sessions/control#live-state-and-subagent-events)), the current
+[live state](cli-sessions-control.md#live-state-and-subagent-events)), the current
 tool and prompt head, the recorded permission level (and the level the runner
 last ran under when they differ), its runner, and the Nymph `runState`. A
 session registered without a host (`sessions register`, a runner start)
