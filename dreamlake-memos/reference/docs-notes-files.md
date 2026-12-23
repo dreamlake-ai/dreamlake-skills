@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/files.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Files and attachments
 
@@ -21,13 +21,13 @@ The header uses text width and a graded frost behind the title and filing contro
 Replace/remove are icon buttons with hover labels; touch labels dismiss after one second.
 
 ```bash
-dl memos cover "$NOTE_ID" --file ./cover.png
-dl memos cover "$NOTE_ID" --file-id "$FILE_ID"
-dl memos cover "$NOTE_ID" --remove
+dl memos cover "$MEMO_ID" --file ./cover.png
+dl memos cover "$MEMO_ID" --file-id "$FILE_ID"
+dl memos cover "$MEMO_ID" --remove
 ```
 
 `title-image` is an alias for `cover`. CLI and TypeScript support starts in 0.113.0;
-Python support starts in 0.44.0. Inspect with `dl memos cover "$NOTE_ID" --json`.
+Python support starts in 0.44.0. Inspect with `dl memos cover "$MEMO_ID" --json`.
 TypeScript exposes `memo.metadata()` and `memo.setCover({fileId})`; Python exposes
 `memo.metadata().cover_file_id` and `memo.set_cover(file_id=...)`. Upload through
 the existing Memo files API before selecting a cover in either SDK.
@@ -133,17 +133,17 @@ This is the Memo files limit; project/source uploads use separate limits.
 **CLI**
 
 ```bash
-dl memos files upload ./report.html --note "$NOTE_ID"
-dl memos files list --note "$NOTE_ID"
-dl memos files list 'assets/*.png' --note "$NOTE_ID"
-dl memos files cat config.json --note "$NOTE_ID"
-dl memos files write config.json --text '{}' --note "$NOTE_ID"
-dl memos files download report.html --note "$NOTE_ID" -o ./report.html
-dl memos files mv old.txt new.txt --note "$NOTE_ID"
-dl memos files cp a.txt b.txt --note "$NOTE_ID"
-dl memos files rm old.txt --note "$NOTE_ID"       # trash
-dl memos files list --trashed --note "$NOTE_ID"   # ids of trashed files
-dl memos files restore <file-id> --note "$NOTE_ID"
+dl memos files upload ./report.html --note "$MEMO_ID"
+dl memos files list --note "$MEMO_ID"
+dl memos files list 'assets/*.png' --note "$MEMO_ID"
+dl memos files cat config.json --note "$MEMO_ID"
+dl memos files write config.json --text '{}' --note "$MEMO_ID"
+dl memos files download report.html --note "$MEMO_ID" -o ./report.html
+dl memos files mv old.txt new.txt --note "$MEMO_ID"
+dl memos files cp a.txt b.txt --note "$MEMO_ID"
+dl memos files rm old.txt --note "$MEMO_ID"       # trash
+dl memos files list --trashed --note "$MEMO_ID"   # ids of trashed files
+dl memos files restore <file-id> --note "$MEMO_ID"
 ```
 
 **Python**
@@ -185,12 +185,12 @@ you want a conditional move. The same option is available on `rm`:
 
 ```bash
 set -euo pipefail
-: "${NOTE_ID:?set a disposable note ID}"
+: "${MEMO_ID:?set a disposable note ID}"
 : "${NAMESPACE:?set its namespace}"
-ETAG=$(dl memos files cat config.json --note "$NOTE_ID" \
+ETAG=$(dl memos files cat config.json --note "$MEMO_ID" \
   --namespace "$NAMESPACE" --json | jq -er '.etag')
 : "${ETAG:?the read must return a nonempty ETag}"
-dl memos files mv config.json config-renamed.json --note "$NOTE_ID" \
+dl memos files mv config.json config-renamed.json --note "$MEMO_ID" \
   --namespace "$NAMESPACE" --if-match "$ETAG"
 ```
 
@@ -281,15 +281,15 @@ CLI keys are printable ASCII, 1–256 bytes without surrounding spaces. Preserve
 the key and exact request; the CLI never automatically retries.
 
 ```bash
-: "${NOTE_ID:?set a disposable Memo ID}"
+: "${MEMO_ID:?set a disposable Memo ID}"
 : "${NAMESPACE:?set its namespace}"
 dl --version
 # Choose only the intended write or copy.
 dl memos files write journal-example.txt --text 'reviewed text' \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" \
+  --note "$MEMO_ID" --namespace "$NAMESPACE" \
   --idempotency-key example-text-001 --json
 dl memos files cp journal-example.txt journal-copy.txt \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" \
+  --note "$MEMO_ID" --namespace "$NAMESPACE" \
   --idempotency-key example-copy-001 --json
 ```
 
@@ -299,13 +299,13 @@ including a failure receipt. Inspect before choosing any further action:
 ```bash
 : "${OPERATION_ID:?set the retained operation ID}"
 dl memos files status "$OPERATION_ID" \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" --json
+  --note "$MEMO_ID" --namespace "$NAMESPACE" --json
 # Choose reconcile only to finish the original retained publication.
 dl memos files reconcile "$OPERATION_ID" \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" --json
+  --note "$MEMO_ID" --namespace "$NAMESPACE" --json
 # Choose cancel only when admitted work is no longer wanted.
 dl memos files cancel "$OPERATION_ID" \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" --json
+  --note "$MEMO_ID" --namespace "$NAMESPACE" --json
 ```
 
 Status is read-only. Reconcile may publish the original database result but
@@ -325,7 +325,7 @@ automatic retry options. The release checks did not execute these mutations.
 API_URL='https://your-reviewed-journal-api.example'
 DREAMLAKE_TOKEN='<your-api-bearer-token>'
 NAMESPACE='your-namespace'
-NOTE_ID='<your-disposable-note-id>'
+MEMO_ID='<your-disposable-memo-id>'
 IDEMPOTENCY_KEY='example-text-001'
 
 curl --fail-with-body --silent --show-error \
@@ -334,7 +334,7 @@ curl --fail-with-body --silent --show-error \
   -H 'Content-Type: application/json' \
   -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
   --data '{"path":"journal-example.txt","text":"reviewed text\n","overwrite":false}' \
-  "$API_URL/namespaces/$NAMESPACE/notes/$NOTE_ID/files"
+  "$API_URL/namespaces/$NAMESPACE/notes/$MEMO_ID/files"
 ```
 
 For an independently intended copy, use a different retained key and the source
@@ -342,7 +342,7 @@ file's ID. Copy stays within the same Memo. `overwrite:false` preserves an
 occupied destination; set it to true only when that replacement is intended.
 
 ```bash
-FILE_ID='<source-file-id-in-the-same-note>'
+FILE_ID='<source-file-id-in-the-same-memo>'
 COPY_KEY='example-copy-001'
 curl --fail-with-body --silent --show-error \
   --dump-header ./copy-operation.headers --output ./copy-operation.json \
@@ -350,7 +350,7 @@ curl --fail-with-body --silent --show-error \
   -H 'Content-Type: application/json' \
   -H "Idempotency-Key: $COPY_KEY" \
   --data '{"path":"journal-copy.txt","overwrite":false}' \
-  "$API_URL/namespaces/$NAMESPACE/notes/$NOTE_ID/files/$FILE_ID/copy"
+  "$API_URL/namespaces/$NAMESPACE/notes/$MEMO_ID/files/$FILE_ID/copy"
 ```
 
 For text replacement, add the existing content `If-Match` header and explicitly
@@ -371,7 +371,7 @@ Set `OPERATION_ID` from the retained response header or JSON receipt. First insp
 
 ```bash
 OPERATION_ID='<retained-24-character-operation-id>'
-OPERATION_URL="$API_URL/namespaces/$NAMESPACE/notes/$NOTE_ID/file-publications/$OPERATION_ID"
+OPERATION_URL="$API_URL/namespaces/$NAMESPACE/notes/$MEMO_ID/file-publications/$OPERATION_ID"
 curl --fail-with-body --silent --show-error \
   -H "Authorization: Bearer $DREAMLAKE_TOKEN" "$OPERATION_URL"
 ```
@@ -427,22 +427,22 @@ is a separate workflow documented below.
 
 ### Replace an attachment safely
 
-Use a disposable Memo you can edit, a signed-in CLI and `jq`. Set `NOTE_ID` and
+Use a disposable Memo you can edit, a signed-in CLI and `jq`. Set `MEMO_ID` and
 `NAMESPACE` explicitly. These commands create and replace only `access-check.txt`;
 they do not change Memo ownership or project filing.
 
 ```bash
 set -euo pipefail
-: "${NOTE_ID:?Set NOTE_ID to your disposable Memo ID}"
+: "${MEMO_ID:?Set MEMO_ID to your disposable Memo ID}"
 : "${NAMESPACE:?Set NAMESPACE to that Memo namespace}"
 dl memos files write access-check.txt --text before \
-  --note "$NOTE_ID" --namespace "$NAMESPACE"
+  --note "$MEMO_ID" --namespace "$NAMESPACE"
 ETAG=$(dl memos files cat access-check.txt --json \
-  --note "$NOTE_ID" --namespace "$NAMESPACE" | jq -er '.etag')
+  --note "$MEMO_ID" --namespace "$NAMESPACE" | jq -er '.etag')
 : "${ETAG:?Expected a nonempty file ETag before replacement}"
 dl memos files write access-check.txt --text after --overwrite --if-match "$ETAG" \
-  --note "$NOTE_ID" --namespace "$NAMESPACE"
-dl memos files cat access-check.txt --note "$NOTE_ID" --namespace "$NAMESPACE"
+  --note "$MEMO_ID" --namespace "$NAMESPACE"
+dl memos files cat access-check.txt --note "$MEMO_ID" --namespace "$NAMESPACE"
 ```
 
 The readback should be `after`, and the file ID remains unchanged. Reusing the old
@@ -475,11 +475,11 @@ is incomplete. These storage changes do not enable cross-workspace Memo transfer
 
 ### Attach an image and get its path
 
-With the CLI installed and signed in, set `NOTE_ID` to your memo's full ID and
+With the CLI installed and signed in, set `MEMO_ID` to your memo's full ID and
 upload a local PNG. No JSON flag or parsing is needed for interactive use:
 
 ```bash
-dl memos files upload ./diagram.png --note "$NOTE_ID" --path assets/diagram.png
+dl memos files upload ./diagram.png --note "$MEMO_ID" --path assets/diagram.png
 ```
 
 The output shows `assets/diagram.png`, the size, content type and file ID.
@@ -487,7 +487,7 @@ You chose that logical path with `--path`; without it, the path defaults to
 `diagram.png`. To get just the authenticated **preview page URL** on stdout:
 
 ```bash
-dl memos files preview assets/diagram.png --note "$NOTE_ID"
+dl memos files preview assets/diagram.png --note "$MEMO_ID"
 ```
 
 For scripts that need to capture the returned attachment path, use the
@@ -495,8 +495,8 @@ structured response below (`jq` required):
 
 ```bash
 set -e
-NOTE_ID="<full-note-id>"
-dl memos files upload ./diagram.png --note "$NOTE_ID" \
+MEMO_ID="<full-memo-id>"
+dl memos files upload ./diagram.png --note "$MEMO_ID" \
   --path assets/diagram.png --json > attachment.json
 IMAGE_PATH=$(jq -er '.path' attachment.json)
 printf '%s\n' "$IMAGE_PATH"  # assets/diagram.png
@@ -507,7 +507,7 @@ The Python equivalent returns a file object with the same logical path:
 ```python
 import dreamlake as dl
 
-note = dl.memo("<full-note-id>")
+note = dl.memo("<full-memo-id>")
 image = note.files.upload("./diagram.png", path="assets/diagram.png")
 print(image.path)  # assets/diagram.png
 ```
@@ -521,7 +521,7 @@ preview link is a viewer page, not a URL to use in an image's `src`.
 For an inline image, upload the bytes to the media endpoint and keep the
 returned `url`. This is a separate upload from the permission-inheriting
 attachment above; you can skip the attachment step if you only need an inline
-image. Media is not listed by `notes files list`.
+image. Media is not listed by `memos files list`.
 
 The web app's Attachments panel also collects media referenced in the memo body.
 Uploaded videos referenced by valid `:video[...]` directives, including inside
@@ -529,7 +529,7 @@ valid column layouts, appear once per URL and support a video preview,
 individual download and inclusion in the all-assets ZIP. External video URLs
 remain playable in the body but are not collected as uploaded attachments;
 directives inside code are not collected. This discovery does not create a
-`notes files` entry or change the uploaded media URL's access.
+`memos files` entry or change the uploaded media URL's access.
 
 SVG figures are accepted by byte detection, including a UTF-8 BOM, XML
 declaration, comments and an SVG doctype before the root element. The SVG root
@@ -584,7 +584,7 @@ printf '<img src="%s" alt="Architecture diagram">\n' "$IMAGE_URL" > image.html
 For one-liners without `--json` or an intermediate JSON file, use the same
 token and local image setup above. The upload response is still JSON;
 `jq` extracts its URL. This is the fallback for CLI versions without
-`notes media upload`.
+`memos media upload`.
 
 ```bash
 IMAGE_URL=$(set -o pipefail; curl --fail-with-body --silent --show-error -H "Authorization: Bearer ${DREAMLAKE_TOKEN:?Set a valid DreamLake API bearer token}" -F 'file=@./diagram.png;type=image/png' "${API_URL:-https://api.dreamlake.ai}/notes/media" | jq -er '.url')
@@ -612,13 +612,13 @@ for these reads; the temporary storage URL does not allow every origin.
 Insert the Markdown snippet into your existing memo with the append helper:
 
 ```bash
-dl memos append "$NOTE_ID" --file image.md
+dl memos append "$MEMO_ID" --file image.md
 ```
 
 Use `image.html` in an HTML document; for the Memos Markdown body, use
 `image.md`. Raw HTML is not enabled in the Memos Markdown renderer. Attaching
-an HTML file with `notes files upload` is also separate from editing the memo
-body. The static `notes read --view html` preview excludes network-loaded
+an HTML file with `memos files upload` is also separate from editing the memo
+body. The static `memos read --view html` preview excludes network-loaded
 media, so verify the image in the interactive app.
 
 Anyone holding a media URL can load it without signing in. Making a memo
@@ -689,9 +689,9 @@ inline SVG/HTML is not enabled in the Memo Markdown renderer.
 **CLI**
 
 ```bash
-dl memos files preview report.html --note "$NOTE_ID" --open
-dl memos files preview report.html --note "$NOTE_ID" --share
-dl memos files preview report.html --note "$NOTE_ID" --revoke
+dl memos files preview report.html --note "$MEMO_ID" --open
+dl memos files preview report.html --note "$MEMO_ID" --share
+dl memos files preview report.html --note "$MEMO_ID" --revoke
 ```
 
 **Python**

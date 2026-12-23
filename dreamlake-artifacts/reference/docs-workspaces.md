@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Profiles and workspaces
 
@@ -40,7 +40,7 @@ organization namespaces alike. There is no setting; publishing that memo is the
 whole mechanism. Everyone, including members, sees the same public
 introduction, read-only and above recent projects. A private, deleted, empty or
 differently slugged memo shows nothing, and the area is simply absent when
-there is no introduction. See [Memos](https://docs.dreamlake.ai/notes/browsing#profile-introduction). The global
+there is no introduction. See [Memos](https://docs.dreamlake.ai/memos/browsing#profile-introduction). The global
 **Cmd+Shift+D** (or **Ctrl+Shift+D**) developer switch controls discovery of
 experimental features, not access rights. Turning it on never grants access to
 private resources.
@@ -282,7 +282,7 @@ choice for your account. Project visibility is a separate filter. Incoming
 project grants are listed separately in the receiving namespace. Public
 visitors see the public catalog without personal activity controls.
 
-The [Move memo dialog](https://docs.dreamlake.ai/notes/sharing#moving-between-workspaces-development-preview)
+The [Move memo dialog](https://docs.dreamlake.ai/memos/sharing#moving-between-workspaces-development-preview)
 uses this control for destination selection. It offers concrete workspaces and
 writable projects, and requires an access preview before the move is confirmed.
 Changing search scope alone never transfers a memo or changes permissions.

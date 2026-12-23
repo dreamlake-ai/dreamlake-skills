@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Assistant connections for agents
 
@@ -204,6 +204,28 @@ history or DreamLake data. Those stay separate consents that need review.
 Ask, for example, "stop DreamBot answering my Slack DMs" or "把 Gmail 发送改成每次询问".
 The agent reads, plans, applies the narrowing part, and gives you the
 review link for the rest.
+
+### Mention DreamBot in a DM with another person
+
+**Not available yet.** This describes planned behavior; until it's turned on, an
+`@DreamBot` in a direct message between two people gets no answer.
+
+In your Slack DM with one other person, either of you can write `@DreamBot` to
+ask your own DreamBot. For example, in a DM between Alice and Bob, Alice's
+mention reaches only Alice's DreamBot, with Alice's access and permission mode.
+
+- **The answer.** One reply in the thread under your message, or in its existing
+  thread. Slack shows it under your name, because the DreamBot app isn't in that
+  DM. It starts with "DreamBot answer" and ends with
+  `sent by <your namespace>'s DreamBot.` You aren't asked to confirm it. What
+  DreamBot does along the way still follows its own permissions.
+- **Who reads it.** The other person sees it too. DreamBot may use the thread, or
+  a few messages before a new mention, if you allowed it to read Slack as you.
+- **What you need.** Slack linked to DreamLake with DreamBot answering your DMs,
+  and a Slack connection of yours that can send. If any is missing, or sending
+  Slack messages is disabled, nothing is posted.
+- **Other messages.** Without an explicit `@DreamBot`, messages between you two
+  are ignored and not stored. Relays aren't available in these DMs.
 
 ### DreamBot model and reasoning effort from Slack
 

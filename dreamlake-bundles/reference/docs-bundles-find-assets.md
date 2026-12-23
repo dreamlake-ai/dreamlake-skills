@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Search API
 
@@ -187,4 +187,4 @@ The directive shows an inline card with the thumbnail (or an icon for the
 kind), the kind, the title and the displayed version. Click the card to open
 the bundle or entry page. Type `:bundle[` in the editor to search bundles and
 entries, or use **⌘K** → `/bundle`. Refer to
-[Linked memo items](https://docs.dreamlake.ai/notes/linked-items#bundles) for the full syntax.
+[Linked memo items](https://docs.dreamlake.ai/memos/linked-items#bundles) for the full syntax.

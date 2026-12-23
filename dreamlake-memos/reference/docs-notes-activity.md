@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Related resources and activity
 
@@ -115,7 +115,7 @@ Use its returned `session.id` as a resource reference. Supported kinds are `note
 {
   "source": {"kind": "session", "id": "RETURNED_SESSION_ID"},
   "relation": "documents_in",
-  "target": {"kind": "note", "id": "NOTE_ID"}
+  "target": {"kind": "note", "id": "MEMO_ID"}
 }
 ```
 

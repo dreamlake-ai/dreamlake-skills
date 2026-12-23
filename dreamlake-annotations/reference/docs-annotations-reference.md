@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Annotations Reference
 
@@ -573,7 +573,7 @@ It is not a separately published npm service.
 ## Sharing and access
 
 Annotations use the same independent visibility and signed-in invitation controls
-as Notes. Private permits workspace members and people already given access.
+as Memos. Private permits workspace members and people already given access.
 Unlisted permits anonymous direct-link reading without public profile/catalog
 discovery. Public also appears in those listings. Changing visibility does not
 change invitation tokens or edit permissions.

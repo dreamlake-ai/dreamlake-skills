@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Authoring and releases
 
@@ -53,7 +53,7 @@ Save this manifest in `bundles/workcell/bundles.json`.
       "kind": "scene",
       "model": "scenes/bench/sim/bench.xml",
       "uses": ["scenes/bench/sim/"],
-      "deps": {"#arm": {}}
+      "deps": { "#arm": {} }
     }
   }
 }
@@ -269,7 +269,7 @@ open. Put entry-specific setup in a separate Markdown file and add
   "kind": "scene",
   "model": "scenes/bench/sim/bench.xml",
   "uses": ["scenes/bench/sim/", "docs/bench/"],
-  "deps": {"#arm": {}},
+  "deps": { "#arm": {} },
   "readme": "docs/bench/README.md"
 }
 ```
@@ -312,11 +312,12 @@ Watch the camera orientation and initial pose before opening the model.
 
 An interactive example lets readers try a task before they download the
 models. Publish it as an [artifact](https://docs.dreamlake.ai/artifacts) and put its reference on
-a line of its own. This is how the [Coffee Pick README](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/6#bundle-readme)
-lets you move the mug and run the task again.
+a line of its own. The [Coffee Pick README](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/8#bundle-readme)
+lets you move the mug and run the task again. The example below follows
+the latest revision of the simulation.
 
 ```md
-:artifact[fortyfive/coffee-pick-v6]{embed="true" height="520"}
+:artifact[fortyfive/coffee-pick]{embed="true" height="560"}
 ```
 
 Check that your readers have access to the artifact. For a public Bundle,

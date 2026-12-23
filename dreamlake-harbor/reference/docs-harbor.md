@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Harbor
 
@@ -13,7 +13,7 @@ The catalog lists released benchmarks by namespace and entry name. Select a row 
 ## Share a release or trial
 
 In Chat or a Memo, select `:benchmark` to link the published release and
-`:eval` to link a recorded trial. Use the [same resource address](https://docs.dreamlake.ai/notes/linked-items#chat-and-memo-references)
+`:eval` to link a recorded trial. Use the [same resource address](https://docs.dreamlake.ai/memos/linked-items#chat-and-memo-references)
 in either place. Readers need access to each record. Opening a link starts no job.
 
 ## Run your first evaluation

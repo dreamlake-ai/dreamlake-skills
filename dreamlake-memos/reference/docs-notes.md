@@ -1,16 +1,16 @@
-<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Memos
 
-Memos were previously called Notes. Existing `/notes` URLs, API fields, saved references, and document IDs remain compatible.
+Memos were previously called Notes. Existing `/notes` URLs redirect to `/memos`; API fields, saved references, and document IDs remain compatible.
 
-Read [Markdown authoring](docs-notes-markdown.md), [Embeds and query arguments](docs-notes-embeds.md),
-[Panels](docs-notes-panels.md), and [Linked memo items](docs-notes-linked-items.md) for focused guides.
-The [Memos API design](https://docs.dreamlake.ai/notes/api) specifies the unreleased shared-interface
+Read [Markdown authoring](https://docs.dreamlake.ai/memos/markdown), [Embeds and query arguments](https://docs.dreamlake.ai/memos/embeds),
+[Panels](https://docs.dreamlake.ai/memos/panels), and [Linked memo items](https://docs.dreamlake.ai/memos/linked-items) for focused guides.
+The [Memos API design](https://docs.dreamlake.ai/memos/api) specifies the unreleased shared-interface
 target with tabbed CLI, TypeScript, Python and model-tool examples. Its proposed
 methods and guarantees are not a claim of installed-client or server support.
 The detailed guides and CLI/API reference are on the pages below.
-[Whole Project and owned resources transfer](docs-notes-sharing.md#whole-project-and-owned-resources-transfer)
+[Whole Project and owned resources transfer](https://docs.dreamlake.ai/memos/sharing#whole-project-and-owned-resources-transfer)
 includes Artifact/Env with CLI 0.64.0+ or SDK 0.31.0+ and the matching backend;
 CLI 0.63.0 / SDK 0.30.0 support the Memo-only manifest. Standalone Memo transfer
 across namespaces remains unsupported. Dated release notes below describe their
@@ -40,7 +40,7 @@ transfer support is documented separately below.
   A memo is a collaborative Markdown document. This is how a script — or a
   coding agent working through bash — edits one while people have it open.
 
-See [Panels and agent control](docs-notes-panels.md) for artifact previews, pinned tabs,
+See [Panels and agent control](https://docs.dreamlake.ai/memos/panels) for artifact previews, pinned tabs,
 and programmable native layouts. The session-library button in the chat tab
 row opens an available terminal beside the memo, keeping the editor in place.
 Session permissions remain separate from memo permissions.
@@ -89,21 +89,21 @@ Rows include the creator’s user ID and creation timestamp. Cross-namespace sea
 
 ## In this section
 
-- [Writing and formatting](docs-notes-writing.md): the editor, placeholders, color, highlights and references.
-- [Markdown authoring](docs-notes-markdown.md) and [Embeds and query arguments](docs-notes-embeds.md).
-- [Images, rows and video](docs-notes-rows.md): `:::row` blocks, the image viewer and video.
-- [Linked memo items](docs-notes-linked-items.md).
-- [Browse, create and organize](docs-notes-browsing.md): the catalog, archive, projects and Bindrs, create, duplicate, summaries and links.
-- [Collaboration and review](docs-notes-collaboration.md): sync, suggested edits and comments.
-- [History and saved versions](docs-notes-history.md).
-- [Sharing, access and transfer](docs-notes-sharing.md).
-- [Files and attachments](docs-notes-files.md).
-- [Session and resource activity](docs-notes-activity.md).
+- [Writing and formatting](https://docs.dreamlake.ai/memos/writing): the editor, placeholders, color, highlights and references.
+- [Markdown authoring](https://docs.dreamlake.ai/memos/markdown) and [Embeds and query arguments](https://docs.dreamlake.ai/memos/embeds).
+- [Images, rows and video](https://docs.dreamlake.ai/memos/rows): `:::row` blocks, the image viewer and video.
+- [Linked memo items](https://docs.dreamlake.ai/memos/linked-items).
+- [Browse, create and organize](https://docs.dreamlake.ai/memos/browsing): the catalog, archive, projects and Bindrs, create, duplicate, summaries and links.
+- [Collaboration and review](https://docs.dreamlake.ai/memos/collaboration): sync, suggested edits and comments.
+- [History and saved versions](https://docs.dreamlake.ai/memos/history).
+- [Sharing, access and transfer](https://docs.dreamlake.ai/memos/sharing).
+- [Files and attachments](https://docs.dreamlake.ai/memos/files).
+- [Session and resource activity](https://docs.dreamlake.ai/memos/activity).
 
-The **Memos API** section covers programmatic access: the [Memos API design](https://docs.dreamlake.ai/notes/api),
-[reading, editing and search from the CLI](docs-notes-cli-editing.md),
-[Memos v2 merge and exact patches](docs-notes-v2.md), [agent presence](docs-notes-agent-presence.md)
-and [HTML reads](docs-notes-html-reads.md).
+The **Memos API** section covers programmatic access: the [Memos API design](https://docs.dreamlake.ai/memos/api),
+[reading, editing and search from the CLI](https://docs.dreamlake.ai/memos/cli-editing),
+[Memos v2 merge and exact patches](https://docs.dreamlake.ai/memos/v2), [agent presence](https://docs.dreamlake.ai/memos/agent-presence)
+and [HTML reads](https://docs.dreamlake.ai/memos/html-reads).
 
 ## Install
 

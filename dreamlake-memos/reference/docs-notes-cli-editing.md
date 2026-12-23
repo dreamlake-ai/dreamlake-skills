@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/cli-editing.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/cli-editing.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Read, edit and search from the CLI
 
@@ -11,8 +11,8 @@ dl memos read --legacy design-doc                     # slug
 dl memos read --legacy 6aa948b3fea6e541282b747e       # id
 dl memos read --legacy "Design Doc"                   # exact title
 
-# Every example below uses $NOTE_ID. Set it once — any of the three forms:
-NOTE_ID=design-doc
+# Every example below uses $MEMO_ID. Set it once — any of the three forms:
+MEMO_ID=design-doc
 ```
 
 **Python**
@@ -29,8 +29,8 @@ A memo you may not read answers exactly as one that does not exist.
 **For normal reads, run the bare command and inspect its output directly:**
 
 ```bash
-# Set NOTE_ID to the note ID, slug, or exact title you want to read.
-dl memos read "$NOTE_ID"
+# Set MEMO_ID to the memo ID, slug, or exact title you want to read.
+dl memos read "$MEMO_ID"
 ```
 
 The default is an annotated reading view. Use the smallest relevant read for
@@ -38,7 +38,7 @@ inspection; do not write generated address hints back into the Memo. For an
 editing baseline, retain the complete structured snapshot and its opaque revision:
 
 ```bash
-dl memos read "$NOTE_ID" --json > baseline.json
+dl memos read "$MEMO_ID" --json > baseline.json
 BASE=$(jq -er .revision baseline.json)
 jq -jr .content baseline.json > baseline.md
 ```
@@ -69,10 +69,9 @@ not identify the human editor or advance a write baseline. Missing retained
 source is an error, not an empty diff. With Python 0.43.0+ and matching server
 support, `memo.presence(selections=True)` observes human selections; inspect its
 availability fields before interpreting an empty roster. See
-[agent presence](docs-notes-agent-presence.md#source-bound-human-selections).
+[agent presence](https://docs.dreamlake.ai/memos/agent-presence#source-bound-human-selections).
 
-Use the actual full ID returned by DreamLake. `dl.notes` remains an alias for
-the facade. The lower-level `dl.memo`/`dl.note` interfaces below remain available;
+Use the actual full ID returned by DreamLake. `dl.notes` remains a deprecated alias for `dl.memos`. The lower-level `dl.memo`/`dl.note` interfaces below remain available;
 their `read_snapshot` and hash-based `diff` contract differs from the facade's
 revision-based `diff`. Do not interchange those inputs. SDK configuration and
 login are documented in the [Python SDK guide](https://py.dreamlake.ai/memos).
@@ -90,7 +89,7 @@ document, establishing a required v2 baseline, or recovering a missing or expire
 baseline — not on every small edit or verification.
 
 Keep the baseline and its tokens across calls. Once a v2 baseline is available,
-use [incremental reads](docs-notes-v2.md#keep-incremental-reads-compact) to refresh the cached
+use [incremental reads](https://docs.dreamlake.ai/memos/v2#keep-incremental-reads-compact) to refresh the cached
 source and check edits; inspect only the relevant changed passages. A section
 read is not a complete v2 baseline. Do not replace the whole body with a partial
 read, or substitute a legacy ETag for an opaque v2 revision.
@@ -115,13 +114,13 @@ The existing examples below use the explicit `--legacy` CLI contract (source
 **CLI**
 
 ```bash
-dl memos read --legacy "$NOTE_ID"                                    # whole body
-dl memos read --legacy "$NOTE_ID" --section install                  # one section
-dl memos read --legacy "$NOTE_ID" --start-line 40 --end-line 80
-dl memos read --legacy "$NOTE_ID" --start-line 40 --end-line 80 --numbered
-dl memos read --legacy --note "$NOTE_ID" --json                      # body + revision
-dl memos toc --note "$NOTE_ID"                              # the outline
-dl memos toc --note "$NOTE_ID" --json
+dl memos read --legacy "$MEMO_ID"                                    # whole body
+dl memos read --legacy "$MEMO_ID" --section install                  # one section
+dl memos read --legacy "$MEMO_ID" --start-line 40 --end-line 80
+dl memos read --legacy "$MEMO_ID" --start-line 40 --end-line 80 --numbered
+dl memos read --legacy --note "$MEMO_ID" --json                      # body + revision
+dl memos toc --note "$MEMO_ID"                              # the outline
+dl memos toc --note "$MEMO_ID" --json
 ```
 
 **Python**
@@ -157,7 +156,7 @@ Before each revision-checked edit, read the memo and capture its revision
 (the CLI recipe uses `jq`):
 
 ```bash
-REV=$(dl memos read --legacy "$NOTE_ID" --json | jq -er .etag)
+REV=$(dl memos read --legacy "$MEMO_ID" --json | jq -er .etag)
 ```
 
 Inspect the returned body before choosing the edit. After a successful write,
@@ -167,12 +166,12 @@ conflict with `--force`.
 **CLI**
 
 ```bash
-dl memos find "Draft" --note "$NOTE_ID"
-dl memos find --regex '\bTODO\b.*' --flags im --note "$NOTE_ID"
+dl memos find "Draft" --note "$MEMO_ID"
+dl memos find --regex '\bTODO\b.*' --flags im --note "$MEMO_ID"
 
-dl memos replace "Draft" --text "Published" --all --note "$NOTE_ID" --if-match "$REV"
-dl memos insert --text "New line" --line 10 --note "$NOTE_ID" --if-match "$REV"
-dl memos delete "obsolete paragraph" --note "$NOTE_ID"
+dl memos replace "Draft" --text "Published" --all --note "$MEMO_ID" --if-match "$REV"
+dl memos insert --text "New line" --line 10 --note "$MEMO_ID" --if-match "$REV"
+dl memos delete "obsolete paragraph" --note "$MEMO_ID"
 ```
 
 **Python**
@@ -210,9 +209,9 @@ expansion is automatic; there is no flag for it.
 **CLI**
 
 ```bash
-dl memos replace --regex '(\w+)=(\d+)' --text '$1: $2' --all --note "$NOTE_ID"
+dl memos replace --regex '(\w+)=(\d+)' --text '$1: $2' --all --note "$MEMO_ID"
 dl memos replace --regex '(?<key>timeout|retries)=(?<value>\d+)' \
-  --text '$<key>: $<value>' --all --note "$NOTE_ID" --if-match "$REV" --dry-run
+  --text '$<key>: $<value>' --all --note "$MEMO_ID" --if-match "$REV" --dry-run
 ```
 
 **Python**
@@ -233,10 +232,10 @@ come from a read or from `toc`.
 **CLI**
 
 ```bash
-dl memos replace --text "Updated line" --line 10 --note "$NOTE_ID" --if-match "$REV"
-dl memos replace --text "New block" --line 10:15 --note "$NOTE_ID"
-dl memos replace --text "replacement" --ind 120:145 --note "$NOTE_ID"
-dl memos insert --text "inserted text" --ind 120 --note "$NOTE_ID"
+dl memos replace --text "Updated line" --line 10 --note "$MEMO_ID" --if-match "$REV"
+dl memos replace --text "New block" --line 10:15 --note "$MEMO_ID"
+dl memos replace --text "replacement" --ind 120:145 --note "$MEMO_ID"
+dl memos insert --text "inserted text" --ind 120 --note "$MEMO_ID"
 ```
 
 **Python**
@@ -264,9 +263,9 @@ ambiguous.
 **CLI**
 
 ```bash
-dl memos select "#contact" --note "$NOTE_ID"          # where it is, and its text
-dl memos replace "Contact us" --text "Talk to sales" --selector "#contact" --note "$NOTE_ID"
-dl memos insert --text "<li>New</li>" --selector "#list" --position append --note "$NOTE_ID"
+dl memos select "#contact" --note "$MEMO_ID"          # where it is, and its text
+dl memos replace "Contact us" --text "Talk to sales" --selector "#contact" --note "$MEMO_ID"
+dl memos insert --text "<li>New</li>" --selector "#list" --position append --note "$MEMO_ID"
 ```
 
 **Python**
@@ -303,24 +302,24 @@ removed it. Live docs and public skill propagation are separate release checks.
 
 ```bash
 # CLI 0.61.0: retain the original source used to prepare whole.md.
-dl memos read "$NOTE_ID" --json > whole-baseline.json
+dl memos read "$MEMO_ID" --json > whole-baseline.json
 WHOLE_BASE=$(jq -er '.revision' whole-baseline.json)
 jq -jr .content whole-baseline.json > whole.md
 # Edit whole.md while keeping whole-baseline.json unchanged.
-dl memos write "$NOTE_ID" --file whole.md --base-revision "$WHOLE_BASE" --json > whole-ack.json
+dl memos write "$MEMO_ID" --file whole.md --base-revision "$WHOLE_BASE" --json > whole-ack.json
 WHOLE_ACK=$(jq -er '.revision' whole-ack.json)
-dl memos read "$NOTE_ID" --at "$WHOLE_ACK"
+dl memos read "$MEMO_ID" --at "$WHOLE_ACK"
 # Section write remains on its explicit compatibility API.
-dl memos write "$NOTE_ID" --section install --file install.md
+dl memos write "$MEMO_ID" --section install --file install.md
 # Append uses original-revision patches in CLI 0.59.0 and later. Requires jq.
-dl memos read "$NOTE_ID" --json > append-baseline.json
+dl memos read "$MEMO_ID" --json > append-baseline.json
 BASE=$(jq -er '.revision' append-baseline.json)
-dl memos append "$NOTE_ID" --text "one more line" --base-revision "$BASE" --json > append-ack.json
+dl memos append "$MEMO_ID" --text "one more line" --base-revision "$BASE" --json > append-ack.json
 ACK=$(jq -er '.revision' append-ack.json)
-dl memos read "$NOTE_ID" --at "$ACK"
+dl memos read "$MEMO_ID" --at "$ACK"
 # For a file, use --file more.md with the same saved original baseline.
-dl memos add-section "$NOTE_ID" --file trouble.md --after install
-dl memos rm-section "$NOTE_ID" troubleshooting
+dl memos add-section "$MEMO_ID" --file trouble.md --after install
+dl memos rm-section "$MEMO_ID" troubleshooting
 ```
 
 **Python**
@@ -349,7 +348,7 @@ never replace its baseline with a fresh revision merely to make it pass.
 Since server `06fbbe65` (production, 2026-10-27), merge mode refuses, with
 HTTP 412 `stale` and no write, any patch that overlaps a change made after its
 baseline, including text appended at the same end of the memo. Python reports
-this as `NoteChanged`. Disjoint edits still merge. The
+this as `MemoChanged`. Disjoint edits still merge. The
 CLI's bundled `notes-editing` reference ("Overlapping concurrent changes")
 gives the exact rule and recovery.
 
@@ -401,25 +400,25 @@ The CLI returns the same ref in `read --json` and accepts it via `--since`:
 
 ```bash
 # Requires jq. Keep the snapshot and ref for a later shell session.
-NOTE_ID=design-doc
-dl memos read --legacy "$NOTE_ID" --json > note-snapshot.json
+MEMO_ID=design-doc
+dl memos read --legacy "$MEMO_ID" --json > note-snapshot.json
 REV=$(jq -er .etag note-snapshot.json)
-dl memos diff --legacy "$NOTE_ID" --since "$REV"
-dl memos diff --legacy "$NOTE_ID" --since "$REV" --json
+dl memos diff --legacy "$MEMO_ID" --since "$REV"
+dl memos diff --legacy "$MEMO_ID" --since "$REV" --json
 # Apply a diff prepared against that saved body:
-dl memos patch --legacy "$NOTE_ID" --file change.patch --if-match "$REV" --json
+dl memos patch --legacy "$MEMO_ID" --file change.patch --if-match "$REV" --json
 ```
 
-`notes diff` requires `--since`; it does not keep a hidden local baseline.
+`memos diff` requires `--since`; it does not keep a hidden local baseline.
 Plain output is the diff on stdout and current ETag on stderr. `--json` also
 returns `from` and `to`. The CLI help includes this workflow:
-`dl memos diff --legacy --help`, `notes read --help`, and `notes patch --help`.
+`dl memos diff --legacy --help`, `memos read --help`, and `memos patch --help`.
 
 Reads return `doc.etag`, a quoted SHA-256 hash of the complete memo text. Keep
 that ref to see changes since your own read or successful edit across sessions:
 
 ```python
-note = dl.memo("<note-id>")
+note = dl.memo("<memo-id>")
 doc = note.read(legacy=True)
 ref = doc.etag
 
@@ -486,8 +485,8 @@ native identities and preserves compatible concurrent edits.
 **CLI**
 
 ```bash
-diff -u before.md after.md | dl memos patch --legacy "$NOTE_ID" --file -
-dl memos patch --legacy "$NOTE_ID" --file change.patch --dry-run
+diff -u before.md after.md | dl memos patch --legacy "$MEMO_ID" --file -
+dl memos patch --legacy "$MEMO_ID" --file change.patch --dry-run
 ```
 
 **Python**
@@ -510,7 +509,7 @@ dl memos grep "Draft" --json        # revision + character range per hit
 **Python**
 
 ```python
-for hit in dl.grep_notes("TODO", namespace="<namespace>", context=1):
+for hit in dl.grep_memos("TODO", namespace="<namespace>", context=1):
     print(f"{hit.note_slug}:{hit.line}:{hit.column}  {hit.text}")
 ```
 
@@ -521,7 +520,7 @@ Each hit carries its revision and `ind`, the character range — enough to edit
 without re-reading:
 
 ```python
-hit = dl.grep_notes("Draft", namespace="<namespace>").hits[0]
+hit = dl.grep_memos("Draft", namespace="<namespace>").hits[0]
 doc = hit.open().read()
 doc.replace("Published", ind=hit.ind)
 doc.save()
@@ -529,17 +528,17 @@ doc.save()
 
 ## Select an agent passage by matching text
 
-**CLI 0.32.0+:** `notes select --text` publishes an agent selection; section
+**CLI 0.32.0+:** `memos select --text` publishes an agent selection; section
 selection requires the server update adding `hash` and `range` to section reads.
 Older server responses fail explicitly.
 
 ```bash
 export DREAMLAKE_AGENT_ID="review-session-42"
 export DREAMLAKE_AGENT_NAME="Codex"
-NOTE_ID="your-note-id"
-dl memos select --text "The next step is tested in simulation." --note "$NOTE_ID"
-dl memos select --text "simulation" --section next-steps --occurrence 2 --note "$NOTE_ID"
-dl memos select --text "simulation" --section next-steps -o -1 --note "$NOTE_ID"
+MEMO_ID="your-memo-id"
+dl memos select --text "The next step is tested in simulation." --note "$MEMO_ID"
+dl memos select --text "simulation" --section next-steps --occurrence 2 --note "$MEMO_ID"
+dl memos select --text "simulation" --section next-steps -o -1 --note "$MEMO_ID"
 ```
 
 Use a stable task identity and your normal authenticated Memos access. The command
@@ -548,7 +547,7 @@ missing or ambiguous matches. `-o` aliases `--occurrence`: `1` selects the first
 match, `-1` the last, and `-2` the second-last within the chosen scope. Zero and
 out-of-range values fail without publishing. Receipts report the resolved
 positive 1-based occurrence.
-A section match downloads only that section, not the entire document. A whole-note
+A section match downloads only that section, not the entire document. A whole-memo
 match reads source internally without printing it. Target resolution suppresses
 read highlighting until a unique match is found.
 
@@ -574,8 +573,8 @@ navigate to the agent's selected passage through its location control.
 Pass a retained `--hash "$HASH"` (`sha256:…`) to require the same source. If the
 source changes before publication, `stale_range` fails without a guessed retry:
 read the section again and select its current text. Duplicate/missing matches
-publish no selection. Legacy `notes select "#contact" --note "$NOTE_ID"` and
-`notes find` remain lookup operations, not explicit visible seek commands.
+publish no selection. Legacy `memos select "#contact" --note "$MEMO_ID"` and
+`memos find` remain lookup operations, not explicit visible seek commands.
 
 For address hints while reading Markdown, use `read NOTE --view markdown` with
 the addressed-read CLI/server build. It preserves the selected source text and
@@ -608,14 +607,14 @@ never trigger automatic mutation retry, revision refresh or API downgrade.
 
 ## Legacy revision-checked edit helpers
 
-The legacy whole-body/local-document helpers below carry the revision they were based on. A note that changed in
+The legacy whole-body/local-document helpers below carry the revision they were based on. A memo that changed in
 between is **refused** rather than overwritten:
 
 **CLI**
 
 ```bash
-REV=$(dl memos read --legacy "$NOTE_ID" --json | jq -r .etag)
-dl memos write "$NOTE_ID" --file new.md --if-match "$REV"
+REV=$(dl memos read --legacy "$MEMO_ID" --json | jq -r .etag)
+dl memos write "$MEMO_ID" --file new.md --if-match "$REV"
 ```
 
 **Python**
@@ -623,13 +622,13 @@ dl memos write "$NOTE_ID" --file new.md --if-match "$REV"
 ```python
 doc = dl.memo("<uuid>").read()
 doc.replace("Published", query="Draft", all=True)
-doc.save()                       # refused if the note moved since read()
+doc.save()                       # refused if the memo moved since read()
 ```
 
 | Python | CLI exit | Means | Do |
 |---|:---:|---|---|
-| `NoteChanged` | `3` | It changed since you read it | Re-read, redo. Retrying fails again. |
-| `NoteBusy` | `4` | The realtime outcome is unavailable | Preserve the draft and baseline; read and reconcile before resubmitting. |
+| `MemoChanged` | `3` | It changed since you read it | Re-read, redo. Retrying fails again. |
+| `MemoBusy` | `4` | The realtime outcome is unavailable | Preserve the draft and baseline; read and reconcile before resubmitting. |
 | `PatchFailed` | `5` | Your diff no longer applies | Re-read, regenerate it. |
 | `NoMatch` | `6` | Nothing matched | Widen the query. |
 | — | `7` | Refused to overwrite a local file | Pass `--overwrite`. |

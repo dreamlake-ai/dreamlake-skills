@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.375 4a9fbec4d; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -347,13 +347,13 @@ and `#artifact:geyang/pitch-deck` also work in the local development
 UI. The tag resolves the title and opens the artifact panel to the right of the Memo without changing
 permissions or visibility. Static API HTML preserves the reference as an unresolved,
 atomic source span; it does not embed artifact content or share-token URLs.
-Production deployment is not yet verified. See [Memos reference syntax](https://docs.dreamlake.ai/notes/writing#artifact-references-development-preview).
+Production deployment is not yet verified. See [Memos reference syntax](https://docs.dreamlake.ai/memos/writing#artifact-references-development-preview).
 
 ### Slide and section reference syntax
 
 `:artifact[geyang/pitch-deck#slide-3]` retains an existing target ID; `#/3` is
 valid only if the artifact defines that route. Clicking sends the fragment to
-the reusable panel through `dreamlake.route.hash`, retaining its running iframe. See [fragment syntax](https://docs.dreamlake.ai/notes/writing#fragment-reference-syntax-development-preview).
+the reusable panel through `dreamlake.route.hash`, retaining its running iframe. See [fragment syntax](https://docs.dreamlake.ai/memos/writing#fragment-reference-syntax-development-preview).
 
 ## Browsing in the app
 
@@ -696,7 +696,7 @@ Opening the frame address directly shows an explicit embed-only page with a
 link to the authorized DreamLake viewer. It does not fetch private content,
 invent a public read endpoint, or copy capability query fields into that link.
 Public/private/share-link rules continue to be enforced by the viewer and API.
-Ad-hoc Note/file previews have no catalog identity and use `/_preview`; catalog
+Ad-hoc Memo/file previews have no catalog identity and use `/_preview`; catalog
 thumbnails and artifact detail viewers use the actual namespace/artifact path.
 
 Inside HTML and React artifacts this becomes `dreamlake.route.search ===
@@ -751,7 +751,7 @@ mirror to the host using replace semantics; native HTML anchors stay in the
 opaque child. Use the route API when an HTML route should survive sharing.
 
 Only the standalone artifact detail page binds this API to browser history.
-Gallery thumbnails, file/Note previews, and project-embedded viewers do not
+Gallery thumbnails, file/Memo previews, and project-embedded viewers do not
 inherit the surrounding page's query/fragment. Interactive previews can use
 the route API locally. The detail Share/Copy link includes the current route.
 Public links contain no share token; private sharing adds only the intended
@@ -794,7 +794,7 @@ including Memos within a project. Append the artifact's own hash route to select
 a slide: `:artifact[geyang/landing-pages#slide-3]`. Clicking a second reference to
 the same artifact selects its existing panel and applies the new fragment. The
 artifact receives it through `dreamlake.route.hash`; its own code defines what
-that fragment means. The surrounding Note/project URL stays unchanged.
+that fragment means. The surrounding Memo/project URL stays unchanged.
 
 This is the same viewer used by standalone artifact pages and project items,
 including version selection, preview zoom, and permission-checked management
@@ -856,7 +856,7 @@ these configurations return `DELEGATED_UPLOAD_UNSUPPORTED` (403) rather than
 exposing the server identity. Existing namespace-member upload behavior remains
 separate from Project inheritance.
 
-The [whole-Project and owned-Notes transfer](https://docs.dreamlake.ai/dev/notes/project-note-transfer)
+The [whole-Project and owned-Memos transfer](https://docs.dreamlake.ai/dev/notes/project-note-transfer)
 supports Project, ordinary Project files/images/videos and owned Memos.
 A mount/reference of this resource blocks
 the entire transfer rather than silently excluding it. Its existing independent
@@ -951,7 +951,7 @@ includes all three values. [Local MCP](https://docs.dreamlake.ai/lakeshore/agent
 Open the collapsed context panel for **Related** resources and **History**.
 Explicit links, accessible saved sessions, and recent recorded activity remain
 separate. Links can also be recorded from the Memo editor and through the API or
-CLI. See [relationships, permissions and API identities](https://docs.dreamlake.ai/notes/activity).
+CLI. See [relationships, permissions and API identities](https://docs.dreamlake.ai/memos/activity).
 
 ## Shared preview generation
 

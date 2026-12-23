@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/history.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/history.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # History and saved versions
 
@@ -158,15 +158,15 @@ This does not enable cross-namespace transfers or change who can read history.
 ### Use the CLI for saved versions
 
 CLI **0.44.1+** supports current-draft checkpoints, version lists, and saved
-text reads. Check the installed `dl note tag --help`, `note hist --help`,
-and `note read --help` first. `note` and `notes` are aliases; the older
+text reads. Check the installed `dl memos tag --help`, `memos hist --help`,
+and `memos read --help` first. `note` and `notes` are aliases; the older
 `notes version` group was removed in 0.44.2.
 
 ```bash
 # Keep the same explicit namespace on every command.
-dl note tag "$NOTE_ID" reviewed --namespace "$NOTE_NAMESPACE" --summary "Reviewed draft"
-dl note hist "$NOTE_ID" --namespace "$NOTE_NAMESPACE" --json
-dl note read "$NOTE_ID" --namespace "$NOTE_NAMESPACE" --version "$VERSION_ID" --json
+dl memos tag "$MEMO_ID" reviewed --namespace "$MEMO_NAMESPACE" --summary "Reviewed draft"
+dl memos hist "$MEMO_ID" --namespace "$MEMO_NAMESPACE" --json
+dl memos read "$MEMO_ID" --namespace "$MEMO_NAMESPACE" --version "$VERSION_ID" --json
 ```
 
 `hist` lists saved checkpoints, not every autosaved edit. JSON is appropriate
@@ -187,7 +187,7 @@ Without a retained baseline, this endpoint cannot recover compacted edits,
 deleted Memos, a different Memo's history, or text available only in a screenshot.
 Preserve any independent backup and report that limitation.
 
-First establish a stable agent identity as described in [agent presence](docs-notes-agent-presence.md),
+First establish a stable agent identity as described in [agent presence](https://docs.dreamlake.ai/memos/agent-presence),
 and reuse it for every live CLI read. Confirm that the selected API deployment
 supports historical `POST /versions` (the October 8, 2026 retained-revision
 extension). Older servers can silently discard an unknown `revision` property.
@@ -197,13 +197,13 @@ Even HTTP 201 and matching text are insufficient: the saved revision and
 Use the same authenticated remote and token for both CLI and REST. In the
 following example, provision `DREAMLAKE_API_KEY` through your normal secret
 mechanism; do not paste it into memos, shell history, or receipts. Explicitly set
-`DREAMLAKE_REMOTE` to the intended HTTPS API, `NOTE_NAMESPACE`, the stable
-`NOTE_ID`, and `OLD_REVISION`. Preserve `DREAMLAKE_AGENT_ID` and
+`DREAMLAKE_REMOTE` to the intended HTTPS API, `MEMO_NAMESPACE`, the stable
+`MEMO_ID`, and `OLD_REVISION`. Preserve `DREAMLAKE_AGENT_ID` and
 `DREAMLAKE_AGENT_NAME` from identity setup. Review the pinned source first:
 
 ```bash
 # These variables must already identify the intended account, Memo and baseline.
-dl note read "$NOTE_ID" --namespace "$NOTE_NAMESPACE" \
+dl memos read "$MEMO_ID" --namespace "$MEMO_NAMESPACE" \
   --view source --at "$OLD_REVISION"
 ```
 
@@ -226,15 +226,15 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-required = ("DREAMLAKE_REMOTE", "DREAMLAKE_API_KEY", "NOTE_NAMESPACE",
-            "NOTE_ID", "OLD_REVISION", "DREAMLAKE_AGENT_ID", "DREAMLAKE_AGENT_NAME")
+required = ("DREAMLAKE_REMOTE", "DREAMLAKE_API_KEY", "MEMO_NAMESPACE",
+            "MEMO_ID", "OLD_REVISION", "DREAMLAKE_AGENT_ID", "DREAMLAKE_AGENT_NAME")
 for key in required:
     if not os.environ.get(key):
         raise SystemExit(f"Set {key} before running recovery")
 remote = os.environ["DREAMLAKE_REMOTE"].rstrip("/")
 if urllib.parse.urlsplit(remote).scheme != "https":
     raise SystemExit("Use the intended HTTPS API")
-ns, note, revision = (os.environ[k] for k in ("NOTE_NAMESPACE", "NOTE_ID", "OLD_REVISION"))
+ns, note, revision = (os.environ[k] for k in ("MEMO_NAMESPACE", "MEMO_ID", "OLD_REVISION"))
 if not re.fullmatch(r"[a-f0-9]{24}", note):
     raise SystemExit("Use the resolved stable Memo ID")
 os.umask(0o077)
@@ -339,11 +339,11 @@ Inspect saved metadata on the **same remote, namespace and Memo**, starting
 with the first page and continuing through `nextCursor` using `--before`:
 
 ```bash
-dl note hist "$NOTE_ID" --namespace "$NOTE_NAMESPACE" --json
+dl memos hist "$MEMO_ID" --namespace "$MEMO_NAMESPACE" --json
 # Repeat for each non-null nextCursor until the attempt's time range is covered.
-dl note hist "$NOTE_ID" --namespace "$NOTE_NAMESPACE" --before "$NEXT_CURSOR" --json
+dl memos hist "$MEMO_ID" --namespace "$MEMO_NAMESPACE" --before "$NEXT_CURSOR" --json
 # Read each plausible candidate by immutable ID.
-dl note read "$NOTE_ID" --namespace "$NOTE_NAMESPACE" --version "$CANDIDATE_ID" --json
+dl memos read "$MEMO_ID" --namespace "$MEMO_NAMESPACE" --version "$CANDIDATE_ID" --json
 ```
 
 Each page has at most 50 entries. Compare candidates with the retained request:
@@ -427,7 +427,7 @@ intended retained content. The CLI does not yet expose this extension.
 
 The content hash identifies text, not the identity-bearing RTC baseline used
 for collaborative patches. Saving a version is a retained snapshot operation,
-not a content write. Use `note tag`, `note hist`, and `note read --version`
+not a content write. Use `memos tag`, `memos hist`, and `memos read --version`
 for ordinary saved-version work. Retained-revision promotion and checkpoint/journal
 reads currently require authenticated REST. The current Python facade supports
 saved-version listing and reading:

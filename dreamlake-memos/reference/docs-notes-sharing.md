@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/sharing.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Sharing, access and transfer
 
@@ -165,7 +165,7 @@ structured link metadata; `shareStatus: unavailable` means the server did not
 expose the token to this caller, not that sharing is disabled.
 
 ```bash
-NOTE="release-plan" # Your existing note id or slug.
+NOTE="release-plan" # Your existing memo id or slug.
 dl memos visibility "$NOTE" unlisted
 dl memos visibility "$NOTE" public
 dl memos visibility "$NOTE" private
@@ -183,7 +183,7 @@ reuses the token and changes the role evaluated on subsequent requests for
 everyone admitted through the link. Memo IDs resolve their owning namespace automatically.
 
 ```bash
-NOTE="release-plan" # Your existing note id or slug.
+NOTE="release-plan" # Your existing memo id or slug.
 dl memos share revoke "$NOTE" --revoke-accepted
 ```
 
@@ -194,13 +194,13 @@ also deletes those records, so recipients must accept a valid link again. A coll
 editing until the room is rotated; this command does not rotate rooms.
 
 ```bash
-NOTE="release-plan" # Your existing note id or slug.
+NOTE="release-plan" # Your existing memo id or slug.
 # List acceptance records and stored roles as a readable table.
 dl memos share access "$NOTE"
 ```
 
 ```bash
-NOTE="release-plan" # Your existing note id or slug.
+NOTE="release-plan" # Your existing memo id or slug.
 USER_ID="user-id-from-access-list"
 dl memos share remove "$NOTE" "$USER_ID"
 ```
@@ -362,11 +362,11 @@ include this command; a matching server endpoint is also required:
 
 ```bash
 # Inspect an organization destination; currently blocked, with exit status 3.
-dl memos move NOTE_ID --to-namespace my-org --project shared-research --dry-run
+dl memos move MEMO_ID --to-namespace my-org --project shared-research --dry-run
 # Preview an additive filing in the Memo's current workspace.
-dl memos move NOTE_ID --to-namespace current-workspace --project research --dry-run
+dl memos move MEMO_ID --to-namespace current-workspace --project research --dry-run
 # Apply only an executable same-workspace preview authorized by the user.
-dl memos move NOTE_ID --to-namespace current-workspace --project research
+dl memos move MEMO_ID --to-namespace current-workspace --project research
 ```
 
 Use the source workspace owner's login. Same-workspace filing requires write
@@ -428,8 +428,8 @@ authorized status, decisions, exact saved-request replay and automatic recovery;
 use their original receipts rather than creating a replacement legacy request.
 
 The backend's October 15, 2026 (Asia/Shanghai) production acceptance used API
-release `8d9e7925`: a 25-Note/205-media fixture passed 20/20 checks, and a mixed
-Project/Note/Artifact/Env fixture passed 22/22 functionality checks. All fixtures
+release `8d9e7925`: a 25-Memo/205-media fixture passed 20/20 checks, and a mixed
+Project/Memo/Artifact/Env fixture passed 22/22 functionality checks. All fixtures
 were cleaned up; the mixed run required a separately reviewed detach-and-cleanup
 continuation after an unavailable retained mount blocked planning. See the
 [exact scope and evidence boundaries](https://docs.dreamlake.ai/dev/notes/project-note-transfer).
@@ -449,7 +449,7 @@ older deployments continue to advertise their smaller limits. A compatible backe
 videos. Episode content, Source references and unsupported resource types block
 the entire operation; NoteFile attachments are part of the Memo move. A blocked
 plan lists specific affected items and reasons in the owner's transfer dialog.
-Standalone `notes move` does not gain cross-namespace execution from this feature.
+Standalone `memos move` does not gain cross-namespace execution from this feature.
 
 The common-resource expansion additionally includes owned Artifact and Env
 attachments, with CLI **0.64.0+**, Python SDK **0.31.0+** and the matching backend.

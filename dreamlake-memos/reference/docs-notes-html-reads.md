@@ -1,10 +1,10 @@
-<!-- generated from https://docs.dreamlake.ai/notes/html-reads.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/html-reads.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # HTML reads
 
 ## HTML snapshot preview
 
-With the compatible v2 server and CLI, `dl memos read "$NOTE_ID" --view html`
+With the compatible v2 server and CLI, `dl memos read "$MEMO_ID" --view html`
 returns a complete inert HTML document. Root `data-note`, `data-hash`,
 `data-revision`, `data-source-type`, `data-offset-unit` and `data-source`
 attributes contain the exact canonical source and its baseline. Element
@@ -58,11 +58,11 @@ format marker. Canonical HTML memos retain their existing HTML source mapping.
 exclusive, and cannot combine with `--since` or `--linger`:
 
 ```bash
-# NOTE_ID identifies an accessible note; copy REVISION from its read receipt.
-dl memos read "$NOTE_ID"
-dl memos read "$NOTE_ID" --at "$REVISION" --toc
-dl memos read "$NOTE_ID" --at "$REVISION" --section s1.1
-dl memos read "$NOTE_ID" --at "$REVISION" --tag s1.1.p1
+# MEMO_ID identifies an accessible memo; copy REVISION from its read receipt.
+dl memos read "$MEMO_ID"
+dl memos read "$MEMO_ID" --at "$REVISION" --toc
+dl memos read "$MEMO_ID" --at "$REVISION" --section s1.1
+dl memos read "$MEMO_ID" --at "$REVISION" --tag s1.1.p1
 ```
 
 Selectors return mapped HTML. Nested `section` tags have content-derived IDs and
@@ -100,9 +100,9 @@ rendered HTML as the complete memo.
 
 ```bash
 # edit.dff is prepared from the exact source at REVISION.
-dl memos patch "$NOTE_ID" --file edit.dff --base-revision "$REVISION" --exact
+dl memos patch "$MEMO_ID" --file edit.dff --base-revision "$REVISION" --exact
 # NEXT_REVISION comes from that write receipt.
-dl memos read "$NOTE_ID" --at "$NEXT_REVISION" --tag s1.1.p1
+dl memos read "$MEMO_ID" --at "$NEXT_REVISION" --tag s1.1.p1
 ```
 
 Exact mode refuses concurrent edits with 412; native merge mode remains available
@@ -155,7 +155,7 @@ source. The root `data-source` remains exact. When Markdown normalizes a region
 so an exact token range cannot be proven, its enclosing block remains atomic;
 the renderer never guesses an editable token range.
 
-A [Task reference](docs-notes-linked-items.md#task-references) marks its address
+A [Task reference](https://docs.dreamlake.ai/memos/linked-items#task-references) marks its address
 with `data-rich-kind="task"`, `data-task-namespace`, `data-task-project` and
 `data-task-id`. The badge is unresolved. It carries its exact source range
 when the renderer can prove the mapping.

@@ -1,9 +1,9 @@
-<!-- generated from https://docs.dreamlake.ai/notes/rows.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/rows.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Images, rows, grids and video
 
 For equal-width cells across several rows, use `:::grid{columns=2}`. See
-[Lists, numbered checklists and grids](docs-notes-markdown.md#lists-numbered-checklists-and-grids)
+[Lists, numbered checklists and grids](https://docs.dreamlake.ai/memos/markdown#lists-numbered-checklists-and-grids)
 for a complete evaluation brief, supported column counts and grouped cells.
 
 ## Rows and video

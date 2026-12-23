@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Collaboration and review
 
@@ -93,7 +93,7 @@ refresh interval.
 
 ## Suggested edits
 
-Use three tags for reviewable edits stored directly in the note:
+Use three tags for reviewable edits stored directly in the memo:
 
 ```markdown
 :insert[new text]{user="geyang"}
@@ -156,7 +156,7 @@ and backslashes with a backslash. Use `\cmt_...` inside brackets when an ID-shap
 string should be literal text. Code spans and fenced code remain literal.
 
 In the rich editor, typing `:comment{` starts a saved-comment draft. Keep typing
-in the note: its side box mirrors the body. The editor supplies a hidden draft
+in the memo: its side box mirrors the body. The editor supplies a hidden draft
 key for retry safety; this key does not create a saved comment object. Closed
 drafts first save after 800 ms of inactivity once their body contains at least
 two non-whitespace characters, or with any nonempty body when the caret or focus
@@ -178,7 +178,7 @@ when preview is enabled and the pane has room. Choosing a tab or collapsing the
 sidebar takes priority for the rest of that visit. Narrow panes keep annotations
 inline. An empty Comments view falls back to Contents without erasing the choice.
 
-New choices do not create per-note preference records. Existing saved memo
+New choices do not create per-memo preference records. Existing saved memo
 choices remain readable for compatibility. Learning is saved per account in
 this browser, with eight numeric context features, at most 32 recent feedback
 records, and an 8 KiB total storage cap. Records exclude memo identifiers,
@@ -215,7 +215,7 @@ animation. The action saves pending edits and adds `mode="inline"` to that
 occurrence, keeping it in the paragraph with the Comments sidebar open.
 Use the right chevron in its editor to return it to the sidebar. Both actions
 use editor history, and Undo restores the previous occurrence.
-Readers without note-edit permission do not see these actions. Narrow panes
+Readers without memo-edit permission do not see these actions. Narrow panes
 fall back to Inline while retaining the Sidebar preference. Read-only readers can open accessible saved comments but
 cannot change them. Rendering, loading, and remote text replay never create
 comment objects. A brace draft pasted by a script without an editor creation
@@ -241,7 +241,7 @@ claim. Paths are relative to the DreamLake API base.
 
 Returned objects include `id`, `noteId`, `body`, optional `user`, `createdBy`,
 `revision`, timestamps and `canEdit`. Bodies are nonempty and at most 20,000
-characters. Retrying creation with the same note/key returns the existing object
+characters. Retrying creation with the same memo/key returns the existing object
 without overwriting it. A different key deliberately creates a different object.
 Reads of public origin memos allow anonymous callers; private origins and deleted
 origins do not become visible through a copied reference. Invalid credentials

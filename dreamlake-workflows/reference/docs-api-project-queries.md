@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/api/project-queries.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/api/project-queries.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Project and Memo queries
 
@@ -361,7 +361,7 @@ authority-parent details. Authorized authority evidence participates in the
 preview dependency hash; it is not durable acceptance or a reservation.
 
 These fields report existing access records, not approved retention. Whole-Project
-execution requires the complete owned-Note manifest, an enabled Project adapter
+execution requires the complete owned-Memo manifest, an enabled Project adapter
 and explicit destination-owner acceptance under the selected retention policy.
 Reading the manifest or preview changes no grant, filing or ownership.
 
@@ -383,7 +383,7 @@ proof of access after the proposed owner changes, nor a new reader capability.
 
 Only a caller with current access to the external project receives its
 `projectNamespaceId`, filing `path`/`name` and `bindrMemberships` (membership ID
-and Bindr ID). Those fields are `null` when denied; opaque filing/project/Note
+and Bindr ID). Those fields are `null` when denied; opaque filing/project/Memo
 IDs remain so a reference cannot silently disappear. Private parent, filing,
 Bindr membership provenance and grant data enter deterministic source hashes,
 not the response. Current actor/project decisions enter preview dependencies.
@@ -393,7 +393,7 @@ across Memo identities, filings, project parents, Bindr memberships, Bindrs and
 project grants. Overflow returns `422 MANIFEST_TOO_LARGE`. Missing, deleted or
 mismatched project/Bindr parents and unresolved namespace identity return
 `422 EXTERNAL_FILING_RECONCILIATION_REQUIRED`; no partial evidence is returned.
-Existing per-Note bounds and execution gates still apply. Artifact ownership
+Existing per-Memo bounds and execution gates still apply. Artifact ownership
 and its adapter remain separate, unsupported work. No reference or grant is
 detached, approved for retention or mutated by these reads.
 
@@ -448,7 +448,7 @@ retained Projects in different namespaces may have the same name.
 
 Project URLs can retain their original filing context with a
 `noteNamespace` selector for the current Memo owner. A new Memo created/extracted
-inside that foreign-Project Memo pane uses the Note-owner namespace and omits an
+inside that foreign-Project Memo pane uses the Memo-owner namespace and omits an
 automatic foreign Project mount; Project-column creation uses the actual Project
 namespace. These routes retain their independent creation checks.
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Agent presence and activity
 
@@ -92,7 +92,7 @@ select a local server. Use `--remote <url>` to test a specific API or `--debug`
 for the local development server.
 
 To check a matching API, use an accessible test memo and the stable task identity
-below. Run a read, inspect `notes presence`, then start `read --linger` and stop
+below. Run a read, inspect `memos presence`, then start `read --linger` and stop
 it with Ctrl-C to verify automatic session cleanup. Verify patch support
 separately on a disposable memo with a merge patch, an exact readback, and a stale
 exact request that must fail without changing the source. Do not use an existing
@@ -100,16 +100,16 @@ user document as a write-test fixture.
 
 ## Read and linger in the foreground
 
-CLI 0.29.0+ adds `notes read --linger` and `notes visit`. They use the deployed Memos v2, presence-roster and
+CLI 0.29.0+ adds `memos read --linger` and `memos visit`. They use the deployed Memos v2, presence-roster and
 agent-activity endpoints. Python has no corresponding convenience method yet.
 
 Set `DREAMLAKE_AGENT_ID` once to a unique, stable task-session identity (and
-optionally `DREAMLAKE_AGENT_NAME`) as described below. `NOTE_ID` must identify a
+optionally `DREAMLAKE_AGENT_NAME`) as described below. `MEMO_ID` must identify a
 memo you can access as a member or explicitly shared reader.
 
 ```bash
-# NOTE_ID and the stable task identity must already be set.
-dl memos read "$NOTE_ID" --linger
+# MEMO_ID and the stable task identity must already be set.
+dl memos read "$MEMO_ID" --linger
 ```
 
 **Use the default text output for people and coding agents.** It shows readable
@@ -121,7 +121,7 @@ its hash/revision and the other current participants, and stays in the foregroun
 A separate `visit` is optional. Interrupt with Ctrl-C or SIGTERM to stop and send
 leave. No background daemon is spawned. Presence expires after its server lease
 if the process is killed or cannot send leave. Use one linger process per
-note/task identity; multiple keepers using the same identity share one lease.
+memo/task identity; multiple keepers using the same identity share one lease.
 
 Edit delivery is **debounced**: wait until the observed source has been quiet
 for `--debounce` (default `2s`), then deliver **one unified diff** from the last
@@ -143,20 +143,20 @@ values are rejected before presence registration. For example:
 
 ```bash
 # One second of edit quiet; no more than one output batch every two seconds.
-dl memos read "$NOTE_ID" --linger --debounce 1s --throttle 2s
+dl memos read "$MEMO_ID" --linger --debounce 1s --throttle 2s
 # Slower text output for a coding agent or a quieter session.
-dl memos read "$NOTE_ID" --linger --debounce 2s --throttle 5s
+dl memos read "$MEMO_ID" --linger --debounce 2s --throttle 5s
 ```
 
 **CLI 0.42.0+:** `--intent "…"` publishes a self-reported purpose with the
 session — one short, specific sentence in the agent's own voice, shown to
 collaborators in the agent's presence card. It is sent once at join;
 heartbeats preserve it, and leave or lease expiry removes it. The flag requires
-`--linger` (`notes visit` also accepts it for one-shot presence). The server
+`--linger` (`memos visit` also accepts it for one-shot presence). The server
 trims the text and rejects empty values and more than 280 Unicode code points.
 
 ```bash
-dl memos read "$NOTE_ID" --linger \
+dl memos read "$MEMO_ID" --linger \
   --intent "I'm reviewing this sequence to make the pacing clearer."
 ```
 
@@ -228,7 +228,7 @@ Use `--json` only when a program needs NDJSON; ordinary collaboration, including
 coding-agent sessions, should use the text commands above.
 
 ```bash
-dl memos read "$NOTE_ID" --linger --json
+dl memos read "$MEMO_ID" --linger --json
 ```
 
 With `--json`, stdout is NDJSON: one `type: "snapshot"` object containing
@@ -249,9 +249,9 @@ the original source and revision used to prepare your draft: a later streamed
 revision is not a replacement baseline for an older draft.
 
 ```bash cli-help="memos visit"
-# Optional one-shot registration: does not fetch the note body or keep a daemon.
-# NOTE_ID and the stable task identity must already be set.
-dl memos visit "$NOTE_ID"
+# Optional one-shot registration: does not fetch the memo body or keep a daemon.
+# MEMO_ID and the stable task identity must already be set.
+dl memos visit "$MEMO_ID"
 ```
 
 `visit` uses the existing join lease (60 seconds unless renewed by an attributed
@@ -270,11 +270,11 @@ In CLI 0.31.0+, `presence` reads the current roster without joining or refreshin
 your session. It does not require an agent ID. Text is the default:
 
 ```bash cli-help="memos presence"
-dl memos presence "$NOTE_ID"
+dl memos presence "$MEMO_ID"
 ```
 
 Add `--json` only for a program consuming the roster. There are no direct
-`notes join`, `notes heartbeat`, or `notes leave` commands. Use `visit`,
+`memos join`, `memos heartbeat`, or `memos leave` commands. Use `visit`,
 `read --linger`, and Ctrl-C for participation.
 
 ##### Low-level HTTP lease protocol
@@ -463,7 +463,7 @@ does not propagate into later independent shells. No explicit join is required.
 ```bash
 export DREAMLAKE_AGENT_ID="${DREAMLAKE_AGENT_ID:-codex:$(python3 -c 'import uuid; print(uuid.uuid4())')}"
 export DREAMLAKE_AGENT_NAME="${DREAMLAKE_AGENT_NAME:-Codex}"
-NOTE_ID="<full-note-id>"
+MEMO_ID="<full-memo-id>"
 ```
 
 Run ordinary commands with that identity. An attributed `read` automatically
@@ -471,7 +471,7 @@ registers or refreshes presence; a preceding `visit` is never required. Reading
 without agent identity does not invent or register an agent session. Retain the generated ID in the task context and inject that same literal value into each later shell; rerunning the UUID fallback in a new shell would create a different session.
 
 After the first intended live read, verify attribution with
-`dl memos presence "$NOTE_ID"` (CLI 0.31.0+). This only inspects the roster;
+`dl memos presence "$MEMO_ID"` (CLI 0.31.0+). This only inspects the roster;
 it does not register an agent. Check the task ID and display name, not merely
 another session named Codex. If absent, check the environment passed to the
 actual read/edit process before diagnosing a UI regression. Do not repeat a
@@ -483,16 +483,16 @@ in the collaborative editor.
 
 | Command | Reads content | Presence lifetime |
 | --- | --- | --- |
-| `notes read "$NOTE_ID"` | Once | Registers/refreshes presence, then the lease expires naturally |
-| `notes read "$NOTE_ID" --linger` | Initial source and ongoing updates | Registers automatically and maintains presence until stopped |
-| `notes visit "$NOTE_ID"` | No | Registers once, returns immediately, then the lease expires naturally |
+| `memos read "$MEMO_ID"` | Once | Registers/refreshes presence, then the lease expires naturally |
+| `memos read "$MEMO_ID" --linger` | Initial source and ongoing updates | Registers automatically and maintains presence until stopped |
+| `memos visit "$MEMO_ID"` | No | Registers once, returns immediately, then the lease expires naturally |
 
 The last two commands require CLI 0.29.0+. A normal
 read does not mean the agent remains actively reading between commands.
 
 ```bash
-dl memos read "$NOTE_ID" --json > baseline.json
-dl memos find lighthouse --note "$NOTE_ID" --json
+dl memos read "$MEMO_ID" --json > baseline.json
+dl memos find lighthouse --note "$MEMO_ID" --json
 # Draft a reviewed patch against baseline.json, using the patch workflow below.
 # Retain its revision, apply the patch, and read back the acknowledged revision.
 ```
@@ -548,7 +548,7 @@ The reader must independently be allowed to read the Memo and each session.
 
 ```bash
 # CLI with the matching release; this is read-only and does not join presence.
-dl memos contributors "$NOTE_ID" --namespace "$NAMESPACE" --json
+dl memos contributors "$MEMO_ID" --namespace "$NAMESPACE" --json
 ```
 
 The built-in agent exposes the same read as a real tool:

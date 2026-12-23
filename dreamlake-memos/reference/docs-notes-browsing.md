@@ -1,10 +1,10 @@
-<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/browsing.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Browse, create and organize
 
 ## Browsing in the app
 
-`/<namespace>/profile?tab=notes` and `/<namespace>/notes` reuse the same
+`/<namespace>/profile?tab=notes` and `/<namespace>/memos` reuse the same
 Memos catalog. Your own namespace and organizations you belong to show
 resources and actions allowed by your permissions. Signed-out visitors and
 signed-in visitors to other namespaces see public resources only, without
@@ -13,7 +13,7 @@ uses resource navigation for the namespace in the URL.
 
 Your own Memos catalog includes incoming shares and recent organization memos.
 In the upcoming catalog update, select the sharing owner's namespace to see
-Memos from that owner. See [Memo catalog filters](docs-notes.md#catalog-search-filters)
+Memos from that owner. See [Memo catalog filters](https://docs.dreamlake.ai/memos#catalog-search-filters)
 for the creator and editor options available to organization members. Private Memo share links require sign-in
 under the server's per-person grant rules.
 
@@ -225,8 +225,8 @@ note = dl.create_memo(
 )
 note.id, note.namespace, note.etag
 
-dl.list_notes("<namespace>")
-dl.list_notes("<namespace>", limit=20, offset=20)
+dl.list_memos("<namespace>")
+dl.list_memos("<namespace>", limit=20, offset=20)
 dl.shared_with_me()
 ```
 
@@ -287,7 +287,7 @@ existing summary. `GET /notes/:noteId` and catalog list responses return the
 summary separately from the body. A summary update does not create a body
 revision or change its content hash.
 
-Python SDK 0.67.0 does not expose `summary` in `create_note` or provide
+Python SDK 0.67.0 does not expose `summary` in `create_memo` or provide
 `Note.summary`, `read_metadata`, or `update_summary` helpers. Use the
 REST metadata endpoints above for summaries; do not pass those unsupported
 arguments to the Python SDK.
@@ -302,7 +302,7 @@ REST metadata PATCH to update the summary.
 Use the memo's full `id` in browser links:
 
 ```text
-https://dreamlake.ai/<namespaceSlug>/notes?note=<noteId>
+https://dreamlake.ai/<namespaceSlug>/memos?note=<noteId>
 ```
 
 Read `namespaceSlug` and `id` from `dl memos create --json` or
@@ -313,13 +313,13 @@ assuming your personal namespace. The ID is sometimes called the memo hash;
 it is the `note` query parameter, not a `#` URL fragment.
 
 In the development preview, the path controls the list pane independently of the
-active note:
+active memo:
 
-- `/<namespace>/notes` lists memos.
+- `/<namespace>/memos` lists memos.
 - `/<namespace>/projects` lists projects; `/projects/<project>` opens a project.
 - `/<namespace>/bindrs` lists Bindrs; `/bindrs/<bindrId>` opens a Bindr.
 
-Append `?note=<full-note-id>` to any of these paths to open a memo. Switching
+Append `?note=<full-memo-id>` to any of these paths to open a memo. Switching
 list context keeps that memo open. The memo header's contextual list button
 hides or restores the list pane. Older memo and project links redirect to these
 routes. List search includes ordering; default status/category chips are omitted
@@ -404,8 +404,8 @@ A metadata warning never invalidates an acknowledged Memo save. Retry only
 session registration, linkage or explicit conversation upload; do not repeat the
 Memo write. Use `dl sessions register --provider codex --session
 <native-uuid> --cwd /original/directory --json`, then `sessions link <saved-id>
---namespace <personal-namespace> --resource-namespace <note-namespace> --note
-<note-id>`. A target-discovery 403 is separate from metadata registration and
+--namespace <personal-namespace> --resource-namespace <memo-namespace> --note
+<memo-id>`. A target-discovery 403 is separate from metadata registration and
 must not be repaired by changing credentials or restarting a terminal.
 
 Conversation upload stays explicit. Recognized credentials are redacted by both

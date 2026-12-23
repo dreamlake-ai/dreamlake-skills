@@ -1,10 +1,10 @@
-<!-- generated from https://docs.dreamlake.ai/notes/panels.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/panels.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Panels and agent control
 
 DreamLake views use the native UIKit panel surface: drag, dock, resize, tab and
 close work the same for memo editors, memo lists, artifact views, explicitly
-opened web previews and 3D Preview panels ([`:viewer[...]`](docs-notes-linked-items.md#3d-previews)).
+opened web previews and 3D Preview panels ([`:viewer[...]`](https://docs.dreamlake.ai/memos/linked-items#3d-previews)).
 
 Memo and artifact tabs share a 240px preferred width and
 130px minimum width in compact layouts. Titles use an ellipsis when needed;
@@ -24,7 +24,7 @@ component presents those alternative scenarios in the docs.
 The address carries the panel tree and its display state. After opening, closing,
 tabbing or resizing views, copy the current address to reopen that arrangement.
 It restores sidebar collapse and folds, list search/filter/order and selection,
-and note/list scroll positions. Folder and project location stay in the ordinary
+and memo/list scroll positions. Folder and project location stay in the ordinary
 route. Changes settle for 250 ms, then the latest snapshot is encoded during idle
 time; scrolling does not compress or rerender on every event.
 
@@ -94,7 +94,7 @@ access and session read access. Moving a resource rechecks its current owner and
 permissions. Deletion or revoked access hides the corresponding links. A private
 session never becomes team-visible merely because its memo or artifact is public.
 
-CLI 0.78.0 can link successful note/artifact writes to an explicitly selected
+CLI 0.78.0 can link successful memo/artifact writes to an explicitly selected
 saved session, or an unambiguous owned session matching the current native
 conversation UUID. An unresolved context leaves the successful content write
 intact and reports the affiliation failure separately. Historical resources are

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Linked memo items
 
@@ -40,8 +40,8 @@ If an item changes during creation, the source stays intact and the new memo ope
 
 Memo insertion, search/create, list-item extraction and Copy Reference produce
 `:memo[id]`. Both `:memo` and legacy `:note` render in Memos and Chat.
-The renderer also accepts saved `:note[<full-note-id>]`,
-`#note:<full-note-id>` and `:note{id="<full-note-id>"}` references. Preserve existing
+The renderer also accepts saved `:note[<full-memo-id>]`,
+`#note:<full-memo-id>` and `:note{id="<full-memo-id>"}` references. Preserve existing
 source, attributes and fragments exactly; do not bulk-rewrite stored content.
 
 For an artifact, use `:artifact[geyang/pitch-deck]`; saved
@@ -55,7 +55,7 @@ are invalid. Other preferred forms are `:bindr[id]`,
 never invent resources. Saved attribute forms and `[ owner name ]` remain supported.
 The artifact extension is a development preview, not a verified production release.
 Artifact IDs require their namespace; references grant no access. See
-[Memos reference syntax](docs-notes-writing.md#artifact-references-development-preview).
+[Memos reference syntax](https://docs.dreamlake.ai/memos/writing#artifact-references-development-preview).
 
 ## Experiments, projects and folders
 
@@ -265,7 +265,7 @@ introduce new directives when editing an existing Memo.
 Each open memo has its own collaborative state. If sending pauses, preserve the
 local draft before choosing **Out of sync ▾ → Use server version**. Downloading
 the parent draft does not back up unsent text in the child editor. Follow the
-[Memos recovery steps](docs-notes-collaboration.md#reconnect-and-recovery) for each affected memo.
+[Memos recovery steps](https://docs.dreamlake.ai/memos/collaboration#reconnect-and-recovery) for each affected memo.
 Do not retry extraction or rewrite a parent from stale text to bypass a sync hold.
 
 ## Agent skill

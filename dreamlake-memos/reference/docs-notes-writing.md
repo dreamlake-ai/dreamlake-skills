@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Writing and formatting
 
@@ -95,13 +95,13 @@ under the pointer or caret:
 
 The address, the handle and a heading's prefix never show together. Viewers
 who cannot edit see addresses only. These are the same addresses the CLI
-prints in [addressed reads](docs-notes-html-reads.md#focused-and-historical-reads), so
-you can quote one from the editor in `dl memos read NOTE_ID --tag s1.ul2.li3`.
+prints in [addressed reads](https://docs.dreamlake.ai/memos/html-reads#focused-and-historical-reads), so
+you can quote one from the editor in `dl memos read MEMO_ID --tag s1.ul2.li3`.
 Addresses are local to one revision.
 
 The native editor does not change the CLI, API, memo format, or permissions.
 
-See [Markdown authoring](docs-notes-markdown.md) for named footnotes and LaTeX math.
+See [Markdown authoring](https://docs.dreamlake.ai/memos/markdown) for named footnotes and LaTeX math.
 Only inline citations are superscript; reference entries use normal-sized
 `[1]: ` labels on the text baseline, with a space before their content. Uncited
 definitions remain visible, including suggestions, without broken return links.
@@ -124,7 +124,7 @@ To make a link in the rich editor, paste a URL or use the Link command.
 
 When you are signed in, **Cmd+K** (Windows or Linux **Ctrl+K**) opens the
 page’s command palette, including from the rich editor, Vim mode and source
-mode. With the cursor in the Note, **Cmd+/** (**Ctrl+/**) opens the same
+mode. With the cursor in the Memo, **Cmd+/** (**Ctrl+/**) opens the same
 palette with `/` already entered. The editor keeps its selection. In developer mode, **Cmd+Enter** can
 still hand that selection to the agent. See [Agent conversations](https://docs.dreamlake.ai/agents/background-turns)
 for the shortcuts used in a chat or a browser terminal.
@@ -147,9 +147,9 @@ Launch: [ launch date ]
 Review #note:6aa9951250d9de84058e8ebb before publishing.
 ```
 
-References take precedence: Markdown links such as `[guide](docs-notes.md)`,
+References take precedence: Markdown links such as `[guide](https://docs.dreamlake.ai/memos)`,
 reference links with a definition (`[guide][docs]` or `[docs]`), images, and
-`#note:<full-note-id>` keep their reference behavior. Do not turn a reference
+`#note:<full-memo-id>` keep their reference behavior. Do not turn a reference
 into a placeholder. Task markers (`[ ]` and `[x]`) and brackets inside code
 are not placeholders. Escape the opening bracket (`\[literal]`) when you want
 ordinary bracketed prose without a highlight.
@@ -182,7 +182,7 @@ accept the same colors and plain-text content as color directives, including the
 attribute-only form `:highlight{text="Review needed" color="yellow"}`.
 Raw HTML and arbitrary CSS styles are not enabled.
 
-See the [Markdown authoring guide](docs-notes-markdown.md) for formatting examples,
+See the [Markdown authoring guide](https://docs.dreamlake.ai/memos/markdown) for formatting examples,
 color choices, tables and portability. CLI/API HTML snapshots currently keep
 color directives as source text.
 
@@ -224,24 +224,24 @@ not `author`; only `color`, `user` and `comment` are accepted secondary attribut
 
 Agents should first read the memo and retain its revision, then replace the exact
 existing directive using `--if-match` and read it back.
-For example, set `NOTE_ID` to the target memo ID and read its legacy ETag
+For example, set `MEMO_ID` to the target memo ID and read its legacy ETag
 (the replacement helper uses an ETag, not a v2 `rtc:` revision):
 
 ```bash
-# NOTE_ID is the ID returned by create/list; this edits an existing highlight.
+# MEMO_ID is the ID returned by create/list; this edits an existing highlight.
 SNAPSHOT=$(mktemp)
-dl memos read --legacy --note "$NOTE_ID" --json > "$SNAPSHOT"
+dl memos read --legacy --note "$MEMO_ID" --json > "$SNAPSHOT"
 REV=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["etag"])' "$SNAPSHOT")
 dl memos replace ':highlight[Review needed]' \
   --text ':highlight[Review needed]{user="geyang" comment="Check the source"}' \
-  --note "$NOTE_ID" --if-match "$REV"
-dl memos read "$NOTE_ID" --json
+  --note "$MEMO_ID" --if-match "$REV"
+dl memos read "$MEMO_ID" --json
 rm "$SNAPSHOT"
 ```
 
-The existing `notes create --text` / `--file` commands also accept this syntax.
+The existing `memos create --text` / `--file` commands also accept this syntax.
 There is no dedicated highlight command: these are ordinary Markdown directives,
-so matching text with `notes replace` is enough; no line numbers are needed.
+so matching text with `memos replace` is enough; no line numbers are needed.
 
 Do not overwrite the whole memo to update one annotation. CLI/SDK storage already
 accepts this Markdown; no new client method or package version is required.
@@ -274,7 +274,7 @@ existing source mapping. They do not load the target or create a panel.
 
 ### Embeds
 
-See [Embeds and query arguments](docs-notes-embeds.md) for responsive ratios, fixed
+See [Embeds and query arguments](https://docs.dreamlake.ai/memos/embeds) for responsive ratios, fixed
 sizes, zoom, and the artifact/preview query API. Inline references stay in the text
 flow; `embed` shows a content block; opening a reference shows its standalone
 page in the preview/browser.
@@ -305,7 +305,7 @@ Artifact headers use a copy icon and copy the complete artifact reference,
 including its owner namespace. Copying either reference does not create a share
 link or change access.
 
-Saved `:note[<full-note-id>]`, `#note:<full-note-id>`, `#artifact:geyang/pitch-deck`,
+Saved `:note[<full-memo-id>]`, `#note:<full-memo-id>`, `#artifact:geyang/pitch-deck`,
 `:note{id="note-id"}`, `:artifact{namespace="geyang" id="pitch-deck"}` and all
 existing attribute-only rich components remain accepted. Do not bulk-rewrite
 stored memos. Bare `:note{ID}` and `:artifact{namespace/id}` are invalid.

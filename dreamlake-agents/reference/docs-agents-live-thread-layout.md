@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Live Thread layout control
 
@@ -41,7 +41,7 @@ The operations are `activate`, `close`, `pin`, `move`, `open`, and
 an existing `splitId` and positive normalized weights in its observed child
 order; it does not accept pixel scripts or an arbitrary replacement tree.
 Minimum-size and close guards remain authoritative. Opening supports canonical
-note, artifact and catalog views; normal resource access checks still apply.
+memo, artifact and catalog views; normal resource access checks still apply.
 
 ## Results and recovery
 

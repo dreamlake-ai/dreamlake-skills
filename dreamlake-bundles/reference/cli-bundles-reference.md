@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.201.0 b92e4681; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.201.3 d12a7aec; do not edit -->
 
 # Bundle CLI reference
 
@@ -228,7 +228,9 @@ explicit. The parent must still be the latest snapshot when you publish.
 - After a new version, the push renders a thumbnail for each changed entry
   that has a `model`, when the Python asset tools are installed
   (`pip install "dreamlake[compose]"`, or set `DREAMLAKE_PYTHON`). Without
-  them, the push prints a note and continues. `--no-previews` skips this.
+  them, the push prints a note and continues. Only MJCF models render today,
+  whatever the entry's `kind`; an entry in another format is skipped with a
+  note that names the format. `--no-previews` skips this.
 
 `--release v1.0.0` binds the published snapshot to an immutable semantic release tag. Use a `v` prefix.
 
@@ -540,7 +542,9 @@ is necessary (Linux); without it the command stops with a message.
 The CLI pulls the entry closure into `~/.dreamlake/cache/bundles/<effective
 hash>/`, gives the entry's `model` file to the compose engine, and writes the
 pin `bundle:ns/bundle@W#entry` (W = displayed version). The entry must have a
-`model`.
+`model`. A layer `src` cannot select a backend (`#entry:backend`); name the
+backend's own entry. The compose engine must accept `bundle:` pins: see
+[Compose a layered scene](https://cli.dreamlake.ai/scenes#compose-a-layered-scene) for the SDK version.
 
 ## Migrate libraries and scenes
 

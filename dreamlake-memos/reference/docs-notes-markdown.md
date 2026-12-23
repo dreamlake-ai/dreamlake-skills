@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Markdown authoring
 
@@ -23,7 +23,7 @@ Use `status` for inline code.
 
 ## Template variables
 
-Write named placeholders directly in the note:
+Write named placeholders directly in the memo:
 
 ```markdown
 Write for {{audience}} about {{topic}}.
@@ -214,7 +214,7 @@ following passages visible in the current viewport. Click highlighted text in th
 editor or use the sidebar edit action to reveal its original source.
 Use canonical public handles, not display names or internal user IDs. Attribution
 is self-declared; legacy names remain unresolved. See
-[Highlight metadata](docs-notes-writing.md#highlight-metadata) for escaping and revision-safe agent edits.
+[Highlight metadata](https://docs.dreamlake.ai/memos/writing#highlight-metadata) for escaping and revision-safe agent edits.
 
 ### Highlight preview in both themes
 
@@ -254,8 +254,8 @@ Use `:memo[id]` to reference another Memo. Existing Markdown links remain suppor
 Both `:memo` and legacy `:note` forms remain readable, including named attributes
 and fragments. Prefer `:memo[id]` for new references; never rewrite saved content.
 
-See [Memos](docs-notes.md) for resource attributes and API editing, and
-[Linked memo items](docs-notes-linked-items.md) for extracting a list item into a Memo.
+See [Memos](https://docs.dreamlake.ai/memos) for resource attributes and API editing, and
+[Linked memo items](https://docs.dreamlake.ai/memos/linked-items) for extracting a list item into a Memo.
 
 ## Chat directives
 
@@ -294,14 +294,14 @@ remain literal. Invalid or incomplete directives do not activate resources.
 | `agent` | `namespace/agent-id` | Opens a custom agent definition |
 | `benchmark` | `namespace/bundle@v1.2.0#entry` | Opens the released benchmark at its pinned snapshot |
 | `eval` / `evaluation` | `namespace/run-id` | Opens a Harbor trial or a GitHub-backed evaluation run |
-| `bundle` | `namespace/bundle[@version][#entry]` | Permission-checked card (thumbnail, kind, title, displayed version); opens the bundle or entry page. See [Bundles](docs-notes-linked-items.md#bundles) |
-| `viewer` | `namespace/bundle[@version]#entry`, `library:namespace/library#asset` or `scene:namespace/scene[@version]`; `embed` (`true`/`false`), `height` (120–2000 px) | 3D Preview card; a click opens the Preview panel beside the memo. `embed="true"` shows the live 3D preview inline. See [3D previews](docs-notes-linked-items.md#3d-previews) |
+| `bundle` | `namespace/bundle[@version][#entry]` | Permission-checked card (thumbnail, kind, title, displayed version); opens the bundle or entry page. See [Bundles](https://docs.dreamlake.ai/memos/linked-items#bundles) |
+| `viewer` | `namespace/bundle[@version]#entry`, `library:namespace/library#asset` or `scene:namespace/scene[@version]`; `embed` (`true`/`false`), `height` (120–2000 px) | 3D Preview card; a click opens the Preview panel beside the memo. `embed="true"` shows the live 3D preview inline. See [3D previews](https://docs.dreamlake.ai/memos/linked-items#3d-previews) |
 | `chatgpt-content-reference` | Imported citation index | Unresolved marker; does not invent a citation target |
 | `video` | HTTPS URL or Memo `files/path`; required nonempty `title`, optional paired `width`/`height` | Standalone `:video` or `::video`; attachment media needs its explicit owner |
 | `grid` | `:::grid{columns=2}`; 1–6 columns, default 2 | Equal-width cells wrap into rows; stack below 480px |
 | `row`, `col` | Balanced fences of three or more colons | Row container; grouped columns require a shorter fence than their row |
 
-See [Chat and Memo references](docs-notes-linked-items.md#chat-and-memo-references)
+See [Chat and Memo references](https://docs.dreamlake.ai/memos/linked-items#chat-and-memo-references)
 for copyable examples and the two evaluation ID formats.
 
 Legacy brace-attribute rich tokens, `#artifact:namespace/id`, imported ChatGPT

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Bundles
 
@@ -8,18 +8,18 @@ your own scene.
 
   In this live 3D simulation, a Franka Panda pours milk into a glass mug, adds one of three sugar cubes and returns the spoon to the plate after stirring. The agent selects the next action. The policy moves the arm and fingers. Choose Depth to overlay the simulated RealSense D435 stereo depth point cloud. You can drag the mug, pour milk by hand or switch to powdered sugar.
 
-Press **Play** to run the task in your browser. The robot pours the milk,
-adds one sugar cube and stirs. How does the coffee end up on the table?
-Choose **Pull back** and watch the fingers pass the rim.
+Open **Files** and select `entities/mug.glb`. You can copy the command
+to download the mug on its own and see how to load it in Python or
+three.js. Each part you can load by name is an **entry**.
+The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/8#bundle-readme)
+includes the mug, the robot, the policy and the rest of the scene.
 
-To reproduce the spill you need the arm, the motion of the fingers and the
-position of the mug. To try the mug with your own robot, you only need the
-mug. Hover over a folder to see which pieces it contributes to the scene.
+Select **Pour milk** to run just that action. Open **State** to compare
+the force the robot requests with the force at each finger. Set **Trial**
+to **Mug 12 cm right** and try again. The same policy uses the new position
+to aim the pour.
 
-Each part you can load by name is an **entry**. In the
-[coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/6),
-`#serve` gives you the task above. `#mug` gives you the glass and its
-collision shapes. Both come from the same version.
+[Try the same table with four other robots](https://docs.dreamlake.ai/environments).
 
 <a id="bundle-and-entry"></a>
 <a id="a-bundle-is-a-unit-of-release"></a>

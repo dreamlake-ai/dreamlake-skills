@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/v2.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/v2.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Memos v2: merge and exact patches
 
@@ -16,30 +16,30 @@ to make an old patch pass.
 
 ```bash
 set -euo pipefail
-NOTE_ID=design-doc
-dl memos read "$NOTE_ID" --json > baseline.json
+MEMO_ID=design-doc
+dl memos read "$MEMO_ID" --json > baseline.json
 BASE_HASH=$(jq -er '.hash' baseline.json)
 BASE=$(jq -er '.revision' baseline.json)
 jq -jr '.content' baseline.json > base.md
 
-dl memos read "$NOTE_ID" --since "$BASE_HASH" --format inline-dff
-dl memos read "$NOTE_ID" --since "$BASE_HASH" --format diff
+dl memos read "$MEMO_ID" --since "$BASE_HASH" --format inline-dff
+dl memos read "$MEMO_ID" --since "$BASE_HASH" --format diff
 
 # Example requires saved source exactly Hello world. without a final newline.
-dl memos patch "$NOTE_ID" --format inline-dff --base-revision "$BASE" --json > committed.json <<'PATCH'
+dl memos patch "$MEMO_ID" --format inline-dff --base-revision "$BASE" --json > committed.json <<'PATCH'
 @@ chars 0:12 @@
 ~ Hello [-world-]{+team+}.
 PATCH
 
 REVISION=$(jq -er '.revision' committed.json)
-dl memos read "$NOTE_ID" --if-match "$REVISION" --json > verified.json
+dl memos read "$MEMO_ID" --if-match "$REVISION" --json > verified.json
 ```
 
 Use a quoted heredoc delimiter absent from the patch body. Multiline stdin is
 the default; `--file` is optional. Both reads and uploads select `inline-dff` or
 `diff` independently. Full reads and incremental reads have self-contained text
 metadata by default; JSON is opt-in. `--legacy` selects the previous text/ETag
-contract. `notes diff` is the incremental-read alias in the matching CLI.
+contract. `memos diff` is the incremental-read alias in the matching CLI.
 
 Inline ranges count Unicode code points, zero-based and end-exclusive. Literal
 marker punctuation uses backslash escaping, with `\n`, `\r`, `\t` and `\\`
@@ -125,13 +125,13 @@ needs patch text alone; normal text output includes metadata.
 
 After a successful v2 patch, verify the acknowledged revision with a delta from
 your saved baseline. This uses the existing `baseline.json` from the pre-edit
-read and `receipt.json` from the successful patch; `NOTE_ID` is the same memo
-used for both operations, as set in [Name a memo](docs-notes-cli-editing.md#name-a-memo).
+read and `receipt.json` from the successful patch; `MEMO_ID` is the same memo
+used for both operations, as set in [Name a memo](https://docs.dreamlake.ai/memos/cli-editing#name-a-memo).
 
 ```bash
 BASE_HASH=$(jq -er .hash baseline.json)
 ACK_REVISION=$(jq -er .revision receipt.json)
-dl memos read "$NOTE_ID" --since "$BASE_HASH" \
+dl memos read "$MEMO_ID" --since "$BASE_HASH" \
   --if-match "$ACK_REVISION" --json > verified-delta.json
 ```
 
@@ -165,8 +165,8 @@ then make a separate, explicit merge request. There is no automatic downgrade.
 ```bash
 set -euo pipefail
 dl memos create "Merge/exact example" --text 'Hello world.' --json > fixture.json
-NOTE_ID=$(jq -er '.id' fixture.json)
-dl memos read "$NOTE_ID" --json > baseline.json
+MEMO_ID=$(jq -er '.id' fixture.json)
+dl memos read "$MEMO_ID" --json > baseline.json
 BASE=$(jq -er '.revision' baseline.json)
 jq -jr '.content' baseline.json > original.md
 cat > agent.patch <<'PATCH'
@@ -175,14 +175,14 @@ cat > agent.patch <<'PATCH'
 PATCH
 
 # Simulate a second participant inserting a prefix after the agent's read.
-dl memos patch "$NOTE_ID" --base-revision "$BASE" --json > human.json <<'PATCH'
+dl memos patch "$MEMO_ID" --base-revision "$BASE" --json > human.json <<'PATCH'
 @@ chars 0:0 @@
 ~ {+Human: +}
 PATCH
 
 # Expected conflict: stdout stays empty; stderr explains the failure; exit is 3.
 set +e
-dl memos patch "$NOTE_ID" --base-revision "$BASE" --exact \
+dl memos patch "$MEMO_ID" --base-revision "$BASE" --exact \
   --file agent.patch --json > exact.stdout 2> exact.stderr
 STATUS=$?
 set -e
@@ -191,10 +191,10 @@ test ! -s exact.stdout
 cat exact.stderr
 
 # A separate explicit choice to merge the ORIGINAL patch and identities.
-dl memos patch "$NOTE_ID" --base-revision "$BASE" \
+dl memos patch "$MEMO_ID" --base-revision "$BASE" \
   --file agent.patch --json > merged.json
 jq '{note, mode, baseRevision, hash, revision}' merged.json
-dl memos read "$NOTE_ID" --json > observed.json
+dl memos read "$MEMO_ID" --json > observed.json
 jq -er '.content == "Human: Hello team."' observed.json
 ```
 
@@ -205,7 +205,7 @@ import json
 import os
 from pathlib import Path
 import dreamlake as dl
-from dreamlake import NoteChanged
+from dreamlake import MemoChanged
 
 note = dl.create_memo(os.environ["NAMESPACE"], "Merge/exact example",
                       text="Hello world.")
@@ -220,7 +220,7 @@ note.patch("@@ chars 0:0 @@\n~ {+Human: +}\n",
            base_revision=baseline.revision)
 try:
     note.patch(patch, base_revision=baseline.revision, exact=True)
-except NoteChanged:
+except MemoChanged:
     print("Exact request rejected; original files retained.")
 else:
     raise AssertionError("Expected a stale exact request")
@@ -244,19 +244,19 @@ individual request; the following empty patch uses the default merge mode.
 **CLI**
 
 ```bash
-dl memos read "$NOTE_ID" --json > exact-baseline.json
+dl memos read "$MEMO_ID" --json > exact-baseline.json
 EXACT_BASE=$(jq -er '.revision' exact-baseline.json)
 cat > exact.patch <<'PATCH'
 @@ chars 18:18 @@
 ~ {+!+}
 PATCH
-dl memos patch "$NOTE_ID" --base-revision "$EXACT_BASE" --exact \
+dl memos patch "$MEMO_ID" --base-revision "$EXACT_BASE" --exact \
   --file exact.patch --json > exact-success.json
 jq '{note, mode, baseRevision, hash, revision}' exact-success.json
 
-dl memos read "$NOTE_ID" --json > after-exact.json
+dl memos read "$MEMO_ID" --json > after-exact.json
 NEXT_BASE=$(jq -er '.revision' after-exact.json)
-printf '' | dl memos patch "$NOTE_ID" --base-revision "$NEXT_BASE" \
+printf '' | dl memos patch "$MEMO_ID" --base-revision "$NEXT_BASE" \
   --json > merge-after-exact.json
 jq -er '.mode == "merge"' merge-after-exact.json
 ```
@@ -371,7 +371,7 @@ The exact conflict replay exits 3 with empty stdout and this stderr:
 ✗ the original revision or RTC identities are no longer valid for this request; keep the original baseline and draft, inspect the note before resubmitting ((412) stale)
 ```
 
-Opaque note/revision values vary. A successful JSON receipt contains exactly
+Opaque memo/revision values vary. A successful JSON receipt contains exactly
 `note`, `mode`, `baseRevision`, `hash`, and `revision`; normal CLI text prints
 those metadata fields. Python exposes the corresponding attributes, with
 `base_revision` in Python and `baseRevision` in `to_dict()`.
@@ -389,13 +389,13 @@ The fixture observed these HTTP errors (no success receipt on failure):
 {"error":"patch_failed","message":"Expected inline header and one record"}
 ```
 
-They correspond to exact conflict **412** (CLI exit **3**, Python `NoteChanged`),
-missing original identity baseline **404** (CLI exit **1**, Python `NoteNotFound`),
+They correspond to exact conflict **412** (CLI exit **3**, Python `MemoChanged`),
+missing original identity baseline **404** (CLI exit **1**, Python `MemoNotFound`),
 and malformed patch **422** (CLI exit **5**, Python `PatchFailed`). CLI failures
 leave stdout empty and explain the failure on stderr, without replacing local files.
 A destructive room reset or history rewrite can expire native identities even
 when the retained baseline envelope still exists; merge then returns **412**
-(`stale`, CLI exit **3**, Python `NoteChanged`) without applying the patch.
+(`stale`, CLI exit **3**, Python `MemoChanged`) without applying the patch.
 Ordinary concurrent editing alone does not cause that merge rejection. A missing
 retained envelope instead returns **404**; malformed patches return **422**.
 The baseline, draft and patch remain the caller's files on all failures. Neither

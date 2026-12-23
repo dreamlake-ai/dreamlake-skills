@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.375 4a9fbec4d; do not edit -->
 
 {/* The Fig tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. Beyond the install commands,
@@ -255,7 +255,7 @@ See [streaming catalog closure v2](https://docs.dreamlake.ai/dev/notes/project-n
 Open the collapsed context panel for **Related** resources and **History**.
 Explicit links, accessible saved sessions, and recent recorded activity remain
 separate. Links can also be recorded from the Memo editor and through the API or
-CLI. See [relationships, permissions and API identities](https://docs.dreamlake.ai/notes/activity).
+CLI. See [relationships, permissions and API identities](https://docs.dreamlake.ai/memos/activity).
 
 ## Saved URLs
 

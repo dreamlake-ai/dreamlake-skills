@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -103,7 +103,7 @@ access to the source, its Project or contained items.
 `POST /agent/chat` accepts an optional strict `sourceOrigin` on a fresh private
 session: `{ namespace, kind, id }` for `note`, `artifact` or `bindr`, or
 `{ namespace, kind: "bundle", name, version }`. Artifact `id` is its public route
-slug; Note and Bindr IDs are canonical resource IDs. The server resolves and
+slug; Memo and Bindr IDs are canonical resource IDs. The server resolves and
 pins a separate immutable resource ID, checks current read access on every send
 and refuses replacement or retargeting. It replaces supplied page context with
 the canonical reference. The acting namespace remains a separate authorized
@@ -302,7 +302,7 @@ seconds. Use `dreamlake_notes_diff` from a retained revision for recent source
 changes, without inferring human authorship. Selected editor text carried into
 the composer is retained as bounded, untrusted `page.quote` context; its UTF-16
 offsets must not be reused as API code-point ranges. See
-[agent presence](https://docs.dreamlake.ai/notes/agent-presence).
+[agent presence](https://docs.dreamlake.ai/memos/agent-presence).
 The chat shows a thinking indicator and tool receipts, not provider reasoning
 text.
 
@@ -373,14 +373,16 @@ call retains its normal receipt, lease fence and timeout. Mutation receipts
 store an input digest rather than the full body. No generic resource operation
 can increase the selected agent's tool allowlist.
 
-## Note ownership transfers
+<a id="note-ownership-transfers"></a>
+
+## Memo ownership transfers
 
 These adapters require a server version that includes them and an enabled
-Note metadata-transfer backend. Check `GET /agent/tools` for registration;
+Memo metadata-transfer backend. Check `GET /agent/tools` for registration;
 the preview also checks the server's current transfer capabilities. A tool
 appearing in source code does not establish deployment readiness.
 
-Use this workflow when a Note changes owning namespace. Filing a Note in
+Use this workflow when a Memo changes owning namespace. Filing a Memo in
 another project or adding a Bindr is a different operation. The legacy
 `dreamlake_notes_move` can still return `NOTE_TRANSFER_UNAVAILABLE`; repeating
 that call does not activate the transfer backend.
@@ -388,15 +390,15 @@ that call does not activate the transfer backend.
 | Tool | Inputs | Result and authority |
 | --- | --- | --- |
 | `dreamlake_notes_transfer_preview` | `note`, `source`, `destination` | Read capability. Fetches the canonical plan and preview; returns `ready`, `plan`, `preview` and the exact `review`. Creates no transfer. |
-| `dreamlake_notes_transfer_execute` | `review`, `confirm: true` | Note write capability and source authority. Submits the reviewed request once. A pending operation still needs recipient acceptance. |
-| `dreamlake_notes_transfer_accept` | `review`, `operationId`, `confirm: true` | Note write capability and current destination acceptance authority. Accepts a matching pending operation; returns an already completed operation without another write. |
+| `dreamlake_notes_transfer_execute` | `review`, `confirm: true` | Memo write capability and source authority. Submits the reviewed request once. A pending operation still needs recipient acceptance. |
+| `dreamlake_notes_transfer_accept` | `review`, `operationId`, `confirm: true` | Memo write capability and current destination acceptance authority. Accepts a matching pending operation; returns an already completed operation without another write. |
 | `dreamlake_notes_transfer_status` | `note`, `namespace`, `operationId` | Read capability in the source or destination namespace. Reads one operation without polling or changing it. |
 
 For example, preview with:
 
 ```json
 {
-  "note": "<note-id-from-a-successful-read>",
+  "note": "<memo-id-from-a-successful-read>",
   "source": "my-workspace",
   "destination": "team-workspace"
 }
@@ -422,7 +424,7 @@ must be reported as such.
 If submission or acceptance loses its response, preserve the review and read
 status with the known operation ID. If the ID is unknown, inspect outgoing
 ownership transfers through discovery to locate the request before considering
-an identical idempotent resend. Never automatically retry a POST, copy Note
+an identical idempotent resend. Never automatically retry a POST, copy Memo
 content as a fallback, or obtain a fresh plan/key to conceal uncertainty.
 Status remains available when the metadata adapter is disabled; execution and
 acceptance refuse that disabled capability.
@@ -455,7 +457,7 @@ under the `projects` family. Creation, update, move, delete, restore, progress
 events and Memo links expose their canonical JSON body schemas. Use the
 operation's project gateway and exact schema, including required revisions.
 Read the current Task before an update; a stale revision requires a new read.
-Task events are paginated JSON records. Note SSE events and other live streams
+Task events are paginated JSON records. Memo SSE events and other live streams
 remain excluded from the generic gateway.
 
 ## Other recent resource capabilities
@@ -469,7 +471,7 @@ duplicate dedicated tools. Inspect the schema in the running deployment first.
 | Share only an artifact's most recent version | Find the artifact catalog POST operation and set `shareLatestOnly: true`. Add `share: true` only when the user also requested issuing a share link. This does not upload a new artifact version. |
 | Rename an annotation | Find the annotation PATCH operation and set `title`; unchanged visibility should be omitted. Annotation share operations remain separate. |
 | Add a resource to a Bindr in another project | Discover Bindr membership operations and use the exact resource and Bindr identifiers. An association does not transfer resource ownership or imply formal project filing. Canonical namespace and access checks still apply. |
-| Create an agent with an instruction Note and skill folders | Use `dreamlake_agents_create` as documented above. A definition is not a running session. |
+| Create an agent with an instruction Memo and skill folders | Use `dreamlake_agents_create` as documented above. A definition is not a running session. |
 
 ## Host inventory and partial search
 

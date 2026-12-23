@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.367 b12c0e78; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.375 4a9fbec4d; do not edit -->
 
 # Authoring agents
 
@@ -15,7 +15,7 @@ Local edits renew a ten-minute editing window in the current browser tab.
 The editor uses a visible caret and focus outline.
 
 To link the definition in Chat or a Memo, choose `:agent` and select it by
-name. The [reference](https://docs.dreamlake.ai/notes/linked-items#chat-and-memo-references) keeps
+name. The [reference](https://docs.dreamlake.ai/memos/linked-items#chat-and-memo-references) keeps
 the namespace and full agent ID. Readers open the definition without running it.
 
 The agent view described in [Agent files](#agent-files) is unreleased: it needs

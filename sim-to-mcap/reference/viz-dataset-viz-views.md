@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.0 5d15cc99; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.0 d8c17606; do not edit -->
 
 <span id="view-components" />
 
@@ -290,7 +290,9 @@ is not shown in List whichever placement you choose.
 The ruler appears when duration is available while interval data loads.
 Bind labelled intervals to `tracks`. WebVTT files, string columns, and integer
 columns with label tables can supply them. With no tracks, a known episode
-duration still gives you a ruler. `controls: false` hides the playback bar.
+duration still gives you a ruler. A blue playhead marks the current position
+and stays there when you hover elsewhere. Drag the ruler to seek.
+`controls: false` hides the playback bar.
 `trackRowHeight` sets each track row's height (default 22 px); `minZoom` and
 `maxZoom` bound the zoom (default 1 to unbounded, 1 = whole episode).
 
@@ -405,6 +407,11 @@ readings are transparent. Set `min` and `max` to compare frames on the same
 color scale (`min` must be below `max`). Otherwise, each frame uses its own
 valid range. `colormap` accepts `turbo` (default) or `gray`. `columns` (default
 3) and `tileAspect` (a number or `"4 / 3"`) arrange the tiles as in `videoStack`.
+
+Click a depth tile to seek, or press and drag horizontally to scrub the
+episode. The timestamp follows the drag. A `~` before the frame number
+marks a preview while the requested frame loads. Release to settle the
+synchronized views at the selected time.
 
 Timestamped depth streams (MCAP) pair exactly like
 [frameStack](#framestack)'s cameras, with the same `pair`, `pairTolerance`,
