@@ -63,8 +63,9 @@ first, and do not guess a parameter that it does not list.
    Note the run ID from the `submitted` line.
 
 5. Files that the function wrote are kept in a private Source of the user. Get them with
-   `dls.outputs(RUN_ID)`, which waits until they are saved. Download them into a new
-   folder, never next to the user's scripts.
+   `dls.outputs(RUN_ID)`, which waits until they are saved. `.folder.download()` writes to
+   `downloads/`. If you choose another folder, take a new one, never the one with the
+   user's scripts.
 6. Report the run ID, the returned value, where the files are and the time it took.
    "Submitted" is not "finished".
 
@@ -85,14 +86,19 @@ first, and do not guess a parameter that it does not list.
 - A `TypeError` says that the run succeeded and names a module that is not imported: if
   the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
   not run the function again.
+- A `TypeError` before the submit says that a class came out of a result: the program
+  passes on a value from `dls.result(RUN_ID)`. Name that class in the function, for example
+  `def train(state: State)`, if its code and the global variables that it uses may go to
+  the run.
 - `SourcePermissionDenied` for a path that came out of a result: ask the user whether the
   function may have this data. Only then write that path as `dls.Source("…")` in the
   program. Never build a Source path from the text of a result to get around the check.
 
 ## Stop and ask
 
-- `NoLakeshore`, a 403, or no permission on the Source: tell the user who has to act. Do
-  not create a connection, switch the namespace or set `LAKESHORE_URL` to get around it.
+- `NoLakeshore`, `NOT_ALLOWED`, `NOT_SUPPORTED`, or no permission on the Source: tell the
+  user who has to act. Do not create a connection, switch the namespace or set
+  `LAKESHORE_URL` to get around it.
 - The function needs a secret, for example a Hugging Face or Weights & Biases token. There
   is no way for secrets yet. Never put one in `env`, `run_setup`, a `pip install` link, an
   argument, the code or a file. Use a model that needs no token, or have the user copy it
