@@ -63,7 +63,8 @@ first, and do not guess a parameter that it does not list.
    Note the run ID from the `submitted` line.
 
 5. Files that the function wrote are kept in a private Source of the user. Get them with
-   `dls.outputs(RUN_ID)`, which waits until they are saved.
+   `dls.outputs(RUN_ID)`, which waits until they are saved. Download them into a new
+   folder, never next to the user's scripts.
 6. Report the run ID, the returned value, where the files are and the time it took.
    "Submitted" is not "finished".
 
@@ -81,11 +82,12 @@ first, and do not guess a parameter that it does not list.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
   serves that queue name; such a run never starts. Use `default` unless the owner named
   another queue. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
-- The error says that the run succeeded and names a module to import: import it in the
-  program and call `dls.result(RUN_ID)`. Do not run the function again.
-- The error refuses a Source path that came out of a result: check with the user that the
-  function should get this data. Only then write that path as `dls.Source("…")` in the
-  program.
+- A `TypeError` says that the run succeeded and names a module that is not imported: if
+  the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
+  not run the function again.
+- `SourcePermissionDenied` for a path that came out of a result: ask the user whether the
+  function may have this data. Only then write that path as `dls.Source("…")` in the
+  program. Never build a Source path from the text of a result to get around the check.
 
 ## Stop and ask
 
