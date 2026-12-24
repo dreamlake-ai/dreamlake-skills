@@ -17,9 +17,10 @@ launch server and its appropriate IAM role. Never use or broaden control-plane
 or service IAM, substitute ambient service credentials or an operator Vault IAM
 user, or execute provider launches directly from the hosted backend. If that
 route is missing or unverified, stop new launch and provisioning actions and
-report the gap; read-only inspection may continue. The full rule is in
-[machines](actions/machines.md). A [function run](actions/function-runs.md) starts no
-machine and uses no cloud credentials, so this check does not apply to it.
+report the gap; read-only inspection may continue. The full rule is in [machines](actions/machines.md).
+**Exception:** a [function run](actions/function-runs.md) (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) goes to
+a worker on a machine that is already enrolled. It starts no machine and provisions nothing, so this rule does not apply.
+Nothing changes for enrolling or starting machines, or for an elastic queue, which can start machines for waiting runs.
 
 ## Actions
 

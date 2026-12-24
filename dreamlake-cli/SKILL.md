@@ -50,7 +50,7 @@ Use the first table for CLI tasks and the second to find a domain skill.
 ## Launch-server requirement
 
 Any workload or machine launch must go through an explicitly user-configured launch server, never service IAM or direct
-provider execution from the hosted backend; the rule, its evidence standard and the function-run case are in `dreamlake-lakeshore`.
+provider execution from the hosted backend; the rule, its evidence standard and the exception for function runs are in `dreamlake-lakeshore`.
 
 ## Conventions
 

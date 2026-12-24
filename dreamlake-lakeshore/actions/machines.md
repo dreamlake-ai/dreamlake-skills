@@ -15,6 +15,7 @@ report the gap. Preserve existing resources and unrelated service operation;
 read-only inspection may continue. Current command/schema support and a direct
 backend smoke do not prove this architecture is implemented. See the
 [required launch boundary](../reference/cli-providers.md#required-launch-boundary).
+A function run is an exception; its exact limits are in this skill's `SKILL.md`.
 
 With CLI 0.71.0 and the matching backend, enroll the server, read the provider's
 current revision, then use `providers launch-server` with its exact enrollment,
