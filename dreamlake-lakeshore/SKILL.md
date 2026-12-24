@@ -1,15 +1,14 @@
 ---
 name: dreamlake-lakeshore
-description: Operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CT jobs on DreamLake machines. Use for any host, machine, queue, Stack, AWS-connection or CI/CT runner task. Not for uploads, Memos, artifacts, scenes or datasets.
+description: Run a Python function on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CT jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CT runner task. Not for uploads, Memos, artifacts, scenes or datasets.
 ---
 
 # DreamLake Lakeshore and compute
 
-The compute loop of the `dl` CLI: connecting machines to DreamLake,
-inspecting what is enrolled and running, provisioning more, and the
-infrastructure and cloud connections behind it. The CLI itself, login and
-environment selection are the `setup` action of `dreamlake-cli` (installed
-with this skill); read it first.
+Running Python on DreamLake compute, and the compute itself: connecting machines,
+inspecting them, provisioning more, and the infrastructure and cloud connections
+behind it. CLI install, login and environment are the `setup` action of
+`dreamlake-cli` (installed with this skill); read it first.
 
 ## Launch-server requirement (safety rule, read before any launch)
 
@@ -18,13 +17,15 @@ launch server and its appropriate IAM role. Never use or broaden control-plane
 or service IAM, substitute ambient service credentials or an operator Vault IAM
 user, or execute provider launches directly from the hosted backend. If that
 route is missing or unverified, stop new launch and provisioning actions and
-report the gap; read-only inspection may continue. The full rule and its
-evidence standard are in [machines](actions/machines.md).
+report the gap; read-only inspection may continue. The full rule is in
+[machines](actions/machines.md). A [function run](actions/function-runs.md) starts no
+machine and uses no cloud credentials, so this check does not apply to it.
 
 ## Actions
 
 | Request | Action |
 | --- | --- |
+| Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch`, `runner=` or `image=` | [function runs](actions/function-runs.md) |
 | Connect Lakeshore: Add Host, Runtime workers, queue mounts, shared connection upkeep | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
 | Hosts, IP addresses, system inventory, enrollments, Nymph upgrades, metrics, SSH/exec, power, catalog visibility, agent terminal sessions | [hosts](actions/hosts.md) |
@@ -48,7 +49,7 @@ Each action is one task: commands first, exceptions after. Flag detail is in
 - Uploads, Sources, Vault, Project moves, ownership transfer and session links
   are actions of `dreamlake-cli`; this skill names them and does not repeat them.
 - Running a registered UDF on a host is the `registered-udf` action of
-  `dreamlake-cli`; authoring workflows is `dreamlake-workflows`.
+  `dreamlake-cli`; workflows are `dreamlake-workflows`.
 - Infrastructure Stacks move with a whole Project through the `projects`
   action of `dreamlake-cli`; `infra move` / `infra transfer` here cover a
   single Stack.

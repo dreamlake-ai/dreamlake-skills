@@ -18,8 +18,8 @@ the installed version before using these commands. See
 This is a managed host run, not a queue invocation or external Job report. Registry
 and CP snapshot IDs remain null for inline single-module delivery. Dependency
 installation, agents, asynchronous/generator UDFs and generalized relaunch are
-unsupported here; a UDF that needs its snapshot and a locked runtime is
-[bound-execution](bound-execution.md). Request acceptance is not completion. Unknown/crashed
+unsupported here. A function that needs other files, packages, a GPU or DreamLake data
+is the function-runs action of `dreamlake-lakeshore`. Request acceptance is not completion. Unknown/crashed
 worker claims remain unresolved under the existing execution policy.
 
 Upload, Memos, artifact and workflow tasks keep their existing guides. Use SDKs
