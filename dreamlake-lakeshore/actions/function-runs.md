@@ -89,7 +89,10 @@ first, and do not guess a parameter that it does not list.
 - A `TypeError` before the submit says that a class came out of a result: the program
   passes on a value from `dls.result(RUN_ID)`. Name that class in the function, for example
   `def train(state: State)`, if its code and the global variables that it uses may go to
-  the run.
+  the run. Do not get around it with a pickle: an object that the program pickles itself,
+  or that a library such as joblib passes to another process, counts as the user's own
+  when it is loaded again. Do that only with results of functions that the user trusts;
+  otherwise read the result in the new program with `dls.result(RUN_ID)`.
 - `SourcePermissionDenied` for a path that came out of a result: ask the user whether the
   function may have this data. Only then write that path as `dls.Source("…")` in the
   program. Never build a Source path from the text of a result to get around the check.
