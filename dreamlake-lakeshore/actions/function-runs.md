@@ -50,8 +50,15 @@ first, and do not guess a parameter that it does not list.
      each file: `for value in stats.map(data.glob("*/x.npy"))`.
    - A script that exists already needs no change:
      [start it from a function](https://docs.dreamlake.ai/lakeshore/function-runs#start-a-script-that-you-already-have).
-   - The user's project is sent automatically. Leave large folders out with
-     `code: exclude:` in `.dreamrc`.
+   - Start runs under `if __name__ == "__main__":` or in a function, never at the top level
+     of a module that the program imports: the run imports it too and fails there.
+   - The user's project is sent automatically. Leave files out with `code: exclude:` in
+     `.dreamrc`. A folder without Git, `pyproject.toml`, `setup.py` or `.dreamrc`, such as a
+     repository from a ZIP file, is no project: a line says that its files stay behind. Then
+     run `git init` there, if the user agrees.
+   - Let the function save results in the project or in a `dls.Output`, not in `/tmp`, which
+     is not kept. Let it download data sets to `/tmp`: in the project they are kept with
+     every run.
 
 4. Try it on one small file, then run the real input. Keep the process alive until the
    run has started, also with `.submit()`: only this login can renew the download links.
@@ -65,7 +72,8 @@ first, and do not guess a parameter that it does not list.
 5. Files that the function wrote are kept in a private Source of the user. Get them with
    `dls.outputs(RUN_ID)`, which waits until they are saved. `.folder.download()` writes to
    `downloads/`. If you choose another folder, take a new one, never the one with the
-   user's scripts.
+   user's scripts. To go on from a checkpoint, pass its Source path to the next run. A
+   function that saves over it copies it into the project with `shutil.copy` first.
 6. Report the run ID, the returned value, where the files are and the time it took.
    "Submitted" is not "finished".
 
@@ -78,6 +86,8 @@ first, and do not guess a parameter that it does not list.
 - Match other errors with
   [the tables](https://docs.dreamlake.ai/lakeshore/function-runs#when-something-goes-wrong).
   For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call.
+- Files are missing: `not kept, because it is in /tmp` at the end of the output names them.
+  Change where the program saves and run again.
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
