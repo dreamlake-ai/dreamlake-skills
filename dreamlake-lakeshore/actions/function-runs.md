@@ -87,7 +87,9 @@ first, and do not guess a parameter that it does not list.
   [the tables](https://docs.dreamlake.ai/lakeshore/function-runs#when-something-goes-wrong).
   For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call.
 - Files are missing: `not kept, because it is in /tmp` at the end of the output names them.
-  Change where the program saves and run again.
+  Change where the program saves and run again. After the line `files that your functions
+  write are not kept`, the files of each run are lost until a line says `kept again`: solve
+  the reason that it gives before a long run.
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
