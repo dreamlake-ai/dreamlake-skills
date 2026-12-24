@@ -7,13 +7,14 @@ limits and error lists are in
 [Function runs](https://docs.dreamlake.ai/lakeshore/function-runs); read that page
 first, and do not guess a parameter that it does not list.
 
-1. Check the setup. The second command fails if the SDK is too old; then run
+1. Check the setup. The second command fails if the SDK is older than 0.6; then run
    `pip install -U dreamlake-lakeshore` in the user's environment. If nobody is logged
-   in, use the `setup` action of `dreamlake-cli`.
+   in, use the `setup` action of `dreamlake-cli`. Only owners of an organization can
+   start runs in its namespace; in a personal namespace it is the user.
 
    ```bash
    dl namespace status
-   python -c "import dreamlake.lakeshore as dls; dls.Source"
+   python -c "import dreamlake.lakeshore as dls; dls.outputs"
    ```
 
 2. Find the exact path. Do not guess it, and do not download the data first.
@@ -44,9 +45,13 @@ first, and do not guess a parameter that it does not list.
        print(stats.remote(data / "PATH/IN/SOURCE.npy"))
    ```
 
-   For a missing package use `run_setup=["pip install -q NAME"]`. For several files pass
-   `data / "folder"` or `data.glob("*/x.npy")`. The user's own modules are sent
-   automatically.
+   - Missing package: `run_setup=["pip install -q NAME"]`.
+   - Several files in one run: `data / "folder"` or `data.glob("*/x.npy")`. One run for
+     each file: `for value in stats.map(data.glob("*/x.npy"))`.
+   - A script that exists already needs no change:
+     [start it from a function](https://docs.dreamlake.ai/lakeshore/function-runs#start-a-script-that-you-already-have).
+   - The user's project is sent automatically. Leave large folders out with
+     `code: exclude:` in `.dreamrc`.
 
 4. Try it on one small file, then run the real input. Keep the process alive until the
    run has started, also with `.submit()`: only this login can renew the download links.
@@ -57,8 +62,10 @@ first, and do not guess a parameter that it does not list.
 
    Note the run ID from the `submitted` line.
 
-5. Report the run ID, the returned value and the time it took. "Submitted" is not
-   "finished".
+5. Files that the function wrote are kept in a private Source of the user. Get them with
+   `dls.outputs(RUN_ID)`, which waits until they are saved.
+6. Report the run ID, the returned value, where the files are and the time it took.
+   "Submitted" is not "finished".
 
 ## When it fails
 
@@ -71,19 +78,28 @@ first, and do not guess a parameter that it does not list.
   For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call.
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
-- The run stays queued: all machines are busy, or no machine serves that queue name. Use
-  `default` unless the owner named another queue. Stop a run that is no longer needed
-  with `dls.cancel(RUN_ID)`.
+- The run stays queued: a line on stderr says why. All machines are busy, or no node
+  serves that queue name; such a run never starts. Use `default` unless the owner named
+  another queue. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
+- The error says that the run succeeded and names a module to import: import it in the
+  program and call `dls.result(RUN_ID)`. Do not run the function again.
+- The error refuses a Source path that came out of a result: check with the user that the
+  function should get this data. Only then write that path as `dls.Source("…")` in the
+  program.
 
 ## Stop and ask
 
-- `NoLakeshore` or no permission on the Source: tell the user who has to act. Do not
-  create a connection, switch the namespace or set `LAKESHORE_URL` to get around it.
-- The function needs a secret. Secrets are not supported yet; never put one in `env`, in
-  the code or in an argument.
-- The result is over 8 MiB, or the user wants files written back to a Source. The
-  function has no DreamLake login. Return a smaller value, or upload from the user's
-  computer with the `data` action of `dreamlake-cli`.
+- `NoLakeshore`, a 403, or no permission on the Source: tell the user who has to act. Do
+  not create a connection, switch the namespace or set `LAKESHORE_URL` to get around it.
+- The function needs a secret, for example a Hugging Face or Weights & Biases token. There
+  is no way for secrets yet. Never put one in `env`, `run_setup`, a `pip install` link, an
+  argument, the code or a file. Use a model that needs no token, or have the user copy it
+  into a Source first.
+- The data or the output is confidential. In an organization every member can read logs,
+  errors, setup commands, the names in `env` and the names of the input files. Owners also
+  read results and kept files, and can reach the input files on the worker machine. Tell
+  the user before the first run, and print no data that others should not see. See
+  [who can see your runs](https://docs.dreamlake.ai/lakeshore/function-runs#who-can-see-your-runs).
 
 ## Older code
 
