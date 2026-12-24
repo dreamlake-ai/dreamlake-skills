@@ -1,6 +1,63 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.201.3 d12a7aec; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.3 d4cd179f; do not edit -->
 
 # Release notes
+
+## 0.202.3 — Retained workers and gated native tools
+
+- The native CLI includes an internal installer for an immutable worker at an exact version, platform and checksum. It preserves the normal launcher and shell configuration. The installation receipt still reports `workerProtocol: null`; a separate no-model probe checks the local worker/provider interface and reports `auth: not_checked`.
+- Native and npm packages dispatch the closed worker and probe selectors before normal account/settings startup. Native binaries now use an explicit entry module; Windows installation and command-alias checks passed after earlier CI exposed missing dispatch. npm cannot be retained as a native worker.
+- The SDK adds run-bound native Toolbox methods and target environment/command records. `--native-toolbox` requires private state and a release-qualified provider/version table. **That table is empty**, so the flag refuses and no Toolbox capability is advertised. Unknown calls are observed by exact identity, never resolved by repeating an invoke POST.
+- Public target execution remains refused before local preparation or provider work. The runner does not advertise target relay support or invent completion after a target or malformed claim. Automatic target setup and real target execution still require their separately supported server and caller paths.
+
+Generated fixtures exercised the repository’s compiled JavaScript entry and retained Linux binary against a pinned backend parser. The published retained Linux worker separately passed all 12 native cases, including probe, new/continued turns, cancellation and output limits. The generated, published npm launcher is a different entry: its cancellation case failed because stopping the wrapper did not stop its native child. That correction remains open; the full 25-case published-package check has not passed. These are generated-provider compatibility checks, not real provider sign-in or remote execution acceptance. Provider completion, unresolved tool effects and unclosed local work retain their separate accounting.
+
+The embedded skill remains v2026.12.23.1. No provider authentication, global configuration or machine provisioning is performed by this release. See [runner limits](cli-sessions-control.md#native-toolbox-and-retained-target-workers-cli-02023), [retained workers](https://cli.dreamlake.ai/sandboxes#retained-workers-and-target-execution-cli-02023) and the [SDK contract](https://cli.dreamlake.ai/dev/typescript-api#run-bound-native-tools-and-target-records-cli-02023).
+
+## 0.202.2 — Guarded setup for an enrolled runner host
+
+- `dl sessions serve --state-dir ABS --sandbox-host namespace/group/host` uses the selected host's existing local Nymph enrollment to bind a runner before it accepts work. It requires the matching server protocol and your personal runner namespace; it does not enroll a machine or change provider authentication.
+- Setup saves each registration and proof intent before sending. A confirmed clean retirement permits restart with the same runner identity and an archived prior generation. Unknown outcomes remain recorded and are never automatically replayed or repaired by choosing another identity.
+- The TypeScript API adds `sessions(ns).runners.sandboxBindingCapabilities`, `get`, `sandboxRegister` and `retire`. These perform remote protocol operations only; they do not read a local key or start a runner.
+- The signer accepts the supported file-explorer and session-archive enrollment tables while preserving strict authority and filesystem checks.
+- Quoted session-search phrases now match whitespace runs, including line breaks (#921).
+
+Two setup generations passed on one selected Linux host using the reviewed candidate: same runner and context, distinct bindings, exact predecessor/archive checks and confirmed offline retirement. Both handled zero provider commands. An earlier generation-two HTTP 409 remains unexplained and its unknown local record is retained; the fresh result does not erase that failure.
+
+This adds no OS isolation, remote process placement, target-worker installation or general provider readiness. An existing supported enrollment and private runner state are required. The embedded skill remains v2026.12.23.1; DSH support remains internal and unused. See [host-bound setup](cli-sessions-control.md#bind-this-runner-to-its-enrolled-host) and the [guarded API](https://cli.dreamlake.ai/dev/typescript-api#guarded-runner-setup-api).
+
+## 0.202.1 — Runner-to-host sandbox bindings
+
+- `dl sandboxes bindings create`, `prove`, `read` and `revoke` manage a record that ties one session runner to one exact host enrollment (#919). The TypeScript API adds the matching `sandboxes(runnerNs).bindings.create`, `prove`, `get` and `revoke`.
+- `--namespace` is required and names the runner owner's personal namespace; your active login is not used in its place. The host's namespace is a separate value, `--host-namespace-id`.
+- You choose the `--request-id` for `create`, and the command prints it before it sends the request. Each command sends one request and never retries.
+- A change is reported as `refused` only when the server's answer rules out that it was applied. Any other failure after sending is `unknown`: keep the request ID and its input, or the binding ID, and read the current state before you send anything else.
+
+Limits:
+
+- These commands sign nothing, and no signer is configured for you. You submit a signature that a separately configured signer already made.
+- Rotated host keys do not work yet. The first deployed server version checks a signature against the host's original enrollment key.
+- A complete signed binding on a live server is not yet verified. A binding adds no isolation and does not choose where a sandbox runs.
+
+This needs a server that has the sandbox binding routes. See [Bind a runner to a host](https://cli.dreamlake.ai/sandboxes#bind-a-runner-to-a-host) and the [TypeScript API](https://cli.dreamlake.ai/dev/typescript-api#runner-bindings). The other sandbox and process commands shipped in 0.202.0. The embedded skill remains v2026.12.23.1.
+
+Also in this release: internal DSH journal support for capturing, handing off and committing output in bounded steps (#916, #917, #918). Nothing uses it yet, and it adds no DSH command, runtime or runner capability.
+
+## 0.202.0 — Match snippets in session search
+
+- `dl sessions search` and `dl sessions list --query` print up to 3 short excerpts under each result row, so you can see where the words matched in the uploaded conversation text. Every occurrence of each search term is bold when the output is a terminal; piped output and `NO_COLOR` stay plain, and `FORCE_COLOR` turns bold on. A leading or trailing `…` marks an excerpt cut from longer text.
+- `--json` returns the server's `match` object on each session unchanged. Rows without a match print as before.
+
+This needs a server that returns match snippets. The embedded skill is pinned to [v2026.12.23.1](https://github.com/dreamlake-ai/dreamlake-skills/releases/tag/v2026.12.23.1).
+
+Also in this release:
+
+- Sandbox and literal-argv process API in the SDK and CLI (#907).
+- DSH replay keeps attempt outcomes and uncertainty (#908).
+- DSH no longer sends its plugin inventory in model requests (#910).
+- Internal DSH waits for human input are bounded (#912).
+- Owned DSH attempt history is projected into public event candidates (#913).
+- skills.lock is bumped to v2026.12.23.1 (#914).
+- Internal DSH journal operations are serialized, and turn-start claims are kept (#915).
 
 ## 0.201.3 — Separate runner state and standalone Codex sessions
 

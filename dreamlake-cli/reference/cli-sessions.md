@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.201.3 d12a7aec; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.202.3 d4cd179f; do not edit -->
 
 # Terminal sessions
 
@@ -726,6 +726,9 @@ dl sessions search "RTC" --owner geyang --page-size 25 --json
 same namespace, scope, owner/team, machine, sort, archive, and pagination filters.
 Continue with the returned `--cursor` and the same query and filters. Searching
 never starts, resumes, or attaches to a session and does not scan remote files.
+When the match is in uploaded conversation text, up to three excerpts print under
+the row with each search term in bold (plain when piped or with `NO_COLOR`; set
+`FORCE_COLOR` to keep bold in a pipe). `--json` includes the same `match` object.
 The existing `dl sessions --query "query"` form remains supported.
 
 Use `--search-in title` to search session titles only, or `--search-in all` for

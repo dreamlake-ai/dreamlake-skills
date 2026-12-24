@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.201.3 d12a7aec; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.3 d4cd179f; do not edit -->
 
 # Session control plane
 
@@ -26,6 +26,8 @@ dl sessions serve --once --json
 dl sessions serve --max-human-permission full-access
 # Run a separate runner with its own identity, and host its Codex tmux sessions outside the shared app-server:
 dl sessions serve --state-dir /home/me/.dreamlake/runners/codex --codex-standalone
+# CLI 0.202.2+: bind to an already enrolled host with an existing local signer:
+dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host
 ```
 
 The runner registers itself under your personal namespace with a stable key
@@ -76,11 +78,52 @@ started the session, or to the single online runner; with none or several
 online the command is refused (`session_runner_offline`,
 `session_runner_ambiguous`) rather than queued blindly. A runner is online
 while it keeps claiming and renewing. On Ctrl-C, SIGTERM, `--once` or a fatal
-error it abandons its long poll, posts the receipts of commands in flight and
+error the ordinary runner abandons its long poll, posts the receipts of commands in flight and
 then deregisters itself (`DELETE /namespaces/:ns/session-runners/:id`,
 `sessions(ns).runners.deregister`) so it is listed offline at once. A server
 without that route answers 404; the runner logs it and the server lists it
 offline once its 90 s heartbeat window passes.
+
+### Native toolbox and retained target workers (CLI 0.202.3)
+
+CLI 0.202.3 includes internal support for a run-bound native toolbox and
+retained target workers.
+They do not create another chat: native execution remains bound to the same
+canonical conversation and thread. A provider's native child tree is separate
+from that thread hierarchy.
+
+`--native-toolbox` is an explicit opt-in and requires a private `--state-dir`.
+It is also gated by a release-qualified provider/version table covering every
+provider that the runner advertises. **That table is currently empty**, so the
+flag refuses with `native_toolbox_unavailable`; it does not enable a capability,
+run a paid startup probe or accept a user override as qualification. An already
+retained unresolved toolbox call can receive an exact owner-authorized,
+GET-only status observation under the state-directory lock before that refusal.
+A fresh unqualified start does not register, set up a sandbox or launch a provider.
+
+When supported, the parent runner keeps the DreamLake bearer and the provider
+receives a private, run-bound tool channel. This is a cooperative same-Unix-user
+boundary, not operating-system isolation. Unknown tool outcomes remain in the
+journal and are inspected by call identity; the runner never repeats a tool
+POST to resolve uncertainty. Provider completion and tool uncertainty are
+separate. Local work that has not ended retains the state lock; settled but
+unknown remote effects still prevent clean retirement or new work through
+retained state.
+
+The CLI also contains an internal retained-worker installer and a separate
+no-model probe. Installation reports `workerProtocol: null`: it proves retained
+bytes, version, checksum and Unix owner, not provider authentication or protocol
+readiness. A successful separate protocol-1 probe reports `auth: not_checked`.
+These internal selectors are not a public remote-setup command.
+
+Target environment and command records can be decoded by this SDK, but this
+runner does **not** advertise target relay support. A valid target command is
+refused as `target_execution_unavailable` before local workspace, journal or
+provider execution; the runner stops admission without inventing a terminal
+receipt or clean host-bound retirement. A malformed returned target command is
+a request-sent uncertainty, not proof that the claim had no effect. Automatic
+target setup and target execution need their own server, published worker and
+reviewed caller support; installing this CLI alone does not enable them.
 
 ### Separate runner state
 
@@ -108,7 +151,8 @@ commands, of a different one. With several runners online, pass `--runner`.
   it. A second one is refused (`runner_state_in_use`). The default layout has no
   such lock.
 
-A runner that exits normally removes its lock. After a crash or `kill -9` the
+An ordinary runner that exits normally removes its lock. For a host-bound
+runner, follow the stricter setup recovery rules below. After an ordinary runner crash or `kill -9` the
 lock stays, and the next start is refused, because a process ID alone does not
 prove that the old runner is gone. Check that the process named in the message
 has ended, delete `session-runner.lock`, and start again; keep the other files.
@@ -118,6 +162,73 @@ Inspect the journal of such a runner with `dl sessions runner-journal
 Only the runner's own state is separate. Provider logins and transcripts, the
 tmux server and `~/.dreamlake/worktrees` are still those of your Unix user. A
 tmux session started by one runner is foreign to every other.
+
+### Bind this runner to its enrolled host
+
+Available in CLI 0.202.2 and later, on a server with the guarded setup protocol:
+
+```bash
+dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host
+```
+
+Run this on the selected host as its enrolled Unix user. The host must be owned
+by your signed-in DreamLake account and have exactly one matching enrollment.
+Linux and macOS use the existing private Nymph enrollment in that user's home;
+setup neither enrolls a machine nor copies credentials. The runner belongs to
+your personal namespace. The host's namespace can be different; an explicit
+`--namespace` must still match your personal namespace.
+
+Setup acquires the private state-directory lock first, freezes the configured
+server and login, and checks the server's complete guarded-registration
+protocol before inspecting the local signer. Only a successfully admitted
+signer advertises `sandboxBindingVersion: 1`. A server without that protocol
+is refused; there is no downgrade to ordinary registration. Provider readiness
+is checked with help commands only, without a model prompt.
+
+Registration, binding creation and proof each have a durable intent and are
+sent once within one 60-second setup window. Work and retained-command recovery
+start only after the verified receipt is saved and current authority is read
+back. An aborted request, lost response or invalid response may have changed
+remote state: its intent is retained and is never automatically resent.
+Synchronous filesystem and key operations cannot be interrupted; the time
+budget is checked around them.
+
+On a signal, fatal error, or claim refusal, one 60-second drain starts
+immediately. A normal `--once` command keeps its existing execution deadline;
+its drain starts after execution settles, before event and receipt delivery.
+The issued long poll is allowed to answer; a command received after shutdown
+is not executed. The runner waits for started renewals,
+heartbeats and receipts. At the deadline it aborts its owned executions, leaves
+the lock and unclosed record, and exits unsuccessfully. No clean closure is
+claimed from a rejected or merely settled request with an unknown outcome.
+Claim contention, an expired lease or proof, a later long-poll refusal, and
+reconciliation refusals can follow remote writes. These require inspection
+instead of an automatic clean restart. This initial path also conservatively
+refuses clean retirement after a stale heartbeat (`accepted: false`), even though that is a valid
+server response; it does not treat it as confirmation for retirement.
+
+After a known drain, the runner sends one retirement request guarded by its
+registration epoch and binding, with a separate five-second timeout. It saves
+the confirmed offline receipt before releasing the lock. Restart with the same
+flags and directory checks that exact offline state, account, server, host,
+enrollment and key fingerprint, then creates a new generation with the same
+runner identity. It retains the previous closed record unchanged. Up to 1,024
+generations are supported; archives are never restored, elected or pruned.
+
+Only a confirmed closed record can restart. Retained intent, unknown outcome,
+changed key, stale runner state or interrupted archive writes stop setup.
+Removing the lock, changing flags, using `runner-journal --acknowledge`, or
+creating another identity is not a supported repair. Keep the directory for
+inspection; do not delete its records to bypass a refusal. A directory with
+setup history is also refused without `--sandbox-host`.
+
+This setup is not OS isolation or proof of process placement. It does not
+change provider authentication, permission levels or canonical-chat writer
+fences. Two setup generations passed on one selected Linux host using the
+reviewed candidate, with the same runner identity, confirmed retirement and
+no provider commands. This is not acceptance for every host or provider. An
+earlier uncertain attempt remains preserved; do not treat a later success as
+recovery of its unknown outcome. See [runner bindings](https://cli.dreamlake.ai/sandboxes#bind-a-runner-to-a-host).
 
 ### Codex outside the shared app-server
 

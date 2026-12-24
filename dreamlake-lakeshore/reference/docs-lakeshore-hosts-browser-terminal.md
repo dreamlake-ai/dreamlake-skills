@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.375 4a9fbec4d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.385 ac4a1d5a3; do not edit -->
 
 # Browser terminal
 
@@ -1282,9 +1282,23 @@ bookmark count limit. `sort=created` is the default; `sort=recent` orders by
 are `null`: those two describe a host metadata observation, and activity can
 also come from hooks or an uploaded archive (see
 [Optional conversation archives](#optional-conversation-archives)). `q` searches saved
-metadata; repeated `machineId` values restrict machines. Clients that also
-match their displayed machine names can pass repeated `matchMachineId` values
-alongside `q`. Change the search or sort by starting a new cursor sequence.
+metadata. Its terms are ANDed: every term must match, though different terms may
+match different fields. A `"quoted phrase"` counts as one term, and at most 8
+terms are used. Matching is case-insensitive and literal, so `+` or `[` match
+themselves. Spaces inside a quoted phrase match any spacing, including line
+breaks. The id fields (`targetId`, `codexSessionId`) match only id-like
+terms: 6 or more characters of `[A-Za-z0-9_-]` with at least one digit, such
+as `a1b2c3`. Each search row carries `match: {fields, snippets}`: `fields` names
+where terms matched (`title`, `cwd`, `repository`, `machine`, `user`, `id`,
+`body`), and `snippets` (`text`, `cutStart`, `cutEnd`) is present only for
+conversations the reader may search.
+
+Repeated `machineId` values restrict machines. Clients that also match their
+displayed machine names pass repeated `matchMachineTerm=<termIndex>:<machineId>`
+values: that machine satisfies only the term at that zero-based index, so
+`q=deploy box-1` with `matchMachineTerm=1:<machineId>` still needs `deploy`
+elsewhere. The legacy `matchMachineId` satisfies every term. Change the search
+or sort by starting a new cursor sequence.
 
 `GET /namespaces/:namespace/sessions/attention` returns the personal namespace
 owner's sidebar summary: `needsInput`, `error`, and the newest 20 `sessions`

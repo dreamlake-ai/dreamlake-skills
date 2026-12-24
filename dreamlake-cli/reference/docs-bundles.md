@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.375 4a9fbec4d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.385 ac4a1d5a3; do not edit -->
 
 # Bundles
 
@@ -14,12 +14,16 @@ three.js. Each part you can load by name is an **entry**.
 The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/8#bundle-readme)
 includes the mug, the robot, the policy and the rest of the scene.
 
-Select **Pour milk** to run just that action. Open **State** to compare
-the force the robot requests with the force at each finger. Set **Trial**
-to **Mug 12 cm right** and try again. The same policy uses the new position
-to aim the pour.
+Select **Pour milk** to run one action. Drag the ruler to pause the simulation
+and inspect a moment in the run. Switch to **Curves** to compare
+the force on each finger with the force the robot requested. Open **Joints**
+to see the arm angles, or enter `J4` in **Filter signals** to follow one
+joint. Switch to **Timeline** to see the action at the same instant.
 
-[Try the same table with four other robots](https://docs.dreamlake.ai/environments).
+In **State**, set **Trial** to **Mug 12 cm right** and try again. The same
+policy uses the new position to aim the pour.
+
+[Continue through the spill and wipe](https://docs.dreamlake.ai/environments).
 
 <a id="bundle-and-entry"></a>
 <a id="a-bundle-is-a-unit-of-release"></a>
