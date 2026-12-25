@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-agents",
-  "description": "Create and maintain DreamLake agent definitions, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p.",
+  "description": "Create and maintain DreamLake agent definitions, use resource APIs, arrange Thread windows, run authorized remote commands through the built-in agent, read or reduce its Assistant connections, act in connected apps such as Gmail, and delegate tasks to the user's DreamBot with dreambot -p.",
   "requires": [
     "dreamlake-cli",
     "dreamlake-links"
