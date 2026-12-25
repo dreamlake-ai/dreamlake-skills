@@ -60,7 +60,7 @@ unavailable; do not pause, ask for a repository or retry only to obtain one.
 
 Check `dl artifact push --help` and `dl artifact meta set --help` for the
 options the installed release supports. Facts and formats:
-[artifact source association](../reference/cli-artifacts.md#artifact-source-association).
+[artifact CLI reference](../reference/cli-artifacts.md) (section "Artifact source").
 
 ## Static builds
 

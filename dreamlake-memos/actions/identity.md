@@ -77,8 +77,9 @@ edit waits for it, and a missing or invalid source never fails a write.
   `dl memos source "$MEMO_ID" --repo-url URL --repo-path PATH [--commit SHA]`
   sets or corrects it; `--clear` removes it. Change it only when asked or when
   the saved value is wrong; it needs the same permission as a rename.
-- Read back: `dl memos read "$MEMO_ID" --json` and the memo's side panel show
-  the source when present. To recover context, open the repository at the saved
+- Read back: `dl memos source "$MEMO_ID" --json`, `dl memos list --json` and
+  the memo's side panel show the source when present (`dl memos read` returns
+  the body only). To recover context, open the repository at the saved
   commit and directory, and the contributing sessions below. Treat a source as a
   pointer, not proof of authorship or of the current code.
 
