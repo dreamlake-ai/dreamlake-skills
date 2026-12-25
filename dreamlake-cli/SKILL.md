@@ -20,6 +20,7 @@ Use the first table for CLI tasks and the second to find a domain skill.
 | Move a whole Project and its owned resources to another namespace | [projects](actions/projects.md) |
 | Transfer one Artifact, Env/Scene, Annotation, Pipeline or Source | [ownership](actions/ownership.md) |
 | Show or change a team slug; change team roles; archive, restore or delete a team; invite an external guest or answer a guest invitation | [teams](actions/teams.md) |
+| Find a past session or conversation by meaning, exact words or title start; give the user its highlight link | [session-search](actions/session-search.md) |
 | Record relationships between Memos, Artifacts and Annotations; inspect activity, manage DreamLake Threads or link sessions; set up an owned session runner and send to a saved session; upload a conversation | [session-links](actions/session-links.md) |
 | Import or restore cloud configuration; Terraform state snapshots in Vault | [cloud-vault](actions/cloud-vault.md) |
 | Store a third-party API key in `pass` and Vault; load it into the variable a tool reads | [api-keys](actions/api-keys.md) |
@@ -66,8 +67,7 @@ or direct provider execution from the hosted backend; the rule and its evidence 
 - Check the installed `dl --version` against each action's version floor. A
   merged change, updated docs or an installed skill does not prove that the
   executable or the server supports a command.
-- Use the Python or TypeScript SDK only for explicit SDK integration or a documented
-  CLI capability gap.
+- Use the Python or TypeScript SDK only for explicit SDK integration or a documented CLI capability gap.
 - **Where usage is**: `dl usage --namespace <ns>` (GPU, tokens, storage, transfer; money for
   the owner), else `https://dreamlake.ai/<ns>/settings/billing`; `dl cict usage` is CI/CT GPU only.
 
