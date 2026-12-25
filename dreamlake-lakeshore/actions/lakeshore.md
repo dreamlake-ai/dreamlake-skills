@@ -3,6 +3,8 @@
 Read the `setup` action of `dreamlake-cli`, then identify the requested layer before giving commands.
 A Host and a worker are not mutually exclusive machine types: the same Host can
 support development, terminals and one or more queue-consuming worker processes.
+[Function runs](function-runs.md) go only to
+[compute nodes](#compute-nodes-machines-that-run-functions).
 
 ## Fabric: Add Host for machine identity, connectivity and management
 
@@ -52,11 +54,11 @@ workers before creating duplicates. Use the deployed Lakeshore worker tooling
 to register/configure the daemon or worker process, associate it with the queue,
 and start consumption. Check actual command help/API support instead of inventing
 a `dl queues` registration or submission command. Host enrollment does
-not perform these Runtime steps. A development Host may also run these workers.
+not perform these Runtime steps.
 
 Verify worker association and readiness for the selected queue, run a small
-[function](function-runs.md) on that queue, and inspect its result. The worker takes
-functions only if it has Docker and function runs are turned on in its configuration.
+[function](function-runs.md) on that queue, and inspect its result. For this, the
+machine must be a [compute node](#compute-nodes-machines-that-run-functions).
 Host online status and collection visibility alone do not prove worker readiness.
 
 To dedicate a worker to one queue, create the queue, then
@@ -64,6 +66,25 @@ To dedicate a worker to one queue, create the queue, then
 (CLI 0.94.0+) while its claims are disabled, read the pin back, and only then
 enable claims. Undo in reverse: disable claims and confirm `claimJobs: false`
 before clearing the pin. Changing a pin needs ownership of the worker's host.
+
+## Compute nodes: machines that run functions
+
+A connected Host gets no function runs until an owner switches it on as a compute node.
+For every new machine this is off. A compute node also needs Docker, and a worker with
+function runs turned on in its configuration.
+
+```bash
+dl queues workers CONNECTION --namespace NAMESPACE
+dl queues worker-compute CONNECTION WORKER_ID --namespace NAMESPACE
+dl queues worker-compute CONNECTION WORKER_ID --enable --namespace NAMESPACE
+```
+
+The first command shows the worker IDs and the column `compute_node`. The second one shows
+the setting and why a compute node gets no function runs now. Use `--enable` only if an
+owner names this machine: other people's functions then run on it. After `--disable`, the
+runs there go on and new ones need another compute node; if none is left, they are refused.
+The website has the same switch on the worker's page at
+`https://dreamlake.ai/NAMESPACE/topology`. If `dl` does not know the command, update it.
 
 ## Queue mount: client access configuration
 

@@ -4,7 +4,8 @@ Add Host is the Fabric layer for machine identity, connectivity and management,
 including development, SSH, terminals and remote commands. No queue mount or
 queue consumer is required. Select an authorized execution connection with the
 same DreamLake owner as the host name prefix. A Runtime worker is a separate
-process bound to a queue; the same Host can support development and workers.
+process bound to a queue; the same Host can support development and workers. It gets
+function runs only as a [compute node](lakeshore.md#compute-nodes-machines-that-run-functions).
 Use the [Runtime worker route](lakeshore.md#runtime-attach-a-worker-process-to-a-queue)
 for queue association, consumer readiness and job-consumption verification.
 
