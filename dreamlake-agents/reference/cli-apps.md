@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/apps.md at 0.202.10 1936b3d4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/apps.md at 0.202.11 5fe3a646; do not edit -->
 
 # Agent apps
 
@@ -6,16 +6,17 @@ Available in CLI 0.108.0 and later.
 
 This surface requires a server with Agent Apps enabled through the Connection v1 plane, provisioned indexes, and operator-configured provider OAuth clients. Source implementation and fixture tests do not establish production availability. Run `dl apps list` to check the target server; providers marked `ready: false` need operator setup.
 
-App connections belong to your personal namespace. Connecting an account does not grant agent access. Grants apply to DreamLake's built-in agent, and each conversation turn also needs the **Apps** option enabled. Team and project membership do not inherit these accounts.
+App connections belong to your personal namespace. A connected account is available to DreamLake's built-in agent at once, for reads and for the writes the provider authorized, until you turn its access or sending off. A web chat turn also needs **Full access** to write. Team and project membership do not inherit these accounts.
 
 ## Connect and verify
 
-Slack read consent covers accessible public/private conversations, direct messages, and files. Plaud exposes synced recordings, transcripts and existing summaries. Plaud remains read-only. Tokens stay on the server; the CLI opens the existing Connection OAuth browser flow.
+Slack read consent covers accessible public/private conversations, direct messages, and files. Plaud exposes synced recordings, transcripts and existing summaries. Plaud remains read-only. Gmail sign-in covers searching and reading mail, labels, drafts, sending and moving to Trash in one consent; permanent deletion is not offered. Tokens stay on the server; the CLI opens the existing Connection OAuth browser flow.
 
 ```bash cli-help="apps"
 dl apps list --json
 dl connection oauth create --connector slack-mcp --label "Work Slack" --access read
 dl connection oauth create --connector plaud-mcp --label "My Plaud" --access read
+dl connection oauth create --connector gmail --label "My Gmail"
 ```
 
 Use the connection ID from the completed OAuth result or `apps list`. Pass `--namespace <personal-slug>` when your active namespace is an organization.
@@ -24,11 +25,13 @@ Use the connection ID from the completed OAuth result or `apps list`. Pass `--na
 dl apps grant <connection-id>
 ```
 
+`grant` restores an account whose access you turned off. It allows reads only and turns the account's writes off unless you add `--send`.
+
 ```bash cli-help="apps check"
 dl apps check <connection-id> --json
 ```
 
-`check` verifies authentication and supported tool discovery without reading account content; it does not grant access. `tools` requires an enabled grant and returns reviewed tools with current argument schemas. Unknown provider tools are excluded. Tool names and schemas can change: discover before constructing an input file.
+`check` confirms that DreamLake has a stored sign-in for the account and can list its tools. It reads no account content and grants no access. It is not proof that the app accepts the sign-in now: Gmail's tool list is built into DreamLake, so `check` can succeed without asking Gmail, and `verifiedAt` is only the time of the check. An ordinary read, such as `gmail_list_labels`, shows whether Gmail accepts the sign-in at that moment. Never send a message to test a connection. `tools` needs the account's access to be on and returns reviewed tools with current argument schemas. Unknown provider tools are excluded. Tool names and schemas can change: discover before constructing an input file.
 
 ```bash cli-help="apps tools"
 dl apps tools <connection-id> --json
@@ -73,7 +76,7 @@ dl apps review app <connection-id>
 
 `review` prints a private link to the page or one section: `slack` (DM routing and Slack tools), `slack-history`, `dreamlake-data`, or `app` with a connection ID. Links open `/settings?open=connections` for the signed-in person and only select a section; they never start sign-in, consent or a change. Keep them private.
 
-## Read and prepare
+## Read and write
 
 Write the discovered tool's arguments to a JSON object in a local file, maximum 16 KiB. Do not put OAuth tokens in that file.
 
@@ -81,7 +84,7 @@ Write the discovered tool's arguments to a JSON object in a local file, maximum 
 dl apps read <connection-id> <read-tool> --input-file query.json --json
 ```
 
-Slack sending needs a separate provider authorization and an explicit grant. This still only lets the agent prepare proposals.
+Slack sending needs its own provider authorization. Gmail's sign-in already includes it. If you turned an account's writes off, turn them back on with `--send`.
 
 ```bash
 dl connection oauth reconnect <connection-id> --connector slack-mcp --access read-write
@@ -92,7 +95,48 @@ dl apps grant <connection-id> --send
 dl apps prepare <connection-id> slack_send_message --input-file message.json --json
 ```
 
-Preparing does not send a message. The response contains an action ID and a browser review path. Review the destination, thread, message, connection and account. Proposals expire after ten minutes; changes to credentials, grants, connection settings or the tool schema invalidate them.
+**`prepare` can send at once.** The tool's policy decides:
+
+- `allow`, the default for most write tools: the write runs immediately, once, and the response carries its outcome.
+- `ask`: nothing is sent. The response has `state: "prepared"` and an action ID to review. Check the destination, content, connection and account. The proposal expires after ten minutes, and changes to credentials, grants, connection settings or the tool schema invalidate it.
+- `disable`: the write is refused.
+
+To look at one message first, read your input file before you run `prepare`. To have every use of a tool wait for confirmation, change its policy. This is a lasting setting. Without `--apply` the command only shows the plan:
+
+```bash
+dl apps set app.<connection-id>.tool.gmail_send ask
+dl apps set app.<connection-id>.tool.gmail_send ask --apply
+```
+
+### Outcomes
+
+`prepare`, `confirm` and `receipt` report a `state`:
+
+| `state` | Meaning | Do |
+|---|---|---|
+| `prepared` | Waiting for your review. Nothing was sent. | `dl apps confirm <action-id>` or `cancel`. |
+| `completed` | The app accepted it. For an email, Gmail accepted it for sending; this doesn't prove that the recipient got it. | Nothing. |
+| `failed` | Not carried out. Nothing was sent or changed. | Act on `error`, below. |
+| `uncertain` | It may or may not have taken effect. | Check the account, for an email its **Sent** folder. Do not send it again blindly. |
+| `sending` | Still running, or interrupted. After a minute it counts as `uncertain`. | Read the receipt again. |
+| `cancelled` | You cancelled it before it ran. Nothing was sent. | Nothing. |
+
+For Gmail, a `failed` action has one of these errors, or a DreamLake refusal such as changed access:
+
+| `error` | Cause | Do |
+|---|---|---|
+| `app_reauthorization_required` | Gmail no longer accepts the sign-in. | Reconnect: `dl connection oauth reconnect <connection-id> --connector gmail`, or **Settings → Connections**. |
+| `app_permission_missing` | The account lacks the permission. | Reconnect only if you declined a permission at sign-in. Otherwise ask the account's administrator. |
+| `app_rate_limited` | Gmail's rate or quota limit. | Try again later. Reconnecting doesn't help. |
+| `app_request_rejected` | Gmail did not accept the request, for example an invalid address or a message that no longer exists. | Correct the input. |
+
+The same code can also come back from `prepare` as a request error, before any action exists. Nothing was sent then either, and the command says so with the next step. Other apps can report a refusal after dispatch as `uncertain`, so always judge by `state`, not by `error`.
+
+DreamLake dispatches one action at most once and doesn't retry it. Each `prepare` is a new action, so running it again can send the same message again.
+
+`prepare` exits with 0 when the returned `state` is `completed` or `prepared`, and `confirm` when it is `completed` or you decline. Any other returned state exits with 1. CLI 0.202.10 and earlier exit with 0 from `prepare` for every returned receipt, so read `state` rather than rely on the exit status.
+
+When no usable response arrives, or the error isn't a known refusal made before sending (for example a proxy timeout or a missing receipt), the command says that the outcome is unknown. Find the action with `dl apps list` and read its receipt before anything else. If no action is listed, that alone doesn't prove that nothing was sent.
 
 ```bash cli-help="apps receipt"
 dl apps receipt <action-id> --json
@@ -102,7 +146,7 @@ dl apps receipt <action-id> --json
 dl apps confirm <action-id>
 ```
 
-`confirm` requires an interactive terminal, displays the exact payload, and defaults to declining. It has no `--yes` option and refuses `--json`. The server atomically claims the proposal: repeating confirmation cannot resend it. A lost provider response or failure to persist the outcome yields `uncertain`; inspect the receipt and Slack before creating a new proposal. Confirmation is never exposed as a model tool.
+`confirm` requires an interactive terminal, displays the exact payload, and defaults to declining. It has no `--yes` option and refuses `--json`. The server atomically claims the proposal: repeating confirmation cannot resend it, it only returns the saved outcome. Confirmation is never exposed as a model tool.
 
 ```bash cli-help="apps cancel"
 dl apps cancel <action-id> --json
@@ -116,8 +160,12 @@ Revocation stops future agent use, including returning reads whose grants change
 
 ## GUI and TypeScript API
 
-Open **Assistant connections** at `/<namespace>/builtin-agent/connections`, or use `/go My connections`. In **Apps for your agent**, connect an account, allow reads and check the connection. Enable **Apps** in the agent composer. Prepared Slack messages appear in the same section for exact review and sending. The account Connections screen manages the account lifecycle.
+Open **Settings → Connections**, or use `/go My connections`. Connect an account there and set each write tool to always allow, needs approval or off. In web chat, choose **Full access** for a turn that writes. A write that needs approval appears as a card in the chat.
 
-The TypeScript API provides `client.apps(namespace)` with `list`, `grant`, `check`, `tools`, `read`, `prepare`, `receipt`, `confirm` and `cancel`, and `client.assistantConnections` with `get` and `change(changes, apply)`. It uses explicit DreamLake credentials. The caller must obtain human authorization before `confirm`; do not register that method as an agent tool. Judge each `assistantConnections.change` by each setting's own result; the response's top-level `applied` only echoes the request.
+The TypeScript API provides `client.apps(namespace)` with `list`, `grant`, `check`, `tools`, `read`, `prepare`, `receipt`, `confirm` and `cancel`, and `client.assistantConnections` with `get` and `change(changes, apply)`. It uses explicit DreamLake credentials. The caller must obtain human authorization before `confirm`; do not register that method as an agent tool. `prepare` can carry out the write itself, so check the returned `state` and never repeat a call whose response was lost. Judge each `assistantConnections.change` by each setting's own result; the response's top-level `applied` only echoes the request.
 
-Results and receipts can contain private content. Store exported JSON accordingly. Provider error bodies and OAuth credentials are not part of these results.
+Results and receipts can contain private content, including the message text and an app's own error explanation. Store exported JSON accordingly. OAuth credentials are not part of these results.
+
+## MCP
+
+Neither the hosted DreamLake MCP server nor the local adapter can read or send mail or messages in a connected app, or confirm an action or read its receipt. They only read and tighten the settings above. See [Assistant connections for agents](https://docs.dreamlake.ai/agents/assistant-connections#mcp).
