@@ -22,6 +22,23 @@ not infer historical authorship or contributors from titles. Read-only work adds
 no affiliation; resource sharing and linking never grant terminal access. See
 [link memos and artifacts](../reference/cli-sessions.md#link-memos-and-artifacts-0780).
 
+## Sessions and GitHub source as optional provenance
+
+Contributing sessions and GitHub source (repository, project-relative
+directory, commit) are two optional links that help recover where a Memo or
+Artifact version came from. Session links keep the automatic mechanism above.
+From the CLI release that ships it, a write run inside a GitHub checkout also
+attaches the source automatically (`DREAMLAKE_SOURCE_DETECTION=0` turns it off).
+Neither is a write permission: a missing link or source never fails or delays
+the content write, and neither is proof of authorship.
+
+To recover context, read both back: `dl sessions resources` or
+`dl resources sessions` for the sessions, `dl memos source MEMO_ID` or the
+artifact version's source for the code, then open the session and the
+repository at the saved commit. Add or fix the source manually through the
+`identity` action of `dreamlake-memos` or the `publish` action of
+`dreamlake-artifacts`.
+
 ## Register a missing native session (CLI 0.82.0+)
 
 With the matching API, a missing native session is registered as metadata only

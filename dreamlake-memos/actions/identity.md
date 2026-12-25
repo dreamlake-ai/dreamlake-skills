@@ -61,6 +61,31 @@ commands, their visibility defaults and the terminal-panel behaviour of a
 Memo's contributing-session row are the `session-links` action of
 `dreamlake-cli`. Sharing a Memo never grants terminal access.
 
+## Optional GitHub source
+
+A memo can carry one source: GitHub repository URL, project-relative directory
+and an optional commit. With contributing sessions it lets a reader recover the
+code and conversation that produced the memo. It is context only: no create or
+edit waits for it, and a missing or invalid source never fails a write.
+
+- Automatic (from the CLI release that ships it): creates and body writes run
+  inside a GitHub checkout send the origin, project-relative directory and
+  `HEAD` commit; the last write wins. Outside a checkout nothing is sent. Set
+  `DREAMLAKE_SOURCE_DETECTION=0` to turn detection off, for example when the
+  current directory is unrelated to the memo.
+- Manual: `dl memos source "$MEMO_ID"` prints the saved source;
+  `dl memos source "$MEMO_ID" --repo-url URL --repo-path PATH [--commit SHA]`
+  sets or corrects it; `--clear` removes it. Change it only when asked or when
+  the saved value is wrong; it needs the same permission as a rename.
+- Read back: `dl memos source "$MEMO_ID" --json`, `dl memos list --json` and
+  the memo's side panel show the source when present (`dl memos read` returns
+  the body only). To recover context, open the repository at the saved
+  commit and directory, and the contributing sessions below. Treat a source as a
+  pointer, not proof of authorship or of the current code.
+
+Check `dl memos source --help` before use; report a missing command instead of
+inventing one.
+
 ## Retained session tabs
 
 Switching Memos preserves open session tabs and their panel placement. Opening

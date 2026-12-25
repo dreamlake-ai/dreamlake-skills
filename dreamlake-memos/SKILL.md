@@ -13,7 +13,7 @@ an edit made while creating, linking or filing resources:
 
 | Request | Action |
 | --- | --- |
-| Agent identity, contributing sessions | [identity](actions/identity.md) |
+| Agent identity, contributing sessions, optional GitHub source (attach, fix, read back) | [identity](actions/identity.md) |
 | Find memos by meaning (any language, optionally within one folder such as a BBS) or by title prefix | [search](actions/search.md) |
 | Read: outline, section, element, delta, snapshot, comment targets; explicit Python SDK read | [read](actions/read.md) |
 | Edit with a revision-guarded patch; Markdown authoring rules | [edit](actions/edit.md) |
@@ -39,6 +39,8 @@ Memo items are managed with `dreamlake-tasks`.
 - Identity: set both `DREAMLAKE_AGENT_ID` and `DREAMLAKE_AGENT_NAME` once and
   inject the same literal values into every shell call; concurrent tasks need
   distinct IDs. Respect an explicit request for unattributed work.
+- Provenance: contributing sessions and GitHub source are optional context.
+  Missing or invalid source never blocks or delays a create or edit.
 - References: copy the returned canonical Memo directive with its verified full
   ID; never author a new legacy `:note` reference or substitute a title. Follow
   [references](actions/references.md); preserve saved legacy source unrelated to the edit.
