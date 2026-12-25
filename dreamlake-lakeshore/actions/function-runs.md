@@ -8,10 +8,11 @@ limits and error lists are in
 first, and do not guess a parameter that it does not list.
 
 1. Check the setup. The second command prints the version of the SDK. If it fails or
-   prints less than 0.6.1, run `pip install -U dreamlake-lakeshore` in the user's
-   environment. If nobody is logged
-   in, use the `setup` action of `dreamlake-cli`. Only owners of an organization can
-   start runs in its namespace; in a personal namespace it is the user.
+   prints less than 0.6.2, run `pip install -U dreamlake-lakeshore` in the user's
+   environment. If nobody is logged in, use the `setup` action of `dreamlake-cli`.
+   In a personal namespace, the user can start runs. In an organization, these people can:
+   its owners, a member who added the connection as a member, and all other members if an
+   owner [lets them](#let-members-start-runs).
 
    ```bash
    dl namespace status
@@ -121,9 +122,17 @@ first, and do not guess a parameter that it does not list.
 
 ## Stop and ask
 
-- `NoLakeshore`, `NOT_ALLOWED`, `NOT_SUPPORTED`, or no permission on the Source: tell the
-  user who has to act. Do not create a connection, switch the namespace or set
-  `LAKESHORE_URL` to get around it.
+- `NoLakeshore`, `NOT_SUPPORTED`, or no permission on the Source: tell the user who has to
+  act. Do not create a connection, switch the namespace or set `LAKESHORE_URL` to get
+  around it.
+- `NOT_ALLOWED`: the user can read runs here, but not start them. The message says who can
+  change that and with which command. Pass both on to the user, and do not switch the
+  namespace without asking.
+- `RUN_NOT_FOUND`: there is no such run, or somebody else started it. Members can wait for,
+  read and cancel only their own runs. For another one, the user has to ask that person or
+  an owner.
+- `QUEUE_NOT_ALLOWED` or `NOT_ALLOWED_FOR_MEMBERS`: a member asked for more than members
+  may have. The message names it. Leave it out, or ask an owner to start this run.
 - The function needs a secret, for example a Hugging Face or Weights & Biases token. There
   is no way for secrets yet. Never put one in `env`, `run_setup`, a `pip install` link, an
   argument, the code or a file. Use a model that needs no token, or have the user copy it
@@ -133,6 +142,22 @@ first, and do not guess a parameter that it does not list.
   read results and kept files, and can reach the input files on the worker machine. Tell
   the user before the first run, and print no data that others should not see. See
   [who can see your runs](../reference/docs-lakeshore-function-runs.md#who-can-see-your-runs).
+
+## Let members start runs
+
+An owner decides this for each connection (CLI 0.204.0+). Switch it on only if the user is
+an owner and asks for it: members' code then runs on the organization's machines.
+
+```bash
+dl lakeshore list --namespace NAMESPACE
+dl lakeshore update CONNECTION --members-may-run on --namespace NAMESPACE
+dl lakeshore show CONNECTION --namespace NAMESPACE
+```
+
+`show` prints the setting. With `off`, members start no new runs; those that they
+submitted go on, and they can still cancel them. The connection must be a management
+connection that an owner added. The limits for members are in
+[Let members start function runs](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#let-members-start-function-runs).
 
 ## Older code
 
