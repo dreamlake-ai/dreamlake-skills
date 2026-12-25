@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.385 ac4a1d5a3; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.396 3a6d66da; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -473,14 +473,14 @@ Artifacts are **private** by default. Choose who can view them:
 |---|---------|--------------|
 | 🔒 private | *(default)* | Only you and namespace members |
 | 🔗 share link | `push --share` | Signed-in recipients with a valid share token |
-| 🔗 unlisted | `--visibility unlisted` (CLI 0.104.8+), or the artifact menu | Anyone with the URL, no login; hidden from public profiles |
+| 🔗 unlisted | `--visibility unlisted` (CLI 0.104.8+), or **Share** in the toolbar | Anyone with the URL, no login; hidden from public profiles |
 | 🌐 public | `push --visibility public` | Anyone, no login |
 
-Choose **Private**, **Unlisted**, or **Public** in the artifact’s **⋯ → Share → Visibility** menu. Unlisted artifacts stay in the owner’s artifact list but are excluded from public profile lists and public feeds. Their direct URLs work without a share token or sign-in. Unlisted is not private: anyone who receives the URL can open it.
+Open **Share** in the artifact’s toolbar and choose **Private**, **Unlisted**, or **Public**. Unlisted artifacts stay in the owner’s artifact list but are excluded from public profile lists and public feeds. Their direct URLs work without a share token or sign-in. Unlisted is not private: anyone who receives the URL can open it.
 
 The artifact metadata endpoint accepts `visibility: "unlisted"`; omitting visibility on later pushes preserves the choice. Copy share link uses the plain URL for both public and unlisted artifacts.
 
-In the artifact's **⋯ → Share** menu, turn on **Most recent version only**
+Open **Share** in the artifact's toolbar and turn on **Most recent version only**
 to let recipients see only the latest registered version. The same link follows
 future updates automatically. Namespace members retain access to history;
 other readers, including public visitors and saved share recipients, cannot
@@ -535,7 +535,7 @@ omitting it on a subsequent push preserves the saved choice.
 
 ### Invite editors (development preview)
 
-From the artifact menu, open **Manage links → Edit invitations**. Create an edit
+Open **Share** in the artifact's toolbar and find **Edit invitations**. Create an edit
 link and copy it to the recipient. They can sign in, accept and publish content
 versions to this artifact. Sharing settings and deletion still require namespace
 access. Organization owners can offer membership with the link. The link lasts
@@ -545,7 +545,7 @@ to withdraw an individual editor’s access.
 ### Share one version
 
 Each share link chooses which version it opens and whether recipients may
-switch versions. In **⋯ → Share → This link**, **Opens** defaults to the version
+switch versions. In **Share → Link settings**, **Opens** defaults to the version
 you are viewing: **Latest · follows updates**, or a fixed version such as
 **v2 · fixed**. **Can switch versions** is on by default.
 
@@ -559,8 +559,8 @@ you are viewing: **Latest · follows updates**, or a fixed version such as
 A link that can switch is the artifact's share link with `?version=2` added;
 the parameter only chooses where it opens. A link that cannot switch is a
 separate, version-locked link with its own token. Sharing the same setting
-again returns the same link. **Manage links** lists the locked links, and
-revokes them one at a time.
+again returns the same link. Once there are locked links, **Manage links** in
+**Share** lists them and revokes them one at a time.
 
 A locked link narrows only recipients it is the sole access for. Namespace
 members, Project readers, and anyone who can open a public or unlisted artifact

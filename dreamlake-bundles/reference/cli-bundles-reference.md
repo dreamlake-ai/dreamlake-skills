@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.202.3 d4cd179f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.202.10 1936b3d4; do not edit -->
 
 # Bundle CLI reference
 
@@ -98,6 +98,7 @@ Publish a URL whose visibility is appropriate for the release audience.
   units and labels estimates. With `--json`, read `manifest.physical` for
   the published values.
 - `deps` lists dependencies as keys. Use `#entry` in the same bundle and `ns/bundle@N#entry` for an external entry. Existing entries can still use the `refs` array. Use one dependency field per entry.
+- A bundle can contain both a `sim` and a `policy` entry. Run `dl bundle list --kind policy` to find bundles containing policies. For a metadata-only listing, set `uses` to `[]` and keep the implementation outside the bundle. A full bundle pull includes files regardless of entry filters. See [Simulators and policies](https://docs.dreamlake.ai/bundles/reference#simulators-and-policies).
 - An `env-set` has a `generator` or an `envs` list, not both.
   `generator.objects` can select objects of another bundle:
   `{"ref": "ns/objects@3", "prefix": "objects/mug-*"}`.
