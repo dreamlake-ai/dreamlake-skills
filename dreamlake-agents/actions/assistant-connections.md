@@ -32,6 +32,10 @@ available, give the user the page instead: the link the CLI printed, or
 `https://dreamlake.ai/settings?open=connections` (on another environment, the
 same path on that environment's web origin). Do not call HTTP routes yourself.
 
+To search, read or send in a connected app, or to explain an action that failed,
+use [Connected apps](connected-apps.md). The MCP tools above only read and change
+settings.
+
 ## Read
 
 Read first and report in the user's terms: who answers Slack DMs, history on or
