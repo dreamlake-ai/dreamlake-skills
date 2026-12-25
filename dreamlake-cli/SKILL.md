@@ -1,6 +1,6 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link writes to agent sessions, manage Vault, register UDFs, push workflows. Routes compute (hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link writes to agent sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 ---
 
 # DreamLake CLI
@@ -26,14 +26,14 @@ Use the first table for CLI tasks and the second to find a domain skill.
 | Store a third-party API key in `pass` and Vault; load it into the variable a tool reads | [api-keys](actions/api-keys.md) |
 | Register UDF or agent definitions from `.dreamrc` | [runnable-register](actions/runnable-register.md) |
 | Execute one registered Python UDF on an owned host | [registered-udf](actions/registered-udf.md) |
-| Bind a registered UDF to a snapshot and locked runtime; execute it on a queue or an owned host's worker | [bound-execution](actions/bound-execution.md) |
+| Read the receipt of an earlier bound UDF execution (`runnable execute` and `dl launch` are switched off) | [bound-execution](actions/bound-execution.md) |
 | Push or list a workflow spec | [workflows](actions/workflows.md) |
 
 ## Domain skills (install by name)
 
 | Task | Skill |
 | --- | --- |
-| Lakeshore, hosts (including sharing a host's connection access), terminal sessions, Slurm and external jobs, machines, Infrastructure Stacks, AWS | `dreamlake-lakeshore` |
+| Run a Python function on a remote GPU with DreamLake data; Lakeshore, hosts (including sharing a host's connection access), terminal sessions, Slurm and external jobs, machines, Infrastructure Stacks, AWS | `dreamlake-lakeshore` |
 | Save or manage web and DreamLake URLs as files | `dreamlake-links` |
 | Publish, version, share, restore artifacts | `dreamlake-artifacts` |
 | Configure local session Sources, archive destinations, upload consent and historical coverage | `dreamlake-session-archives` |
@@ -50,8 +50,8 @@ Use the first table for CLI tasks and the second to find a domain skill.
 
 ## Launch-server requirement
 
-Any workload or machine launch must go through an explicitly user-configured launch server, never service IAM
-or direct provider execution from the hosted backend; the rule and its evidence standard are the `machines` action of `dreamlake-lakeshore`.
+Any workload or machine launch must go through an explicitly user-configured launch server, never service IAM or direct
+provider execution from the hosted backend; the rule, its evidence standard and the exception for function runs are in `dreamlake-lakeshore`.
 
 ## Conventions
 

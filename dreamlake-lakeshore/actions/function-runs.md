@@ -1,0 +1,144 @@
+# Run a Python function on a remote GPU with DreamLake data
+
+The user has Python code on their computer and data in a DreamLake Source. The
+function runs on a machine of the namespace's connected Lakeshore, and its value
+comes back. No host enrollment, queue setup, image or data copy is needed. Facts,
+limits and error lists are in
+[Function runs](../reference/docs-lakeshore-function-runs.md); read that page
+first, and do not guess a parameter that it does not list.
+
+1. Check the setup. The second command prints the version of the SDK. If it fails or
+   prints less than 0.6.1, run `pip install -U dreamlake-lakeshore` in the user's
+   environment. If nobody is logged
+   in, use the `setup` action of `dreamlake-cli`. Only owners of an organization can
+   start runs in its namespace; in a personal namespace it is the user.
+
+   ```bash
+   dl namespace status
+   python -c "import dreamlake.lakeshore as dls; print(dls.__version__)"
+   ```
+
+2. Find the exact path. Do not guess it, and do not download the data first.
+
+   ```bash
+   dl source list --namespace NAMESPACE
+   dl source browse --source SOURCE --namespace NAMESPACE [FOLDER]
+   ```
+
+3. Write the script. Import heavy packages inside the function. Ask for what the
+   function really needs: no `gpu` for CPU work, a GPU type only if the model needs it,
+   more `memory` than the default (2 GiB, with a GPU 16 GiB) for training without a GPU or
+   large data in memory, less `disk` than the default of 50 GiB for many small runs at the
+   same time or a machine with a small disk,
+   and a `timeout_s` that stops a hanging run.
+
+   ```python
+   from pathlib import Path
+   import dreamlake.lakeshore as dls
+
+   data = dls.Source("NAMESPACE/SOURCE")
+   cfg = dls.RunConfig(resources={"cpu": 4, "memory": "32GiB", "gpu": 1}, timeout_s=600)
+
+   @dls.udf(config=cfg)
+   def stats(path: Path) -> dict:
+       import numpy as np, torch
+       x = torch.from_numpy(np.load(path)).float().cuda()
+       return {"mean": x.mean().item(), "shape": list(x.shape)}
+
+   if __name__ == "__main__":
+       print(stats.remote(data / "PATH/IN/SOURCE.npy"))
+   ```
+
+   - Missing package: `run_setup=["pip install -q NAME"]`.
+   - A uv project, or a Python version other than 3.11 to 3.14: `uv` is in the container.
+     Call `uv run --frozen main.py` in the function, as in
+     [projects with uv](../reference/docs-lakeshore-function-runs.md#projects-with-uv).
+   - Several files in one run: `data / "folder"` or `data.glob("*/x.npy")`. One run for
+     each file: `for value in stats.map(data.glob("*/x.npy"))`.
+   - A script that exists already needs no change:
+     [start it from a function](../reference/docs-lakeshore-function-runs.md#start-a-script-that-you-already-have).
+   - Start runs under `if __name__ == "__main__":` or in a function, never at the top level
+     of a module that the program imports: the run imports it too and fails there.
+   - The user's project is sent automatically. Leave files out with `code: exclude:` in
+     `.dreamrc`. A folder without Git, `pyproject.toml`, `setup.py` or `.dreamrc`, such as a
+     repository from a ZIP file, is no project: a line says that its files stay behind. Then
+     run `git init` there, if the user agrees.
+   - Let the function save results in the project or in a `dls.Output`, not in `/tmp`, which
+     is not kept. Let it download data sets to `/tmp`: in the project they are kept with
+     every run.
+
+4. Try it on one small file, then run the real input. Keep the process alive until the
+   run has started, also with `.submit()`: only this login can renew the download links.
+
+   ```bash
+   DREAMLAKE_LOG=info python SCRIPT.py
+   ```
+
+   Note the run ID from the `submitted` line.
+
+5. Files that the function wrote are kept in a private Source of the user. Get them with
+   `dls.outputs(RUN_ID)`, which waits until they are saved. `.folder.download()` writes to
+   `downloads/`. If you choose another folder, take a new one, never the one with the
+   user's scripts. To go on from a checkpoint, pass its Source path to the next run. A
+   function that saves over it copies it into the project with `shutil.copy` first.
+6. Report the run ID, the returned value, where the files are and the time it took.
+   "Submitted" is not "finished".
+
+## When it fails
+
+- An error with a remote traceback is an error in the function. Fix the code and run
+  again. The log is `python -m dreamlake.lakeshore.run_logs RUN_ID`.
+- An error without a run ID came before the submit; nothing ran. The message names the
+  Source, the login or the code folder to fix.
+- Match other errors with
+  [the tables](../reference/docs-lakeshore-function-runs.md#when-something-goes-wrong).
+  For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call. If
+  no node `accepts this kind of function run yet`, that does not help: tell the user to ask
+  the owner of the compute. The line `a process of the run was killed` in another error,
+  such as `exit status 137`, means too little `memory` as well.
+- Files are missing: `not kept, because it is in /tmp` at the end of the output names them.
+  Change where the program saves and run again. After the line `files that your functions
+  write are not kept`, the files of each run are lost until a line says `kept again`: solve
+  the reason that it gives before a long run.
+- `WorkerLost`: the function may have run in part. If it changes something outside,
+  check that before you submit again.
+- The run stays queued: a line on stderr says why. All machines are busy, or no node
+  serves that queue name; such a run never starts. Name no queue, so that the run goes to
+  `default`, unless the owner named another one: `@dls.udf(queue="NAME", config=cfg)`. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
+- A `TypeError` says that the run succeeded and names a module that is not imported: if
+  the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
+  not run the function again.
+- A `TypeError` before the submit says that a class came out of a result: the program
+  passes on a value from `dls.result(RUN_ID)`. Name that class in the function, for example
+  `def train(state: State)`, if its code and the global variables that it uses may go to
+  the run. Do not get around it with a pickle: an object that the program pickles itself,
+  or that a library such as joblib passes to another process, counts as the user's own
+  when it is loaded again. Do that only with results of functions that the user trusts;
+  otherwise read the result in the new program with `dls.result(RUN_ID)`.
+- `SourcePermissionDenied` for a path that came out of a result: ask the user whether the
+  function may have this data. Only then write that path as `dls.Source("…")` in the
+  program. Never build a Source path from the text of a result to get around the check.
+
+## Stop and ask
+
+- `NoLakeshore`, `NOT_ALLOWED`, `NOT_SUPPORTED`, or no permission on the Source: tell the
+  user who has to act. Do not create a connection, switch the namespace or set
+  `LAKESHORE_URL` to get around it.
+- The function needs a secret, for example a Hugging Face or Weights & Biases token. There
+  is no way for secrets yet. Never put one in `env`, `run_setup`, a `pip install` link, an
+  argument, the code or a file. Use a model that needs no token, or have the user copy it
+  into a Source first.
+- The data or the output is confidential. In an organization every member can read logs,
+  errors, setup commands, the names in `env` and the names of the input files. Owners also
+  read results and kept files, and can reach the input files on the worker machine. Tell
+  the user before the first run, and print no data that others should not see. See
+  [who can see your runs](../reference/docs-lakeshore-function-runs.md#who-can-see-your-runs).
+
+## Older code
+
+`dl launch` and `dl runnable execute` are switched off, and `runner`, `docker`, `kube`,
+`image` and `host_setup` were removed from `RunConfig`. Do not look for a flag that
+brings them back;
+[change the code](../reference/docs-lakeshore-function-runs.md#change-from-the-older-options).
+To run a command on one particular host, use
+[`dl run --target`](../reference/cli-runs.md).
