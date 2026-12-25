@@ -37,8 +37,9 @@ Two preparation rules that bite people:
   `.mp4` extension; MPEG-4 Part 2 / HEVC / AV1 won't decode in most
   browsers. Transcode raw lab clips first:
   `ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart out.mp4`
-- **Keep episode folders flat and consistently named** (`run_a/`,
-  `episode_000000/` …) — enumeration is a glob over folder names.
+- **For new folder datasets**, use consistent episode folders such as
+  `episodes/run_a/`. Keep existing nested MCAP paths intact. Follow
+  [MCAP discovery](dreamrc.md#mcap-discovery) before changing the layout.
 
 Per-payload shape rules and the folder recipe:
 [reference/viz-dataset-viz-requirements.md](../reference/viz-dataset-viz-requirements.md).
