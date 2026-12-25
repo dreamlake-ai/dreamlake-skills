@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.396 3a6d66da; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.397 f6a84498b; do not edit -->
 
 # MCP
 
@@ -125,6 +125,13 @@ tool the server currently offers.
 
 - **Memos** — `memos_create` · `memos_write_body` · `memos_patch_body` · `memos_section_replace` · `memos_section_delete` · `memos_update_metadata` · `memos_tag_version`
 - **Catalog** — `projects_create` · `projects_update` · `datasets_create` · `datasets_update` · `datasets_add_bindrs` · `episodes_create` · `episodes_update` · `bindrs_create` · `bindrs_update` · `bindrs_tag_node` · `bindrs_mount_resource`
+
+### Assistant connections
+
+`assistant_connections_get` · `assistant_connections_change` read and tighten your
+personal connection settings. This server has no tool that reads or sends your Gmail
+or Slack messages, or that confirms an app action or reads its receipt. See
+[Assistant connections for agents](https://docs.dreamlake.ai/agents/assistant-connections#mcp).
 
 ### Business writes
 

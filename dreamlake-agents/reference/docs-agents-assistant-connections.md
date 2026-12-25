@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.396 3a6d66da; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.397 f6a84498b; do not edit -->
 
 # Assistant connections for agents
 
@@ -339,6 +339,15 @@ The [hosted MCP server](https://docs.dreamlake.ai/mcp) (`mcp.dreamlake.ai`) and 
 - `assistant_connections_get` reads the same view (read-only).
 - `assistant_connections_change` takes `{ changes, confirm? }`. Without
   `confirm: true` it only plans. With it, it applies.
+
+These are settings tools only. Neither server can search, read or send your Gmail or
+Slack messages, confirm a prepared app action or read its receipt. For that, ask
+DreamBot or the built-in agent, or use [`dl apps`](https://cli.dreamlake.ai/apps);
+the [action receipt](https://docs.dreamlake.ai/agents/apps#receipts-revocation-and-recovery) says whether a
+message was sent. You can read it yourself with `dl apps list` and
+`dl apps receipt <action-id>`. An app shown as active here can still have an expired
+sign-in, and it doesn't show that a message was sent. To restore access, sending or
+the sign-in, open the `reviewUrl` from the result.
 
 Both use your own DreamLake login. A DreamBot connection doesn't get them;
 DreamBot uses the built-in tools above. After an uncertain apply, the result is

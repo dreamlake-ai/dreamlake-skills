@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.10 1936b3d4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.11 5fe3a646; do not edit -->
 
 # Release notes
+
+## 0.202.11 — App write outcomes
+
+- `dl apps prepare` and `dl apps confirm` say what happened to a write: carried out, not carried out (with the reason and next step) or unknown. An expired Gmail sign-in tells you to reconnect; a rate limit tells you to wait. When the outcome is unknown, the command says so and tells you to check the receipt before you try again. [Outcomes](https://cli.dreamlake.ai/apps#outcomes)
+- **Changed exit status:** `dl apps prepare` now exits with 1 when the returned `state` is anything other than `completed` or `prepared`. Earlier versions exited with 0 for every returned receipt.
+- Help and docs now say that `prepare` runs the write at once when the tool is set to always allow, and that `check` doesn't prove that the app still accepts the sign-in.
+- The package also contains the runner code for Claude context forks. It is not activated, and `dl sessions serve` does not advertise it. [Status](cli-sessions-control.md#claude-context-forks-source-implementation-not-activated)
+
+Gmail refusals and lost responses were tested with simulated answers, not a live account. The bundled skill pin is unchanged.
 
 ## 0.202.10 — DreamBot 0.1.2
 

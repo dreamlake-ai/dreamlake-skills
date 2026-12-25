@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.10 1936b3d4; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.11 5fe3a646; do not edit -->
 
 # Session control plane
 
@@ -458,6 +458,41 @@ because a streaming response was lost.
 The adapters follow the providers' documented
 [Claude headless stream](https://code.claude.com/docs/en/headless) and
 [Codex non-interactive event stream](https://learn.chatgpt.com/docs/non-interactive-mode).
+
+### Claude context forks (source implementation; not activated)
+
+The canonical runner contains a host-callable Claude context-fork adapter, but
+ordinary `dl sessions serve` does **not** advertise `nativeClaudeForkVersion`.
+Help flags, a version string or an executable on PATH do not qualify this
+boundary. Production activation still needs a reviewed exact provider binary
+and profile boundary plus real provider qualification; generated process tests
+are not provider or account acceptance. There is no public qualification override.
+
+The matching backend selects an existing completed source cut and a different,
+unused thread in the same private chat. This is a new native conversation bound
+to that thread, not a native child Agent or a copy of the web chat. The initial
+turn uses `--resume <source UUID> --fork-session` without `--session-id` and must
+observe a distinct new UUID. Subsequent turns resume that new identity. The first
+slice requires the same runner epoch, local repository, headless mode and exact
+permission level. Toolbox, attention, target relay, pod and worktree modes are
+incompatible with a fork.
+
+Only a qualified producer emits an opaque effective-profile receipt for its
+initial start and later completed cuts. Legacy starts are not adopted. Profile
+identity uses the exact inherited `CLAUDE_CONFIG_DIR`, or absolute `HOME/.claude`
+when that variable is absent, together with directory ownership and filesystem
+identity. It reads directory metadata, not credentials or provider history.
+This proves location and Unix ownership, not account or model equivalence;
+credential changes inside that directory are outside that claim.
+
+The new private journal marker is durable before launch and is refused by old
+ordinary readers. A restarted process cannot replay it or reconstruct a joined
+outcome from checkpoints. Replacement of the held record or profile closes
+admission. An unknown launch, terminal, registration or delivery stays retained;
+no replacement prompt is sent. Only observed process/stream closure and an exact
+terminal, followed by event ACKs and authenticated finish, can report settlement.
+The directory lock and inode checks are cooperative writer fences, not OS
+isolation or proof against hostile same-user processes.
 
 ### Claude child activity (CLI 0.202.7)
 
