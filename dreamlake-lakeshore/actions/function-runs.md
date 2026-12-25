@@ -115,6 +115,13 @@ first, and do not guess a parameter that it does not list.
 - The line says `has room, but is being freed for run …`: a larger run goes first there. The
   run starts on another machine or later. A shorter `timeout_s`, if it is true, or smaller
   `resources` can let the next run in earlier.
+- The user wants a run to go before others that wait: `dls.RunConfig(..., priority=5)`, or for
+  one call `f.remote(x, _config={"priority": 5})`. It needs SDK 0.6.3, takes whole numbers
+  (default 0, higher goes first) and stops no run that has started. Raise it only if the user
+  asks. It does not get a run past a machine that is being freed for a larger one.
+  Members who start runs because an owner allows it can use 0 or below; above it the
+  submit is refused, and `_config={"priority": 0}` overrides what the function declares.
+  Suggest `-1` for a large batch that can wait.
 - A `TypeError` says that the run succeeded and names a module that is not imported: if
   the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
   not run the function again.
