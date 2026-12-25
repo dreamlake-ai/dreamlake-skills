@@ -6,9 +6,11 @@ description: "Work with DreamLake Memos: find by meaning or prefix, read and edi
 # DreamLake Memos
 
 Requires `dreamlake-cli` (install, login, environment). Before the first live
-read or edit, [set and reuse the task identity](actions/identity.md). For an
-existing memo start with `dl memos list`; a media upload alone needs no
-memo. Choose the matching action; every body edit also follows `edit`, including
+read or edit, [set and reuse the task identity](actions/identity.md). For Project work,
+use the project-discovery action of `dreamlake-cli` once per working folder.
+Use verified Memo IDs directly. Otherwise start with `dl memos list` for an
+existing Memo. A media upload alone needs no Memo. Choose the matching action.
+Every body edit also follows `edit`, including
 an edit made while creating, linking or filing resources:
 
 | Request | Action |
