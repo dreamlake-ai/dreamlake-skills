@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.385 ac4a1d5a3; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.396 3a6d66da; do not edit -->
 
 # Related resources and activity
 
@@ -9,6 +9,9 @@ separately from observed access. Opening a memo does not automatically declare i
 the session's documentation.
 
 ## Related sidebar
+
+The sidebar button in the toolbar, between **Share** and **⋯**, opens and closes
+the Memo sidebar. On a narrow page the sidebar opens over the text.
 
 The Memo sidebar orders **Related → Table of contents → Comments → …**.
 Attachments, variables, version history and extension views remain in **…**.

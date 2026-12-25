@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.0 d8c17606; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.0 931f411f; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -47,8 +47,11 @@ series:
   - { field: action, label: Command, dash: "3 2", ghost: true }
 ```
 
-Use distinct labels and a dashed reference trace to compare measured and
-commanded values. `readout: false` removes a trace from the cursor readout;
+For pose tracking, draw the command (target) dashed and the measurement
+solid. Label both traces and omit `dash` on the measurement. See the
+[position tracking example](https://viz.dreamlake.ai/dataset-viz/position-tracking).
+
+`readout: false` removes a trace from the cursor readout.
 `ghost` dims its readout row. Numeric values stay in their stored units.
 
 <span id="sizing--every-view-three-keys" />

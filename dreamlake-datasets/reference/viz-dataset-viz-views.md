@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.0 d8c17606; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.0 931f411f; do not edit -->
 
 <span id="view-components" />
 
@@ -206,7 +206,7 @@ views:
 
 For target-versus-measured XYZ positions, see the runnable
 [position tracking guide](https://viz.dreamlake.ai/dataset-viz/position-tracking): one time axis, matched
-axis colors, thin solid targets, and dashed measurements.
+axis colors, dashed targets, and solid measurements.
 
 ## trajectory2d
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.202.3 d4cd179f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.202.10 1936b3d4; do not edit -->
 
 # Terminal sessions
 
@@ -18,6 +18,12 @@ Codex state, the requested directory, and `codex` installed. Persistent terminal
 use `tmux`; CLI **0.81.0+** with a matching gateway can connect directly when
 tmux is unavailable. A session
 UUID does not move a conversation between computers or users.
+
+The [canonical AGY runner](https://cli.dreamlake.ai/sessions/control#canonical-agy-runner-cli-02028),
+available in CLI 0.202.8, uses the same chat thread, composer and history with an
+opaque native identity. Its explicit opt-in requires matching server admission;
+installing the CLI does not enable the backend, Studio or GUI gates. It remains
+separate from the native UUID registration and terminal-opening commands below.
 
 ## Open Threads in the browser
 
