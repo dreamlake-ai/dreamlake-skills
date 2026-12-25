@@ -46,8 +46,8 @@ first, and do not guess a parameter that it does not list.
    ```
 
    - Missing package: `run_setup=["pip install -q NAME"]`.
-   - A uv project, or a Python version other than 3.11 to 3.14: install `uv` with `run_setup`
-     and call `uv run --frozen main.py` in the function, as in
+   - A uv project, or a Python version other than 3.11 to 3.14: `uv` is in the container.
+     Call `uv run --frozen main.py` in the function, as in
      [projects with uv](https://docs.dreamlake.ai/lakeshore/function-runs#projects-with-uv).
    - Several files in one run: `data / "folder"` or `data.glob("*/x.npy")`. One run for
      each file: `for value in stats.map(data.glob("*/x.npy"))`.
