@@ -31,7 +31,8 @@ first, and do not guess a parameter that it does not list.
    more `memory` than the default (2 GiB, with a GPU 16 GiB) for training without a GPU or
    large data in memory, less `disk` than the default of 50 GiB for many small runs at the
    same time or a machine with a small disk,
-   and a `timeout_s` that stops a hanging run.
+   and a realistic `timeout_s`, a little above the expected time: it stops a hanging run,
+   and DreamLake plans with it when a large run can start.
 
    ```python
    from pathlib import Path
@@ -105,7 +106,14 @@ first, and do not guess a parameter that it does not list.
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
   serves that queue name; such a run never starts. Name no queue, so that the run goes to
-  `default`, unless the owner named another one: `@dls.udf(queue="NAME", config=cfg)`. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
+  `default`, unless the owner named another one: `@dls.udf(queue="NAME", config=cfg)`. Stop
+  a run that is no longer needed with `dls.cancel(RUN_ID)`.
+- The line says `is being freed for this run`: the run needs a lot and has waited 5 minutes,
+  so a machine is kept free for it. The time in the line is an estimate. Do not cancel and
+  submit again; that starts the wait again.
+- The line says `has room, but is being freed for run …`: a larger run goes first there. The
+  run starts on another machine or later. A shorter `timeout_s`, if it is true, or smaller
+  `resources` can let the next run in earlier.
 - A `TypeError` says that the run succeeded and names a module that is not imported: if
   the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
   not run the function again.
