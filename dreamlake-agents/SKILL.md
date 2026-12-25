@@ -5,6 +5,9 @@ description: Create and maintain DreamLake agent definitions, link agents and sa
 
 # DreamLake agents
 
+For work in a DreamLake Project, first use the project-discovery action of
+`dreamlake-cli` to check root and current folder guidance and relevant links.
+
 For saved layouts, cloud backups and sharing, see [DreamLake Threads](actions/resource-api.md).
 
 Use this skill to author an agent, arrange an open Thread window, or manage a

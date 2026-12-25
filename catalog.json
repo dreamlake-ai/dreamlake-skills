@@ -40,10 +40,10 @@
       "files": 14
     },
     "dreamlake-cli": {
-      "description": "Install and log in, select a namespace, upload and download data, manage Sources, Project access and transfers, link agents and sessions to folders and Bindrs, trace session writes, manage Vault, register UDFs and push workflows. Routes compute and domain tasks to their skills.",
+      "description": "Set up DreamLake CLI, discover Project guidance and skills, select a namespace, transfer data, manage Sources and Project access, transfer ownership, link agents and sessions to folders and Bindrs, trace session writes, manage Vault, register UDFs and push workflows. Routes domain tasks.",
       "requires": [],
       "tools": null,
-      "files": 19
+      "files": 20
     },
     "dreamlake-datasets": {
       "description": "Visualize data on DreamLake: inspect and upload or link a Source, verify workflow paths, configure preset .dreamrc views, or publish custom Source-owned static applications with the CLI or SDK.",

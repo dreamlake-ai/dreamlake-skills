@@ -8,7 +8,8 @@
    or agent appears, list that item in its own namespace. Follow the
    returned cursor. Keep inaccessible results distinct from an empty list.
 3. If the user requested a change, resolve both full IDs and namespaces.
-   Check the destination project against the caller's grant. Use the saved
+   Check the selected project against the caller's grant. Respect the
+   active namespace restriction, including on the target. Use the saved
    session or agent definition as the subject and the folder or Bindr as
    the target. Resolve ambiguous names before writing.
 4. Use the offered `dreamlake_associations_add` or

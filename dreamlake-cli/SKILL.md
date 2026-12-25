@@ -1,11 +1,11 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 ---
 
 # DreamLake CLI
 
-Use the first table for CLI tasks and the second to find a domain skill.
+Before working in a DreamLake Project, [check its root and current folder](actions/project-discovery.md) for instructions and relevant skills.
 
 ## Actions
 
@@ -73,8 +73,7 @@ provider execution from the hosted backend; the rule, its evidence standard and 
 
 ## Canonical source
 
-Product facts live on the documentation sites, not in this skill: cli.dreamlake.ai
-(commands), docs.dreamlake.ai (product) and viz.dreamlake.ai (visualization). Every
+See cli.dreamlake.ai, docs.dreamlake.ai and viz.dreamlake.ai for product facts. Every
 page is fetchable as Markdown at `<page-url>.md`, and each site's full corpus is at
 `<site>/llms-full.txt`. `reference/` holds the pages listed in `skill.json` `docs[]`,
 fetched by CI as `reference/cli-<slug>.md` or `reference/docs-<slug>.md`; do not edit them.

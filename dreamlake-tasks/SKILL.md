@@ -12,7 +12,7 @@ and timing; Memos provide optional content. It captures the design delivered on
 #301 under #247); that record is a historical receipt, not an availability check.
 
 ## Before every operation
-
+- Use the project-discovery action of `dreamlake-cli` for the current Project folder.
 - Verify installed `dl tasks --help` and the current server contract. Do
   not run a proposed command against production, substitute an unrelated command
   or claim an example was executed; if a capability is absent, continue design
