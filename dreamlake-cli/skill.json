@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-cli",
-  "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",
+  "description": "Set up DreamLake CLI, discover Project guidance and skills, select an environment, transfer data, browse Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows. Routes compute and domain work elsewhere.",
   "requires": [],
   "docs": [
     "https://cli.dreamlake.ai/",
