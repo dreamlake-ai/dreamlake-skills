@@ -7,14 +7,15 @@ limits and error lists are in
 [Function runs](https://docs.dreamlake.ai/lakeshore/function-runs); read that page
 first, and do not guess a parameter that it does not list.
 
-1. Check the setup. The second command fails if the SDK is older than 0.6; then run
-   `pip install -U dreamlake-lakeshore` in the user's environment. If nobody is logged
+1. Check the setup. The second command prints the version of the SDK. If it fails or
+   prints less than 0.6.1, run `pip install -U dreamlake-lakeshore` in the user's
+   environment. If nobody is logged
    in, use the `setup` action of `dreamlake-cli`. Only owners of an organization can
    start runs in its namespace; in a personal namespace it is the user.
 
    ```bash
    dl namespace status
-   python -c "import dreamlake.lakeshore as dls; dls.outputs"
+   python -c "import dreamlake.lakeshore as dls; print(dls.__version__)"
    ```
 
 2. Find the exact path. Do not guess it, and do not download the data first.
@@ -38,7 +39,7 @@ first, and do not guess a parameter that it does not list.
    data = dls.Source("NAMESPACE/SOURCE")
    cfg = dls.RunConfig(resources={"cpu": 4, "memory": "32GiB", "gpu": 1}, timeout_s=600)
 
-   @dls.udf(queue="default", config=cfg)
+   @dls.udf(config=cfg)
    def stats(path: Path) -> dict:
        import numpy as np, torch
        x = torch.from_numpy(np.load(path)).float().cuda()
@@ -102,8 +103,8 @@ first, and do not guess a parameter that it does not list.
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
-  serves that queue name; such a run never starts. Use `default` unless the owner named
-  another queue. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
+  serves that queue name; such a run never starts. Name no queue, so that the run goes to
+  `default`, unless the owner named another one: `@dls.udf(queue="NAME", config=cfg)`. Stop a run that is no longer needed with `dls.cancel(RUN_ID)`.
 - A `TypeError` says that the run succeeded and names a module that is not imported: if
   the user knows the module, import it in the program and call `dls.result(RUN_ID)`. Do
   not run the function again.
