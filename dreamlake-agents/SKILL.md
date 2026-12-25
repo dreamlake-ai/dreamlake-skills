@@ -1,6 +1,6 @@
 ---
 name: dreamlake-agents
-description: Create and maintain DreamLake agent definitions, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), read or act in a connected app such as Gmail or Slack with dl apps, and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p. Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
+description: Create and maintain DreamLake agent definitions, link agents and saved sessions to project folders and Bindrs, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), read or act in a connected app such as Gmail or Slack with dl apps, and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p. Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
 ---
 
 # DreamLake agents
@@ -15,6 +15,7 @@ not deploy the product.
 | Request | Action |
 | --- | --- |
 | Save or manage link files | Use the saved-urls action of `dreamlake-links` |
+| Find, add or remove links between saved sessions or agent definitions and project folders or Bindrs | [Organize sessions and agents](actions/associations.md) |
 | Define, edit or link an agent, attach instructions and optional skills | [Author an agent](actions/author.md) |
 | Upload an agent directory (README, prompt entry, skills) or compare its versions | [Upload and review an agent directory](actions/package.md) |
 | Publish a draft or activate an older agent release | [Agent releases](actions/releases.md) |

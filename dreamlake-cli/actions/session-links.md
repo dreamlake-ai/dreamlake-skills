@@ -1,5 +1,42 @@
 # Link resources and agent sessions
 
+## Find sessions and agents in a folder or Bindr
+
+```bash
+dl associations --help
+dl associations list folder FOLDER_ID --namespace lab
+dl associations list bindr BINDR_ID --namespace lab
+```
+
+Use the selected project's namespace. Continue through the visible pages.
+To work backwards, list the saved session or agent under its own namespace.
+
+1. Confirm the requested pair using the IDs from `dl sessions list` or
+   `dl agents list` and `dl folders list` or `dl list bindr`. Do not infer
+   an ID from a title, a local directory or a provider UUID.
+2. When asked to change a link, use `dl associations add --help` or
+   `dl associations remove --help`. Put the session or agent first.
+   Give the destination namespace explicitly when it differs.
+3. Read both sides back. After a timeout, inspect them before retrying.
+   Report a denied or unavailable lookup separately from an empty page.
+
+For example, attach a saved session from a personal namespace to a team folder.
+The second example removes one agent reference while keeping the agent.
+
+```bash
+dl associations add session SESSION_ID folder FOLDER_ID --namespace alex --target-namespace lab
+dl associations list session SESSION_ID --namespace alex
+dl associations remove agent AGENT_ID bindr BINDR_ID --namespace lab
+dl associations list agent AGENT_ID --namespace lab
+```
+
+Never share a session, open a terminal, publish an agent or change a grant
+to make a link work. For an explicit SDK request use the documented
+[Projects API and examples](../reference/cli-projects.md). If the installed
+client, service or requested SDK lacks the operation, explain that gap.
+
+## Link a contributing session
+
 The CLI uses a saved terminal session ID and namespace when supplied. Otherwise
 it resolves a native UUID from `CODEX_THREAD_ID` or from `CLAUDE_SESSION_ID`
 (falling back to `CLAUDE_CODE_SESSION_ID`). Simultaneous Codex and Claude IDs
