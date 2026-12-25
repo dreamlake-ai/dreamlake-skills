@@ -4,7 +4,7 @@ The user has Python code on their computer and data in a DreamLake Source. The
 function runs on a machine of the namespace's connected Lakeshore, and its value
 comes back. No host enrollment, queue setup, image or data copy is needed. Facts,
 limits and error lists are in
-[Function runs](https://docs.dreamlake.ai/lakeshore/function-runs); read that page
+[Function runs](../reference/docs-lakeshore-function-runs.md); read that page
 first, and do not guess a parameter that it does not list.
 
 1. Check the setup. The second command prints the version of the SDK. If it fails or
@@ -52,11 +52,11 @@ first, and do not guess a parameter that it does not list.
    - Missing package: `run_setup=["pip install -q NAME"]`.
    - A uv project, or a Python version other than 3.11 to 3.14: `uv` is in the container.
      Call `uv run --frozen main.py` in the function, as in
-     [projects with uv](https://docs.dreamlake.ai/lakeshore/function-runs#projects-with-uv).
+     [projects with uv](../reference/docs-lakeshore-function-runs.md#projects-with-uv).
    - Several files in one run: `data / "folder"` or `data.glob("*/x.npy")`. One run for
      each file: `for value in stats.map(data.glob("*/x.npy"))`.
    - A script that exists already needs no change:
-     [start it from a function](https://docs.dreamlake.ai/lakeshore/function-runs#start-a-script-that-you-already-have).
+     [start it from a function](../reference/docs-lakeshore-function-runs.md#start-a-script-that-you-already-have).
    - Start runs under `if __name__ == "__main__":` or in a function, never at the top level
      of a module that the program imports: the run imports it too and fails there.
    - The user's project is sent automatically. Leave files out with `code: exclude:` in
@@ -91,7 +91,7 @@ first, and do not guess a parameter that it does not list.
 - An error without a run ID came before the submit; nothing ran. The message names the
   Source, the login or the code folder to fix.
 - Match other errors with
-  [the tables](https://docs.dreamlake.ai/lakeshore/function-runs#when-something-goes-wrong).
+  [the tables](../reference/docs-lakeshore-function-runs.md#when-something-goes-wrong).
   For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call. If
   no node `accepts this kind of function run yet`, that does not help: tell the user to ask
   the owner of the compute. The line `a process of the run was killed` in another error,
@@ -132,13 +132,13 @@ first, and do not guess a parameter that it does not list.
   errors, setup commands, the names in `env` and the names of the input files. Owners also
   read results and kept files, and can reach the input files on the worker machine. Tell
   the user before the first run, and print no data that others should not see. See
-  [who can see your runs](https://docs.dreamlake.ai/lakeshore/function-runs#who-can-see-your-runs).
+  [who can see your runs](../reference/docs-lakeshore-function-runs.md#who-can-see-your-runs).
 
 ## Older code
 
 `dl launch` and `dl runnable execute` are switched off, and `runner`, `docker`, `kube`,
 `image` and `host_setup` were removed from `RunConfig`. Do not look for a flag that
 brings them back;
-[change the code](https://docs.dreamlake.ai/lakeshore/function-runs#change-from-the-older-options).
+[change the code](../reference/docs-lakeshore-function-runs.md#change-from-the-older-options).
 To run a command on one particular host, use
 [`dl run --target`](../reference/cli-runs.md).

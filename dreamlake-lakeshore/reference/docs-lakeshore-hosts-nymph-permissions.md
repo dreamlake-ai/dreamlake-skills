@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.385 ac4a1d5a3; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.397 f6a84498b; do not edit -->
 
 # Nymph permissions and commands
 
@@ -32,7 +32,7 @@ The following inventory reflects `access.rs`, `drain.rs`, `ssh_runtime.rs`, and 
 | Files directory browsing | Return bounded names and metadata from explicit exports | `file_metadata` (or `upload` when omitted), enabled exports and OS permissions; startup-only consent | Current computer owner, exact enrollment/worker binding, fresh signed Files capability and valid signing key; terminal sharing does not grant Files access |
 | SSH usage GET | Read aggregate capacity | No local process start or config edit | Host ownership and namespace use in DreamLake; exact worker grant/admin on the control plane |
 | SSH connection / forwarding tunnel | Start backend process and serve a bounded session | `[ssh].enabled`, `command_execution`, local capacity, allowed Unix user, backend probe | In DreamLake, the enrollment's owner or a current [owner connection grant](docs-lakeshore-hosts-browser-terminal.md#share-a-machine-with-a-teammate) for that exact enrollment; exact enrollment/worker binding, SSH grant/delegation, signed daemon identity, current boot, key and ticket, expiry/revocation |
-| `run` | Execute a queued invocation | `command_execution` plus configured runner/profile/resources | Authorized worker queue/claim and bound run |
+| `run` | Execute a [function run](docs-lakeshore-function-runs.md) in a container | `upload`, function runs turned on, and enough free resources. Not `command_execution`: with it off, the daemon runs functions only in containers and refuses every other program (Nymph 0.1.89+) | Authorized worker queue/claim and bound run |
 | `exec` | Execute a remote command | `command_execution` plus exec/tracked/private-run constraints | Authorized worker command and applicable delivery/claim checks |
 | `setup` and startup host setup | Execute host preparation | `command_execution`; denial clears startup host setup | Applicable server setup/launch authority; not implied by usage access |
 | `ota_update` and automatic updates | Replace executable; restart behavior depends on build/supervisor path | Command execution gate; denial disables runtime automatic update | Existing signed/authorized update lifecycle and publication checks |

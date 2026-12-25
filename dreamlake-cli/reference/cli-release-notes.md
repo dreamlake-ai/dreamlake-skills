@@ -1,6 +1,60 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.3 d4cd179f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.10 1936b3d4; do not edit -->
 
 # Release notes
+
+## 0.202.10 — DreamBot 0.1.2
+
+- New installs and `dreambot self-update` get DreamBot 0.1.2. It tells DreamBot which entry (the terminal, `dreambot -p` or `--read-only`) and which caller (you, Claude Code, Codex or agy) each session and message came from. This is for analytics only and grants nothing. Set `DREAMBOT_CALLER` when one agent starts another. [DreamBot](cli-installation.md#dreambot)
+- `dl launch` and `dl runnable execute` say what to use instead when the service refuses a host launch, and their help says that host launches are being switched off. Commands that wait for a run stop when it is `lost`.
+- `dl sessions recover-runner` recovers one idle target runner, once, into a new private state directory. It runs only when you call it, keeps the old directory and lock, and never resends an uncertain request. It has not yet been qualified against a retained live runner. [Recovery and limits](cli-sessions-control.md#first-idle-target-runner-recovery-cli-020210)
+
+## 0.202.9 — User-local target provider discovery
+
+- Retained target workers search absolute `PATH` entries first, then the current user’s absolute `HOME/.local/bin` for the selected Claude or Codex executable. This supports conventional user installations when a noninteractive host connection omits that directory from `PATH`.
+- Probe and turn use the same resolver. It requires an executable regular file, ignores relative search paths, and does not source shell startup files, scan provider version directories, install a provider or change global configuration.
+- A probe still reports `auth: not_checked`; finding the executable proves neither sign-in nor model availability. Existing failed or unknown setup records are retained without automatic probe or create retries.
+
+Generated provider fixtures cover PATH precedence and the fallback through probe and turn. Previously installed worker versions keep their existing behavior until a caller explicitly selects a reviewed new worker release. Backend setup asset selection, real-provider acceptance and AGY/DSH activation remain separate. See [retained worker discovery](https://cli.dreamlake.ai/sandboxes#retained-workers-and-target-execution-cli-02023).
+
+## 0.202.8 — Canonical AGY runner opt-in
+
+- `dl sessions serve --agy` adds an exclusive, off-by-default runner mode for an AGY thread in the same canonical chat. It requires an explicit namespace, private absolute state directory, trusted local repository and an existing full-access permission ceiling; it never raises that ceiling automatically.
+- Support selection accepts the reviewed Linux x64 AGY 1.6.3 executable and uses the current Unix user's ordinary signed-in profile. The CLI does not install AGY, sign in or copy credentials. Matching backend, Studio and GUI admission gates are enabled separately.
+- Durable command records preserve opaque native identity, event acknowledgements and unknown outcomes. Unknown registration, delivery or finish is quarantined without automatic mutation retries. Lower permission modes are refused; cooperative writer ownership does not provide OS isolation.
+
+Generated ACP and actual local Studio/backend/Mongo composition fixtures passed on the accepted runtime source. Support selection and these fixtures do not establish live provider authentication or a published canonical AGY turn. Output remains bounded to 4095 worker events plus end, 256 KiB of text and 64 tools; fragmented output can reach the event limit first. DSH activation remains off, the native Toolbox qualification table remains empty, and the bundled skill pin is unchanged. See [AGY setup and limits](cli-sessions-control.md#canonical-agy-runner-cli-02028).
+
+## 0.202.7 — Claude child activity
+
+- Supported Claude task lifecycle events now appear as one `claude_native_child` activity in the existing chat thread. The root native session, task ID and run ID determine its stable identity; repeated notifications do not add duplicate activity rows.
+- Child lifecycle metadata stays separate from the parent Agent/Task tool call. Child text, arguments, results, summaries and private history are not forwarded. A native child does not create a canonical reply thread or establish a complete native child tree.
+- Missing or malformed lifecycle identity, unsupported status, or an unfinished child cannot manufacture successful completion. Codex child lifecycle mapping remains unsupported.
+
+Generated parser, runner, real backend/Mongo/Studio carrier and browser-component fixtures passed. One selected-host Claude qualification observed a matching task start/completion and joined its owned process group; it did not prove published end-to-end canonical delivery. Published native/npm and selected-host chat acceptance are separate release gates. Internal AGY and DSH integration remains off, and the native Toolbox qualification table remains empty. See [Claude child activity](cli-sessions-control.md#claude-child-activity-cli-02027).
+
+## 0.202.6 — Sandbox terminal processes
+
+- `dl sandboxes processes start` accepts paired `--terminal-cols` and `--terminal-rows` to request a PTY with an explicit initial size. Arguments remain literal; the caller chooses the executable and any `TERM` value. Existing pipe requests and older responses that omit terminal metadata remain supported.
+- `dl sandboxes processes terminal write` sends 1–16384 bytes as canonical standard base64. `terminal resize` changes the current size. Both require the sandbox generation and a caller-chosen operation ID, validate before namespace lookup and send one request without automatic retries.
+- `accepted` reports admission, not that the process consumed input or reacted to a resize. After a possibly delivered request, failure remains outcome unknown. Retain its identity; do not retry with a new ID. Current size changes do not rewrite the process's initial dimensions.
+- PTY output uses the `pty` stream derived from the backend's validated immutable terminal tuple. Input and resize share bounded retained operation IDs; cancellation remains available at saturation. There is no implicit EOF, interactive attachment or stdin forwarding.
+
+The matching backend must finish its reviewed rollout before these commands are used. Source and generated-fixture validation do not establish selected-host PTY acceptance, common-chat terminal rendering, provider authentication or replacement-writer behavior. The native Toolbox qualification table remains empty, and the embedded skill pin is unchanged. See [terminal commands and limits](https://cli.dreamlake.ai/sandboxes#run-on-a-terminal).
+
+## 0.202.5 — Target relay opt-in and npm cancellation
+
+- `dl sessions serve --target-worker-relay` lets a host-bound runner relay target commands to a retained worker. It is off by default and requires `--sandbox-host` and a private, absolute `--state-dir`. Target commands keep their existing conversation and thread identity and never fall back to local execution.
+- The relay saves command records before dispatch. After an unknown result, it stops and retains those records; a later start observes the exact command with GET requests instead of repeating its start. The internal target transport is not exported from the SDK root.
+- The npm launcher forwards `SIGTERM`, `SIGHUP` and non-terminal `SIGINT` to its owned native child, then waits for the child and its output to close and preserves its exit status. The existing password file-descriptor checks remain. An `EACCES` retry happens only when the child is known not to have started.
+- Foreground terminal Ctrl-C keeps its existing behavior. Direct-PID `SIGINT` with terminal descriptors remains unsupported: the launcher cannot distinguish it from a signal already delivered to the foreground process group.
+
+The published native Linux worker 0.202.3 was verified separately from its npm launcher, whose cancellation failure remains part of that older release's history. This release repairs the npm wrapper; it does not establish provider authentication or end-to-end target execution. A retained installation with `workerProtocol: null` and a probe with `auth: not_checked` are not sign-in evidence. Automatic shared setup and real-provider acceptance remain separate work.
+
+The native Toolbox qualification table remains **empty**, so `--native-toolbox` refuses and no Toolbox capability is advertised. The bundled skill pin is unchanged. See [target relay setup and limits](cli-sessions-control.md#opt-in-to-the-target-relay), [retained workers](https://cli.dreamlake.ai/sandboxes#retained-workers-and-target-execution-cli-02023), and [target SDK records](https://cli.dreamlake.ai/dev/typescript-api#run-bound-native-tools-and-target-records-cli-02023).
+
+## 0.202.4 — Policy entries in bundles
+
+Use `kind: "policy"` to describe a component that chooses actions. A policy can depend on a `sim` entry in the same bundle or a pinned version of another bundle. Update older clients before publishing these manifests. The entry kind does not grant permission to run a policy or change file access.
 
 ## 0.202.3 — Retained workers and gated native tools
 

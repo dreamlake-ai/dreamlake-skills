@@ -24,7 +24,8 @@
     "https://docs.dreamlake.ai/infrastructure-stacks",
     "https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal",
     "https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions",
-    "https://docs.dreamlake.ai/lakeshore/cict"
+    "https://docs.dreamlake.ai/lakeshore/cict",
+    "https://docs.dreamlake.ai/lakeshore/function-runs"
   ],
   "tools": null
 }
