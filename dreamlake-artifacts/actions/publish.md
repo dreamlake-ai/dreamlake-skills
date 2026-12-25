@@ -31,13 +31,36 @@ For tag-only edits, verify the saved labels and unchanged content version.
 Only clear tags on explicit request. If the server does not confirm the change,
 check the saved metadata before retrying and report any missing support.
 
-## Resolve and verify the source of every publication
+## Optional source provenance
 
-Identify the editable source directory and its Git repository before uploading. Start in that directory and confirm the built file or site belongs to this project. Use the inferred GitHub origin and repository-relative source directory, or supply both explicitly when the output was staged elsewhere. Review an existing artifact’s saved association before replacing it. Keep an established ID and use the metadata-only workflow when repairing a legacy association.
+GitHub source (repository URL, project-relative directory and commit) is
+optional context that helps people and agents recover the code behind a
+version. It is never a publishing requirement. Publish without it when it is
+unavailable; do not pause, ask for a repository or retry only to obtain one.
 
-Use the repository root marker for a single-project checkout and the actual source subdirectory for a monorepo project. Keep credentials out of logs and metadata. If you cannot establish the source, pause publication and obtain the correct repository and directory. Check the installed push and metadata help for the supported options.
+- Automatic: from the CLI release that ships it, a push run inside a GitHub
+  checkout attaches the origin, the project-relative directory and the `HEAD`
+  commit. Outside a GitHub checkout, the push records no source and still
+  succeeds. `DREAMLAKE_SOURCE_DETECTION=0` turns detection off.
+- Saved association: when the checkout origin differs from the artifact's saved
+  repository, the CLI keeps the saved association, warns once and does not send
+  the other source. Do not change the saved association to silence the warning.
+- Manual: supply `--repo-url` and `--repo-path` on the push when the output was
+  staged outside its checkout or the user names the source; explicit options win.
+  Repair or clear the association without a new version with `dl artifact meta set`
+  (`--repo-url`/`--repo-path`, or `--clear-repo-url` on request). Keep
+  credentials out of URLs, logs and metadata.
+- Read back: `dl artifact meta show <artifact-id> --json` shows the current
+  project association. Each version keeps its own source (repository, directory,
+  commit, session), so a new version never overwrites an older version's source;
+  read it from the version list or version read of the installed CLI, and the
+  viewer sidebar shows the selected version's source. Use the commit and session
+  to recover the originating code and conversation (the `session-links` action
+  of `dreamlake-cli`).
 
-Read the catalog metadata back after publication and confirm both the remote and the source path. Preserve GitHub and artifact visibility. See the [CLI reference](https://cli.dreamlake.ai/artifacts) and [product guide](https://docs.dreamlake.ai/artifacts) for commands, examples and version requirements.
+Check `dl artifact push --help` and `dl artifact meta set --help` for the
+options the installed release supports. Facts and formats:
+[artifact source association](../reference/cli-artifacts.md#artifact-source-association).
 
 ## Static builds
 

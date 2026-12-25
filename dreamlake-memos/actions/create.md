@@ -16,6 +16,12 @@ For larger body content, use `--file draft.md`. If the request includes a catalo
 and earlier; see [move](move.md) for filing rules. See
 [create and list](../reference/docs-notes-browsing.md#create-and-list).
 
+Inside a GitHub checkout, the CLI release that ships source detection attaches
+the repository, project-relative directory and `HEAD` commit automatically. To
+record a different source, add `--repo-url` and `--repo-path`; omit both when
+none applies. Source is optional; never delay creation for it. See
+[optional GitHub source](identity.md#optional-github-source).
+
 To give a namespace a profile introduction, title the memo with the namespace
 slug and add `--public` only when the user asked for it to be shown publicly.
 Confirm the returned slug equals the namespace slug; an existing memo with that
