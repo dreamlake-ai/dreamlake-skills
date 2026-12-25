@@ -54,12 +54,12 @@ and start consumption. Check actual command help/API support instead of inventin
 a `dl queues` registration or submission command. Host enrollment does
 not perform these Runtime steps. A development Host may also run these workers.
 
-Verify worker association and readiness for the selected queue, submit a small
-authorized job through a supported API/SDK, and inspect its consumption and result.
+Verify worker association and readiness for the selected queue, run a small
+[function](function-runs.md) on that queue, and inspect its result. The worker takes
+functions only if it has Docker and function runs are turned on in its configuration.
 Host online status and collection visibility alone do not prove worker readiness.
 
-To dedicate a worker to one queue (required for a `--target` bound execution,
-the bound-execution action of `dreamlake-cli`), create the queue, then
+To dedicate a worker to one queue, create the queue, then
 [pin the worker](../reference/cli-queues.md#pin-a-worker-to-dedicated-queues)
 (CLI 0.94.0+) while its claims are disabled, read the pin back, and only then
 enable claims. Undo in reverse: disable claims and confirm `claimJobs: false`

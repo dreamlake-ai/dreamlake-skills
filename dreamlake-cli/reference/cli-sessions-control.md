@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.3 d4cd179f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.10 1936b3d4; do not edit -->
 
 # Session control plane
 
@@ -16,6 +16,74 @@ and error codes: the `dl sessions control` CLI, the TypeScript API
 and the built-in agent's tools (`dreamlake_session_*`), which call the same
 HTTP routes as the signed-in user.
 
+## Canonical AGY runner (CLI 0.202.8)
+
+CLI 0.202.8 adds the `--agy` opt-in for AGY on a thread in the same canonical
+web chat. It is off by default and exclusive with the other runner modes.
+The matching backend, Studio and GUI admission gates must be enabled separately;
+installing this CLI does not enable them. It does not add AGY to generic
+`sessions control start` or native UUID registration.
+
+```bash
+# CLI 0.202.8+: a separate AGY runner, explicit namespace and trusted local repository:
+dl sessions serve --agy --namespace my-team --state-dir /home/me/.dreamlake/runners/agy --allow-repo /home/me/project --max-agent-permission full-access
+```
+
+The state directory must be absolute and private; the repository must exist.
+AGY accepts only canonical headless, repository, full-access commands. Existing
+permission ceilings still apply: `--agy` never raises them, and the example's
+explicit `--max-agent-permission full-access` authorizes that ceiling for built-in
+agent requests. Lower permission modes are refused. Writer ownership is
+cooperative; this does not provide OS isolation against another process running
+as the same Unix user.
+
+Support selection currently accepts only the reviewed Linux x64 AGY 1.6.3
+executable with SHA-256
+`a62a01d46bbcd45ddc9a22cb67c187fcf1691158fb0a8eeb4b445146943c7feb`.
+The default location is the current Unix user's `~/.local/bin/agy`;
+`--agy-binary /absolute/path` changes its location, never the accepted bytes.
+The runner uses that user's ordinary signed-in profile, fixed ACP arguments,
+disabled default customizations and an allowlisted environment. It does not
+install AGY, sign in, copy tokens or change account settings. Selecting supported
+bytes does not prove a provider turn or authentication will succeed.
+
+Each turn retains its opaque native identity, canonical binding and journal.
+Unknown registration, delivery or finish outcomes quarantine that state; they
+are not automatically resent or treated as no effect. Preserve the state
+folder for recovery. Output currently has a bounded, uncoalesced event stream:
+at most 4095 worker events plus the final end, 256 KiB of text and 64 tools.
+Exceeding a bound may quarantine the turn; splitting the same text into many
+small events can reach the event limit first. An unjoined drain exits with an
+error and retains uncertainty rather than admitting another command.
+
+## Internal DSH managed caller (unreleased, disabled)
+
+The source contains an internal DSH consumer for the managed command controller.
+It is not a public runner option or an activated provider. The installed runtime,
+its manifest and composition, official profile and server admission still need
+separate qualification. Existing released commands and runtime pins are unchanged.
+
+A new managed command binds its exact canonical command, native session, request,
+attempt and original launch, then confirms registration before opening input once.
+Model, tool, job and activation permits each recheck current ownership, cancellation,
+lease and the server's fixed deadline. A lost open, permit or stop reply never
+causes an automatic resend or an ordinary prompt/cancel fallback.
+
+An early root turn end is insufficient. The caller requires the runtime's current
+child-aware durable cut and matching full root history. It projects attributed
+root text and tool events in order, waits for their acknowledgments, and only then
+reports the terminal result. Direct child identities are accounting evidence;
+their private transcripts are not fabricated as extra chat threads. A cut covers
+tracked work, not arbitrary detached descendants or operating-system containment.
+
+Private managed session metadata and `dsh-command-v4` records distinguish this
+path from ordinary v3 attempts. Preserve the state directory. Old readers refuse
+the new format; new readers do not convert or replay an unresolved ordinary
+attempt. Recovery checks status and retained evidence only. A cold unknown status,
+changed history, unjoined observer, or incomplete child evidence remains unknown.
+The existing ordered outbox can reconcile acknowledgments without executing input
+again. Controller cleanup and provider completion are reported separately.
+
 ## Runner
 
 ```bash cli-help="sessions serve"
@@ -28,6 +96,10 @@ dl sessions serve --max-human-permission full-access
 dl sessions serve --state-dir /home/me/.dreamlake/runners/codex --codex-standalone
 # CLI 0.202.2+: bind to an already enrolled host with an existing local signer:
 dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host
+# CLI 0.202.5+, off by default: also carry out target commands through retained workers:
+dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --target-worker-relay
+# CLI 0.202.8+: exclusive canonical AGY runner; full-access ceiling is explicit:
+dl sessions serve --agy --namespace my-team --state-dir /home/me/.dreamlake/runners/agy --allow-repo /home/me/project --max-agent-permission full-access
 ```
 
 The runner registers itself under your personal namespace with a stable key
@@ -116,14 +188,54 @@ bytes, version, checksum and Unix owner, not provider authentication or protocol
 readiness. A successful separate protocol-1 probe reports `auth: not_checked`.
 These internal selectors are not a public remote-setup command.
 
-Target environment and command records can be decoded by this SDK, but this
-runner does **not** advertise target relay support. A valid target command is
-refused as `target_execution_unavailable` before local workspace, journal or
-provider execution; the runner stops admission without inventing a terminal
-receipt or clean host-bound retirement. A malformed returned target command is
-a request-sent uncertainty, not proof that the claim had no effect. Automatic
-target setup and target execution need their own server, published worker and
-reviewed caller support; installing this CLI alone does not enable them.
+Target environment and command records can be decoded by this SDK. **By
+default** the runner does not advertise target relay support. A valid target
+command is then refused as `target_execution_unavailable` before local
+workspace, journal or provider execution; the runner stops admission without
+inventing a terminal receipt or clean host-bound retirement. A malformed
+returned target command is a request-sent uncertainty, not proof that the claim
+had no effect.
+
+#### Opt in to the target relay
+
+`--target-worker-relay` requires CLI 0.202.5 or later. It is off by default and
+needs both `--sandbox-host` and a private, absolute `--state-dir`:
+
+```bash
+dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --target-worker-relay
+```
+
+The runner then advertises `targetWorkerRelayVersion: 1` and headless native
+chat, whether or not this machine has a provider CLI. `nativeChatProviders`
+still names only the providers found here and is absent when there are none; it
+says nothing about the target. The runner relays one target command at a time,
+in the same conversation and thread. It never runs one locally. An issued
+command start is not retried after an unknown result. This relies on retaining
+the command records; missing or deleted records cannot prove prior dispatch.
+When an outcome is unknown it stops, keeps its records and
+does not retire its binding. A later start with the same flag only reads that
+command's state with GET requests. Without the flag, a state directory that holds target records
+is refused unchanged. If work does not end within the shutdown limit, the
+runner exits with an error and leaves the directory locked for inspection.
+
+A server that does not know the capability can refuse the registration. The
+runner does not try again without it. `--native-toolbox` still refuses to start,
+with or without this flag.
+
+The host selected by `--sandbox-host` identifies this relay runner. A target
+command uses the host and worker path saved in its environment; the two hosts
+need not be the same. The caller and worker versions are separate: this relay
+requires CLI 0.202.5; the published native Linux worker 0.202.3 was independently
+verified, including cancellation. The npm 0.202.3 launcher failed its cancellation
+check; that result does not invalidate the native worker's separate evidence.
+
+Worker 0.202.9 adds [user-local provider discovery](https://cli.dreamlake.ai/sandboxes#retained-workers-and-target-execution-cli-02023): absolute `PATH` first, then absolute `HOME/.local/bin`. The relay does not change the target’s PATH, install a provider or infer authentication from this lookup. An older retained worker is not silently upgraded.
+
+The flag alone does not set up a target. Manual execution needs an exact
+published worker version and a matching saved environment. Automatic shared
+setup and end-to-end execution with a real provider remain unverified. An
+installation receipt with `workerProtocol: null` and a probe with
+`auth: not_checked` do not prove that a provider is signed in.
 
 ### Separate runner state
 
@@ -222,6 +334,47 @@ creating another identity is not a supported repair. Keep the directory for
 inspection; do not delete its records to bypass a refusal. A directory with
 setup history is also refused without `--sandbox-host`.
 
+### First idle target-runner recovery (CLI 0.202.10+)
+
+The `recover-runner` command is a first-recovery-only, target-relay operation.
+It requires the matching recovery protocol on the DreamLake server, and has not
+yet been qualified against a retained live runner. It preserves the old
+private state directory and lock, uses the same runner key and existing sandbox,
+and takes a separate private directory for its own lock and durable record.
+
+```bash cli-help="sessions recover-runner"
+dl sessions recover-runner --namespace my-user --from-state-dir /home/me/.dreamlake/runners/old --state-dir /home/me/.dreamlake/runners/recovered --sandbox my-team/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123
+# Read only: report a retained operation without removing its lock or resuming it
+dl sessions recover-runner --namespace my-user --from-state-dir /home/me/.dreamlake/runners/old --state-dir /home/me/.dreamlake/runners/recovered --sandbox my-team/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123 --reconcile-only
+```
+
+Both state paths must be absolute, private and separate. The predecessor must be
+an unclosed verified target-relay setup with a readable closed-generation history
+and an empty local command journal. A known live predecessor process refuses
+recovery. Empty local state does not establish server idleness: one atomic server
+operation checks retained work and advances the exact registration epoch. This
+fences old target requests, not arbitrary activity by an old process or its
+children. It does not prove that the old process ended or provide OS isolation.
+
+The command durably records its operation before its sole recovery POST. Once an
+intent exists, a lost or invalid response is reconciled only with the exact
+operation GET; a 404 never permits another POST. Normal host binding and proof
+use the new epoch and the same enrolled host. A lost binding-create response
+without a retained binding ID remains unknown; a known proof can be observed by
+GET. No sandbox, setup, environment, chat binding or provider turn is replayed.
+After exact binding readback, the foreground relay negotiates that epoch on
+claim, renewal, result and target start/register. Ordinary registration cannot
+remove this fence or substitute a new runner identity.
+
+Any failed or uncertain dispatch retains the new lock. `--reconcile-only` reads
+the existing record and server operation without acquiring or deleting a lock,
+changing a record, binding, claiming or resuming. Its observed server result is
+separate from `localStage`, `lockRetained` and `resumable: false`. A crashed or
+uncertain generation cannot automatically resume in this slice. A clean run
+releases only its new lock after joined work and confirmed guarded retirement;
+closed generations also refuse restart. Ordinary `serve`, including the
+published 0.202.9 reader, refuses the recovery marker before registration.
+
 This setup is not OS isolation or proof of process placement. It does not
 change provider authentication, permission levels or canonical-chat writer
 fences. Two setup generations passed on one selected Linux host using the
@@ -305,6 +458,27 @@ because a streaming response was lost.
 The adapters follow the providers' documented
 [Claude headless stream](https://code.claude.com/docs/en/headless) and
 [Codex non-interactive event stream](https://learn.chatgpt.com/docs/non-interactive-mode).
+
+### Claude child activity (CLI 0.202.7)
+
+Supported Claude `task_started`, `task_updated`, `task_progress` and
+`task_notification` lifecycle messages are mapped to a bounded
+`claude_native_child` activity. A valid root native session, task ID and run ID
+are required; only a matching completed notification closes that activity.
+Repeated lifecycle messages preserve one row. A changed root identity or
+malformed lifecycle cannot be used as evidence for a different child.
+
+The parent Agent/Task tool call may have its own activity row. It is separate
+from the child lifecycle. Child text, arguments, results, summaries and private
+history are not forwarded. Native children do not create chat reply threads,
+and this metadata does not establish a complete native child tree. Codex child
+lifecycle mapping is not supported by this increment.
+
+An open or unsupported child lifecycle does not become successful merely
+because the parent finishes. The runner retains uncertainty instead of
+fabricating completion. Ordinary native-event acknowledgement and recovery
+rules above still apply; a displayed activity is not proof of a new canonical
+thread, remote placement or provider authentication.
 
 ## Commands and receipts
 

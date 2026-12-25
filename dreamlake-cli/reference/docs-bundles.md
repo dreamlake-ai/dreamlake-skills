@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.385 ac4a1d5a3; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.397 f6a84498b; do not edit -->
 
 # Bundles
 
@@ -11,19 +11,16 @@ your own scene.
 Open **Files** and select `entities/mug.glb`. You can copy the command
 to download the mug on its own and see how to load it in Python or
 three.js. Each part you can load by name is an **entry**.
-The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/8#bundle-readme)
+The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/9#bundle-readme)
 includes the mug, the robot, the policy and the rest of the scene.
 
-Select **Pour milk** to run one action. Drag the ruler to pause the simulation
-and inspect a moment in the run. Switch to **Curves** to compare
-the force on each finger with the force the robot requested. Open **Joints**
-to see the arm angles, or enter `J4` in **Filter signals** to follow one
-joint. Switch to **Timeline** to see the action at the same instant.
+Select **Pour milk** to run one action. Switch to **Curves** to compare
+the force on each finger with the force the robot requested. Drag the
+number between **−** and **+** to take a closer look at the grip.
 
-In **State**, set **Trial** to **Mug 12 cm right** and try again. The same
-policy uses the new position to aim the pour.
-
-[Continue through the spill and wipe](https://docs.dreamlake.ai/environments).
+**What changes when you move the mug?** In **State**, choose **Mug 12 cm
+right** and try again. The same policy uses the new position to aim the
+pour. [Continue through the spill and cleanup](https://docs.dreamlake.ai/environments).
 
 <a id="bundle-and-entry"></a>
 <a id="a-bundle-is-a-unit-of-release"></a>

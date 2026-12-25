@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.39.0 d8c17606; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/parallel-coordinates.md at 0.39.0 931f411f; do not edit -->
 
 # Parallel coordinates
 
@@ -9,7 +9,7 @@ as optimizer.
 ## Compose a chart with a synced list
 
 `ParallelCoordinates` renders only the chart. This example uses the existing
-UIKit `CollectionList` and `CollectionRow` alongside it. The example owns the
+UIKit [zebra-list pattern](https://uikit.dreamlake.ai/style-guide/zebra-lists) alongside it. The example owns the
 shared selection, hover and focus state; Viz has no list component.
 
 ```tsx file="ExperimentComparisonSpec.tsx"
@@ -107,6 +107,7 @@ const experimentData: ParallelCoordinatesSeries[] = [
 ];
 const experiments = experimentData.map((row, i) => ({
   ...row,
+  zebra: i % 2 ? "odd" : "even",
   color: Object.values(EPISODE_LINE_CHART_PALETTE)[
     i % Object.values(EPISODE_LINE_CHART_PALETTE).length
   ],
@@ -234,39 +235,38 @@ export function ExperimentComparisonSpec() {
         </label>
       </div>
       <section
-        aria-label="Synced experiment list"
+        aria-label="Synced zebra list"
         className="border-t border-black/10 pt-3 dark:border-white/10"
       >
-        <h3 className="mb-2 text-xs font-medium">Synced experiment list</h3>
-        <CollectionList
+        <h3 className="mb-2 text-xs font-medium">Synced zebra list</h3>
+        <div
+          data-zebra-list
+          className="flex flex-col gap-[2px]"
           role="listbox"
           aria-label="Experiments"
           aria-multiselectable="true"
         >
           {rows.map((row) => (
-            <CollectionRow
+            <div
               key={row.id}
-              compact
               role="option"
               tabIndex={0}
               aria-selected={selectedIds.includes(row.id)}
               aria-label={row.label}
               data-experiment-id={row.id}
               data-previewed={(hoveredId ?? focusedId) === row.id}
-              name={row.label}
-              meta={`Score ${row.values.score}`}
-              icon={
-                <span style={{ width: 12, height: 3, background: row.color }} />
-              }
-              style={{
-                background:
-                  (hoveredId ?? focusedId) === row.id
-                    ? "color-mix(in srgb, currentColor 8%, transparent)"
-                    : undefined,
-                boxShadow: selectedIds.includes(row.id)
-                  ? "inset 2px 0 var(--uikit-accent, #3388aa)"
-                  : undefined,
-              }}
+              data-zebra={row.zebra}
+              title={row.description}
+              className={[
+                "grid grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-3 px-2.5 py-1.5 rounded-[12px] font-mono text-[11.5px] text-uikit-ink",
+                "bg-uikit-row-base data-[zebra=odd]:bg-uikit-row-zebra transition-[background-color,border-radius] duration-[120ms]",
+                "focus-visible:outline-2 focus-visible:outline-uikit-accent focus-visible:-outline-offset-2",
+                selectedIds.includes(row.id)
+                  ? "bg-uikit-row-selected! data-[zebra=odd]:bg-uikit-row-selected! rounded-[10px]! text-uikit-row-selected-fg [&>span]:text-uikit-row-selected-fg [&>span]:opacity-100"
+                  : (hoveredId ?? focusedId) === row.id
+                    ? "bg-uikit-row-hover! data-[zebra=odd]:bg-uikit-row-hover!"
+                    : "",
+              ].join(" ")}
               onClick={() => toggle(row.id)}
               onPointerEnter={(event) => {
                 if (event.pointerType !== "touch") setHoveredId(row.id);
@@ -280,15 +280,24 @@ export function ExperimentComparisonSpec() {
                   toggle(row.id);
                 }
               }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                style={{ width: 12, height: 3, background: row.color }}
+              />
+              <span className="truncate font-medium">{row.label}</span>
+              <span className="text-[9.5px] text-uikit-muted">
+                Score {row.values.score}
+              </span>
+            </div>
           ))}
-        </CollectionList>
+        </div>
       </section>
       <p className="text-[11px] leading-relaxed opacity-65">
         Synthetic data. run-e has no recorded hidden-unit value: its trace
-        breaks at that axis. The chart and existing UIKit list share selection,
-        hover and keyboard focus. Axis visibility and list filtering preserve
-        selection.
+        breaks at that axis. The chart and existing UIKit zebra list share
+        selection, hover and keyboard focus. Axis visibility and list filtering
+        preserve selection.
       </p>
     </div>
   );
@@ -324,18 +333,22 @@ const focus = (id: string | null) => {
     focusedId={focusedId}
     onFocusChange={focus}
   />
-  <CollectionList role="listbox" aria-label="Experiments" aria-multiselectable="true">
-    {experiments.map((row) => (
-      <CollectionRow
+  <div className="flex flex-col gap-[2px]" role="listbox" aria-label="Experiments" aria-multiselectable="true">
+    {experiments.map((row, sourceIndex) => (
+      <div
         key={row.id}
-        compact
         role="option"
         tabIndex={0}
-        name={row.label}
-        icon={<span style={{ width: 12, height: 3, background: row.color }} />}
         aria-selected={selectedIds.includes(row.id)}
-        style={{ background: (hoveredId ?? focusedId) === row.id
-          ? "color-mix(in srgb, currentColor 8%, transparent)" : undefined }}
+        data-zebra={sourceIndex % 2 ? "odd" : "even"}
+        className={[
+          "rounded-[12px] px-2.5 py-1.5 font-mono text-[11.5px] text-uikit-ink",
+          "bg-uikit-row-base data-[zebra=odd]:bg-uikit-row-zebra",
+          selectedIds.includes(row.id)
+            ? "bg-uikit-row-selected! data-[zebra=odd]:bg-uikit-row-selected! text-uikit-row-selected-fg"
+            : (hoveredId ?? focusedId) === row.id
+              ? "bg-uikit-row-hover! data-[zebra=odd]:bg-uikit-row-hover!" : "",
+        ].join(" ")}
         onClick={() => toggle(row.id)}
         onPointerEnter={(event) => {
           if (event.pointerType !== "touch") setHoveredId(row.id);
@@ -349,14 +362,18 @@ const focus = (id: string | null) => {
             toggle(row.id);
           }
         }}
-      />
+      >
+        {row.label}
+      </div>
     ))}
-  </CollectionList>
+  </div>
 </>;
 ```
 
 Pass explicit colors to keep chart and row colors stable when filtering or
-sorting. The shared state belongs to the parent; neither component renders the
+sorting. Keep zebra parity attached to the source record when filtering.
+Selected fill takes precedence over hover and zebra bands, using UIKit row
+tokens in both themes. The shared state belongs to the parent; neither component renders the
 other. Use your application's existing list selection controller when you need
 range or drag selection.
 
@@ -445,8 +462,7 @@ when you want a horizontally scrollable plot. Hovering never selects a run. Keep
 stable when their contents have not changed so cached geometry can be reused.
 
 This example uses 100 synthetic records. For larger studies, filter the comparison
-set in the host table: the experiment list is virtualized, but every run still
-has an SVG trace. Plot geometry is not virtualized or numerically smoothed.
+set in the host table; every run still has an SVG trace. Plot geometry is not virtualized or numerically smoothed.
 
 ## Line width and active emphasis
 

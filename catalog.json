@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.23",
+  "version": "v2026.12.25.1",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain DreamLake agent definitions, use resource APIs, arrange Thread windows, run authorized remote commands through the built-in agent, read or reduce its Assistant connections, act in connected apps such as Gmail, and delegate tasks to the user's DreamBot with dreambot -p.",
@@ -43,7 +43,7 @@
       "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",
       "requires": [],
       "tools": null,
-      "files": 18
+      "files": 19
     },
     "dreamlake-datasets": {
       "description": "Visualize data on DreamLake: inspect and upload or link a Source, verify workflow paths, configure preset .dreamrc views, or publish custom Source-owned static applications with the CLI or SDK.",
@@ -70,14 +70,14 @@
       "files": 7
     },
     "dreamlake-lakeshore": {
-      "description": "Operate DreamLake compute through the CLI: connect Lakeshore (Add Host, Runtime workers, queue mounts), enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
+      "description": "Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
       "requires": [
         "dreamlake-cli",
         "dreamlake-memos",
         "dreamlake-ripple"
       ],
       "tools": null,
-      "files": 16
+      "files": 17
     },
     "dreamlake-libraries": {
       "description": "Publish, curate, search and pull DreamLake asset libraries: push a directory of 3D assets zero-config, curate it with dreamlake.yml, add thumbnails and semantic search, search per asset across libraries, inspect without downloading, pull one asset or the whole tree, add or remove single assets.",

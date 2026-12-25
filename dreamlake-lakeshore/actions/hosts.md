@@ -42,6 +42,7 @@ keys for the requested SDK-only procedure.
 | Create a named tmux session or reopen a copied tmux reference | [tmux](tmux.md) |
 | Save or reopen an exact agent terminal session | [Terminal sessions](../reference/cli-sessions.md): `dl sessions targets`, then `create` / `resume` / `open`; Codex requires CLI 0.74.1+ and matching terminal API/gateway; Claude requires CLI 0.77.0+ and provider-aware services |
 | Find your sessions by the start of their title | CLI 0.199.0+ `dl sessions --prefix TEXT --namespace NS`; titles only, one page; see [Save and reopen](../reference/cli-sessions.md#save-and-reopen) for the options it refuses |
+| Find a past session by what was discussed, or by exact words | The session-search action of `dreamlake-cli`: CLI 0.203.0+ `dl sessions search "QUESTION" --semantic` prints each match with a link that opens it highlighted |
 | Find host IP addresses, OS, CPU inventory or daemon version | Check `hosts list --help` for `--wide`, then inspect `hosts status HOST`; follow the [inventory reference](../reference/cli-host-enrollment.md#list-and-inspect-hosts) and verify installed support |
 | Inspect one host and its enrollments | `dl hosts status` with its returned host ID or full name |
 | Resolve enrollment identities and observed presence | `dl hosts enrollments HOST`; retain its exact enrollment ID |

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.385 ac4a1d5a3; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.396 3a6d66da; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -76,6 +76,10 @@ The corresponding authenticated API surfaces are:
 - `GET /agent/sessions/:id`: reads the owner's saved `actingNamespace`; callers
   starting an external agent turn may also supply `actingNamespace` directly
   to the existing chat API. Every admission independently checks membership.
+  The response also says where the conversation came from: `createdVia` for the
+  entry that first created it, and `turnSource` and `caller` on each user
+  message (for example `web` and `human`). They are informational, grant
+  nothing, and are absent on conversations saved before they were recorded.
 
 The deployment can enable interactive built-in agent chat for individual
 accounts outside the designated team. A personal namespace alone does not
