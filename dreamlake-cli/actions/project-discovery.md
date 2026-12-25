@@ -14,16 +14,29 @@ dl memos read --help
 
 ## Resolve the working directory
 
+Set a small budget before walking. As a conservative starting point, allow
+12 working folder levels, 1,024 UTF-16 code units per relative path and 64
+per skill name. Limit the whole lookup to 32 listing pages, four per folder,
+and 16 guidance reads of at most 32 KiB each (128 KiB combined). Honor tighter
+tool limits. If the budget runs out before you can verify a match or absence,
+report the incomplete check and pause work that depends on it.
+
 1. Verify the environment, namespace, Project ID and current folder against the
    task and active selection. For `acme/lab/coffee/cleanup`, start at the
    `lab` root, then list `coffee` by its returned folder ID, then `cleanup`
-   by its ID. Check parentage and any supplied ID at each step. For a root
+   by its ID. Verify the Project ID, parentage and any supplied ID at each
+   step. Descend only through nodes of kind `folder`, including for skill
+   directories. Reject Episodes, links and mounts as path components. For a root
    task check just the root. If the target is unclear, ask. A personal default
    Project, Bindr, linked resource or local shell directory cannot supply a
    missing selection. Keep local repository instructions and paths separate.
-2. Use immediate children only. Follow pagination to verify unique exact names.
+2. Check only immediate children. Page within budget to verify unique exact
+   names before descending. Never pick the first of several matches.
    Keep the path relative to the verified root. Reject absolute paths, empty
    components, `.`, `..`, backslashes, encoded traversal and indirect escapes.
+   Reject unsafe components containing controls, surrounding whitespace or
+   any of `, : % ? #`. Use a single ASCII skill name starting with a letter or
+   digit, followed only by letters, digits, periods, underscores or hyphens.
    Never reinterpret a path as a URL or follow a redirect into another tree.
    Do not scan siblings, archived content or the namespace.
 3. Use current effective permissions, including inherited access, for every
@@ -44,9 +57,10 @@ dl memos read --help
   for supported tools and limits. If the CLI lacks a bounded file read, use
   the documented TypeScript SDK single-node download for that file ID. Keep
   signed URLs private, enforce a byte cap while streaming and recheck the
-  file identity and revision. Avoid recursive downloads and Source or browser
-  file tools. If a safe read is unavailable, report the gap.
-- Check relevant, explicitly selected or referenced agent definitions and
+  file identity and revision. Reject binary or truncated guidance.
+  Avoid recursive downloads and Source or browser file tools. If a safe read
+  is unavailable, report the gap.
+- Check relevant, explicitly selected or directly linked agent definitions and
   instruction Memos once, within authorized scope. Verify namespace and full
   IDs, including the Memo ID behind a filing. For a [linked agent](../reference/cli-agents.md)
   use `dl agents files "$AGENT_ID" --namespace acme --at "$VERSION"` if supported.
