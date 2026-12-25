@@ -26,8 +26,9 @@ first, and do not guess a parameter that it does not list.
 
 3. Write the script. Import heavy packages inside the function. Ask for what the
    function really needs: no `gpu` for CPU work, a GPU type only if the model needs it,
-   more `memory` than the default of 2 GiB for training with PyTorch, less `disk` than the
-   default of 50 GiB for many small runs at the same time or a machine with a small disk,
+   more `memory` than the default (2 GiB, with a GPU 16 GiB) for training without a GPU or
+   large data in memory, less `disk` than the default of 50 GiB for many small runs at the
+   same time or a machine with a small disk,
    and a `timeout_s` that stops a hanging run.
 
    ```python
