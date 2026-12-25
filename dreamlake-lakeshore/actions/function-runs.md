@@ -95,9 +95,10 @@ first, and do not guess a parameter that it does not list.
 - Match other errors with
   [the tables](../reference/docs-lakeshore-function-runs.md#when-something-goes-wrong).
   For `OutOfMemory` or `Unsatisfiable` change `resources`; do not repeat the same call. If
-  no node `accepts this kind of function run yet`, that does not help: tell the user to ask
-  the owner of the compute. The line `a process of the run was killed` in another error,
-  such as `exit status 137`, means too little `memory` as well.
+  the message says `no compute node in this namespace`, that does not help: tell the user
+  that an owner has to [set one up](lakeshore.md#compute-nodes-machines-that-run-functions).
+  The line `a process of the run was killed` in another error, such as `exit status 137`,
+  means too little `memory` as well.
 - Files are missing: `not kept, because it is in /tmp` at the end of the output names them.
   Change where the program saves and run again. After the line `files that your functions
   write are not kept`, the files of each run are lost until a line says `kept again`: solve
