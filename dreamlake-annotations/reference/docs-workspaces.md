@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.423 dad335882; do not edit -->
 
 # Profiles and workspaces
 
@@ -81,12 +81,18 @@ membership and permissions. The Developer section includes a Home shortcut
 when developer mode is enabled. Signed-out visitors can use the sign-in
 controls and open public resource links.
 
-Profile owners can edit their identity through the existing pencil/avatar dialogs;
-organization identity editing remains restricted to its owners. Organization
+Profile owners can edit their identity through the existing pencil/avatar dialogs.
+Any member of an organization can change its name and description; its picture stays
+with the owners. Organization
 profiles show member avatars and directory views to members. The member and
 team directory is members-only: signed-out visitors and nonmembers see the
 organization's public identity and catalogs, and its Members and Teams tabs say
 the directory is visible to members. Governance remains permission-controlled.
+
+### What members may do
+
+Every member may add hosts, launch machines, and change and run CI/CD without asking
+an owner. An owner can limit this with an [access rule](https://docs.dreamlake.ai/workspaces/access-rules).
 
 ### Inviting members
 
@@ -125,8 +131,8 @@ domain stops future automatic admissions and leaves existing memberships in plac
 ### Teams
 
 Teams group people, for example to grant a Project or share a machine with them.
-Only organization owners create teams; the creator becomes the team's first
-**owner**. A team slug is 3–40 lowercase letters, digits and hyphens, cannot
+Any member of the organization can create a team and becomes its first **owner**. For
+a team inside another team, you must also manage the parent team. A team slug is 3–40 lowercase letters, digits and hyphens, cannot
 start or end with a hyphen, and is unique in the organization.
 
 | Role | Can |

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.214.0 9571cd71; do not edit -->
 
 # Projects & data
 
@@ -454,9 +454,9 @@ dl project accept-share SHARE_ID --namespace partner-lab --revision 3
 dl project leave-share SHARE_ID --namespace partner-lab
 ```
 
-`shared` lists active shares for every member of the namespace; pending
-invitations and upgrades appear for its owners only. `accept-share` requires
-`--revision`. If the owning side changed the proposal after you listed it, the
+`shared` lists active shares, pending invitations and upgrades for every member
+of the namespace, and every member may accept them. Only an owner may decline or
+leave. `accept-share` requires `--revision`. If the owning side changed the proposal after you listed it, the
 server refuses the stale revision; list again and review the new one.
 `leave-share` always ends the whole share. On an active share with a pending
 upgrade it removes the current role as well as the proposal; to keep the

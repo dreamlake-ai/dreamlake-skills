@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.214.0 9571cd71; do not edit -->
 
 # Command reference
 
@@ -363,6 +363,9 @@ See [Agent skills](cli-skills.md).
 | `org member add <org> <user> [--role]` | Add a member (by email/name) |
 | `org member role <org> <user> --role <r>` | Change a member's role |
 | `org member remove <org> <user> [--revoke-direct-project-grants]` | Remove a member (org OWNER only); optionally delete their direct grants on the org's Projects |
+| `org rule list <org>` | Show who may add hosts, launch machines, and change or run CI/CD |
+| `org rule set <org> <action> [--provider <ns/name> \| --repo <owner/name>] [--allow-team <t>] [--deny-user <u>] [--deny-team <t>]` | Set one rule (org OWNER); replaces the whole rule |
+| `org rule remove <org> <action> [--provider <ns/name> \| --repo <owner/name>]` | Remove one rule (org OWNER) |
 
 ## Teams
 

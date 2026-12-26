@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.214.0 9571cd71; do not edit -->
 
 # Mount a queue server
 
@@ -130,8 +130,8 @@ org queue mounts. Do not silently create personal copies when the user requests
 one org-owned connection, or pass an admin credential as its access token.
 
 The Lakeshores page has a separate connection-registration flow used for
-execution connections. An authorized org owner can register one under the org
-through that flow; ordinary members receive the server-defined read permissions.
+execution connections. Every member can register one under the org through that
+flow.
 This uses the connection credential store, not the personal queue-mount Vault
 adapter. Registering it does not grant every member execution or host enrollment
 rights. Verify the returned permissions and each intended operation separately.

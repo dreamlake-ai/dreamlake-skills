@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.214.0 9571cd71; do not edit -->
 
 # Host enrollment
 
@@ -9,6 +9,9 @@ browser terminals and remote commands. It does not require creating a queue,
 mounting a queue server, or starting a queue consumer. The current backend uses
 an authorized execution connection owned by the same DreamLake namespace as the
 host name prefix; choose that connection before [enrollment](#enrollment).
+
+Every member of an organization may add hosts under its name. An owner can limit
+this with an [access rule](https://cli.dreamlake.ai/organizations#access-rules).
 
 A Runtime worker is a process that associates with a queue and consumes jobs.
 The same Host can be used for development and run worker processes. It gets no

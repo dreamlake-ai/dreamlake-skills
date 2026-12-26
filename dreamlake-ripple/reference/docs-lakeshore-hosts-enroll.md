@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.423 dad335882; do not edit -->
 
 # Enroll a host
 
@@ -21,6 +21,7 @@ Organization members can enroll their own machines under the organization's
 namespace. For example, if you enroll `acme/lab/workstation`, your DreamLake
 account owns that private host. Other members can connect only after you
 [share an enrollment](https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal#share-a-machine-with-a-teammate).
+No owner has to approve, unless an [access rule](https://docs.dreamlake.ai/workspaces/access-rules) for `hosts.add` says otherwise.
 The execution connection has its own [access controls](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#organization-resources).
 
 Host enrollment currently uses an authorized **execution connection** owned by

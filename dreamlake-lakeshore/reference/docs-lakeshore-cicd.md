@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.423 dad335882; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -7,7 +7,7 @@ minutes of compute per change. DreamLake lets a GitHub Actions job run on your
 DreamLake machines by changing one line of the workflow:
 
 ```yaml
-runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404   # a DreamLake GPU, or your own pool's label
+runs-on: dreamlake-gpu-rtx5090   # a DreamLake GPU, or your own pool's label
 ```
 
 The job can run on either of two kinds of machines:
@@ -58,7 +58,8 @@ bundle or write to Dash, [trust its repository](#trust-a-github-repository).
 
 ## Set up (once)
 
-Any member of the namespace can do this. Only GitHub asks for more: to connect it,
+Any member of the namespace can do this, unless an owner limited it with an
+[access rule](https://docs.dreamlake.ai/workspaces/access-rules). Only GitHub asks for more: to connect it,
 your GitHub user must be an admin of every repository you select. DreamLake records
 who made each change. Removing a pool, a connection or a trust deletes no stored
 result, and you can add it again.
@@ -160,18 +161,11 @@ that it is enabled for your namespace.
 
 | Label | Per job: GPU | CPU | Memory | Time limit | Price |
 | --- | --- | --- | --- | --- | --- |
-| `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $2.75 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtx5090-8h-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $2.75 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $3.50 / GPU-hour |
+| `dreamlake-gpu-rtx5090` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $2.75 / GPU-hour |
+| `dreamlake-gpu-rtx5090-8h` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $2.75 / GPU-hour |
+| `dreamlake-gpu-rtxpro6000` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $3.50 / GPU-hour |
 
-Machine names use `blacksmith-4vcpu-{machine-type}-ubuntu-2404`. Copy the exact
-label from Setup. This is a naming change: the provider's per-job specification
-above remains authoritative (the current GPU providers allocate 8 CPUs). Existing
-`dreamlake-gpu-*` labels remain compatibility aliases, including queued jobs;
-new workflows and examples should use the canonical names. Machine IDs, prices,
-namespace access, concurrency limits and evidence destinations are unchanged.
-These labels route to DreamLake's existing GPU providers. The ordinary
-`blacksmith-4vcpu-ubuntu-2404` CPU label is outside this integration.
+The older names, such as `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404`, still work.
 
 - **Concurrency.** Each namespace runs a limited number of DreamLake GPU jobs
   at once (2 by default), and each machine type has a limit across all
@@ -288,7 +282,7 @@ env:
   DREAMLAKE_ACTIVITY: data-generation
 jobs:
   generate:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404
+    runs-on: dreamlake-gpu-rtx5090
 ```
 
 A value is literal text or `${{ inputs.<name> }}` (also with `|| 'fallback'`).
@@ -371,7 +365,7 @@ permissions:
   id-token: write # for dl login --github
 jobs:
   evaluate:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404 # or a pool's label
+    runs-on: dreamlake-gpu-rtx5090 # or a pool's label
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -714,6 +708,8 @@ Two ways are supported by design:
 | --- | --- |
 | The job waits in GitHub for a runner | Check the run's routing with `dl cicd runs list`. |
 | `403 installation_not_managed` when you connect GitHub | Your GitHub user is not an admin of every selected repository. Ask an owner of the GitHub organization to connect it, or select fewer repositories. |
+| `403 access_rule` | An [access rule](https://docs.dreamlake.ai/workspaces/access-rules) of the organization does not let you change or run CI/CD here. The message says which team may. |
+| `409 repository_not_visible` | Access rules name repositories here, and DreamLake cannot see this one. Check the name, or add the repository to the DreamLake GitHub App. |
 | Routing `unbound` | The App installation is not bound to a namespace. Run `dl cicd github connect`. |
 | Routing `unmatched` | No pool or DreamLake GPU label covers every `runs-on` label. Check the machine catalog and `dl cicd pools list`. |
 | Waiting for a GPU | The namespace or the machine type is at its limit; the job starts when a slot frees. |
@@ -735,6 +731,9 @@ Two ways are supported by design:
 | Evidence `pending` for long | The runner may still be flushing files, or the cluster connection blipped. DreamLake persists up to five attempts and resumes interrupted evidence collection after a server restart. |
 
 ## API
+
+Where the table says member, an [access rule](https://docs.dreamlake.ai/workspaces/access-rules) for
+`cicd.change` or `cicd.run` can limit it. The machines of CI/CD do not need `machines.launch`.
 
 | Method | Path | Permission |
 | --- | --- | --- |
@@ -764,7 +763,7 @@ Two ways are supported by design:
 | POST | `/namespaces/:ns/cicd/runs/:run/cancel` | member: cancel the run's GitHub workflow run (every job in it); `already: true` when it had finished |
 | GET | `/namespaces/:ns/cicd/runs/:run/comparison` | removed: always `410 comparison_removed` |
 | GET | `/namespaces/:ns/cicd/runners/:runner/page` | public (`DREAMLAKE_RUN_URL`): redirects to the run of the job the runner took, or to the namespace's Evaluations page |
-| GET | `/namespaces/:ns/cicd/dispatch/repositories?installationId=` | `lakeshore:read`: repositories the installation reaches, for Run workflow |
+| GET | `/namespaces/:ns/cicd/dispatch/repositories?installationId=` | `lakeshore:read`: repositories the installation reaches, for Run workflow. `id` is GitHub's number for the repository, which access rules use |
 | GET | `/namespaces/:ns/cicd/dispatch/workflows?installationId=&repository=` | `lakeshore:read`: the repository's active workflow files |
 | GET | `/namespaces/:ns/cicd/dispatch/branches?installationId=&repository=` | `lakeshore:read`: branches, default first (`null` when the App may not list them) |
 | GET | `/namespaces/:ns/cicd/dispatch/inputs?installationId=&repository=&workflow=&ref=` | `lakeshore:read`: whether the workflow at that ref can be run by hand and its declared inputs; `inputs: null` with a `reason` when the file cannot be read (`contents_permission_required`, `workflow_not_found`, `workflow_unreadable`); `jobs` gives each job's `runs-on` label sets (a literal matrix expands; `null` when an expression decides; `input`/`fallback` when a workflow_dispatch input decides, with its options as the sets) |

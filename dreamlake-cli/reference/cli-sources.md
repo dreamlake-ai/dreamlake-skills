@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.214.0 9571cd71; do not edit -->
 
 # Sources
 
@@ -82,9 +82,10 @@ enough gets 403.
 | --- | --- |
 | `list`, `browse`, `stat`, `fetch`, `download` | any namespace member, a read share-link holder, or a Project READ grant on a project the source is bound to |
 | `upload`, `delete-object`, `delete-prefix` | EDIT on an **active** source: the namespace owner (personal owner or org OWNER), a per-source Editor (a user, team or service account added with `editor-add`), a redeemed write share link, or a Project WRITE/ADMIN grant on a project the source is bound to |
-| `create`, `import`, `metadata`, `external-set`/`external-remove`, `enable`/`disable`, `delete-source` (+ `-status`/`-retry`), `editors`/`editor-add`/`editor-remove`, `references`, `share`/`share-off`/`shares`/`shares-remove` | namespace owner only |
+| `metadata`, `enable`/`disable` | the namespace owner; also every member, on a source that all members can open. `enable` and `disable` stay with the owner while people outside can reach the source by its visibility or a share link |
+| `create`, `import`, `external-set`/`external-remove`, `delete-source` (+ `-status`/`-retry`), `editors`/`editor-add`/`editor-remove`, `references`, `share`/`share-off`/`shares`/`shares-remove` | namespace owner only |
 
-Plain organization members are read-only unless made an Editor. Help text says
+For its files, plain organization members are read-only unless made an Editor. Help text says
 "Owner/Admin only"; organizations currently have only OWNER and MEMBER roles,
 so in practice that means the owner. On a **disabled** source only the owner
 keeps settings access; uploads and reads are refused.

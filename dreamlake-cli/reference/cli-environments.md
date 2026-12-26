@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.214.0 9571cd71; do not edit -->
 
 # Environments
 
@@ -354,7 +354,7 @@ Running setup again keeps what the enrollment already has:
 
 ### Enrollments in an organization namespace
 
-`--name` accepts any namespace in which your login may manage hosts, for example
+`--name` accepts your own namespace and every organization you are a member of, for example
 `acme/lab/node-051` while you are signed in as `alice`. You do not need to
 select the namespace first: `dl su` and `dl namespace use` neither grant nor
 restrict this. Without `--name`, the enrollment stays in your personal
@@ -365,7 +365,7 @@ your login may manage hosts there. It asks before it creates an identity key,
 a policy or a service. A refusal names the namespace and what to run:
 
 ```text
-This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespaces it belongs to with dl namespace list and ask an owner of 'acme' for host access, or enroll under your own namespace: dl nymph setup --name alice/lab/node-051
+This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespaces it belongs to with dl namespace list and ask an owner of 'acme' to add you as a member (every member can add hosts), or enroll under your own namespace: dl nymph setup --name alice/lab/node-051
 ```
 
 `dl nymph access`, `dl nymph config` and `dl nymph restart` change only files on

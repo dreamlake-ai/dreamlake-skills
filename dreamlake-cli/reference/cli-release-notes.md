@@ -1,6 +1,16 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.214.0 9571cd71; do not edit -->
 
 # Release notes
+
+## 0.214.0 — Access rules, and more that every member may do
+
+- `dl org rule` limits who may add hosts, launch machines, or change and run CI/CD, for an organization, one provider or one GitHub repository. Without a rule every member may. `dl org rule set` names teams and people, and prints the old and the new rule. TypeScript: `dl.accessRules(org)`. [Access rules](cli-organizations.md#access-rules)
+- When a rule stops you, every command shows the server's sentence, which says who may.
+- Members no longer need an owner to launch machines on a provider, to connect GitHub and run CI/CD, to rename a bundle, to create a team, to change an organization's name and description, or to accept a shared project. Help, hints and these pages now say so. [Permissions](cli-organizations.md#permissions)
+- When DreamLake does not answer for a moment (HTTP 502, 503 or 504), most commands and the TypeScript client ask twice more, but only for reads. If that fails too, they say "DreamLake did not answer, try again". A write is not sent again.
+- `dl bundle --help` lists the files of a robot task and says that `vuer-lab evaluate` runs it. `--kind` lists the entry kinds. `dl benchmarks` says which releases `show` and `run` accept.
+- The DreamLake GPU label in the examples is `dreamlake-gpu-rtx5090`. [CI/CD with GitHub Actions](https://cli.dreamlake.ai/cicd)
+- These changes need the matching DreamLake server.
 
 ## 0.213.0 — API tokens, trusted GitHub repositories, and `dl cicd`
 

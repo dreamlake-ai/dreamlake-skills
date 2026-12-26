@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/teams.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/teams.md at 0.214.0 9571cd71; do not edit -->
 
 # Teams
 
@@ -35,7 +35,7 @@ dl team show   my-org platform                   # slug, previous slugs, members
 
 The slug is the name in `dl team` commands and team links. Renaming it needs
 edit authority on an active team: the team `OWNER`, `ADMIN` or `MAINTAINER`, or
-an organization owner. The server applies the same rules as `dl team create`:
+an organization owner. The slug follows the same rules as in `dl team create`:
 3–40 lowercase letters, digits and hyphens, with no hyphen at the start or end.
 It may lowercase what you type, and `dl team update` prints the slug it saved.
 A slug change is refused while the team holds Vault state.
