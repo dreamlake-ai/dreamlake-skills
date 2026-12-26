@@ -1,23 +1,24 @@
 # Write a robot task
 
-Write the task as text and pictures. Leave the robot, scene and starting
-positions to a `kind: env` entry, whose folder holds an `env.py`.
+Keep everything about a task in one folder: what the robot must do, how it is
+scored, and policies that solve it. The robot, scene and starting positions go
+in a `kind: env` entry, whose folder holds an `env.py`.
 
 ```text
-tasks/<task>/
-├── instruction.md    # what the robot is told
-├── verifier.md       # what counts as done
-├── figures/          # pictures both files show
-└── tests/
-    └── verifier.py   # optional: the checks as code
+<anywhere>/<task>/
+├── instruction.md    # what the agent is told
+├── figures/          # pictures both texts show
+├── verifier.md       # when an attempt passes, in words
+├── score.py          # optional: runs in the simulation, after every step
+├── verifier.py       # optional: runs once, at the end
+└── oracles/<name>.py # optional: policies that solve it
 ```
 
-Only the two text files are required. `tests/` follows the layout of a Harbor
-task.
+Only the two text files are required. Leave out what the task does not need.
 
-1. **Write `instruction.md`.** State the goal and any limit the policy will be
-   judged on. Describe entities and results. List steps only when the steps
-   themselves are required. A longer procedure can be a linked file.
+1. **Write `instruction.md`.** State the goal and any limit that a sensible
+   person would not expect. Describe entities and results. List steps only when
+   the steps themselves are required.
 2. **Write `verifier.md`.** Say what must be true at the start, then what must
    be true for a pass. Plain words are enough. Add a number only when the job
    depends on it.
@@ -27,38 +28,61 @@ task.
    made, say which one is missing.
 4. **Open every picture and compare it with the text.** Look for flipped,
    cropped or outdated images.
-5. **Declare the entry** with `"kind": "task"` and `"uses": ["tasks/<task>/"]`,
-   then run `dl bundle check './<bundle>#<task>'`.
+5. **Declare the entry** with `"kind": "task"`, `"uses": ["<path>/<task>/"]`
+   and `"deps": {"#<env>": {}}`, so pulling the task alone brings its env. Then
+   run `dl bundle check './<bundle>#<task>'`.
 
-## Write the verifier code
+## Write the scoring code
 
-When the user wants the checks as code, write `tests/verifier.py` from
-`verifier.md`.
+Keep writing numbers apart from judging them. Between the two is the ledger, the
+file `events.jsonl` that `dreamlake-eval` writes.
 
-- Put each limit that the text leaves open in a named constant at the top.
-  Report these choices to the user.
-- Test it on a good attempt, a robot that does nothing, and one failure for
-  each rule. If a bad attempt passes, change the limit or the rule and rerun
-  every case.
-- If a rule is about order, check the whole attempt. The end state is not enough.
-- If a vision model judges a check, pin the model and prompt with the code.
-- Do not show this code to the agent that writes the policy.
+| | `score.py` | `verifier.py` |
+| --- | --- | --- |
+| Runs | In the simulation, after every step | Once, after the episode |
+| Sees | The simulation | Only the ledger |
+| Writes | A number per step, such as `height_m` or `reward` | The verdict and the few numbers a report shows |
 
-## Score coding agents with Harbor
+- Put every limit in `verifier.py`, in a named constant. Report the limits that
+  the text leaves open to the user. A changed limit can then judge old runs.
+- Never repeat a rule, a limit or a metric in a benchmark. A benchmark lists
+  tasks, and may pick some of the metrics that they report.
+- An unfair start is `not_evaluated`, not a failure.
+- If a rule is about order, use the whole ledger. The end state is not enough.
+- Test it on an oracle, a robot that does nothing, and one failure for each
+  rule. If a bad attempt passes, change the rule and rerun every case.
+- An oracle may solve only some starts. Say which. The verifier never reads it.
 
-Harbor runs each attempt in a container. When the user wants this, add its
-files to the same folder:
+## Test a coding agent
 
-| File | Holds |
-| --- | --- |
-| `task.toml` | Time limits and resources |
-| `environment/Dockerfile` | The container the agent works in |
-| `tests/test.sh` | Runs the agent's policy with `tests/verifier.py` and writes the score to `/logs/verifier/reward.txt` |
-| `solution/solve.sh` | A reference answer that passes |
+- The agent gets what you hand it, and nothing else: `instruction.md`, the files
+  it links and the env. `vuer-lab --bundle . --task <task> handout OUT` makes
+  that folder. While its policy runs, it gets only observations.
+- Start the name of anything else that must stay hidden with `verifier` or
+  `answer`, such as `answers.yaml`. `verifier.py` can read it, and `handout`
+  never copies it. `score.py` and `oracles/` are hidden too.
+- Score its policy in a container that the agent never enters, as root and
+  without a network: `vuer-lab --bundle . --task <task> evaluate policy.py
+  --out runs/1`. The policy then runs as a user without rights. Close the bundle's
+  files to other users.
+- Keep the bundle private while the answers matter. To share the task, publish
+  the agent's folder as a bundle of its own.
 
-Keep the checks out of `environment/`, or the agent can read them. Run the
-reference answer first: it must pass. An attempt that does nothing must fail.
-Use the `dreamlake-harbor` skill to publish and run the benchmark.
+## Run it and show the result
+
+```bash
+vuer-lab --bundle . --task <task> check                 # nop must fail, oracles should pass
+vuer-lab --bundle . --task <task> evaluate oracle --episodes 20 --out runs/1 \
+  --dash <namespace>/<project>                          # one Dash run for each start
+vuer-lab --bundle . --task <task> verify runs/1         # judge again after a new limit
+vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all starts
+```
+
+This needs `vuer-lab[eval,dash]` 0.2.0 or newer, the `dl` command and a login. In CI, give
+`runs/1` to `dreamlake-ai/cicd-evidence@v1` instead of the upload.
+
+Tasks for agents without a robot can use Harbor's own format. Use the
+`dreamlake-harbor` skill for those.
 
 [Publish](publish.md) the bundle when the user asks. See the
 [manifest fields](../reference/docs-bundles-reference.md#common-fields).

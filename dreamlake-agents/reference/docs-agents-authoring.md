@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.416 c3daba7f5; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/authoring.md at 0.1.417 5dfd5f5a6; do not edit -->
 
 # Authoring agents
 
@@ -105,7 +105,24 @@ in the [CLI agent guide](https://cli.dreamlake.ai/agents); Python 0.55.0 example
 
 ## README and whole-agent releases
 
-The API, local MCP adapter and agent UI support the release workflow below.
+Saving a linked prompt or skill changes the draft. If the agent already has
+a release, new runs keep using that release until someone publishes the draft.
+
+**Who can publish?** You can publish with write access to the agent or to a
+project that contains it. You also need to be able to read its source memos.
+Someone who can edit just the prompt can contribute a change and send it to a
+project writer for release.
+
+**Share the review.** Save your edits and wait for the memos to sync. Open
+**Versions** and copy the page address. The link opens the release controls
+for that agent and respects the recipient’s access. Select the active release
+and open **Changes** to compare it with the draft. In a terminal, use
+`dl agents diff <agent> --namespace <workspace>`.
+
+**Publish the draft.** Choose **Publish draft** and check which release is
+marked active. Select the agent again with `/agent` to try it in a new chat.
+An existing run keeps its original version. If you’re using a read-only
+assistant, open the release link yourself.
 
 The **README** view edits or imports Markdown stored in `metadata.readme`.
 Document the agent's goal, constraints and loop harness there. It is independent
@@ -115,9 +132,7 @@ as absent, so the prompt opens instead. Keep the README outside `metadata.agent`
 whose keys configure the runtime. **Prompt** displays the instruction source as
 text, including Markdown syntax.
 
-Edits update an editable **draft**. In **Versions**, **Publish draft** captures
-and activates an immutable release. Save agent fields and finish memo sync
-first. A release includes the name, description, README, inline or
+An immutable release includes the name, description, README, inline or
 memo-backed prompt, argument and tool configuration, channel, metadata,
 executable source-version reference, and the resolved instruction/skill content
 with each memo's revision and hash. Folder membership is captured at publication.
@@ -161,8 +176,8 @@ an assistant turn. TypeScript, CLI and Python adapters use the same CAS contract
 
 ## Agent files
 
-Unreleased. An agent reads as a small set of files. They are a view of the
-fields above, not a new storage format:
+Open the file tree to see the files that make up the agent. The table shows
+where each file gets its contents.
 
 | File | Stored as | Purpose |
 | --- | --- | --- |

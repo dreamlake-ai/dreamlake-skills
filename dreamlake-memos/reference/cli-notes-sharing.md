@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.210.0 c0324656; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/sharing.md at 0.210.1 fe475d7e; do not edit -->
 
 # Sharing and visibility
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.416 c3daba7f5; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.417 5dfd5f5a6; do not edit -->
 
 {/* The Fig tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. Beyond the install commands,

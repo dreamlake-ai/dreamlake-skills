@@ -19,8 +19,8 @@ before applying the folder recipe below.
 | `model/` + `episodes/*/frames.parquet` + `episode.json` (a DreamLake sim-playback dataset — MuJoCo teleop recording, or a URDF motion clip) | `folder` | nothing — the writer made the layout (usually the `.dreamrc` too); `episodes: "episodes/*/"`, bind the `mujoco` or `urdf` view per `episode.json.sim` ([sim-playback](sim-playback.md)) |
 | anything else — videos, image folders, CSVs, parquet | `folder` | one directory per episode, enumerated by a glob (recipe below) |
 
-The first three take `episodes: auto` (the container knows its own
-episodes). HDF5 and RLDS/TFRecord have no reader — use the publisher's
+For LeRobot, UMI and root-level MCAP files, start with `episodes: auto`.
+HDF5 and RLDS/TFRecord have no reader — use the publisher's
 LeRobot export, or extract to the folder layout.
 
 **Folder-layout recipe** (raw recordings): arrange
@@ -31,11 +31,25 @@ one scrubbable track (declare `dataset.fps` or clocks drift). Full recipe
 and per-payload shape rules:
 [reference/viz-dataset-viz-requirements.md](../reference/viz-dataset-viz-requirements.md).
 
+### MCAP discovery
+
+Inspect paths from the dataset root. Check for both `.dreamrc` and
+`.dashrc` before adding a config. Preserve the active file.
+For nested files, follow
+[Select episodes](../reference/viz-dataset-viz-spec.md#select-episodes)
+and match the observed depth with a glob. If two folders share a
+leaf name, verify each file opens by its full relative path including
+`.mcap`. Keep the workspace, Source and dataset root with
+saved selections. For paired recordings, check both paths against the
+manifest before grouping them. Keep Dash run prefixes separate.
+
 For a Source containing several MCAPs, decide whether the requested layout
 belongs to the dataset or one recording. Keep episode discovery for the shared
 layout. For an exception, follow the lookup order in
 [Single MCAP files](../reference/docs-sources.md#single-mcap-files).
 Inspect existing sibling and folder configs before editing the root.
+
+### Check the layout
 
 Show matching episodes directly. Omit `browser.mode` and leave List/Grid
 to the reader. Use the Source file pane for navigation and search. When
@@ -46,7 +60,7 @@ Check that switching chart layouts leaves the same episodes visible.
 ## 2. Drop in a minimal `.dreamrc`
 
 At the dataset root, with your `format` (copy
-[assets/dreamrc/fields.dreamrc](../assets/dreamrc/fields.dreamrc)):
+[assets/dreamrc/fields.dashrc](../assets/dreamrc/fields.dashrc)):
 
 ```yaml
 version: 1
@@ -106,7 +120,7 @@ Replace `fields` with real views, naming which field goes where:
 | episode metadata | `metaPanel` |
 
 A complete LeRobot binding is in
-[assets/dreamrc/lerobot.dreamrc](../assets/dreamrc/lerobot.dreamrc):
+[assets/dreamrc/lerobot.dashrc](../assets/dreamrc/lerobot.dashrc):
 
 ```yaml
 version: 1

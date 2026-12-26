@@ -1,6 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.210.0 c0324656; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.210.1 fe475d7e; do not edit -->
 
 # Release notes
+
+## 0.210.1 — Bring project guidance into new agent setups
+
+- [`dl init`](cli-skills.md) now includes the updated DreamLake CLI skill. It guides agents to check project and folder instructions, find [linked sessions and agents](cli-projects.md#link-sessions-and-agents-to-folders-and-bindrs), and [resume existing tasks](cli-tasks.md#pick-up-a-task).
+- To refresh an existing setup, use [`dl skill update`](cli-skills.md). Review the reported local edits before replacing any files.
 
 ## 0.210.0 — Link saved sessions and agents to folders and Bindrs
 
