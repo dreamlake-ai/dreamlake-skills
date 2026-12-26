@@ -19,6 +19,12 @@ switching and custom deployment setup. Do not assume the active environment is
 production. See [installation](../reference/cli-installation.md) and
 [environments](../reference/cli-environments.md).
 
+"Your saved login is for … and is not sent to …" (CLI 0.215.0, Python 0.73.0) means that
+`--remote`, `--url` or `DREAMLAKE_REMOTE` names another server than the login. Nothing was
+sent. Do what the message says: log in there, or set `DREAMLAKE_API_KEY` to a token of that
+server. If the user did not mean another server, unset `DREAMLAKE_REMOTE`. Never pass the
+output of `dl auth token` to another server.
+
 For saved accounts, refresh, logout, token retrieval or default namespace work,
 check the installed version and open the relevant help first. These procedures
 require CLI **0.140.0+**; an updated skill alone does not upgrade the binary.

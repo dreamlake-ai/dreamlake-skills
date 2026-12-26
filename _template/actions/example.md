@@ -43,7 +43,7 @@ restated here; they are in `reference/` or in `--help`.
 
 | Symptom | Likely cause | Do |
 |---|---|---|
-| `401` or `403` on push | Wrong environment or token | `dl login`; check `DREAMLAKE_REMOTE` (`dreamlake-cli` skill) |
+| `401` or `403` on push | Wrong environment or token | `dl login`; check `DREAMLAKE_REMOTE`, which needs a login or token of the same server (`dreamlake-cli` skill) |
 | The page renders blank | Content loads remote assets | Inline them; the frame is offline ([reference/docs-artifacts.md](../reference/docs-artifacts.md)) |
 | "Changing the title made a new artifact" | `--id` defaults to a slug of the title | Pass the old `--id` explicitly |
 | Artifact must move with its project | Whole-project transfer rules | [reference/cli-projects.md](../reference/cli-projects.md); the `projects` action of `dreamlake-cli` |
