@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.418 42058fb77; do not edit -->
 
 # Function runs
 
@@ -11,6 +11,9 @@ With Lakeshore, I write the function locally, decorate it with `@dls.udf`,
 and call `.remote()`. I pass it a path in a DreamLake [Source](https://docs.dreamlake.ai/sources).
 The worker gets a local file, and I get a Python dictionary back. Once this
 works for one demonstration, I can use the same function for the rest.
+
+If each step depends on the output of the last one, use a [sandbox](docs-lakeshore-sandboxes.md).
+It’s a container that stays open for your commands and files.
 
 ## Before you start
 
@@ -28,7 +31,8 @@ You can start runs in your personal namespace. Organization owners can start
 runs on the organization’s connections. Other members can view runs and can
 submit to connections they added themselves. An owner can also [let members
 start runs](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#let-members-start-function-runs) on
-a connection of the organization.
+a connection of the organization. You can also use a connection that another namespace
+[shares with yours](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#share-a-connection-with-another-namespace).
 
 Your laptop needs neither a GPU nor Docker. You can leave your changes
 uncommitted. You don’t have to register your laptop as a host or set up a queue.
@@ -197,6 +201,10 @@ cfg = dls.RunConfig(compute="my-team/gpu-cluster", resources={"gpu": 1}, timeout
 To change it for one call, use `stats.remote(path, _config={"compute": "my-team/other"})`.
 
 What you write in the code wins over what you saved with `dl`.
+
+**Can I use the compute of another team?** Yes, if an owner there
+[shares a connection](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#share-a-connection-with-another-namespace)
+with your namespace. You choose it in the same way.
 
 ## Pass data
 
@@ -558,13 +566,14 @@ your files and output depends on the namespace and who has access to the worker.
 
 | In an organization | What they can see and do |
 | --- | --- |
-| Members | Read the log, error messages, `run_setup` commands, variable names in `env`, and the names of input Sources and files. |
-| Members who may start runs because an owner allows it | Also read the return value of their own runs and cancel them, and nobody else’s. |
-| Owners | Also read the return value and cancel runs. They can read kept files in the organization’s namespace, even when the Source is private. |
+| Members | Read the log, error messages, `run_setup` commands, variable names in `env`, and the names of input Sources and files. The log of a [sandbox](docs-lakeshore-sandboxes.md) has the start of each command, its output, and the paths of files that you copied. |
+| Members who may start runs because an owner allows it | Also read the return value of their own runs and cancel them, and nobody else’s. They can use only the sandboxes that they opened. |
+| Owners | Also read the return value and cancel runs. They can run commands in every open sandbox. They can read kept files in the organization’s namespace, even when the Source is private. |
 | Owners, and whoever added the connection as a member | Unless [the machine forbids commands](docs-lakeshore-hosts-nymph-permissions.md#commands-and-gates), they can run commands on the worker and read input files, files being saved, output and the values in `env`. |
 
-This is about the namespace whose compute you use. Kept files go to your default
-namespace, so the owners of that one can read them.
+This is about the namespace whose compute you use, also when it
+[shares a connection](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#share-a-connection-with-another-namespace)
+with yours. Kept files go to your default namespace, so the owners of that one can read them.
 
 Your personal namespace has no other members. The worker operator can still
 read data on the machine. Anyone with read access to the Source you chose for
@@ -664,7 +673,7 @@ DreamLake keeps the log for up to 30 days. In an organization namespace,
 | Return value | 8 MiB. Write larger results to a file. |
 | Input files | 1,000 per run |
 | Kept files | 10,000 per run, 10 GiB each |
-| Your own code | 2 MiB compressed. Up to 100 MiB if the connected Lakeshore namespace has storage named `code-staging`. |
+| Your own code | 2 MiB compressed. Up to 100 MiB if the connected Lakeshore namespace has storage named `code-staging`, with credentials that may read and write objects below `code/`. |
 | Secrets | Not supported yet |
 | Log | 8 MiB of output per run |
 

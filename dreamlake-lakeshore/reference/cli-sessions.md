@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.212.0 0599e8a0; do not edit -->
 
 # Terminal sessions
 
@@ -106,7 +106,11 @@ copy opt-in:
 dl sessions register --provider codex --session <native-uuid> --cwd /absolute/repository --namespace fortyfive --allow-copy --json
 ```
 
-This creates metadata only; it does not transfer the existing transcript or links.
+A 409 `OPERATION_CONFLICT` means another update was in progress. `sessions register`,
+the wrappers and the SDK's `register` retry it, with at most four requests within
+30 seconds. Other conflicts and conversation uploads are not retried.
+
+`--allow-copy` creates metadata only; it does not transfer the existing transcript or links.
 Upload the transcript to the returned saved ID explicitly. Re-uploading identical
 content to the same saved ID is idempotent; changes update its revision with a
 concurrency check. `upload-conversation` takes a saved ID and never creates a new
@@ -210,7 +214,9 @@ it, however recent, is another session's), registers it, writes its env file
 and uploads the transcript; with none it reports `no rollout created`, with
 several it names them, and in both cases registers nothing and prints the
 `sessions register --provider codex --session <thread-id>` line to run by
-hand. Inside the session, `dl` calls link through the
+hand. Unless `--no-upload` is set, it reads the rollout first: a refused file registers
+nothing, and the wrapper prints the reason and the `sessions register` command that
+saves the session without its transcript. Inside the session, `dl` calls link through the
 `CODEX_THREAD_ID` Codex sets. Both wrappers start the provider in a clean
 environment: an inherited `DREAMLAKE_TERMINAL_SESSION_ID` /
 `DREAMLAKE_SESSION_NAMESPACE` pair (a sourced env file, a parent agent
@@ -695,8 +701,29 @@ Retry only `sessions upload-conversation` or `sessions link`, never the original
 content upload. Standalone archive uploads have normal bounded API deadlines and
 require owner access. Concurrent replacements fail with a revision conflict.
 
-Exports are limited to 32 MiB input and 8 MiB normalized conversation, with at most
-20,000 messages. Oversized or mismatched files are rejected without truncation.
+Exports are limited to a 256 MiB file, 32 MiB for one record (or a whole DreamLake
+JSON file), and 8 MiB of extracted conversation with at most 20,000 messages.
+Oversized or mismatched files, and files that change while being read, are rejected
+without truncation.
+
+A Codex subagent's rollout can start with a copy of its parent's history. Only the
+subagent's own messages and token usage are uploaded, starting at the row the rollout
+marks as its own. If that row cannot be determined, or the file contains any session
+other than the declared parent, the upload is refused.
+
+With `--json`, a refused file prints `error` (text), `code` and `hint`:
+
+| Code | Meaning |
+| --- | --- |
+| `session_export_identity_mismatch` | The file belongs to another session, or contains one |
+| `session_export_identity_missing` | The native session ID is missing where it is expected |
+| `session_export_history_boundary_missing` | The start of the subagent's own history is unclear |
+| `session_export_not_a_file`, `session_export_unreadable` | The path is not a regular file, or cannot be opened |
+| `session_export_too_large`, `session_export_record_too_large` | The file or one record is over its limit |
+| `session_export_invalid` | Not valid JSONL or DreamLake conversation JSON |
+| `session_export_changed` | The file changed while it was read; try again when the session is idle |
+| `session_conversation_empty`, `session_conversation_too_many_messages`, `session_conversation_too_large` | The extracted conversation is empty or over a limit |
+
 A new upload replaces the snapshot; there is no background transcript watcher.
 Memo and artifact operations continue normally if metadata is missing or wrong.
 
