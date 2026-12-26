@@ -79,7 +79,7 @@ vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all start
 ```
 
 This needs `vuer-lab[eval,dash]` 0.2.0 or newer, the `dl` command and a login. In CI, give
-`runs/1` to `dreamlake-ai/cict-evidence@v1` instead of the upload.
+`runs/1` to `dreamlake-ai/cicd-evidence@v1` instead of the upload.
 
 Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.
