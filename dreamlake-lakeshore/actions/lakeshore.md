@@ -89,7 +89,7 @@ The website has the same switch on the worker's page at
 ## Share a connection with another namespace
 
 Everybody in the other namespace can then start function runs and open sandboxes on the user's
-machines (CLI CLI_VERSION+). Do this only if the user is an owner and names both the connection
+machines (CLI 0.211.0+). Do this only if the user is an owner and names both the connection
 and the other namespace.
 
 ```bash
@@ -98,6 +98,8 @@ dl lakeshore shares NAMESPACE/CONNECTION
 dl lakeshore unshare NAMESPACE/CONNECTION --with OTHER_NAMESPACE
 ```
 
+- Sharing is a decision of a person: the built-in agent cannot share or unshare, only list. It gives
+  the owner the command to run.
 - Without a terminal, `share` changes nothing. It prints what a share means and whose namespace it
   is. Show the user that text. Add `--yes` only after the user agrees to it.
 - `It is not known whether the change was made`: run `shares` before you try again.

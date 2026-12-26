@@ -32,14 +32,21 @@ Read that page first, and do not guess a parameter that it does not list. The sa
      raises nothing by itself.
    - `cd` and `export` do not last until the next command. Use `cwd` and `env`.
    - For live output, or a server that runs meanwhile: `sb.start(…)`.
-   - The second argument of `upload` and `download` is the new name, not a folder to copy into.
+   - The second argument of `upload` and `download` is the new name. With a `/` at its end, it is
+     the folder to copy into.
+   - Read which files `upload` left out: those that look like credentials stay behind, and stderr
+     names them.
+   - `sb.download("project/out", dls.Output("NAMESPACE/SOURCE/FOLDER"))` saves in DreamLake, in a
+     folder of this sandbox. Take the place from the message.
 3. If each step is a program of its own, create the sandbox without `with` and note `sb.id`. The
    next program finds it with `dls.Sandbox.get("SANDBOX_ID")`. Between the programs it ends after
    10 minutes without use: set `idle_timeout_s` in `create` if a step may come later. It holds its
    GPU until it ends, so call `sb.terminate()` in the last step, also when a step fails.
 4. Report the sandbox ID, the exit status, the result and where the files are.
    `dls.outputs("SANDBOX_ID")` returns the files that commands changed in `/workspace`, and
-   `dls.logs("SANDBOX_ID")` the log.
+   `dls.logs("SANDBOX_ID")` the log. Call `dls.outputs` only after the `with` block or
+   `sb.terminate()`: while the program has the sandbox open, it is an error. Before the end, use
+   `sb.download`.
 
 ## When it fails
 
