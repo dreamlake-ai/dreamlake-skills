@@ -100,10 +100,12 @@ dl lakeshore unshare NAMESPACE/CONNECTION --with OTHER_NAMESPACE
 
 - Sharing is a decision of a person: the built-in agent cannot share or unshare, only list. It gives
   the owner the command to run.
-- Without a terminal, `share` changes nothing. It prints what a share means and whose namespace it
-  is. Show the user that text. Add `--yes` only after the user agrees to it.
+- Without a terminal, `share` ends with an error and changes nothing. That is expected: the error
+  says what a share means and whose namespace it is. Show the user that text. Add `--yes` only
+  after the user agrees to it.
 - `It is not known whether the change was made`: run `shares` before you try again.
-- After `unshare`, runs that are already there go on. Whoever started one can still cancel it.
+- After `unshare`, runs that are already there go on. A program that is still running can cancel
+  its own; otherwise an owner of the connection's namespace has to.
 - The other side sees the connection with `dl lakeshore list --shared` and
   [chooses it](function-runs.md#choose-the-compute). It is never chosen by itself.
 

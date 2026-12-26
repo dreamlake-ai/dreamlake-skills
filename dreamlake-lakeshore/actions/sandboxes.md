@@ -40,8 +40,9 @@ Read that page first, and do not guess a parameter that it does not list. The sa
      folder of this sandbox. Take the place from the message.
 3. If each step is a program of its own, create the sandbox without `with` and note `sb.id`. The
    next program finds it with `dls.Sandbox.get("SANDBOX_ID")`. Between the programs it ends after
-   10 minutes without use: set `idle_timeout_s` in `create` if a step may come later. It holds its
-   GPU until it ends, so call `sb.terminate()` in the last step, also when a step fails.
+   10 minutes without use: set `idle_timeout_s` in `create` if a step may come later. `timeout_s`
+   covers all steps together and is 10 minutes unless you set it. The sandbox holds its GPU until
+   it ends, so call `sb.terminate()` in the last step, also when a step fails.
 4. Report the sandbox ID, the exit status, the result and where the files are.
    `dls.outputs("SANDBOX_ID")` returns the files that commands changed in `/workspace`, and
    `dls.logs("SANDBOX_ID")` the log. Call `dls.outputs` only after the `with` block or
@@ -52,9 +53,10 @@ Read that page first, and do not guess a parameter that it does not list. The sa
 
 - `RunTimeout`: the sandbox was open for `timeout_s`, or nobody used it for `idle_timeout_s`. It
   cannot be opened again. Get the files with `dls.outputs`, then create a new one.
-- `returncode` 137: usually too little `memory`. The sandbox is still open, but its resources
-  cannot change. Create a new one with more.
+- `returncode` 137: usually too little `memory`. The sandbox is usually still open, but its
+  resources cannot change. Create a new one with more.
 - `NO_STORAGE`: the file is too large to upload from here. Put it in a Source and upload that.
+  For a download, use a `dls.Output`.
 - `NOT_SUPPORTED`, or `Unsatisfiable` with `no machine here can run sandboxes yet`: tell the user
   who has to act. The message says it. Do not run the commands on a host instead.
 - Other errors are [those of a function run](function-runs.md#when-it-fails).

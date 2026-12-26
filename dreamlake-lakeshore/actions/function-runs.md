@@ -15,7 +15,8 @@ first, and do not guess a parameter that it does not list.
    is logged in, use the `setup` action of `dreamlake-cli`.
    In a personal namespace, the user can start runs. In an organization, these people can:
    its owners, a member who added the connection as a member, and all other members if an
-   owner [lets them](#let-members-start-runs).
+   owner [lets them](#let-members-start-runs). The user can also use a connection that another
+   namespace [shares](lakeshore.md#share-a-connection-with-another-namespace) with theirs.
 
    ```bash
    dl lakeshore status
