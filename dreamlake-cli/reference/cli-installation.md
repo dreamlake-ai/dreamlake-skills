@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/installation.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/installation.md at 0.213.0 61dfc02e; do not edit -->
 
 # Installation
 
@@ -52,7 +52,9 @@ no Node or other runtime.
   `report_unsupported`, and nothing is sent. See
   [Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents).
 - **CLI only.** Add `--cli-only` (PowerShell: `-CliOnly`, or set
-  `DREAMLAKE_INSTALL_CLI_ONLY=1`) to skip DreamBot:
+  `DREAMLAKE_INSTALL_CLI_ONLY=1`) to skip DreamBot. The installer remembers
+  the choice in `~/.dreamlake/cli-only`, so later updates do not add DreamBot
+  either; running the default install command again removes that file:
 
   ```bash file="terminal"
   curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s -- --cli-only
@@ -62,17 +64,42 @@ no Node or other runtime.
   & ([scriptblock]::Create((irm https://dl.dreamlake.ai/install.ps1))) -CliOnly
   ```
 
+  Installers before CLI 0.212.0 did not record this choice, so an update adds
+  DreamBot to those installs as well. To prevent it, create the empty file
+  `~/.dreamlake/cli-only` before you update.
+
 - **Add DreamBot later.** Run the default install command again. An
   installed CLI is kept exactly as it is — its version, channel, and pin do
   not change. A target (`stable`, `latest`, or a version), `--cli-only`, or
   `--with-nymph` reinstalls the CLI as before.
-- **Separate updates.** DreamBot has its own versions, release channel, and
-  updates: `dreambot --version`, `dreambot self-update [latest|stable|VERSION]`,
+- **Added by CLI updates when missing.** With CLI 0.212.0 or later, when
+  DreamBot is not installed at all, `dl self-update` installs it — also when
+  the CLI is already up to date or pinned — and so does the background
+  updater, from the first command run after any CLI update (including an
+  update made by an older CLI). It installs the newest DreamBot on the CLI's
+  saved channel (`latest` or `stable`), verified against the release's
+  SHA-256, and never changes the CLI's version, channel or pin. It is skipped
+  for CLI-only installs (above), when any `dreambot` already exists (in
+  `~/.local/bin`, anywhere on `PATH`, or a DreamBot install record), for npm
+  installs, and with `DREAMLAKE_DISABLE_UPDATES`; the background part also
+  respects `DREAMLAKE_DISABLE_AUTOUPDATER` and pins. A leftover that does not
+  run (a broken `~/.local/bin/dreambot`, or an install record without it) is
+  never overwritten: `dl self-update` and `dl self-update --status` say how to
+  repair it. If installing fails, the CLI update still succeeds; the
+  background tries again after 1, 4, 24 and 24 hours and then stops until
+  `dl self-update`. On Windows only `dl self-update` installs it; other
+  commands print `Add it with: dl self-update`.
+  If you remove DreamBot after an update added it, the background does not put
+  it back. To keep `dl self-update` from doing so as well, create the empty file
+  `~/.dreamlake/cli-only`.
+- **Separate updates.** Once installed, DreamBot has its own versions,
+  release channel, and updates: `dreambot --version`,
+  `dreambot self-update [latest|stable|VERSION]`,
   `dreambot self-update --rollback`, and `dreambot self-update --status`.
-  `dl self-update` never changes DreamBot, and DreamBot never changes the CLI.
-  A channel passed to the installer (`stable`, `latest`) also applies to
-  DreamBot; a CLI version number does not. There is no `dl` command for
-  DreamBot.
+  `dl self-update` never upgrades, downgrades or removes an installed
+  DreamBot, and DreamBot never changes the CLI. A channel passed to the
+  installer (`stable`, `latest`) also applies to DreamBot; a CLI version
+  number does not.
 - **Existing `dreambot`.** If `~/.local/bin/dreambot` exists and was not
   created by the installer (a development link or wrapper, for example), it
   is left unchanged and the installer explains how to switch over.
@@ -208,7 +235,8 @@ Everything lands under `$HOME` — no `sudo`, nothing system-wide:
 | `~/.local/bin/dl` | symlink to `dreamlake` (`dl.exe`, a managed copy, on Windows); omitted if a foreign command conflicts |
 | `~/.local/bin/dlb` | bundle shortcut (symlink on POSIX, managed `dlb.exe` copy on Windows); omitted if a foreign command conflicts |
 | `~/.dreamlake/settings.yml` | release channel, and a version pin if set |
-| `~/.local/state/dreamlake/update.json` | when the last update check ran |
+| `~/.dreamlake/cli-only` | only for a CLI-only install: updates do not add DreamBot |
+| `~/.local/state/dreamlake/update.json` | when the last update check ran, and the last attempt to add DreamBot |
 
 (`~/.dreamlake` also holds your logins — `tokens.json`, `config.json`, and
 the per-environment cache `auth.yml`, all chmod 600 and shared with the
@@ -317,10 +345,10 @@ background process that installs any newer release; it takes effect on your
 next command.
 
 ```bash file="terminal"
-dl self-update                  # update now
+dl self-update                  # update now; also installs DreamBot if missing
 dl self-update 0.3.0            # pin to an exact version
 dl self-update channel stable   # switch channel (also unpins)
-dl self-update --status         # version, channel, pin, last check
+dl self-update --status         # version, channel, pin, last check, DreamBot
 ```
 
 Installing an exact version **pins** it — auto-update stays paused until you

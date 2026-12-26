@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/auth.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/auth.md at 0.213.0 61dfc02e; do not edit -->
 
 # Authentication and namespaces
 
@@ -139,6 +139,7 @@ dl namespace use fortyfive
 ```bash cli-help="auth login"
 dl auth login --env prod --profile personal
 dl auth login --env prod --profile work --no-browser
+dl auth login --github my-team   # only in a GitHub Actions job
 ```
 
 The same deployment can have several named accounts. Names are labels you choose;
@@ -231,6 +232,63 @@ DreamLake tokens authenticate the DreamLake API, not Git remotes. This command
 explains that boundary and exits unsuccessfully without changing Git config.
 For GitHub repositories use `gh auth setup-git` with GitHub credentials. Vault
 credential selection remains a separate explicitly scoped operation.
+
+## API tokens
+
+**CLI and TypeScript 0.213.0+, with a matching server.** Give a script or a CI
+job its own token instead of a copy of your login. A token has a name, always
+expires, and can be revoked at any time. Set it as `DREAMLAKE_API_KEY`; the CLI
+and the Python SDK use it.
+
+```bash cli-help="tokens"
+dl tokens create nightly-eval --bundle my-team/kitchen --dash my-team/eval --expires 30d
+dl tokens list
+dl tokens revoke 0123456789abcdef01234567
+```
+
+```bash cli-help="tokens create"
+dl tokens create nightly-eval --bundle my-team/kitchen --dash my-team/eval
+dl tokens create charts --dash-read my-team/eval --expires 7d
+dl tokens create my-script --full --json
+```
+
+Choose what the token may do:
+
+| Option | Allows |
+| --- | --- |
+| `--bundle ns/name` | Reading this bundle, and the bundles it depends on when you may read them |
+| `--dash ns/project` | Reading and writing this Dash project |
+| `--dash-read ns/project` | Reading this Dash project |
+| `--full` | What you may do, except managing tokens and trusted repositories, changing login, account, membership or ownership, reading Vault secrets, and billing changes |
+
+The first three can be repeated and combined. A token never allows more than you
+may do yourself at that moment. Anything else is refused with HTTP 403 `token_scope`.
+
+The token is printed once, alone on stdout; the explanation goes to stderr. It
+works for 90 days unless `--expires` says otherwise (at most `366d`). You can have
+50 active tokens. For CI on GitHub, a
+[trusted repository](https://cli.dreamlake.ai/cicd#trusted-repositories) needs no stored token at all.
+
+```bash cli-help="tokens list"
+dl tokens list
+dl tokens list --all --json
+```
+
+```bash cli-help="tokens revoke"
+dl tokens revoke 0123456789abcdef01234567
+```
+
+These commands need your own login: a token cannot create, list or revoke tokens.
+In TypeScript:
+
+```typescript
+const { token, record } = await client.tokens.create({
+  name: 'nightly-eval', expiresInDays: 30,
+  access: { kind: 'limited', bundles: ['my-team/kitchen'], dash: [{ project: 'my-team/eval', mode: 'write' }] },
+});
+await client.tokens.list({ includeRevoked: true });
+await client.tokens.revoke(record.id);
+```
 
 ## TypeScript APIs
 

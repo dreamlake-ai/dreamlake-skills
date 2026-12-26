@@ -19,7 +19,7 @@ anchor constraints. Read back metadata and content writes before relying on them
 ## Content workflow prerequisites
 
 - Content prerequisites: `pip install dreamlake dreamdb`, `ffmpeg` on PATH for video
-  paths, `dl login` once (CI uses `DREAMLAKE_API_KEY`). Local preset
+  paths, `dl login` once (for CI, see [API tokens](https://docs.dreamlake.ai/api-tokens)). Local preset
   testing needs no login: `backend="file:///abs/path"`.
 - Names: `"my-set"` uses the configured default namespace (.dreamrc, then global
   configuration, then the personal namespace). `"acme/my-set"` explicitly selects acme.

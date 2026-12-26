@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/lifecycle.md at 0.213.0 61dfc02e; do not edit -->
 
 # Bundle lifecycle
 
@@ -45,7 +45,7 @@ regardless of folder names. For example, in `workspace/hand/bundles.json`:
 {
   "name": "hand",
   "entries": {
-    "v2": { "kind": "object", "deps": { "lab/cameras@3#wrist": {} } }
+    "v2": { "kind": "entity", "deps": { "lab/cameras@3#wrist": {} } }
   }
 }
 ```
@@ -114,7 +114,7 @@ Define entries by slug in `bundles.json`:
   "name": "tabletop",
   "entries": {
     "mug": {
-      "kind": "object",
+      "kind": "entity",
       "model": "models/mug.xml",
       "uses": ["models/"]
     }

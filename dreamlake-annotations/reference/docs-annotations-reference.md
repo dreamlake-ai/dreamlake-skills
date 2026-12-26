@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations/reference.md at 0.1.419 d96349c2a; do not edit -->
 
 # Annotations Reference
 
@@ -193,7 +193,7 @@ The preset subclasses the generic `Annotation` and registers its schemaType:
 
 | param | meaning |
 | --- | --- |
-| `name` | platform mode: catalog entry + managed bucket (needs `dl login` / `DREAMLAKE_API_KEY`). Accepts `namespace/name` |
+| `name` | platform mode: catalog entry + managed bucket (needs `dl login`, or `DREAMLAKE_API_KEY` with a full [API token](https://docs.dreamlake.ai/api-tokens)). Accepts `namespace/name` |
 | `backend` | self-hosted mode: `file:///abs/path` or `https://…` S3 URL — no platform involved |
 | `visibility` | `"private"` (default) / `"unlisted"` / `"public"`; public and unlisted annotations omit absolute source paths from metadata |
 | `preview_height` / `preview_fps` / `frag_seconds` | the **encoding profile** — playback resolution, frame rate, and fragment length. Chosen once, for the annotation's lifetime, stored in the space meta. Per-episode calls never pass encoding |

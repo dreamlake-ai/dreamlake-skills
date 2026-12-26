@@ -5,7 +5,7 @@
 ```bash
 pip install dreamlake dreamdb     # SDK + storage engine
 # ffmpeg must be on PATH (brew install ffmpeg / apt install ffmpeg) — video paths only
-dl login                    # once; CI uses DREAMLAKE_API_KEY
+dl login                    # once; for CI, see https://docs.dreamlake.ai/api-tokens
 ```
 
 Use a qualified name such as `"acme/my-set"` to select the namespace explicitly.

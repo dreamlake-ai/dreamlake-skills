@@ -78,8 +78,9 @@ vuer-lab --bundle . --task <task> verify runs/1         # judge again after a ne
 vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all starts
 ```
 
-This needs `vuer-lab[eval,dash]` 0.2.0 or newer, the `dl` command and a login. In CI, give
-`runs/1` to `dreamlake-ai/cicd-evidence@v1` instead of the upload.
+This needs `vuer-lab[eval,dash]` 0.2.1 or newer, the `dl` command and a login.
+On a DreamLake machine in GitHub Actions, leave out `--out`, `--dash` and the upload:
+the results are kept by themselves. See the `cicd` action of `dreamlake-lakeshore`.
 
 Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.

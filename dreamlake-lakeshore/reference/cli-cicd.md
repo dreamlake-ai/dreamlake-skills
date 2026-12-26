@@ -1,43 +1,44 @@
-<!-- generated from https://cli.dreamlake.ai/cict.md at 0.212.0 0599e8a0; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/cicd.md at 0.213.0 61dfc02e; do not edit -->
 
-# CI/CT with GitHub Actions
+# CI/CD with GitHub Actions
 
-`dl cict` manages CI/CT channel A: GitHub Actions jobs that ask for a
+`dl cicd` manages CI/CD channel A: GitHub Actions jobs that ask for a
 DreamLake label (`runs-on: dreamlake-<pool>`) run on DreamLake machines
 through single-use runners, and their declared evidence is written to a
 Source. How the flow works, the workflow contract and the evidence files are
 described in the product guide,
-[CI/CT with GitHub Actions](https://docs.dreamlake.ai/lakeshore/cict).
+[CI/CD with GitHub Actions](https://docs.dreamlake.ai/lakeshore/cicd).
 
 These commands need a server with the GitHub runner integration enabled;
 otherwise every command returns HTTP 404 `github_runners_disabled`. The same
-operations are available in TypeScript as `dl.cict(namespace)` and in Python
-as `client.cict`.
+operations are available in TypeScript as `dl.cicd(namespace)` and in Python
+as `client.cicd`.
 
 ## Where a namespace stands
 
-```bash cli-help="cict status"
-dl cict status my-team
-dl cict status my-team --json
+```bash cli-help="cicd status"
+dl cicd status my-team
+dl cicd status my-team --json
 ```
 
 `status` lists every setup step (GitHub, DreamLake GPU, and the six steps for
 your own Slurm cluster), marks which are done and prints the next one with the
 page, command and API call that does it. Once ready it prints the `runs-on`
-line to use. It is the starting point for an agent setting up CI/CT: repeat it
+line to use. It is the starting point for an agent setting up CI/CD: repeat it
 and do the next step. Only installing the GitHub App needs a person in a
 browser; enrolling a login node needs SSH, and binding its service account
-needs a namespace owner. TypeScript: `dl.cict(ns).onboarding()`.
+needs a namespace owner. TypeScript: `dl.cicd(ns).onboarding()`.
 
 ## Connect GitHub
 
-```bash cli-help="cict github"
-dl cict github connect my-team
-dl cict github installations my-team
+```bash cli-help="cicd github"
+dl cicd github connect my-team
+dl cicd github installations my-team
+dl cicd github trust my-team --repo acme/sim --bundle my-team/kitchen --dash my-team/eval
 ```
 
-```bash cli-help="cict github connect"
-dl cict github connect my-team
+```bash cli-help="cicd github connect"
+dl cicd github connect my-team
 ```
 
 `connect` prints a GitHub App install link. Open it within 15 minutes in a
@@ -47,12 +48,74 @@ DreamLake setup page, which binds the installation to the namespace after
 checking that your GitHub user can access it. Starting the binding requires
 the namespace's execution-admin permission.
 
-```bash cli-help="cict github installations"
-dl cict github installations my-team --json
+```bash cli-help="cicd github installations"
+dl cicd github installations my-team --json
 ```
 
 An installation is bound to one namespace. Uninstalling or suspending the App
 on GitHub deletes or suspends the binding.
+
+## Trusted repositories
+
+**CLI and TypeScript 0.213.0+, with a matching server.** Workflows of a trusted
+repository sign in without a stored key. GitHub vouches for the job, and DreamLake
+gives it a token that works for a short time and only for what you chose. This works
+on every runner, not only on DreamLake machines.
+
+```bash cli-help="cicd github trust"
+dl cicd github trust my-team --repo acme/sim --bundle my-team/kitchen --dash my-team/eval
+dl cicd github trust my-team --repo acme/sim --branch main --workflow evaluate.yml \
+  --dash my-team/eval --max-minutes 120
+```
+
+- `--bundle`, `--dash` and `--dash-read` say what the jobs may use, as for
+  [API tokens](https://cli.dreamlake.ai/auth#api-tokens). At least one is required, and full access is not possible.
+- `--branch` defaults to the repository's default branch, `--workflow` to every workflow.
+- `--max-minutes` is how long a job's token works: 5 to 360, default 60.
+
+The jobs act as you, so they lose access when you do. Adding a trust needs your own
+login and the same permission as `github connect`. A private repository must be
+visible to a GitHub App installation of the namespace; otherwise the answer is
+`repository_not_visible`.
+
+In the workflow, allow the job to ask GitHub for its identity, and sign in:
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install -g @dreamlake/dreamlake-cli
+      - run: dl login --github my-team
+      - run: dl bundle pull my-team/kitchen
+```
+
+`dl login --github` hides the token in the log and sets `DREAMLAKE_API_KEY` for the
+later steps, so `dl` and the Python SDK are signed in there. It saves no login file.
+With `--env` or `--url` it also sets `DREAMLAKE_REMOTE`.
+
+When the job may write to exactly one Dash project, the login also sets
+`DREAMLAKE_DASH=<namespace/project>`, which `vuer-lab evaluate` uses when you give no
+`--dash`. A `DREAMLAKE_DASH` that the job already has is kept. With several projects
+nothing is set, and the login prints the names to choose from.
+
+Runs started by `push`,
+`workflow_dispatch` or `schedule` on a trusted branch can sign in; pull requests cannot.
+
+```bash cli-help="cicd github trusts"
+dl cicd github trusts my-team
+dl cicd github trusts my-team --json
+```
+
+```bash cli-help="cicd github untrust"
+dl cicd github untrust my-team/2123456789abcdef01234567
+```
+
+`untrust` also revokes the tokens that the repository's jobs received. TypeScript:
+`dl.cicd(ns).trusts.create`, `list` and `remove`.
 
 ## Runner pools
 
@@ -60,16 +123,16 @@ A pool maps `runs-on` labels to a Slurm provider and, optionally, to a Source
 for evidence. Jobs whose labels match no pool are recorded as `unmatched` and
 get no runner.
 
-```bash cli-help="cict pools"
-dl cict pools create my-team --name bos14-gpu \
+```bash cli-help="cicd pools"
+dl cicd pools create my-team --name bos14-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567
-dl cict pools list my-team
-dl cict pools delete my-team/2123456789abcdef01234567
+dl cicd pools list my-team
+dl cicd pools delete my-team/2123456789abcdef01234567
 ```
 
-```bash cli-help="cict pools create"
-dl cict pools create my-team --name bos14-gpu \
+```bash cli-help="cicd pools create"
+dl cicd pools create my-team --name bos14-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567 --evidence-prefix ci \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/assets
@@ -90,28 +153,28 @@ dl cict pools create my-team --name bos14-gpu \
   `DREAMLAKE_RESULTS`, `DREAMLAKE_METRICS`, `DREAMLAKE_JOB`,
   `DREAMLAKE_CACHE`, `GITHUB_`, `RUNNER_` or `SLURM_` are refused. At most 32.
 
-```bash cli-help="cict pools list"
-dl cict pools list my-team --json
+```bash cli-help="cicd pools list"
+dl cicd pools list my-team --json
 ```
 
-```bash cli-help="cict pools delete"
-dl cict pools delete my-team/2123456789abcdef01234567
+```bash cli-help="cicd pools delete"
+dl cicd pools delete my-team/2123456789abcdef01234567
 ```
 
 Deleting is refused with `runner_pool_busy` while the pool still serves
 running jobs or collects their evidence; delete it after they finish.
 
-```bash cli-help="cict pools update"
-dl cict pools update my-team/2123456789abcdef01234567 --provider 0123456789abcdef01234567
-dl cict pools update my-team/2123456789abcdef01234567 --no-evidence --clear-env
+```bash cli-help="cicd pools update"
+dl cicd pools update my-team/2123456789abcdef01234567 --provider 0123456789abcdef01234567
+dl cicd pools update my-team/2123456789abcdef01234567 --no-evidence --clear-env
 ```
 
 `update` changes a pool for the next job; running jobs keep the provider,
 evidence location and environment they started with. `--env` replaces every
 variable. The name cannot change.
 
-```bash cli-help="cict pools targets"
-dl cict pools targets my-team
+```bash cli-help="cicd pools targets"
+dl cicd pools targets my-team
 ```
 
 `targets` lists the namespace's Slurm providers and whether a pool can start
@@ -124,41 +187,41 @@ is bound to it; `no_launch_layer`: no GPU, memory and time settings;
 A run is one GitHub Actions job that asked for a DreamLake label, joined with
 the runner that served it. Its ID is `<installationId>-<jobId>`.
 
-```bash cli-help="cict runs"
-dl cict runs list my-team --limit 20
-dl cict runs show my-team/91234567-48812345678 --file metrics.json
+```bash cli-help="cicd runs"
+dl cicd runs list my-team --limit 20
+dl cicd runs show my-team/91234567-48812345678 --file metrics.json
 ```
 
 To [link an evaluation in Chat or a Memo](https://cli.dreamlake.ai/notes/rich-content#task-agent-benchmark-and-evaluation-references),
 copy the full `id` from the JSON result. It pairs the GitHub installation ID
 with a job ID. A workflow run number alone cannot identify the job.
 
-```bash cli-help="cict runs list"
-dl cict runs list my-team --limit 20 --json
+```bash cli-help="cicd runs list"
+dl cicd runs list my-team --limit 20 --json
 ```
 
 Each line shows the run ID, status or conclusion, repository, job, commit,
 routing (pool name, `unmatched`, `unbound` or `rejected:<reason>`) and the
-evidence state (`pending`, `written`, `failed` or `none`). CI/CT does not
+evidence state (`pending`, `written`, `failed` or `none`). CI/CD does not
 compare runs or read a result format: a job's own steps decide whether it
 passes.
 
-```bash cli-help="cict runs show"
-dl cict runs show my-team/91234567-48812345678
-dl cict runs show my-team/91234567-48812345678 --file metrics.json --json
+```bash cli-help="cicd runs show"
+dl cicd runs show my-team/91234567-48812345678
+dl cicd runs show my-team/91234567-48812345678 --file metrics.json --json
 ```
 
 `show` adds the GitHub job link, the runner and its Slurm job, a runner error
 code when start failed, and the evidence location. `--file <path>` also reads
 one JSON file the run declared as evidence, relative to its evidence folder;
 it is `null` when the run did not write it or evidence is not written yet.
-`dl cict runs compare` was removed with baseline comparisons.
+`dl cicd runs compare` was removed with baseline comparisons.
 
 ## Run a workflow from DreamLake
 
-```bash cli-help="cict dispatch"
-dl cict dispatch my-team --repo acme/sim --workflow cict.yml
-dl cict dispatch my-team --repo acme/sim --workflow cict.yml --ref isaac-sim --input sim_seconds=120
+```bash cli-help="cicd dispatch"
+dl cicd dispatch my-team --repo acme/sim --workflow cicd.yml
+dl cicd dispatch my-team --repo acme/sim --workflow cicd.yml --ref isaac-sim --input sim_seconds=120
 ```
 
 `dispatch` runs a repository's workflow without a push or pull request: it is
@@ -167,7 +230,7 @@ installation, so the workflow must declare `workflow_dispatch:` and every
 `--input` you pass (GitHub refuses others and the reason is printed). Without
 `--ref` it runs the repository's default branch; `--installation` picks the
 GitHub account when several are connected. Its DreamLake jobs run, queue and
-are billed like any other, and `dl cict runs show` names you in `by`. GitHub
+are billed like any other, and `dl cicd runs show` names you in `by`. GitHub
 shows the run as started by the DreamLake App. Needs `lakeshore:use`; only
 private repositories, at most 10 runs a minute per namespace. When GitHub's
 answer is lost the run may have started: check the repository's Actions page.
@@ -175,8 +238,8 @@ answer is lost the run may have started: check the repository's Actions page.
 not known yet; it then prints the command to ask again with `--request-id`,
 which returns the recorded answer and never starts the run twice.
 
-```bash cli-help="cict dispatches"
-dl cict dispatches my-team --limit 10
+```bash cli-help="cicd dispatches"
+dl cicd dispatches my-team --limit 10
 ```
 
 `dispatches` lists the workflows run from DreamLake, newest first, with
@@ -187,14 +250,14 @@ whether each started (`dispatched`, `failed` with the reason, or `unknown`).
 DreamLake GPU runs jobs on machines DreamLake provides, chosen by `runs-on`
 label; no pool is needed. The DreamLake team enables it for a namespace.
 
-```bash cli-help="cict platform"
-dl cict platform show my-team
-dl cict platform start my-team
-dl cict usage my-team
+```bash cli-help="cicd platform"
+dl cicd platform show my-team
+dl cicd platform start my-team
+dl cicd usage my-team
 ```
 
-```bash cli-help="cict platform show"
-dl cict platform show my-team --json
+```bash cli-help="cicd platform show"
+dl cicd platform show my-team --json
 ```
 
 `show` prints the machine catalog with each machine type's price per GPU-hour,
@@ -203,30 +266,30 @@ use, or paused), its concurrency limit, running and queued jobs, where results
 go and this month's GPU time. With prepaid billing on it adds what this month
 was charged; otherwise what the GPU time is worth (not charged).
 
-`dl cict runs show` adds a `cost` line for a DreamLake GPU job: the credit it
+`dl cicd runs show` adds a `cost` line for a DreamLake GPU job: the credit it
 holds while it runs (its time limit at its price), then what it was charged
 (the GPU time Slurm measured, at least 60 seconds on every GPU), or why it
 was not charged. Its `GPU time` line shows the time billed next to the time
 used when the minimum raised it. Billing runs on
 sandboxes for now: no real money moves.
 
-```bash cli-help="cict platform start"
-dl cict platform start my-team
-dl cict platform start my-team --source 1123456789abcdef01234567
+```bash cli-help="cicd platform start"
+dl cicd platform start my-team
+dl cicd platform start my-team --source 1123456789abcdef01234567
 ```
 
-`start` creates the `cict-evidence` Source for results, or uses `--source`,
+`start` creates the `cicd-evidence` Source for results, or uses `--source`,
 and records you as the person who authorizes those writes. Creating a Source
 needs the namespace admin role.
 
-```bash cli-help="cict platform source"
-dl cict platform source my-team --source 1123456789abcdef01234567
+```bash cli-help="cicd platform source"
+dl cicd platform source my-team --source 1123456789abcdef01234567
 ```
 
-```bash cli-help="cict usage"
-dl cict usage my-team
-dl cict usage my-team --month 2026-10 --json
-dl cict usage my-team --jobs --sender octocat --limit 20
+```bash cli-help="cicd usage"
+dl cicd usage my-team
+dl cicd usage my-team --month 2026-10 --json
+dl cicd usage my-team --jobs --sender octocat --limit 20
 ```
 
 `usage` reports a month of DreamLake GPU time, from each job's start to its
@@ -243,45 +306,45 @@ what the GPU time is worth when DreamLake GPU is not billed.
 
 These commands are for admins of the platform namespace.
 
-```bash cli-help="cict platform admin"
-dl cict platform admin list
-dl cict platform admin allow robotics-lab --limit 2
-dl cict platform admin pause robotics-lab
+```bash cli-help="cicd platform admin"
+dl cicd platform admin list
+dl cicd platform admin allow robotics-lab --limit 2
+dl cicd platform admin pause robotics-lab
 ```
 
-```bash cli-help="cict platform admin list"
-dl cict platform admin list --json
+```bash cli-help="cicd platform admin list"
+dl cicd platform admin list --json
 ```
 
-```bash cli-help="cict platform admin allow"
-dl cict platform admin allow robotics-lab --limit 2
+```bash cli-help="cicd platform admin allow"
+dl cicd platform admin allow robotics-lab --limit 2
 ```
 
 `allow` lets a namespace use DreamLake GPU, or resumes a paused one. A
 namespace whose admin already started keeps its results Source.
 
-```bash cli-help="cict platform admin pause"
-dl cict platform admin pause robotics-lab
+```bash cli-help="cicd platform admin pause"
+dl cicd platform admin pause robotics-lab
 ```
 
-```bash cli-help="cict platform admin limit"
-dl cict platform admin limit robotics-lab 4
+```bash cli-help="cicd platform admin limit"
+dl cicd platform admin limit robotics-lab 4
 ```
 
-```bash cli-help="cict platform admin providers"
-dl cict platform admin providers
+```bash cli-help="cicd platform admin providers"
+dl cicd platform admin providers
 ```
 
 `providers` lists the Slurm providers in the platform namespace and what one
 job gets on each, read from its launch layer. A provider without a bound host,
 a launch layer or a GPU in it cannot back a machine type.
 
-```bash cli-help="cict platform admin machine"
-dl cict platform admin machine gpu-rtx5090 --label blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404 \
+```bash cli-help="cicd platform admin machine"
+dl cicd platform admin machine gpu-rtx5090 --label blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404 \
   --provider 0123456789abcdef01234567 --limit 6 --enable \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/shared/robot-assets
-dl cict platform admin machine gpu-rtx5090 --disable
-dl cict platform admin machine gpu-rtx5090 --price 240
+dl cicd platform admin machine gpu-rtx5090 --disable
+dl cicd platform admin machine gpu-rtx5090 --price 240
 ```
 
 `machine` creates or changes a machine type. A machine type is what one job
@@ -298,15 +361,16 @@ jobs while billing is on.
 
 | Symptom | Meaning |
 | --- | --- |
-| routing `unbound` | The repository's App installation is not bound to a namespace; run `dl cict github connect`. |
-| routing `unmatched` | No pool or DreamLake GPU label covers every label in `runs-on`; check `dl cict pools list` and `dl cict platform show`. |
+| `dl login --github` says the job is not trusted | The repository, branch, workflow file or event does not match; compare the printed values with `dl cicd github trusts`. |
+| routing `unbound` | The repository's App installation is not bound to a namespace; run `dl cicd github connect`. |
+| routing `unmatched` | No pool or DreamLake GPU label covers every label in `runs-on`; check `dl cicd pools list` and `dl cicd platform show`. |
 | `queued #N` | A DreamLake GPU job waiting for a slot in the namespace or on the machine type. |
 | `held: insufficient_credit` | The namespace's credit cannot cover what the job holds while it runs; add credit in Settings → Billing and it starts within a minute. |
 | `held: billing_budget_exceeded` | The namespace's spending limit is reached (a new account's limit is zero); a namespace owner raises it in Settings → Billing. |
 | `held: billing_setup_required` | The namespace has no billing account yet; a namespace owner sets it up in Settings → Billing. |
 | `held: machine_unpriced` | The machine type has no price; a platform admin sets one with `--price`. |
-| `held: evidence_authorizer_invalid` | The person who authorized result writes can no longer write; run `dl cict platform source`. |
-| routing `refused:platform_not_activated` | DreamLake GPU is enabled but not started; run `dl cict platform start`. |
+| `held: evidence_authorizer_invalid` | The person who authorized result writes can no longer write; run `dl cicd platform source`. |
+| routing `refused:platform_not_activated` | DreamLake GPU is enabled but not started; run `dl cicd platform start`. |
 | routing `refused:platform_not_allowed` | DreamLake GPU is not enabled for the namespace. |
 | routing `rejected:public_repository` | Public repositories are refused unless the server allows them. |
 | runner `failed` with `target_not_supported` | The pool targets a host; only Slurm pools start runners today. |

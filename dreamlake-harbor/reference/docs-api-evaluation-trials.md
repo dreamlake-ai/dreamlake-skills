@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.419 d96349c2a; do not edit -->
 
 # Query evaluation trials
 
@@ -26,7 +26,7 @@ Use the same request from a terminal with `dl benchmarks trials query --namespac
 | `stats` | Counts, outcome breakdown, min, max, median and linearly interpolated p95 for one compatible protocol/test/benchmark. |
 | `compare` | One result per matched case and seed, with the two attempt IDs, values, signed delta, exclusions and coverage. Default `groupBy` is `condition` and the cohorts are `fresh` and `conditioned`. |
 | `trends` | Ordered run observations grouped by protocol, test, benchmark, condition, environment and provider. Each group includes target releases, trial IDs, actual timestamps, missing outcomes and coverage. Pagination counts groups. |
-| `series` | Actual `metric.sample` records from a second digest-pinned dreamlake.eval/v1 journal, with sequence, recorded time and optional step. Pagination counts samples. |
+| `series` | Actual `metric.sample` and `metric.samples` records from a second digest-pinned dreamlake.eval/v1 journal, with sequence, recorded time and optional step. Pagination counts samples. |
 
 Exact filters include `evaluationId`, `caseId`, `seed`, `agent`, `test`, `benchmark`, `environment`, `provider`, `condition`, `execution`, `verdict` and `protocolSha256`. The half-open interval `after` (inclusive) to `before` (exclusive) filters report start times and requires timezone-qualified timestamps. An undated report has no match in a date interval. The optional `metric` defaults to `wall_seconds`. Standard ledger measurements have fixed units. A snapshot can supply additional units in a top-level `metricUnits` mapping. Unknown units are null.
 

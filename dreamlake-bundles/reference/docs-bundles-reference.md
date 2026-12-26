@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.419 d96349c2a; do not edit -->
 
 # Bundles Reference
 
@@ -107,7 +107,7 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | string, required | `robot`, `part`, `object`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, or `solver`. |
+| `kind` | string, required | `robot`, `part`, `entity`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, or `solver`. |
 | `title` | string | Display title. |
 | `derivedFrom` | string | Canonical source in this snapshot, such as `#arm`. Omit it on the source. It does not add files to a pull. [Group exports](docs-bundles-publish.md#group-exports-with-their-source) |
 | `description` | string | Description. Search reads it. |
@@ -141,7 +141,7 @@ flat towel with a surface area of 0.28 m² and an assumed fabric weight of
 
 ```json
 {
-  "kind": "object",
+  "kind": "entity",
   "physical": {
     "dimensions_m": [0.7, 0.4, 0],
     "up_axis": "Z",

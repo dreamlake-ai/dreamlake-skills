@@ -1,6 +1,6 @@
 ---
 name: dreamlake-lakeshore
-description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CT jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CT runner task. Not for uploads, Memos, artifacts, scenes or datasets.
+description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CD jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CD runner task. Not for uploads, Memos, artifacts, scenes or datasets.
 ---
 
 # DreamLake Lakeshore and compute
@@ -37,7 +37,7 @@ Nothing changes for enrolling or starting machines, or for an elastic queue, whi
 | Move a personally owned host between namespaces, keeping it private (CLI or documented SDK fallback) | [move a host](actions/host-move.md) |
 | Transfer a Computer to a different account and verify new session discovery | [transfer an enrolled Computer](actions/host-transfer.md) |
 | Read Slurm scheduler jobs; register and report externally launched work | [jobs](actions/jobs.md) |
-| CI/CT: run GitHub Actions jobs on DreamLake GPU or own runner pools, inspect runs and their evidence, administer DreamLake GPU | [cict](actions/cict.md) |
+| CI/CD: log in to DreamLake from GitHub Actions without a stored key (trusted repository); run GitHub Actions jobs on DreamLake GPU or own runner pools, inspect runs and their evidence, administer DreamLake GPU | [cicd](actions/cicd.md) |
 | Machine identities, service accounts, launch-server binding, provisioning and EC2 launches | [machines](actions/machines.md) |
 | Infrastructure Stacks: discover and collaborate (manual and automated Terraform setup), register an empty backend, Kubernetes capacity | [infrastructure](actions/infrastructure.md) |
 | Rename or relocate an existing Infrastructure registration (CLI, Python SDK or agent tools) | [move an Infrastructure registration](actions/infrastructure-move.md) |

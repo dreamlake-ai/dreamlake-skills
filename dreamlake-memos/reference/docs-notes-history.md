@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/history.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/history.md at 0.1.419 d96349c2a; do not edit -->
 
 # History and saved versions
 
@@ -195,8 +195,8 @@ Even HTTP 201 and matching text are insufficient: the saved revision and
 `sourceObservedAt` must also pass readback verification.
 
 Use the same authenticated remote and token for both CLI and REST. In the
-following example, provision `DREAMLAKE_API_KEY` through your normal secret
-mechanism; do not paste it into memos, shell history, or receipts. Explicitly set
+following example, provide a full [API token](https://docs.dreamlake.ai/api-tokens) as `DREAMLAKE_API_KEY`
+through your normal secret mechanism; do not paste it into memos, shell history, or receipts. Explicitly set
 `DREAMLAKE_REMOTE` to the intended HTTPS API, `MEMO_NAMESPACE`, the stable
 `MEMO_ID`, and `OLD_REVISION`. Preserve `DREAMLAKE_AGENT_ID` and
 `DREAMLAKE_AGENT_NAME` from identity setup. Review the pinned source first:

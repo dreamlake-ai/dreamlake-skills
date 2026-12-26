@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.213.0 61dfc02e; do not edit -->
 
 # Command reference
 
@@ -402,7 +402,7 @@ See [Installation](cli-installation.md).
 | Command | What it does |
 | --- | --- |
 | `install [target] [--no-modify-path]` | Install or re-install under `~/.local`; configure the selected shell unless opted out |
-| `self-update [target]` | Update to the newest release on your channel |
+| `self-update [target]` | Update to the newest release on your channel; also installs [DreamBot](cli-installation.md#dreambot) if it is missing |
 | `doctor` | Print install and auto-update diagnostics |
 | `-v, --version` | Print the version and exit — **root only**; passing it to a subcommand exits 0 without running it |
 

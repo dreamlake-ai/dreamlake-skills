@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.419 d96349c2a; do not edit -->
 
 # MCP
 
@@ -89,6 +89,9 @@ URL:     https://mcp.dreamlake.ai/mcp
 Header:  Authorization: Bearer <your-dreamlake-jwt>
 ```
 
+A full [API token](https://docs.dreamlake.ai/api-tokens) also works as the bearer. It has a name and an end
+date, and you can revoke it. A limited token cannot use the tools.
+
 `dl auth token` prints a JWT for your login; bearer tokens expire
 (`401`), so refresh the credential used by your client after `dl login`. OAuth sign-ins —
 ChatGPT, web Claude, `codex mcp login` — refresh automatically. Then call
@@ -125,6 +128,12 @@ tool the server currently offers.
 
 - **Memos** — `memos_create` · `memos_write_body` · `memos_patch_body` · `memos_section_replace` · `memos_section_delete` · `memos_update_metadata` · `memos_tag_version`
 - **Catalog** — `projects_create` · `projects_update` · `datasets_create` · `datasets_update` · `datasets_add_bindrs` · `episodes_create` · `episodes_update` · `bindrs_create` · `bindrs_update` · `bindrs_tag_node` · `bindrs_mount_resource`
+
+### API tokens
+
+`api_tokens_list` · `api_tokens_revoke` · `api_tokens_create_link` list and revoke
+your [API tokens](https://docs.dreamlake.ai/api-tokens), and return a Settings link to create one. They never
+show a token. They need your login, not an API token.
 
 ### Assistant connections
 
