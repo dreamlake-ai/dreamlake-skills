@@ -37,6 +37,12 @@ dedicated role's Terraform policy with an identity authorized to administer it.
 IAM policies can change after creation. Distinguish IAM from Kubernetes RBAC,
 network access and explicit denies; never switch to service credentials.
 
+A `dl providers` declaration never contains credentials. Providers of the separate
+`lakeshore` client are different: each needs a complete login of its own, or it is refused
+with 400. EC2 needs both keys, GCE the key file of a service account, and Kube a kubeconfig
+with a token or a client certificate. See the
+[providers page](https://docs.dreamlake.ai/lakeshore/providers).
+
 Every member may launch, but only through their own launch server or their own Slurm
 login. When the provider's launch server belongs to somebody else, say so; do not
 change its binding to get past it. Whoever started a machine, Pod or job can end it,
