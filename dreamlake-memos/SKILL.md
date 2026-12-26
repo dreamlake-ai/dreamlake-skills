@@ -38,6 +38,9 @@ Memo items are managed with `dreamlake-tasks`.
 
 ## Rules that apply to every action
 
+- Built-in agent: its Memo tools are `dreamlake_memo_<action>` (read, outline,
+  find, search, semantic_search, grep, list, create, append, replace, ...).
+  Search the tool catalog for "memo" plus the action.
 - Identity: set both `DREAMLAKE_AGENT_ID` and `DREAMLAKE_AGENT_NAME` once and
   inject the same literal values into every shell call; concurrent tasks need
   distinct IDs. Respect an explicit request for unattributed work.
