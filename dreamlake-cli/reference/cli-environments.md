@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.214.0 9571cd71; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.215.0 8c0319f5; do not edit -->
 
 # Environments
 
@@ -150,6 +150,17 @@ For one-off commands you can override the active env:
 | Server URL | `DREAMLAKE_REMOTE` |
 | Token | `DREAMLAKE_API_KEY` |
 | Web app URL (receipt `open:` links) | `DREAMLAKE_WEB_URL` |
+
+The saved login goes only to the server it was saved for. To use another server for
+one command, give its token too:
+
+```bash
+DREAMLAKE_REMOTE=https://api.example.com DREAMLAKE_API_KEY=<its token> dl bundle list
+```
+
+Without that token the command stops before it sends anything, and says how to log in
+there. After `dl login --env <name> --url <url>`, `dl auth env use <name>` switches
+between servers.
 
 The effective connection lives in two files shared with the Python SDK
 (all `chmod 600`):

@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.214.0 9571cd71; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.215.0 8c0319f5; do not edit -->
 
 # Release notes
+
+## 0.215.0 — A saved login stays with its server
+
+- The login that `dl login` saves is sent only to the server it was saved for. With `--remote`, `--url` or `DREAMLAKE_REMOTE` set to another server, a command stops before it asks that server, and says how to log in there. `--token` and `DREAMLAKE_API_KEY` work for any server, as before. [Overrides and storage](cli-environments.md#overrides-and-storage)
 
 ## 0.214.0 — Access rules, and more that every member may do
 

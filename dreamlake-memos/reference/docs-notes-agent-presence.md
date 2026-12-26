@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.423 dad335882; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.425 6bbe5fb61; do not edit -->
 
 # Agent presence and activity
 
@@ -89,7 +89,9 @@ CLI 0.29.0+ adds `visit` and `read --linger`; CLI 0.31.0+ adds the read-only
 capabilities; a successful read does not prove presence or event support.
 The CLI uses the active login's API; running a locally installed binary does not
 select a local server. Use `--remote <url>` to test a specific API or `--debug`
-for the local development server.
+for the local development server. A saved login goes only to its own server, so log in
+to the other one first (`dl login --env <name> --url <url>`), or set
+`DREAMLAKE_API_KEY` to a token of that server.
 
 To check a matching API, use an accessible test memo and the stable task identity
 below. Run a read, inspect `memos presence`, then start `read --linger` and stop
