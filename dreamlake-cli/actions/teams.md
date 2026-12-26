@@ -59,6 +59,12 @@ ambiguous. An explicit request also covers the CLI's own confirmation prompt
 
 ## Exceptions
 
+- Any member of the organization can create a team and becomes its owner. A team inside
+  another team also needs management rights on the parent.
+- A team can be named in an [access rule](access-rules.md). Adding or removing a member
+  then changes who may launch machines or use CI/CD; say so. A deleted team stays in
+  its rule and lets nobody in.
+
 - `dl team member add` takes existing organization members. Only an
   organization owner can use it to bring in someone outside the organization,
   who then joins it as a member. A team owner, admin or maintainer cannot

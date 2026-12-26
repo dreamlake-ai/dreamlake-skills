@@ -49,7 +49,9 @@ namespace registered).
 
 ## Connect GitHub
 
-Any member of the namespace can do this and the steps below. On GitHub, the user must
+Any member of the namespace can do this and the steps below. If the answer is
+`403 access_rule` or `409 repository_not_visible`, use the `access-rules` action of
+`dreamlake-cli`. On GitHub, the user must
 be an admin of every repository they select (`403 installation_not_managed` if not).
 
 1. `dl cicd github installations NS`. If the repository's organization or
@@ -76,7 +78,7 @@ be an admin of every repository they select (`403 installation_not_managed` if n
      user first.
    - *Paused*: report it; new jobs will not start.
 2. Give the developer a label from the catalog in `show` (for example
-   `runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404`) and point them to
+   `runs-on: dreamlake-gpu-rtx5090`) and point them to
    [Write the workflow](../reference/docs-lakeshore-cicd.md#write-the-workflow-developers)
    and [Declare evidence](../reference/docs-lakeshore-cicd.md#declare-evidence).
 3. `dl cicd usage NS` reports the month's GPU time by who triggered each job

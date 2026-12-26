@@ -1,6 +1,6 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 ---
 
 # DreamLake CLI
@@ -21,6 +21,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Move a whole Project and its owned resources to another namespace | [projects](actions/projects.md) |
 | Transfer one Artifact, Env/Scene, Annotation, Pipeline or Source | [ownership](actions/ownership.md) |
 | Show or change a team slug; change team roles; archive, restore or delete a team; invite an external guest or answer a guest invitation | [teams](actions/teams.md) |
+| See or change who may add hosts, launch machines, and change or run CI/CD; a request was refused with `access_rule` | [access-rules](actions/access-rules.md) |
 | Find a past session or conversation by meaning, exact words or title start; give the user its highlight link | [session-search](actions/session-search.md) |
 | Link saved sessions or agents to project folders and Bindrs, find or remove those links, relate Memos, Artifacts and Annotations, inspect activity, manage Threads, send to a saved session or upload a conversation | [session-links](actions/session-links.md) |
 | Import or restore cloud configuration; Terraform state snapshots in Vault | [cloud-vault](actions/cloud-vault.md) |
@@ -56,8 +57,7 @@ provider execution from the hosted backend; the rule, its evidence standard and 
 
 ## Conventions
 
-- Prefer `dl` for commands. If it is missing or belongs to another program,
-  use `dreamlake` and follow [setup](actions/setup.md); never overwrite a conflicting command.
+- Prefer `dl` for commands. If it is missing or belongs to another program, use `dreamlake` and follow [setup](actions/setup.md); never overwrite a conflicting command.
 - Run `dl <command> --help` for syntax; actions do not restate flags.
 - Memo authoring uses the `dreamlake-memos` edit action: preserve native resource
   references and human wording, publish concrete intent, and verify meaningful
