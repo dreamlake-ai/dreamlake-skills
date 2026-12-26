@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.415 4cc3c19b6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.416 c3daba7f5; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -180,6 +180,24 @@ Without a key, `dreambot -p` makes one and reports it as `request_id`.
 ```sh
 dreambot -p --request-id weekly-summary-2026-12-17 "Summarize this week's memo changes."
 ```
+
+### Recover from `outcome_unknown`
+
+> **Not released yet.** The error code `outcome_unknown` comes with the next
+> `dreambot` version.
+
+`outcome_unknown` means `dreambot -p` could not confirm whether the request was
+accepted. The work may already be running, so don't send it as a new request.
+
+- **The result has a `task`:** read its outcome with
+  `dreambot -p --status TASK`. This sends nothing.
+- **The result has no `task`:** run the same command again under the same
+  DreamLake login and profile, with the same request text and options, and pass
+  the result's `request_id` as `--request-id`. If the request was accepted, this
+  returns its existing session and message.
+
+With a released version, choose a `--request-id` yourself before the first
+attempt of any request that you might need to retry.
 
 ## Report a finished task to Slack
 
