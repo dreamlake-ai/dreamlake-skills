@@ -46,7 +46,7 @@ Check that switching chart layouts leaves the same episodes visible.
 ## 2. Drop in a minimal `.dreamrc`
 
 At the dataset root, with your `format` (copy
-[assets/dreamrc/fields.dreamrc](../assets/dreamrc/fields.dreamrc)):
+[assets/dreamrc/fields.dashrc](../assets/dreamrc/fields.dashrc)):
 
 ```yaml
 version: 1
@@ -106,7 +106,7 @@ Replace `fields` with real views, naming which field goes where:
 | episode metadata | `metaPanel` |
 
 A complete LeRobot binding is in
-[assets/dreamrc/lerobot.dreamrc](../assets/dreamrc/lerobot.dreamrc):
+[assets/dreamrc/lerobot.dashrc](../assets/dreamrc/lerobot.dashrc):
 
 ```yaml
 version: 1
