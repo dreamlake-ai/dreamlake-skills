@@ -17,8 +17,8 @@ integrator may want `renamed.json` to leave `sim-to-mcap` unmapped.
 | `references/handoff-and-debug.md` §Gotchas table | `actions/handoff.md` §Gotchas |
 | `references/handoff-and-debug.md` §Reference (template, examples, viz reference/spec/views, Foxglove schemas) | `actions/handoff.md` §Reference; viz URLs → `docs[]`, Foxglove URL stays absolute |
 | `reference/dreamrc-examples.md` intro + §Validate | `assets/dreamrc/README.md` |
-| `reference/dreamrc-examples.md` §(a) Embedded mesh YAML | `assets/dreamrc/embedded-mesh.dreamrc` |
-| `reference/dreamrc-examples.md` §(b) External URDF YAML | `assets/dreamrc/external-urdf.dreamrc` |
+| `reference/dreamrc-examples.md` §(a) Embedded mesh YAML | `assets/dreamrc/embedded-mesh.dashrc` |
+| `reference/dreamrc-examples.md` §(b) External URDF YAML | `assets/dreamrc/external-urdf.dashrc` |
 | `reference/render_mcap.py` | `tools/render_mcap.py` (git mv; two pure helpers `wxyz_to_xyzw`, `log_time_ns` extracted from `main()` so the file can carry a test — behaviour unchanged) |
 | (no test existed) | `tools/test_render_mcap.py` added: compiles, quaternion reorder, nanosecond log time, OBJ/frame_locked/once rules present |
 | docs URLs cited: viz reference/spec/views; `docs.dreamlake.ai/sim-rollouts` (the page that documents this skill) | `skill.json` `docs[]` (+ `docs/sources` for the hand-off, viz `dataset-viz/robots` for the URDF option) |

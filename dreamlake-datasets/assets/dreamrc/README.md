@@ -1,4 +1,4 @@
-# `.dreamrc` examples
+# `.dashrc` examples
 
 Complete files to copy to a dataset root. None carries a `storage:` block —
 the app injects the location; add one only while validating a draft locally
@@ -6,7 +6,7 @@ the app injects the location; add one only while validating a draft locally
 
 | file | use |
 |---|---|
-| `fields.dreamrc` | first drop-in: the `fields` view prints what the dataset holds (set `format`) |
-| `lerobot.dreamrc` | LeRobot export: camera wall with 2D keypoint overlay, state chart, subtask timeline |
-| `sim-mujoco.dreamrc` | sim-playback dataset with `episode.json.sim: "mujoco"` |
-| `sim-urdf.dreamrc` | sim-playback dataset with `episode.json.sim: "urdf"` |
+| `fields.dashrc` | first drop-in: the `fields` view prints what the dataset holds (set `format`) |
+| `lerobot.dashrc` | LeRobot export: camera wall with 2D keypoint overlay, state chart, subtask timeline |
+| `sim-mujoco.dashrc` | sim-playback dataset with `episode.json.sim: "mujoco"` |
+| `sim-urdf.dashrc` | sim-playback dataset with `episode.json.sim: "urdf"` |

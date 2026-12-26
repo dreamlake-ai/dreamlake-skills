@@ -22,7 +22,7 @@ driven by the shared timeline. Two slots:
   Playing sharpa data on a different gripper is a **retargeting** job —
   offline, producing new episode data — never a viz-time swap.
 
-Complete file: [assets/dreamrc/sim-mujoco.dreamrc](../assets/dreamrc/sim-mujoco.dreamrc).
+Complete file: [assets/dreamrc/sim-mujoco.dashrc](../assets/dreamrc/sim-mujoco.dashrc).
 
 ```yaml
 views:
@@ -43,7 +43,7 @@ mocap, policy rollouts). Its series slot is `joints:` (not `qpos:`);
 the **root link** and drives the floating base. Same `env:` override
 (URDF envs), same graceful unmatching. Each view refuses the other's
 episodes with the right view named (`sim` guard). Complete file:
-[assets/dreamrc/sim-urdf.dreamrc](../assets/dreamrc/sim-urdf.dreamrc).
+[assets/dreamrc/sim-urdf.dashrc](../assets/dreamrc/sim-urdf.dashrc).
 
 ```yaml
 views:
