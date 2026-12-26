@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.213.0 61dfc02e; do not edit -->
 
 # Product analytics
 
@@ -111,7 +111,9 @@ to the configured API also record HTTP failure status without reading the body.
 Session requests can include recognized terminal codes. Nonzero exits carry a
 bounded operation code and outcome, including SSH relay failures, timeouts,
 session control failures and partial syncs. `cli_nonzero_exit` means the CLI
-has no more specific classification. An SSH program can return its own nonzero
+has no more specific classification. A refused conversation export records one of the
+fixed [export codes](cli-sessions.md#optional-conversation-upload-0790); in `dl codex` and
+`dl claude` the code stays in the local error history, because the provider itself succeeded. An SSH program can return its own nonzero
 exit code, including 255.
 No error message, response body, request ID or resource identifier is uploaded.
 

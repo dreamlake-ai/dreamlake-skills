@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.419 d96349c2a; do not edit -->
 
 # Enroll a host
 
@@ -270,14 +270,15 @@ dl hosts move HOST_ID --namespace alice --to acme --confirm \
   --preview-hash PREVIEW_HASH --json
 ```
 
-The public TypeScript API is exported by `@dreamlake/dreamlake-cli/api`:
+The public TypeScript API is exported by `@dreamlake/dreamlake-cli/api`. The
+token is your login (`dl auth token`). An [API token](https://docs.dreamlake.ai/api-tokens) cannot move a host:
 
 ```ts
 import { createClient } from '@dreamlake/dreamlake-cli/api'
 
 const hosts = createClient({
   remote: 'https://api.dreamlake.ai',
-  token: process.env.DREAMLAKE_API_KEY!,
+  token: process.env.DREAMLAKE_LOGIN_TOKEN!,
 }).hosts('alice')
 const preview = await hosts.movePreview(hostId, 'acme')
 // Review preview.name, ownerUserId, visibility and blockers before applying.

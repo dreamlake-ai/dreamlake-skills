@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.213.0 61dfc02e; do not edit -->
 
 # Bundle CLI reference
 
@@ -72,7 +72,7 @@ Publish a URL whose visibility is appropriate for the release audience.
 ```jsonc
 // entries/mug-red.json
 {
-  "kind": "object",
+  "kind": "entity",
   "title": "Red mug",
   "uses": ["objects/mug-red/", "shared/materials/"],
   "model": "objects/mug-red/model.xml",
@@ -389,7 +389,7 @@ dl bundle versions fortyfive/kitchen
 ```
 
 ```bash cli-help="bundle entries"
-dl bundle entries fortyfive/kitchen@4 --kind object
+dl bundle entries fortyfive/kitchen@4 --kind entity
 ```
 
 ```bash cli-help="bundle entry"
@@ -407,13 +407,13 @@ entry with a `model`, `viewerDirective` (`:viewer[ns/bundle@N#entry]`, its live
 dl bundle search "small arm"
 dl bundle search --robots "arm"
 dl bundle search --scenes "workcell"
-dl bundle search "red mug" --bundle 'your-team/kitchen@4' --objects --json
+dl bundle search "red mug" --bundle 'your-team/kitchen@4' --entities --json
 ```
 
 ```bash cli-help="bundle browse"
 dl bundle browse
 dl bundle browse --robots arm
-dl bundle browse "red mug" --bundle 'your-team/kitchen@4' --objects
+dl bundle browse "red mug" --bundle 'your-team/kitchen@4' --entities
 ```
 
 Use `dl bundle info <package>` to inspect a known bundle. Search matches

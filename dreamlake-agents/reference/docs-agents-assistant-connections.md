@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.419 d96349c2a; do not edit -->
 
 # Assistant connections for agents
 
@@ -125,6 +125,31 @@ same job.
   review, not a finished change. A retry of the same call returns the earlier
   receipt and doesn't write twice. A write DreamLake can't confirm is reported
   as unconfirmed, never as done, and isn't run again.
+
+### Files you attach in Slack
+
+In your DM with DreamBot, attach a file or forward a message that has one. You can
+say what to do in the same message or the next one, for example "make this an
+Artifact in `team-reports`". DreamBot can read the text, or save the original file
+unchanged as a new private Artifact in a namespace where you can create one. A file
+without a request changes nothing; DreamBot asks what you want.
+
+- **What you need.** DreamBot connected to your DreamLake data, and
+  your Slack app connected in Settings → Connections with `slack_read_file` set to
+  always allow. With **Ask** or **Off**, DreamBot reads nothing and says so.
+  DreamBot reads a file only with your own Slack access.
+- **Which files.** UTF-8 text files up to 10 MB that are stored in Slack: HTML,
+  Markdown, SVG, React, Mermaid, code, CSV and similar. Images, PDFs, Office files,
+  archives, canvases and files linked from another service can't be used.
+- **Where.** Your own DM with DreamBot, not channels, group DMs or DMs with other
+  people. DreamBot uses the files of your message and of its thread. A new message
+  outside a thread can also mean the last files you sent in the 15 minutes before it.
+- **For how long.** 24 hours after you sent the file. Then attach it again.
+- **Long messages.** A message with files over 8,000 characters isn't acted on at
+  all. Send it again shorter.
+- **Existing Artifacts** are never changed. If the name is taken, choose another.
+
+If DreamBot can't use a file, it says why and what to do.
 
 ### Relaying a message from Slack
 

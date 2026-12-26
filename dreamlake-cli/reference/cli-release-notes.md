@@ -1,6 +1,27 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.210.1 fe475d7e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.213.0 61dfc02e; do not edit -->
 
 # Release notes
+
+## 0.213.0 — API tokens, trusted GitHub repositories, and `dl cicd`
+
+- **Changed:** `dl cict` is now `dl cicd`, and `dl.cict(ns)`, `dl.cictPlatformAdmin` and the `Cict…` types are `dl.cicd(ns)`, `dl.cicdPlatformAdmin` and `Cicd…`. The old names are gone; update your scripts. [CI/CD with GitHub Actions](https://cli.dreamlake.ai/cicd)
+- `dl tokens create` makes a named token for a script: limited to the bundles and Dash projects you name (or `--full`), always expiring, and revocable with `dl tokens revoke`. Use it as `DREAMLAKE_API_KEY`. TypeScript: `dl.tokens`. [API tokens](cli-auth.md#api-tokens)
+- `dl cicd github trust` lets the workflows of a GitHub repository sign in without a stored key. In the job, `dl login --github <namespace>` signs in the later steps for a short time, and sets `DREAMLAKE_DASH` when the job may write to exactly one Dash project. TypeScript: `dl.cicd(ns).trusts`. [Trusted repositories](https://cli.dreamlake.ai/cicd#trusted-repositories)
+- `dl profile` says when an API token was refused or the server could not be reached, and saved sessions hide API tokens that appear in their text.
+- These commands need the matching DreamLake server.
+
+## 0.212.0 — Updates add a missing DreamBot
+
+- `dl self-update` now installs DreamBot (`dreambot`) when it is missing. After an automatic update, your next `dl` command installs it in the background. An existing `dreambot` is never replaced, and adding DreamBot itself does not change the CLI version, channel, pin or login. [How updates add DreamBot](cli-installation.md#dreambot)
+- **If you installed with `--cli-only` before this release,** the installer did not record that choice, so an update installs DreamBot. To prevent it, create the empty file `~/.dreamlake/cli-only` before you update. From this release on, the installers record the choice for you.
+- On Windows, only `dl self-update` installs DreamBot. Other commands tell you how to add it.
+- New installs and `dreambot self-update` get DreamBot 0.1.3. When `dreambot -p` loses the answer to a request, it now keeps the request ID and tries once more without starting the task twice. If the outcome is still unknown, it reports `outcome_unknown` and the command to run next. To get it on a computer that already has DreamBot, run `dreambot self-update`.
+
+## 0.211.0 — Share a compute connection
+
+- `dl lakeshore share <connection> --with <namespace>` lets everybody in another organization, or one person, run Python functions through a management connection, without joining the organization that owns it. They see only their own runs. `dl lakeshore shares` shows with whom it is shared, and `dl lakeshore unshare` ends a share. Only owners can use these commands. Share only with people whom you trust to run code on your machines. [Share with another namespace](https://cli.dreamlake.ai/lakeshore-connections#share-with-another-namespace)
+- `dl lakeshore list --shared` shows what other namespaces share with yours, and how to choose it. The TypeScript client has the same operations: `lakeshores(ns).share`, `shares`, `unshare` and `listShared`.
+- Sharing needs the matching DreamLake server; an older one is reported as such, and nothing is changed.
 
 ## 0.210.1 — Bring project guidance into new agent setups
 
@@ -426,7 +447,7 @@ minimum makes the billed time more than the time used, `dl cict runs show`,
 `dl cict platform show` and `dl cict platform admin list` print both, as in
 `10 GPU s (billed 60 GPU s)`. Other output is unchanged. The TypeScript types
 add `billedGpuSeconds` (and `monthBilledGpuSeconds`). See
-[DreamLake GPU usage](https://cli.dreamlake.ai/cict).
+[DreamLake GPU usage](https://cli.dreamlake.ai/cicd).
 
 ## 0.170.0 — Mount Source folders in Projects and Bindrs
 
@@ -799,7 +820,7 @@ replace a local access policy, it stops without changing anything. See
   Billing runs on sandboxes for now: no real money moves.
 - Held jobs name the reason, such as `insufficient_credit`,
   `billing_budget_exceeded`, `billing_setup_required` or `machine_unpriced`,
-  with what to do. See [CI/CT](https://cli.dreamlake.ai/cict).
+  with what to do. See [CI/CT](https://cli.dreamlake.ai/cicd).
 - `dl cict platform admin machine <type> --price <credits>` sets a machine
   type's price per GPU-hour (one credit is $0.005). It accepts only a plain
   number; `--price 0` makes it free and `--price none` clears it. A job keeps
@@ -1027,7 +1048,7 @@ remain readable.
   - `runs list/show/compare`, where `compare` gives case-by-case regressions against the default-branch baseline;
   - DreamLake GPU: `platform show/start/source` and `usage`;
   - `platform admin list/allow/pause/limit/machine` for platform namespace admins.
-- The TypeScript API adds `dl.cict(namespace)` and `dl.cictPlatformAdmin`. See [CI/CT with GitHub Actions](https://cli.dreamlake.ai/cict).
+- The TypeScript API adds `dl.cict(namespace)` and `dl.cictPlatformAdmin`. See [CI/CT with GitHub Actions](https://cli.dreamlake.ai/cicd).
 - `memos revise` preserves authored wording as pending redlines, protects native resource references, publishes edit intent, and verifies reviewed before/after versions with durable recovery receipts.
 
 ## 0.122.0 — Annotation URL rename

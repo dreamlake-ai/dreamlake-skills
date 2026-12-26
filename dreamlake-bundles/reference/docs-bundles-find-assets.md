@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/find-assets.md at 0.1.419 d96349c2a; do not edit -->
 
 # Search API
 
@@ -51,14 +51,14 @@ use `dl bundle browse --robots arm` and copy the ref it prints.
 
 ## Search in one bundle
 
-A published index covers the robots, parts, objects and scenes with
+A published index covers the robots, parts, entities and scenes with
 models in one snapshot. It can lag behind a new release. Compare
 `indexed.version` with `latestVersion` before you choose an entry.
 
 | Parameter | Meaning |
 | --- | --- |
 | `q` | An entry name, a source ID or a description |
-| `kind` | `robot`, `part`, `object` or `scene` |
+| `kind` | `robot`, `part`, `entity` or `scene` |
 | `version` | Require the index to match this snapshot number |
 | `mode` | `hybrid`, `keyword` or `keyword-native` |
 | `limit`, `cursor` | 20 results by default, up to 50. Use the returned `nextCursor` for the next page. |
@@ -69,7 +69,7 @@ Substitute an indexed Bundle you can read. Here the search requires
 snapshot 4. Replace `mug-red` with the entry returned in `hits[].indexedRef`.
 
 ```bash
-dl bundle search "red mug" --bundle 'your-team/kitchen@4' --objects --json
+dl bundle search "red mug" --bundle 'your-team/kitchen@4' --entities --json
 dl bundle pull 'your-team/kitchen@4#mug-red' -o mug
 ```
 
@@ -158,7 +158,7 @@ time. Continue with `nextCursor`. It requests hybrid ranking.
 
 If a `kind` filter returns no matches, check `kindSuggestions`. These are
 other candidates for the same role. For example, a cup generally has kind
-`object`. A suggestion falls outside your original filter.
+`entity`. A suggestion falls outside your original filter.
 
 | Part | Source | Use |
 |---|---|---|

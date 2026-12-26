@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.419 d96349c2a; do not edit -->
 
 # Authoring and releases
 
@@ -268,7 +268,7 @@ source/                              dist/workcell/
 Use `robots/` for robot models, `entities/` for other reusable objects and
 parts, and `scenes/` for composed worlds. Add siblings such as `sensors/` or
 `tasks/` as needed. Declare the entry's `kind` in `bundles.json`. A bin in
-`entities/` can be an `object`. Keep a layer used by several entries in
+`entities/` can be an `entity`. Keep a layer used by several entries in
 `layers/` once.
 
 In `bundles.json`, name files from the payload root, for example
@@ -405,7 +405,7 @@ For example, put this in `workspace/hand/bundles.json`:
 ```json
 {
   "name": "hand",
-  "entries": { "v2": { "kind": "object" } }
+  "entries": { "v2": { "kind": "entity" } }
 }
 ```
 

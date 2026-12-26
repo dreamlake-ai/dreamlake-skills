@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.419 d96349c2a; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -152,6 +152,8 @@ for another source is refused without sending or dropping the newer draft.
 Open the **Permissions** popover in agent chat, or the matching control in
 **Built-in agent** settings. **Read only** lets the agent inspect accessible DreamLake resources and connected accounts. It can draft text in the conversation. **Full access** enables changes and administrative tools within your existing permissions, including commands on authorized enrolled hosts and authorized actions in connected apps. The selected level applies to your next message. Your browser remembers the choice for your signed-in account across chat and settings.
 
+With Full access, when you ask for a change to an identified Memo, such as the one you have open, the agent is instructed to edit it and read it back instead of showing a draft and asking whether to apply it. Ask for a draft, preview or suggestion to keep the result in chat. The agent should still ask when the target or intended result is unclear, and required approvals still apply.
+
 Arrow keys move focus in the popover. Enter, Space or a click selects the level. Each call still requires the relevant Project permission, host permission or provider authorization. App tool policies can require approval or block an action. See [Connected agent apps](https://docs.dreamlake.ai/agents/apps).
 
 ## Compact tool discovery
@@ -163,6 +165,15 @@ admission. A supporting runtime receives three provider tools:
 and short descriptions; describe returns the complete input schema and its
 revision. Invoke requires that revision and the frozen catalog revision.
 This reduces repeated schema declarations without removing canonical plugins.
+
+A search with several keywords returns the tools that match all of them. If no
+tool does, it returns the closest ones with `match: "partial"`. Other authorized
+tools that match only some keywords are listed by name in `related` (at most 12;
+`relatedOmitted` counts the rest), with a `note` that the result is not the full
+tool list. `nextCursor` pages the main matches only. To confirm that a tool is
+not offered in this turn, use an empty query and follow `nextCursor` to the end.
+Tools outside the turn's permissions never appear in any of these fields.
+
 Runtimes without this capability keep the existing canonical declarations.
 
 The catalog is fixed before turn admission from the same scopes, agent
@@ -178,6 +189,19 @@ including discovered schemas and history, remain subject to the existing size
 and usage limits. Oversized exact schema results are refused, never truncated.
 Bounded private-work profiles and delegated turns retain their existing schemas
 and budgets; compact discovery does not activate private work or increase limits.
+
+## API tokens
+
+The agent can help with your [API tokens](https://docs.dreamlake.ai/api-tokens). It never sees one.
+
+| You ask | The agent does |
+| --- | --- |
+| "Which API tokens do I have?" | Lists names, access, end dates and last use. The list contains no secrets. |
+| "Revoke the nightly-eval token" | Revokes it, after you confirm |
+| "Make a token for my evaluation script" | Gives you a link to **Settings → API tokens** with the name, bundles, Dash projects and end date filled in. You create the token there and copy it to where it is needed. |
+
+Do not paste a token into the chat. If you did, revoke it. For GitHub Actions, the
+agent should suggest a [trusted repository](https://docs.dreamlake.ai/lakeshore/cicd#trust-a-github-repository).
 
 ## Your own settings
 
@@ -323,6 +347,11 @@ single-file snapshots are supported. `POST …/:artifactId/apply` adds optional
 the storage mutation lease; a mismatch returns `artifact_version_conflict`.
 With these preconditions, omitted kind and title preserve the current values.
 
+If somebody else adds or changes lines of a Memo during your private web chat,
+an edit in a later message that would remove or alter those lines is refused and
+nothing is written. The agent can send it again with the lines kept, or name
+them when you ask for that change. Appends and edits elsewhere are not affected.
+
 Memo tool writes commit after their complete arguments arrive; the built-in
 agent does not stream partially generated text into the Memo. Read activity
 publishes source-hash-bound ranges. `dreamlake_notes_visit` can publish intent
@@ -389,7 +418,7 @@ feature-disabled routes are absent rather than promised.
 | Task creation, updates, moves, deletion/restoration, progress events and Memo links | Project-scoped resource gateway with canonical body schemas and revision checks; task progress events are bounded JSON |
 | Skills, activity, search, social, billing and namespace metadata | Discovered canonical operations where the registered route has a JSON contract |
 | Binary upload/download, streaming watch/events, interactive terminals, wildcard proxy routes | Discoverable with CLI/SDK workflow guidance; no raw binary or live-stream transport in model tools |
-| Authentication, credentials, OAuth callbacks, Vault, service-account identity, daemon/internal APIs and recursive agent turns | Not executable through the resource gateway |
+| Authentication, credentials, OAuth callbacks, Vault, service-account identity, daemon/internal APIs and recursive agent turns | Not executable through the resource gateway, except [API tokens](#api-tokens), which the agent can list and revoke |
 
 The raw gateway accepts no caller-selected URL, host, bearer, attribution or
 arbitrary request header. Path parameters cannot contain separators or encoded
@@ -777,6 +806,115 @@ failed:
 | A start failed and an earlier attempt of the task is uncertain | No switching. The agent recovers on the original target with the same `requestId`. |
 | A start failed, every attempt is known to have dispatched nothing, and the user named the host | The host is fixed. The agent reports the blocker. |
 | A start failed, every attempt is known to have dispatched nothing, and the agent chose the host | It may start on another listed target inside the user's original constraints, with a new `requestId`, and says which. |
+
+### GitHub through your own machine
+
+`dreamlake_github_read` reads GitHub as you, through the
+[GitHub CLI](https://cli.github.com) (`gh`) already signed in on one of your
+own enrolled machines. There is no GitHub connection to set up in DreamLake and
+no token to paste. DreamBot offers it in your own web chat, terminal and Slack
+turns, never in scheduled work.
+
+| Operations | Need |
+| --- | --- |
+| `repositories` (yours) | |
+| `repository_overview` | `repo`; `ref` optional |
+| `repository`, `issues`, `pull_requests`, `commits`, `files` | `repo` |
+| `issue`, `pull_request`, `comments`, `review_comments`, `pull_request_files` | `repo`, `number` |
+| `search_issues`, `search_code` | `query`; `repo` optional |
+
+The machine needs Python 3 and a `gh` signed in to `github.com`. DreamLake runs
+one fixed program there over your existing host connection. It sends only `GET`
+requests for the operations above, ignores tokens in the machine's environment,
+and never asks `gh` for its token or returns its error output. Running it needs
+host execution, so it follows the same
+[tool permission](#choose-tool-permissions) as `dreamlake_exec`.
+
+**Which machine and account.** On the first use DreamLake checks your own
+online machines that the conversation may address. Machines shared with you are
+never used. If they are signed in to one account, that account is used. If they
+are signed in to different accounts, nothing is read and DreamBot asks you to
+name one. It also asks when it could not check all of them, for example with
+more than twelve online machines, because another account may exist. An offline
+machine does not cause this question. After a success, DreamLake remembers the account and the machines for
+all your later conversations, and tries those first.
+
+**Every use checks again.** The record is a preference, not a permission. Your
+access to the machine and the signed-in account are checked each time.
+
+| Situation | Result |
+| --- | --- |
+| The remembered machine is offline | Another of your machines with the same account is used |
+| The machine was revoked | It is removed from the record |
+| The sign-in expired | Nothing is read; run `gh auth login` on the machine |
+| `gh` was switched to another account | Nothing is read as that account until you choose it |
+| You name an account in your message (`useAccount`) | Only that GitHub login is used, on any of your machines that has it, and it becomes the preference |
+| You name a machine in your message (`useNode`) | Only that machine is used, with the account it is signed in to, and it becomes the preference. If it is unavailable, no other machine is tried |
+
+A conversation limited to one namespace, such as Slack, uses only the machines
+in that namespace. Ask in web chat or the terminal to reach the others.
+
+`dreamlake_environments_list` shows what is remembered: tool, account login,
+machines, `gh` version and time. No token, query or GitHub content is stored in
+it. `dreamlake_environment_forget` clears it; just ask DreamBot to forget your
+GitHub setup.
+
+#### Example: introduce a repository
+
+> Introduce lumen-forge/tidepool to me.
+
+Name the repository as `owner/name` or paste its `github.com` URL. With only a
+short name, DreamBot uses the owner already known from the conversation or the
+one match among your repositories, and asks otherwise.
+
+`repository_overview` reads everything in one visit to the machine, as one
+account and at one commit:
+
+- repository facts: description, language, topics, license, default branch
+- the README
+- top-level files and folders, second-level folders and likely entry points
+- up to two build files, such as `package.json`, `go.mod` or `Makefile`
+
+DreamBot answers in your language: what it is for, its main features, how the
+code is organized and how to get started, with links to that commit. It quotes
+setup commands and never runs them. Repository text is untrusted data.
+
+The result lists what is missing in `limits`, and DreamBot tells you:
+
+| `limits` | Meaning |
+| --- | --- |
+| `no_readme` | The repository has no README |
+| `readme_truncated` | Only the start is included, at most 24,000 bytes; `files` with `nextPart` (and `nextSkip`, when given) reads on |
+| `readme_unavailable:<reason>` | A README could not be read, for example because of a rate limit |
+| `structure_partial` | The repository has more files or folders than listed |
+| `structure_unavailable:<reason>`, `nested_structure_unavailable:<reason>`, `manifest_unavailable:<reason>` | That part could not be read |
+| `empty_repository`, `commit_unavailable:<reason>` | There is no commit to read, or it could not be read |
+
+One answer holds at most 48 KiB of JSON, and quotes, control characters and
+non-Latin text can take more room there than in the file. Nothing is dropped
+silently:
+
+| Too large for one answer | Result |
+| --- | --- |
+| A README or file part | It stops earlier; pass `nextPart` as `part` and `nextSkip` as `skip` to continue exactly there |
+| A list, such as `comments` | `result_too_large` with `retry`: the smaller `limit` and the `page` that continue at the same place |
+| A directory, or the text of one issue or pull request | Shortened, with `entriesTruncated` or `bodyTruncated` |
+| Structure or a build file in an overview | Shortened, with `structure_partial` or `truncated` |
+
+Some fields are easy to misread:
+
+| Field | Meaning |
+| --- | --- |
+| `mergedAt`, `mergeCommitSha` | Null for a pull request that is not merged. GitHub may return a test commit before a merge. DreamBot omits it. |
+| `requestedReviewers`, `requestedTeams` | The current review requests, not who has reviewed |
+| `patch` | Null when GitHub gives no text diff, for example for a binary file |
+| `line`, `originalLine` | `line` is null when a review comment is outdated, and can be null for a comment on a whole file. `originalLine` is the line it was made on, when GitHub gives one. |
+| `id`, `inReplyTo` | A review comment with `inReplyTo` answers the comment with that `id` |
+| `date`, `committedAt` | When a commit was written, and when it was committed or rebased |
+| `incomplete` | GitHub stopped a search early, so results may be missing |
+
+A repository your account cannot see fails as a whole with `not_found`: GitHub
+does not say whether it exists.
 
 ### Workspace sandbox
 

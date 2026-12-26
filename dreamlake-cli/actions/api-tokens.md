@@ -11,7 +11,7 @@ user and revoke it.
 
 | The program runs in | Do |
 | --- | --- |
-| GitHub Actions | Trust the repository. It stores no secret. Use the `cicd` action of `dreamlake-lakeshore`, section "Log in from GitHub Actions". |
+| GitHub Actions | Trust the repository with `dl cicd github trust`. The job then runs `dl login --github NS`, and the repository stores no secret. Use the `cicd` action of `dreamlake-lakeshore`, section "Log in from GitHub Actions". |
 | Another CI system or a server | Create a limited token, below |
 | The user's own computer | `dl login`; see [setup](setup.md) |
 

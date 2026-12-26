@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/annotations.md at 0.1.419 d96349c2a; do not edit -->
 
 {/* The Fig tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. Beyond the install commands,
@@ -76,8 +76,11 @@ behind a video annotation. See [Profiles and workspaces](docs-workspaces.md).
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash   # the dreamlake CLI
 pip install dreamlake dreamdb   # SDK + storage engine
 brew install ffmpeg             # transcoding (any install method works)
-dl login                 # browser sign-in; CI uses DREAMLAKE_API_KEY
+dl login                 # browser sign-in
 ```
+
+In CI, set `DREAMLAKE_API_KEY` to an [API token](https://docs.dreamlake.ai/api-tokens). Uploading an
+annotation needs full access.
 
 Windows, what the installer puts where, release channels, and auto-update:
 [Install](https://docs.dreamlake.ai/#install).

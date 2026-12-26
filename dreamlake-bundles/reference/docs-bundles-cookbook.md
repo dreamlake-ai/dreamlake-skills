@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.419 d96349c2a; do not edit -->
 
 # Asset reuse and composition
 
@@ -239,12 +239,12 @@ and both pile entries alone.
   "attribution": "Example mill",
   "entries": {
     "blue": {
-      "kind": "object",
+      "kind": "entity",
       "model": "shared/base.usda",
       "uses": ["shared/", "licences/LicenseRef-Base/"]
     },
     "gold": {
-      "kind": "object",
+      "kind": "entity",
       "model": "models/gold.usda",
       "license": "LicenseRef-Gold",
       "attribution": "Example studio",
@@ -360,7 +360,7 @@ In `dryers/bundles.json`, set your namespace and review the entry.
   "entries": {
     "front-load": {
       "title": "Front-load dryer",
-      "kind": "object",
+      "kind": "entity",
       "model": "models/dryer.usda",
       "uses": ["models/"],
       "deps": {}
@@ -383,7 +383,7 @@ dl bundle check './dryers#front-load' --json
 dl bundle push dryers --namespace your-team --no-previews --dry-run
 ```
 
-Expect one object entry and three files in the dry run. Check the destination
+Expect one entity and three files in the dry run. Check the destination
 and parent version. Stop if the name belongs to someone else.
 With OpenUSD installed, expect `smokeLoad.status` to be `ok` and eight prims.
 A skipped load leaves the model unverified. Before sharing, run the dryer’s [strict check](#validate-the-handoff).
@@ -411,7 +411,7 @@ If you have the exact ref, you can skip the search.
 
 ```bash
 cd room
-dl bundle search dryer --namespace your-team --objects
+dl bundle search dryer --namespace your-team --entities
 ref='your-team/dryers@1#front-load'
 dl bundle entry "$ref" --json
 dl bundle check "$ref" --json

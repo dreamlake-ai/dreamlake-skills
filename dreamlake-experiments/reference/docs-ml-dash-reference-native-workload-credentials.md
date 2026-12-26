@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/ml-dash/reference/native-workload-credentials.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/ml-dash/reference/native-workload-credentials.md at 0.1.419 d96349c2a; do not edit -->
 
 # Native Experiment workload credentials
 
@@ -8,9 +8,11 @@ It is the native form of an ml-dash managed writer. Projects whose
 
 A credential is metadata only: an ID, its project, an optional bound run, a
 generation and whether it is active. It contains no secret and there is no
-token export. A writer authenticates with your DreamLake login, for example an
-explicitly provided `DREAMLAKE_API_KEY` in CI, and receives a session that
-lasts 60 seconds. Every request uses your current project role. If you lose
+token export. A writer authenticates with your DreamLake login, or with an
+[API token](https://docs.dreamlake.ai/api-tokens) in `DREAMLAKE_API_KEY` that may write to the project, and
+receives a session that lasts 60 seconds. In GitHub Actions, use a
+[trusted repository](https://docs.dreamlake.ai/lakeshore/cicd#trust-a-github-repository) instead of a
+stored token. Every request uses your current project role. If you lose
 write access, the writer stops writing.
 
 Only the person who created a credential can see or change it. Managing
