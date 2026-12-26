@@ -55,13 +55,30 @@ file `events.jsonl` that `dreamlake-eval` writes.
 
 ## Test a coding agent
 
-- Give the agent a folder of its own: the instruction, the pictures it shows
-  and the env. Leave out `verifier.md`, `score.py`, `verifier.py`, `oracles/`
-  and any README that describes them.
-- Score its policy in a container that the agent never enters. Run the policy
-  in its own process, as a user that cannot read the task or the ledger.
+- The agent gets what you hand it, and nothing else: `instruction.md`, the files
+  it links and the env. `vuer-lab --bundle . --task <task> handout OUT` makes
+  that folder. While its policy runs, it gets only observations.
+- Start the name of anything else that must stay hidden with `verifier` or
+  `answer`, such as `answers.yaml`. `verifier.py` can read it, and `handout`
+  never copies it. `score.py` and `oracles/` are hidden too.
+- Score its policy in a container that the agent never enters, as root and
+  without a network: `vuer-lab --bundle . --task <task> test policy.py --out
+  runs/1`. The policy then runs as a user without rights. Close the bundle's
+  files to other users.
 - Keep the bundle private while the answers matter. To share the task, publish
   the agent's folder as a bundle of its own.
+
+## Run it and show the result
+
+```bash
+vuer-lab --bundle . --task <task> check                 # nop must fail, oracles should pass
+vuer-lab --bundle . --task <task> test oracle --episodes 20 --out runs/1
+vuer-lab --bundle . --task <task> verify runs/1         # judge again after a new limit
+dreamlake-eval view runs/1/ledger --output shown        # a folder that DreamLake can show
+dl source upload shown --source <source> --to <task>/run-1 -r
+```
+
+This needs `vuer-lab[eval]` 0.2.0 and `dreamlake-eval` 0.2.0 or newer.
 
 Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.
