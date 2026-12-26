@@ -27,9 +27,9 @@ Links do not grant access or change sharing.
 
 ## Artifact references (development preview)
 
-For an artifact, prefer `:artifact[geyang/pitch-deck]`. The development UI and
-API also accept saved `#artifact:geyang/pitch-deck` and
-`:artifact{namespace="geyang" id="pitch-deck"}`. Brackets hold primary content;
+For an artifact, prefer `:artifact[bob/pitch-deck]`. The development UI and
+API also accept saved `#artifact:bob/pitch-deck` and
+`:artifact{namespace="bob" id="pitch-deck"}`. Brackets hold primary content;
 braces hold optional named attributes (the remark-directive Markdown extension,
 not core CommonMark); DreamLake defines the resource semantics. Bare brace IDs
 are invalid. Artifact IDs are namespace-scoped, so both owner namespace and ID

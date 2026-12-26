@@ -3,7 +3,7 @@
 Prefer the Memos rich-component form:
 
 ```markdown
-:artifact[geyang/pitch-deck]
+:artifact[bob/pitch-deck]
 ```
 
 Use the owner namespace and the stable artifact id returned by the CLI
@@ -21,8 +21,8 @@ skill; this page covers only the reference syntax.
   This follows the
   [remark-directive extension](https://github.com/remarkjs/remark-directive),
   not core CommonMark; the resource semantics are DreamLake-specific.
-- Saved `:artifact{namespace="geyang" id="pitch-deck"}` and
-  `#artifact:geyang/pitch-deck` remain accepted by the local development
+- Saved `:artifact{namespace="bob" id="pitch-deck"}` and
+  `#artifact:bob/pitch-deck` remain accepted by the local development
   UI/API. **Do not bulk-rewrite saved references.** Bare
   `:artifact{namespace/id}` is invalid.
 - The tag resolves its title through authorized metadata and opens the
