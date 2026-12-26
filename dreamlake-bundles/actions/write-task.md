@@ -62,8 +62,8 @@ file `events.jsonl` that `dreamlake-eval` writes.
   `answer`, such as `answers.yaml`. `verifier.py` can read it, and `handout`
   never copies it. `score.py` and `oracles/` are hidden too.
 - Score its policy in a container that the agent never enters, as root and
-  without a network: `vuer-lab --bundle . --task <task> test policy.py --out
-  runs/1`. The policy then runs as a user without rights. Close the bundle's
+  without a network: `vuer-lab --bundle . --task <task> evaluate policy.py
+  --out runs/1`. The policy then runs as a user without rights. Close the bundle's
   files to other users.
 - Keep the bundle private while the answers matter. To share the task, publish
   the agent's folder as a bundle of its own.
@@ -72,13 +72,14 @@ file `events.jsonl` that `dreamlake-eval` writes.
 
 ```bash
 vuer-lab --bundle . --task <task> check                 # nop must fail, oracles should pass
-vuer-lab --bundle . --task <task> test oracle --episodes 20 --out runs/1
+vuer-lab --bundle . --task <task> evaluate oracle --episodes 20 --out runs/1 \
+  --dash <namespace>/<project>                          # one Dash run for each start
 vuer-lab --bundle . --task <task> verify runs/1         # judge again after a new limit
-dreamlake-eval view runs/1/ledger --output shown        # a folder that DreamLake can show
-dl source upload shown --source <source> --to <task>/run-1 -r
+vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all starts
 ```
 
-This needs `vuer-lab[eval]` 0.2.0 and `dreamlake-eval` 0.2.0 or newer.
+This needs `vuer-lab[eval,dash]` 0.2.0 or newer, the `dl` command and a login. In CI, give
+`runs/1` to `dreamlake-ai/cict-evidence@v1` instead of the upload.
 
 Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.
