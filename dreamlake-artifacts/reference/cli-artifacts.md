@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.210.0 c0324656; do not edit -->
 
 # Artifacts
 
@@ -56,11 +56,19 @@ Tags are visible to artifact readers. Changing them requires namespace managemen
 access. Supply up to 32 comma-separated labels of up to 64 characters each.
 Whitespace around labels is trimmed and exact duplicates are removed.
 
-## Artifact source association
+## Artifact source (optional provenance)
 
-Every CLI publication requires a GitHub repository and a source directory relative to its root. The catalog stores them as `repoUrl` and `repoPath`. Use `.` for the repository root or a path such as `apps/dashboard` for a subproject. Both fields are visible to artifact readers. The viewer’s **…** menu opens the GitHub repository. Record the directory that contains the editable source. The build can emit its files under a directory such as `dist/client`.
+An artifact can record where its editable source lives: a GitHub repository (`repoUrl`), a directory relative to the repository root (`repoPath`, `.` for the root) and, per version, the commit it was built from. This is optional context for people and agents who later need the original code. It is never a publishing requirement. CLI 0.203.0 and newer never fail or delay a push because the source is missing, unknown or different from the saved one.
 
-For a first push, run the command from the editable source directory in a checkout with a GitHub `origin`. The CLI infers the remote and directory when the output belongs to that same checkout. If a workspace contains a nested Git repository, run the command from the nested project to record its source. A later push reuses a complete saved association. For staged output outside the checkout, an older artifact with incomplete metadata, or a deliberate change of source, supply both options:
+How the CLI attaches it, in order:
+
+1. `--repo-url` with `--repo-path` sets the source explicitly. Supply both. Use this for staged output outside the checkout or to change the source.
+2. Otherwise a saved association is kept. When the current checkout is that same repository, the CLI also sends its `HEAD` commit (`repoCommit`) so that the new version records it.
+3. With nothing saved, a push from a GitHub checkout that contains the published files attaches that repository, the current directory relative to its root and `HEAD`. This needs a namespace manager and a server that reports artifact source support.
+4. When the checkout origin differs from the saved repository, the CLI keeps the saved association, prints one warning and sends no commit.
+5. Without a GitHub checkout, the push continues without a source.
+
+If the server refuses the repository fields, the CLI registers the version without them and prints a warning. Set `DREAMLAKE_SOURCE_DETECTION=0` to stop automatic detection; explicit flags still apply.
 
 ```bash
 dl artifact push ./dist/client --site --id dashboard \
@@ -68,14 +76,17 @@ dl artifact push ./dist/client --site --id dashboard \
 dl artifact meta show dashboard --json
 ```
 
-An explicit URL must be the HTTPS GitHub repository root. Checkout discovery also recognizes conventional GitHub SSH origins. Credentials, URL queries and fragments are rejected. Use forward slashes in the relative path. Absolute paths and traversal segments are rejected. A namespace manager can set or repair the association without uploading content or advancing the artifact version:
+An explicit URL must be the HTTPS GitHub repository root. Checkout discovery also recognizes conventional GitHub SSH origins. Credentials, URL queries and fragments are rejected. Use forward slashes in the relative path. Absolute paths and traversal segments are rejected. A namespace manager can add, fix or remove the artifact-level association without uploading content or advancing the version:
 
 ```bash
 dl artifact meta set dashboard \
   --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
+dl artifact meta set dashboard --clear-repo-url
 ```
 
-The association tracks a project directory across artifact versions. GitHub permissions govern access to its source. Existing artifacts remain readable. The CLI checks that the server supports both fields before it writes any content.
+The artifact-level association names the current project. With a server that keeps provenance per version, each version also keeps its own repository, path, commit and contributing session, so a new version never overwrites an older version's source, and `--clear-repo-url` does not erase it.
+
+To recover context, read the source back: `dl artifact meta show ID --json` returns `repoUrl` and `repoPath`; the version list and version read API (and the DreamLake MCP artifact tools) return each version's `source` (`repoUrl`, `repoPath`, `commit`, `sessionId`, or `null`). Open `https://github.com/OWNER/REPO/tree/COMMIT/PATH` to see the exact tree. The web viewer shows the same information as a **Source** row next to the contributing sessions. GitHub permissions govern access to the code.
 
 ## Static sites with on-demand files
 
@@ -303,7 +314,7 @@ dl artifact push ./dashboard.html --id q1-dashboard
 # Static build with on-demand assets (CLI 0.101.0+; requires site hosting):
 dl artifact push ./dist/client --site --id simulation
 
-# Associate the project repository and root source directory:
+# Optionally record the project repository and root source directory:
 dl artifact push ./dist --site --id dashboard --repo-url https://github.com/your-team/dashboard --repo-path .
 
 # Compatibility with older self-hosted viewers:
@@ -374,8 +385,9 @@ dreamlake-workspace #1383, you decide what the card says.
 dl artifact meta set guide --tags docs
 dl artifact meta set guide --clear-tags
 
-# Associate an existing artifact without uploading content:
+# Add, fix or remove the optional source without uploading content:
 dl artifact meta set q1-dashboard --repo-url https://github.com/your-team/dashboard --repo-path .
+dl artifact meta set q1-dashboard --clear-repo-url
 
 # At push time:
 dl artifact push ./report.html --id q1-dashboard \

@@ -1,6 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/bound-execution.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bound-execution.md at 0.210.0 c0324656; do not edit -->
 
-# Execute a bound UDF on a queue
+# Bound UDF executions
+
+> **Warning:** The service refuses `dl runnable execute` with `HOST_EXECUTION_REMOVED`, with `--queue` and
+> with `--target`. To run a Python function on a remote machine, use a
+> [function run](https://docs.dreamlake.ai/lakeshore/function-runs): import the function in a
+> script, put `@dls.udf` on it and call it with `.remote()`. It sends your code by itself and
+> needs no snapshot, no binding and no prepared runtime on the worker.
+> 
+> `dl runnable execution-receipt` still reads the receipts of earlier attempts.
+> `dl runnable bind` still stores a binding, but nothing executes it. A registered UDF of one
+> module can still run on a host that you own with
+> [`dl runnable run --target`](cli-registered-udf.md).
+
+The rest of this page describes how bindings and receipts work, for people who have
+existing ones. A service that has not been updated yet may still accept `execute`.
 
 > Requires CLI 0.94.0 or later. These commands need
 > `dreamlake-lakeshore` 0.5.1 or newer on both the
@@ -20,7 +34,7 @@ binding. An existing binding cannot be edited or retargeted.
 ## Prepare the snapshot and the runtime
 
 The code must be a configured snapshot (a `.dreamrc` `code:` block, see
-[snapshot and launch](../snapshot-launch/)). The legacy `git archive`
+[code snapshots](../snapshot-launch/)). The legacy `git archive`
 snapshot is refused. The project directory inside the snapshot must contain
 `pyproject.toml`, `uv.lock` and an exact `.python-version` such as `3.12.13`.
 

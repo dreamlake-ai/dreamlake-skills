@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/episode-timeline.md at 0.39.0 931f411f; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/episode-timeline.md at 0.39.2 38013aa9; do not edit -->
 
 # Timeline
 
@@ -13,23 +13,45 @@ full-height grid; labels adapt to the recording duration and available width.
 
 ## Basic usage
 
-Hover to inspect a moment locally; press and drag to seek. Zoom in to reveal more thumbnails:
+Hover to inspect a moment. Drag to seek or zoom in to see more frames.
+Select **Use the UIKit time badge** to compare the two readouts on the same ruler.
+Set `markerStyle="badge"` to use the filled label. Near either edge, its tip
+points to the exact time while the label stays in view.
 
 ```tsx file="BasicSpec.tsx"
 
 export const BasicSpec = () => {
-  const [t, setT] = useState<number | null>(null)
+  const [t, setT] = useState<number | null>(null);
+  const [badge, setBadge] = useState(false);
   return (
-    <EpisodeTimeline
-      duration={DEMO_DURATION}
-      frames={DEMO_FRAMES}
-      tracks={DEMO_TRACKS}
-      time={t}
-      onHover={setT}
-      onHoverEnd={() => setT(null)}
-    />
-  )
-}
+    <>
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          marginBottom: 12,
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={badge}
+          onChange={(e) => setBadge(e.target.checked)}
+        />
+        Use the UIKit time badge
+      </label>
+      <EpisodeTimeline
+        markerStyle={badge ? "badge" : "outline"}
+        duration={DEMO_DURATION}
+        frames={DEMO_FRAMES}
+        tracks={DEMO_TRACKS}
+        time={t}
+        onHover={setT}
+        onHoverEnd={() => setT(null)}
+      />
+    </>
+  );
+};
 ```
 
 ```tsx
@@ -412,6 +434,7 @@ is decorative: it takes no pointer or keyboard input.
 | Prop                  | Type                                                           | Default          | Purpose                                                                      |
 | --------------------- | -------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
 | `duration`            | `number`                                                       | required         | Episode duration in seconds, greater than zero.                              |
+| `markerStyle` | `"outline" \| "badge"` | `"outline"` | Choose a time label for hover and scrubbing. |
 | `frames`              | `FrameSample[]`                                                | `[]`             | Thumbnails in ascending time order.                                          |
 | `tracks`              | `TimelineTrack[]`                                              | `[]`             | Track rows, in display order.                                                |
 | `time`                | `number \| null`                                               | `null`           | Cursor position when the pointer is not hovering.                            |

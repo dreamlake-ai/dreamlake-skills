@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/episode-line-chart.md at 0.39.0 931f411f; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/episode-line-chart.md at 0.39.2 38013aa9; do not edit -->
 
 # Line charts
 

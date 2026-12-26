@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.210.0 c0324656; do not edit -->
 
 # Create and find memos
 
@@ -102,6 +102,10 @@ empty memo named `Untitled`; `--file -` reads the initial source from stdin.
 
 New memos are private unless you pass `--public`. Repeated titles get distinct
 slugs; keep the returned ID. Use a file or `printf` for multiline text.
+
+Inside a GitHub checkout, `create` and later body writes also record the optional
+[Memo source](https://cli.dreamlake.ai/notes/source) (repository, path and commit). Pass `--repo-url` and
+`--repo-path` to set it explicitly. A missing source never blocks the write.
 
 ```bash cli-help="memos read"
 dl memos read release-plan

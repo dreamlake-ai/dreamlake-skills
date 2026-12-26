@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runnable-api.md at 0.210.0 c0324656; do not edit -->
 
 # Runnable registry API
 
@@ -51,7 +51,8 @@ the archive, install dependencies, choose a host, submit an attempt or retry a
 failed mutation. A different binding creates a different digest. Current
 Runnable/read and registration permissions still apply; these endpoints expose
 private code/runtime metadata and are not partner run-only APIs. See
-[bound execution](../bound-execution/) for preparation, actual submission and receipts.
+[bound executions](../bound-execution/) for preparation and receipts. New attempts are switched
+off; use a [function run](https://docs.dreamlake.ai/lakeshore/function-runs) to run a function.
 
 Embr discovers these canonical routes with `dreamlake_resource_api_discover`.
 Read a binding using the returned `dreamlake_resource_api_read` operation.
@@ -164,7 +165,7 @@ Keep these receipt types distinct:
 
 | Execution path | Identity / evidence |
 | --- | --- |
-| `dl launch` | Queue invocation ID; placement requests a queue. |
+| [Function run](https://docs.dreamlake.ai/lakeshore/function-runs) (Python SDK) | Run ID; the queue's scheduler picks a worker with free resources. |
 | `dl run --target` | Managed host-run receipt; selects a host and exact enrollment when required. |
 | `dl jobs register/report` | External job observation; not proof that DreamLake launched or verified the process. |
 | Provider worker provisioning | Durable provisioning request; acceptance is not workload readiness. |

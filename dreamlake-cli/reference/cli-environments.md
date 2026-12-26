@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.210.0 c0324656; do not edit -->
 
 # Environments
 
@@ -157,7 +157,7 @@ The effective connection lives in two files shared with the Python SDK
 | File | Contents |
 | --- | --- |
 | `~/.dreamlake/tokens.json` | the active token (`dreamlake-token` slot) |
-| `~/.dreamlake/config.json` | `remote_url`, cached personal `namespace`, optional connection-bound `default_namespace`, `device_secret` |
+| `~/.dreamlake/config.json` | `remote_url`, cached personal `namespace`, optional connection-bound `default_namespace` and `default_compute`, `device_secret` |
 
 `login`, `auth switch` and `auth env use` rewrite the active token, server and
 global namespace selection from the same saved profile; they do not rewrite
@@ -165,14 +165,15 @@ repository `.dreamrc` files.
 
 `~/.dreamlake/auth.yml` additionally caches saved profiles. The legacy `envs`
 key is retained for compatibility; each entry can name its deployment and
-store an independent namespace default. Switching restores the saved connection
+store an independent namespace default and [cluster for Python
+functions](https://cli.dreamlake.ai/lakeshore-connections#choose-the-cluster-for-your-python-functions). Switching restores the saved connection
 without a new device-flow login:
 
 ```yaml file="auth.yml"
 current: work
 envs:
   staging: { server, auth, namespace, token }
-  work: { server, auth, namespace, token, environment: prod, defaultNamespace: fortyfive }
+  work: { server, auth, namespace, token, environment: prod, defaultNamespace: fortyfive, defaultCompute: acme-robotics/production }
 ```
 
 ## Receipt web links
@@ -206,7 +207,7 @@ override the directory for tests only.
 
 | File | Role |
 | --- | --- |
-| `auth.yml` | saved profiles under the compatibility `envs` key: connection, identity and optional `environment` / `defaultNamespace` (YAML, `chmod 600`) |
+| `auth.yml` | saved profiles under the compatibility `envs` key: connection, identity and optional `environment` / `defaultNamespace` / `defaultCompute` (YAML, `chmod 600`) |
 | `tokens.json` + `config.json` | the *projection*: the one connection every reader uses (`dreamlake-token`; `remote_url`, `namespace`) |
 
 - **Login** saves the login under its profile name in `auth.yml`, makes it
@@ -216,8 +217,8 @@ override the directory for tests only.
   `auth.yml`. If the projection still holds that profile's server and
   token, the client projects the new `current` profile, or clears the
   projection when none is left. Clearing deletes the token slot,
-  `remote_url`, `namespace` and `default_namespace`, and keeps other keys such
-  as `device_secret`. Other saved profiles are unchanged.
+  `remote_url`, `namespace`, `default_namespace` and `default_compute`, and keeps
+  other keys such as `device_secret`. Other saved profiles are unchanged.
 - **Orphan projection**: a logout with no saved environment clears a
   projection that another client wrote without saving it, so a logout always
   stays logged out.
@@ -538,6 +539,11 @@ including their requested outputs. Server-side authorization is additionally
 required: local consent cannot grant access to another account or bypass an API
 ACL. Already-running commands finish under the prior startup snapshot until the
 restart/drain completes.
+
+Command access does not cover [function runs](https://docs.dreamlake.ai/lakeshore/function-runs)
+(Nymph 0.1.89+). They run only in containers. The machine needs upload access for them,
+function runs must be turned on there, and an owner must have made the machine a
+[compute node](https://cli.dreamlake.ai/queues#choose-which-machines-run-functions).
 
 Independent transcript archive services retain their own configuration and
 credentials. The overview labels that boundary; changing Nymph consent does not

@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.210.0 c0324656; do not edit -->
 
 # Agents
+
+Use [folder and Bindr links](https://cli.dreamlake.ai/projects#link-sessions-and-agents-to-folders-and-bindrs)
+to keep an existing agent definition with your project materials. A link leaves
+the prompt, tool permissions and published version unchanged.
 
 ## Chat with the built-in agent
 
@@ -362,6 +366,13 @@ agent, register an immutable version, or publish it.
 
 ## Project affiliation
 
+`dl agents list --project research` checks the project's visible runnable
+filings at every folder depth and external agents' declared affiliations.
+It requires read access to the project and the namespace's agent catalog.
+Use the current project slug for a filed built-in agent. To find references
+created with `dl associations`, list the folder or Bindr directly. A reference
+does not file an agent in the project.
+
 Affiliate an agent with one or more existing projects in its namespace:
 
 ```bash
@@ -467,8 +478,7 @@ rejected — they contradict each other.
 
 That is the whole vocabulary. There is no thinking-level or effort field —
 `model` is the only model-shaped knob, matching Claude's format — and no
-placement field beyond `run_config`, because placement is derived from the
-`RunConfig`'s host key.
+placement field beyond `run_config`: the machine is described in the `RunConfig`.
 
 Three rules about keys the table does not list:
 
@@ -568,8 +578,8 @@ dl agents create colmap-driver --file agent.md \
 
 `--run-config` names an existing `RunConfig` **by name**; it is a reference,
 not a copy, so the machine can be re-tuned without touching the agent.
-Placement is then derived from that `RunConfig`'s host key — there is no second
-field where you say "and this needs a GPU".
+The `RunConfig` is the only place that says "this needs a GPU"; the agent has no
+second field for it.
 
 ## What actually gets stored
 

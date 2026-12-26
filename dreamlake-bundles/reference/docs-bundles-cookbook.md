@@ -1,10 +1,59 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Asset reuse and composition
 
 Composition lets you change one part of a scene and keep the rest.
 **USD references** tell your viewer how to put the scene together.
 **Bundle dependencies** tell the CLI which files to bring along.
+
+## When to split a bundle
+
+Start with a task and its environment in one bundle. A teammate should be able
+to pick the task and run it. You can give a part its own entry without asking
+anyone to manage another release.
+
+| What do you need to change? | Where should it live? |
+| --- | --- |
+| One task’s reset, scoring or scene setup | Keep it with the environment. Use a folder to organize the files. |
+| A second task uses the same bench | Give the bench a named entry. Let both tasks depend on it. |
+| A robot will be used across environments | Give the robot a bundle with its sensor mounts, calibration and supported exports. Pin the entry each environment uses. |
+| A camera or gripper already exists elsewhere | Import the existing entry. If it needs improvement, change it at the source. Look for a shared home with the same owner, audience and release schedule before creating a new bundle. |
+| The asset needs different access or has its own release schedule | Split it where those requirements differ. Check that the intended reader can access every required input. |
+| A viewer needs a flat file | Export one for that viewer. Keep the layers that people edit and record how to rebuild the export. |
+
+A good test is to change a camera mount. You should edit it once. Someone
+running the old task should still get the old mount until they update the pin.
+
+## What did we author, and what did we export?
+
+A robot can have a source model, a USD export and a browser mesh. The editor
+needs to know which model to change. A browser may need only the mesh.
+
+| Question | Record it here |
+| --- | --- |
+| Which checkout produced this release? | Set `sourceRepo` and `sourceCommit` on the bundle. Keep the build command, tool versions and any pinned external inputs in that checkout. |
+| Which entry should I edit? | Choose the canonical entry in this snapshot. Point each export’s `derivedFrom` directly at it. A scene that places the robot is a consumer. |
+| Which files do I need to open it? | List the entry’s own files in `uses`. Name the other entries it needs at runtime in `deps`. |
+| How do I reproduce a conversion with several inputs? | Keep the recipe with the source and link it from the entry’s README. Include the intermediate steps and the exact revisions. |
+
+`derivedFrom` describes one source in the same snapshot. It does not fetch
+that source. It cannot express a chain, several parents or a source in another
+bundle. For those cases, keep the full build history in the recipe. If a file
+also needs the source at runtime, declare that dependency separately.
+[Group exports with their source](docs-bundles-publish.md#group-exports-with-their-source)
+
+**Use USD layers for the state that actually changed.** Reference the shared
+towel model. Put the placement on the instance. For a fold with unchanged
+topology, override the points in a stronger layer. A new top towel can
+reference the previous pile if the lower towels stayed in place. If the
+weight compressed them, save those changes too. A layer that replaces a large
+point array can still be large.
+
+**Check both directions.** Rebuild an export from the pinned checkout. In a
+clean directory, pull just the consuming entry and open it without the source
+tree. Check the composed pose, materials and sensor frames. Inspect the files
+that arrived. A source pointer should survive the pull even when the source
+files stay behind.
 
 ## Tree shaking
 

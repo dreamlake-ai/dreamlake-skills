@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes.md at 0.210.0 c0324656; do not edit -->
 
 # Memos
 
@@ -28,6 +28,7 @@ your terminal. Choose a guide for the task at hand.
 
 - [Sharing and visibility](cli-notes-sharing.md) — links, access roles, and private/unlisted/public visibility.
 - [Project filing](cli-notes-projects.md) — create and inspect project affiliations.
+- [Memo source](https://cli.dreamlake.ai/notes/source) — optional GitHub repository, path and commit, and how to read them back.
 - [Ownership transfers](cli-notes-transfers.md) — preview and transfer a standalone Memo.
 - [Archive memos and folders](https://cli.dreamlake.ai/notes/archival) — hide inactive work and restore it on edit.
 - [Delete a memo](cli-notes-deletion.md) — remove a whole Memo.

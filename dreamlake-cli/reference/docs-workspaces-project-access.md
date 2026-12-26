@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Project access
 
@@ -11,6 +11,11 @@ grants, but cannot remove organization-member READ.
 A Project can use its normal workspace baseline or be restricted to explicitly
 granted users and teams. This is a **Project access** feature, not a new permission
 editor for every Memo, Artifact, host or attached resource.
+
+[Folder and Bindr links](https://docs.dreamlake.ai/workspaces#link-sessions-and-agents-to-folders-and-bindrs)
+to saved sessions and agent definitions leave access unchanged. A project
+reader can see a link only if they can already read the linked resource.
+Project grants confer no session history, terminal control or agent execution rights.
 
 ## Open the Access page
 

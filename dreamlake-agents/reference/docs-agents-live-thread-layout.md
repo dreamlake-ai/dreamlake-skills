@@ -1,18 +1,19 @@
-<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/live-thread-layout.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Live Thread layout control
 
 An open, saved private Thread connects its layout to the server. The built-in
 agent can control that exact window, and external agents can use the same
-owner-authenticated protocol. Refresh the app after an update, open the Thread,
-and wait for **Agent layout control on**. The built-in agent needs **Full access**
-in the composer for layout tools. Click **Disconnect** to stop control in this
-window; click **Agent layout control off** to reconnect.
+owner-authenticated protocol. Refresh the app after an update and open the Thread;
+its live connection starts automatically, without a layout-control button.
+The built-in agent needs **Full access** in the composer for layout tools.
+Use discovery and inspection to confirm that the window is connected. Leaving
+the Thread, closing its window or signing out disconnects it.
 
 Control is unavailable in shared Thread views, temporary Threads and historical
 snapshots. Saved layout backups remain separate: they restore a Thread when it
 opens but no longer poll to overwrite a connected window. Each window has its
-own live state. Disconnect does not close panes or terminate sessions.
+own live state. Disconnecting the live connection does not terminate sessions.
 
 ## Targeting an open Thread
 

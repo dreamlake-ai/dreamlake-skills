@@ -1,8 +1,97 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.210.0 c0324656; do not edit -->
 
 # Projects & data
 
 [Upload a project folder](https://cli.dreamlake.ai/project-upload) with a preview and Git-style ignore rules.
+
+## Link sessions and agents to folders and Bindrs
+
+Keep a review session and the agent that reviewed it alongside your project files.
+You can link each one to several folders and Bindrs. A link leaves ownership,
+sharing, project attachments and the underlying resources unchanged.
+
+Use a CLI with `dl associations --help` and a server with the associations API.
+To change a link, own the saved session or have edit access to the agent, and
+have write access to the destination. You need read access to both sides to see
+a link. A project grant alone gives no access to a linked session or agent.
+
+### Find the IDs
+
+In this example, the saved session belongs to `alex`. The agent, folder and
+Bindr belong to `lab`. Use the returned 24-character `id` for each. Use the
+saved session ID in `sessions` even when a native conversation UUID is present.
+
+```bash cli-help="associations"
+dl sessions list --namespace alex --json
+dl agents list --namespace lab --json
+dl folders list --project review --namespace lab --json
+dl list bindr --project review@lab --json
+```
+
+To find a nested folder, continue with `dl folders list --parent-id FOLDER_ID --json`.
+Choose a folder node, excluding project roots, files and episodes.
+
+### Add a link
+
+Replace the uppercase placeholders with those IDs. Supply the session or agent first.
+Include `--target-namespace` when the folder or Bindr belongs to another namespace.
+
+```bash cli-help="associations add"
+dl associations add session SESSION_ID folder FOLDER_ID --namespace alex --target-namespace lab
+dl associations add agent AGENT_ID bindr BINDR_ID --namespace lab
+```
+
+Either kind of subject can link to either destination. For an extra check on
+adds and removals, pass `--project-id PROJECT_ID` with the destination project's
+ID. The server refuses the change if the target belongs to another project.
+
+Adding a link again
+keeps one reference. With `--json`, a successful add returns `{"linked":true}`.
+
+### Check both directions
+
+```bash cli-help="associations list"
+dl associations list folder FOLDER_ID --namespace lab
+dl associations list session SESSION_ID --namespace alex
+dl associations list bindr BINDR_ID --namespace lab --page-size 10 --json
+dl associations list agent AGENT_ID --namespace lab --json
+```
+
+Look for the matching ID and namespace in each direction. Use `--same-namespace`
+to exclude links outside the selected namespace. The default page
+has up to 25 visible items. Set `--page-size` from 1 to 50. When `hasMore` is
+true, pass the same kind, ID and namespace with `--cursor` and the previous
+`nextCursor`. The top-level `canManageLinks` describes the item you listed.
+Each row's `canManageLinks` accounts for both endpoints.
+
+### Remove a link
+
+```bash cli-help="associations remove"
+dl associations remove session SESSION_ID folder FOLDER_ID --namespace alex --target-namespace lab
+dl associations remove agent AGENT_ID bindr BINDR_ID --namespace lab --json
+```
+
+You can safely repeat a removal. The JSON result is `{"linked":false}`.
+Other links remain. No operation here opens a terminal, uploads history,
+runs an agent or changes who can use it.
+
+If a request fails, check the IDs, namespaces and your permissions. An
+unreadable or missing item can return 404. A refused request is different
+from a successful empty page. After an interrupted request, list both sides
+before trying again.
+
+### TypeScript
+
+With an authenticated `createClient` from `@dreamlake/dreamlake-cli/api`, use
+the same IDs and namespaces. The SDK reads one page per call.
+
+```ts
+const session = {kind: 'session', id: sessionId, namespaceSlug: 'alex'} as const
+const folder = {kind: 'folder', id: folderId, namespaceSlug: 'lab'} as const
+await client.associations.add(session, folder)
+const page = await client.associations.list(folder, {pageSize: 10})
+await client.associations.remove(session, folder)
+```
 
 ## Streaming is the default for new Project moves
 

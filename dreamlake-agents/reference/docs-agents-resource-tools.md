@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -30,6 +30,34 @@ and its Agents editor link; creation does not launch a session.
   "tools": ["dreamlake_notes_read", "dreamlake_resource_api_discover", "dreamlake_resource_api_read"]
 }
 ```
+
+## Organize saved sessions and agent definitions
+
+Ask the built-in agent to link a saved session or an existing agent definition
+to a project folder or Bindr. For example, “Link the review session to the
+Drafts folder, then show me which agents and sessions are linked there.”
+
+- `dreamlake_associations_list` takes `namespace`, `kind` and `id`. Start from
+  `session`, `agent`, `folder` or `bindr`. Pass the returned `nextCursor` as
+  `cursor` for another page. An optional `pageSize` selects 1–50 visible items.
+- `dreamlake_associations_add` and `dreamlake_associations_remove` take the
+  namespace, kind and ID of the session or agent, plus `targetKind`,
+  `targetId`, `targetNamespaceSlug` and the destination `projectId`. Use the
+  saved session ID or agent definition ID, even when you start from a folder.
+  The destination must belong to the authorized project.
+
+Start from the selected project. Writes require the agent's write tools and
+a project where the caller can edit content. A turn pinned to a namespace
+can list and change links only within that namespace. A refusal leaves the
+current selection and permissions unchanged.
+
+A successful add returns `linked: true`. Removal returns `linked: false`.
+List the destination to check the result. You can only see links between
+items you can already read. These tools cannot grant a project access to
+session history, start a terminal or launch a linked agent.
+
+See [folder and Bindr controls](https://docs.dreamlake.ai/workspaces#link-sessions-and-agents-to-folders-and-bindrs)
+for the same actions in the browser.
 
 ## Accounts and namespaces
 
@@ -456,13 +484,32 @@ Omit `parentId` for the project root. If supplied, it must identify an existing
 folder or episode in the same selected project. The project node ID is not a
 folder parent. The destination and current Project permission are checked for rename and delete operations as well.
 
-Find Task operations with `search: "tasks"`, because their routes are nested
-under the `projects` family. Creation, update, move, delete, restore, progress
-events and Memo links expose their canonical JSON body schemas. Use the
-operation's project gateway and exact schema, including required revisions.
-Read the current Task before an update; a stale revision requires a new read.
-Task events are paginated JSON records. Memo SSE events and other live streams
-remain excluded from the generic gateway.
+### Resume a Project Task
+
+Ask the agent to **find the existing Task and show its latest evidence**.
+The agent can do this from the live tool catalog, even in a new conversation.
+In compact mode, search for `task progress`. Use `dreamlake_resource_api_discover`
+with `family: "tasks"`. On older servers use `search: "tasks"`. The Project
+operations retain their `projects` family and require the selected `projectId`.
+Inspect the chosen operation's schema and use its `executionTool`.
+
+| What you know | Where to start |
+| --- | --- |
+| A benchmark or parent path | List Tasks with that path as `prefix`. Follow `nextCursor` before creating new work. |
+| An exact path | Resolve it once. Keep the stable Task ID across renames and moves. |
+| A Task ID | Read its current revision, status and visible Memo links. Read events in revision order while `hasMore` is true. |
+
+If a Memo supplies design or acceptance criteria, link the relevant section by role.
+Record progress as an absolute count with a consistent unit. An evidence event
+links the result. Ending work, marking it done and human acceptance are separate
+decisions. Read the Task back after writing. If a revision conflicts, read and
+reconcile first. After an uncertain event, check history before replaying the
+identical request with the same event ID.
+
+These operations track work. They do not launch a job or grant access to a
+linked Memo. Task events are paginated JSON records. Memo SSE events and other
+live streams remain excluded from the generic gateway.
+See [Tasks in the CLI](https://cli.dreamlake.ai/tasks/) for command examples.
 
 ## Other recent resource capabilities
 

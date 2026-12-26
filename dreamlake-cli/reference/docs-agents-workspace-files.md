@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Agent workspace files
 
@@ -19,6 +19,7 @@ infer it from the personal Agent context Project, current page, a display name,
 or an association. They never provision a Source or change a binding.
 
 ## Project operations are separate
+For conventions at the current remote folder, see [Project instructions](https://docs.dreamlake.ai/agents/project-instructions).
 
 A Project is an organizational resource with its own canonical API. List/read
 Projects and edit Project metadata through the Project/Node APIs and their

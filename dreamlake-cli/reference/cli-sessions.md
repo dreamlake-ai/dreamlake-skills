@@ -1,6 +1,9 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.210.0 c0324656; do not edit -->
 
 # Terminal sessions
+
+Use [folder and Bindr links](cli-projects.md#link-sessions-and-agents-to-folders-and-bindrs)
+to file a reference to a saved session without opening it or sharing history.
 
 CLI **0.74.1 or later** provides `dl sessions`, which shares saved terminal
 descriptors with the DreamLake Sessions page. The matching `terminal-sessions`
@@ -140,8 +143,14 @@ uses `DREAMLAKE_TERMINAL_SESSION_ID` with `DREAMLAKE_SESSION_NAMESPACE`.
 No transcript is uploaded unless an export is explicitly selected.
 
 If the CLI says **Content saved; optional session metadata was not fully recorded**,
-do not repeat the content write. Retry `sessions register`, then `sessions link`
-using the returned saved ID; retry `upload-conversation` separately if needed.
+do not repeat the content write. A `terminal_session_copy_requires_explicit_namespace`
+conflict means that the native session is already saved in another namespace. Select
+that existing saved ID and use `sessions link` with its session namespace and the
+resource namespace; changing the working directory does not resolve this conflict.
+For `terminal_session_identity_ambiguous`, identify the exact saved session before
+linking. Do not enable `--allow-copy` merely to repair a missing resource link.
+For other registration failures, check identity and namespace before retrying
+`sessions register`; retry `upload-conversation` separately if needed.
 `terminal_access_denied` from `sessions targets` is an execution/discovery authority
 failure, not evidence that the Memo save failed. Metadata registration does not
 need target discovery. Do not change enrollment credentials to repair attribution.
@@ -286,6 +295,16 @@ Use `dl memos contributors NOTE --json` to distinguish server-observed
 `created`/`edited` evidence from a manually linked session (`contribution: null`).
 No-op and failed edits, reads and presence announcements do not become contributions.
 The new CLI does not issue a second Memo link request after content writes.
+
+Sessions and source are separate, optional context. Inside a GitHub checkout, CLI
+0.203.0+ also sends the repository, directory and `HEAD` commit with Memo writes
+and artifact pushes. The server records them as the resource's source (per version
+for artifacts, with the saved session when it can be resolved). Missing provenance
+never fails a write. To recover context, read both: `dl memos contributors MEMO --json`
+and `dl memos source MEMO --json` for a Memo, and `dl artifact meta show ID --json`
+plus the per-version `source` for an artifact. See [Memo source](https://cli.dreamlake.ai/notes/source) and
+[Artifact source](cli-artifacts.md#artifact-source-optional-provenance).
+`DREAMLAKE_SOURCE_DETECTION=0` stops automatic source detection.
 
 Artifact pushes retain the client-side registration/link path: at most one lookup
 and one idempotent metadata write, a three-second combined deadline and no retry.
@@ -726,6 +745,7 @@ dl sess search "tmux"
 dl session search "release" --machine MACHINE_ID --sort recent
 dl sess search "release" --search-in title
 dl sessions search "RTC" --owner geyang --page-size 25 --json
+dl sessions search "how did we fix the gripper calibration" --semantic
 ```
 
 `search "query"` is the explicit form of `list --query "query"`. It accepts the
@@ -753,6 +773,39 @@ it. CLI text output shows that attention alongside the last observed state;
 JSON and the TypeScript SDK retain the fields. These fields do not report the
 health of the local collector. Watch backlog and retry diagnostics remain Nymph
 log events.
+
+## Search by meaning (0.203.0+)
+
+`dl sessions search "QUESTION" --semantic` finds sessions by what was discussed,
+also when the words differ, and prints each session's best passage with a link
+that opens the session in the web app scrolled to that passage and highlighted.
+
+```bash
+dl sessions search "how did we fix the gripper calibration" --semantic
+dl sessions search "why did the staging deploy fail" --semantic --scope available --page-size 5
+dl sessions search "grasp failures" --semantic --owner acme-robotics --json
+```
+
+- The question is 1–200 characters; `--page-size` returns 1–25 sessions (default 10).
+- It searches the sessions keyword search reads (uploaded conversation text you
+  may read) with the same `--namespace`, `--scope`, `--owner`/`--team`,
+  `--machine` and `--archived` filters. `--search-in`, `--sort` and `--cursor`
+  do not apply.
+- A row shows the title, relevance (`high` or `medium`), the namespace when it
+  differs and the session ID. Up to three passages are found per session: text
+  output prints the best one, `--json` lists each with its `url` (agents: pass
+  these links on). `--json` also names the `query` and adds a `hint` when
+  results may be incomplete.
+- A link opens at its passage while that text is unchanged; otherwise the
+  session opens at the top.
+- A note says when sessions are not indexed yet (new ones are within minutes) or
+  could not be searched this time; search without `--semantic` still finds
+  them by exact words.
+- `semantic search is unavailable` means the search service is starting or busy;
+  a server without the feature answers 404.
+
+The TypeScript SDK exposes the same search as
+`sessions(namespace).semanticSearch({ q, limit, scope, owner, team, archived, machineId })`.
 
 ## Codex root binding (0.115.0+)
 

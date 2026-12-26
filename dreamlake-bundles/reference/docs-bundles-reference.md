@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Bundles Reference
 
@@ -90,6 +90,8 @@ checkouts can still use the singular filename.
 | `title` | string | Display title of the bundle. |
 | `description` | string | Description of the bundle. |
 | `sourceRepo` | string | Optional HTTP(S) URL of the source repository. Readers of the bundle can see the link. Use a URL without credentials. |
+| `sourceCommit` | string | Full 40- or 64-character hexadecimal Git commit ID used to build this snapshot. Requires `sourceRepo`. |
+| `sourceTag` | string | Optional Git tag identifying `sourceCommit` at publication. Requires `sourceCommit`. [Record the build](docs-bundles-cookbook.md#what-did-we-author-and-what-did-we-export) |
 | `tags` | string[] | Search tags. |
 | `license` | string | Default license identifier for entries in this Bundle. [Include the license files](docs-bundles-cookbook.md#share-license-files). |
 | `attribution` | string | Attribution text. |
@@ -107,6 +109,7 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 |---|---|---|
 | `kind` | string, required | `robot`, `part`, `object`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, or `solver`. |
 | `title` | string | Display title. |
+| `derivedFrom` | string | Canonical source in this snapshot, such as `#arm`. Omit it on the source. It does not add files to a pull. [Group exports](docs-bundles-publish.md#group-exports-with-their-source) |
 | `description` | string | Description. Search reads it. |
 | `tags` | string[] | Search tags. |
 | `license` | string | License identifier for this entry. Overrides the Bundle default for this entry only. |
@@ -119,6 +122,16 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 | `ops` | object[] | Composition operations: `Merge`, `Attach`, `Update`, `Remove`, `Replace`, `Vary`. |
 | `importedFrom` | object | Written by the import commands: the source library asset or scene version. |
 | `physical` | object | [Physical properties](#physical-properties) of this entry, including estimates and their source. |
+
+An export names one source in the same bundle version. The source must exist
+and must have no `derivedFrom` of its own. Point each export directly to the
+source, even if you convert through an intermediate format.
+
+The entry summary and detail endpoints return `derivedFrom` when present.
+Changing the pointer changes the export manifest. Editing the source alone
+leaves an independent export’s effective hash unchanged. Use `deps` when
+the export needs source files at runtime. Rebuild exports when you change
+their inputs.
 
 ### Physical properties
 
@@ -592,10 +605,10 @@ tokens, delete and restore operate as for scenes. The Swagger tag is
 | `GET /namespaces/:ns/bundles?kind=&tag=&q=&archive=&cursor=&limit=` | `{viewerIsMember, bundles, nextCursor}`. Default 50 bundles, maximum 200 per page. |
 | `GET /namespaces/:ns/bundles/:name` | Detail: `latestVersion` and the entries at the latest version. 404 when the bundle does not exist. |
 | `GET /namespaces/:ns/bundles/:name/versions` | `{versions: [{version, rootHash, message, createdBy, createdAt, changedEntries}]}` |
-| `GET /namespaces/:ns/bundles/:name/versions/:v` | `{version, rootHash, entries: [{name, kind, effectiveHash, displayedVersion, uses, refs}]}` |
+| `GET /namespaces/:ns/bundles/:name/versions/:v` | `{version, rootHash, entries: [{name, kind, derivedFrom?, effectiveHash, displayedVersion, uses, refs}]}` |
 | `GET /namespaces/:ns/bundles/:name/versions/:v/tree?prefix=&cursor=&limit=` | `{items: [{path, hash, size}], nextCursor}`. Default 1,000 files, maximum 5,000 per page. |
 | `POST /namespaces/:ns/bundles/:name/versions/:v/presign` | Body `{paths?: [], prefixes?: []}`. Returns `{urls: [{path, hash, url}]}`: signed GET URLs, in one batch. |
-| `GET /namespaces/:ns/bundles/:name/entries/:entry?version=` | `{name, kind, manifest, ref, rootHash, effectiveHash, displayedVersion, version, uses, refs: [{ref, bundle, version, entry, effectiveHash}], thumbnailUrl, previews: [{role, url, mime, width, height}]}` |
+| `GET /namespaces/:ns/bundles/:name/entries/:entry?version=` | `{name, kind, manifest, derivedFrom?, ref, rootHash, effectiveHash, displayedVersion, version, uses, refs: [{ref, bundle, version, entry, effectiveHash}], thumbnailUrl, previews: [{role, url, mime, width, height}]}` |
 | `GET /namespaces/:ns/bundles/:name/entries/:entry/versions` | `{versions: [{version, untilVersion, effectiveHash, changedPaths}]}`. `version` is the displayed version. |
 | `GET /bundle-search?q=&kind=&ns=&archive=&cursor=&limit=` | `{viewerIsMember, hits, facets, nextCursor}`. Default 20 entries, maximum 100 per page. |
 

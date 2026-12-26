@@ -1,6 +1,95 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.210.0 c0324656; do not edit -->
 
 # Release notes
+
+## 0.210.0 — Link saved sessions and agents to folders and Bindrs
+
+- Use [`dl associations`](cli-projects.md#link-sessions-and-agents-to-folders-and-bindrs) or the TypeScript client's `associations` methods to add, find or remove references. You can list either side without launching an agent, sharing a transcript or granting terminal access. These commands require the matching server.
+- [`dl agents list --project`](cli-agents.md#project-affiliation) now finds built-in agents filed in the project, including nested folders, and keeps external agents' declared project affiliations.
+- [`dl tasks --help`](cli-tasks.md#pick-up-a-task) now shows how to find existing work in a project, read its notes and events, and hand it off with evidence.
+
+## 0.209.0 — Choose the cluster for Python functions
+
+- `dl lakeshore use <namespace>/<connection>` chooses the cluster that runs your Python functions, for one project or for all your projects. `dl lakeshore status` shows which one is used and why, and `dl lakeshore reset` removes the choice. Your default namespace and the place of your files do not change. [Choose the cluster](https://cli.dreamlake.ai/lakeshore-connections#choose-the-cluster-for-your-python-functions)
+- The choice needs the Python package `dreamlake-lakeshore` 0.6.4 or newer. An older version does not know it and uses your default namespace.
+- When `dl` changes a setting in `.dreamrc`, it now leaves the rest of the file as it is, comments and blank lines included. Only a file with an unusual layout, for example one written in braces, is still formatted anew. A file that is not UTF-8 text is not changed; save it as UTF-8 first. [The `.dreamrc` file](cli-dreamrc.md)
+
+## 0.208.0 — Saved-session conflict guidance
+
+- When optional saved-session registration fails after content is saved, the warning preserves recognized conflict codes and distinguishes existing-session linking from a metadata retry. Cross-namespace conflicts do not create a session copy, change visibility or replay saved content. Error-body reads remain bounded by the existing registration deadline. [Session affiliation and recovery](cli-sessions.md)
+- Includes the previously merged internal verified clean-relay staging over pinned commits. Public clean launch remains disabled; staging tests do not qualify a real provider or activate a new runtime path. [Internal clean integration](cli-sessions-control.md#inactive-clean-commit-integration)
+
+This is a release candidate. Required source and native packaging checks, production publication, fresh installed readback and matching live docs publication are separate gates. The bundled skills pin remains `v2026.12.25.1`.
+
+## 0.207.0 — Resource listing and bounded SDK runs
+
+- `dl sandboxes resources list` and TypeScript `sandboxes(ns).listResources()` observe one bounded directory page. Continue with the returned opaque cursor and exact directory identity; changed directories refuse the old cursor. Matching backend and consented host support is required. [List one directory page](https://cli.dreamlake.ai/sandboxes#list-one-directory-page)
+- TypeScript `processes(sandboxId).run()` starts literal argv once and observes sequential log pages within explicit time, page and output limits. It does not write or close stdin, cancel the process, or retry a start. Partial progress and uncertain outcomes remain explicit. [Bounded SDK runs](https://cli.dreamlake.ai/sandboxes#run-literal-argv-with-bounded-output)
+- Includes the internal DSH v2 child-aware reader and journal reconciliation. Both public launch pins remain unset; this does not activate DSH or qualify a real provider. Generated installed-consumer evidence is separate from public-package and live-provider qualification. [Internal managed caller](cli-sessions-control.md#internal-dsh-managed-caller-unreleased-disabled)
+
+CLI 0.207.0 is published from source `8e549856` through publisher run `51838123127`. Fresh isolated native and npm installations passed on Linux x64, and all eight platform binaries matched their published hashes; this does not claim execution on all eight platforms. All 1,047 shipped SDK files matched the reviewed build, including 1,044 compiled JavaScript/declaration files. Embedded skills passed 170 file readbacks across the native and npm distributions.
+
+The public installed TypeScript SDK passed 64 bounded-run cases and 208 directory-list cases on each of Node and Bun: 272 distinct cases, 544 executions. These generated loopback checks do not establish live TypeScript host or provider qualification. Matching backend and consented host support remain required; docs publication is a separate step.
+
+## 0.206.0 — Pipe input and EOF
+
+- The TypeScript SDK adds `processes(sandboxId).writeStdin()` and `closeStdin()` for an existing ordinary pipe process. Write sends canonical base64 bytes; close queues EOF after preceding acknowledged writes. Neither method targets a PTY or creates a process. [Write bytes and close stdin](https://cli.dreamlake.ai/sandboxes#write-bytes-and-close-ordinary-stdin)
+- Each call sends one POST with a caller-supplied stable operation ID. An acknowledgement means queued, not consumed or durably delivered. The SDK does not retry; after an unknown outcome, do not resend with a new identity. Exact replay depends on the original daemon retaining the operation.
+- Matching backend and host support is required. CLI 0.206.0 is published and its fresh native/npm installation is verified. The installed TypeScript API passed the shared 84-case stdin corpus on Node and Bun; all 1,044 compiled files matched the reviewed build. No new CLI command or provider capability is enabled.
+
+The backend rollout is verified. A separate selected-host test using Python 0.70.7 consumed exactly 259 bytes, replayed an acknowledged write without adding duplicates, closed EOF and completed cleanup. That is Python live-host evidence, not a live test of the TypeScript SDK. The later bounded `run()` helper is not included in CLI 0.206.0.
+
+## 0.205.0 — Compute nodes
+
+- `dl queues worker-compute <prefix> <worker-id> --enable` makes a worker's machine a compute node: a machine that serves function runs. `--disable` takes it back; runs that are already on the machine go on. Without an option the command shows the state, and why a compute node gets no function runs at the moment. [Choose which machines run functions](https://cli.dreamlake.ai/queues#choose-which-machines-run-functions)
+- `dl queues workers` has a column `compute_node`, and the TypeScript SDK has `setWorkerComputeNode`.
+- Changing the switch needs `lakeshore:use` on the connection. A Lakeshore service or DreamLake server that does not know compute nodes is reported as such, and nothing is changed there.
+- `dl sandboxes resources reference` returns the reference of a path relative to the sandbox cwd, and `dl sandboxes resources read` reads one byte range with it, as base64. These are bounded observations of existing consented exports, for a server with the resource routes; a reference grants no access. [Observe resource references and byte ranges](https://cli.dreamlake.ai/sandboxes#observe-resource-references-and-byte-ranges)
+
+- Includes ordinary trusted-repository Claude binding through the same canonical chat and common execution sandbox. Admission remains off and the production qualification table is empty; no real executable is qualified or provider activated. [Local canonical sandbox](cli-sessions-control.md#ordinary-local-canonical-sandbox-source-only)
+- Fixes idle shutdown for ordinary local and clean runners: SIGINT/SIGTERM joins an issued claim, then retires only after a known empty reply and acknowledged, released work. A late command or uncertain reply retains the lock without execution, retirement or retry. [Shutdown limits](cli-sessions-control.md#ordinary-local-canonical-sandbox-source-only)
+
+Generated installed npm/native fixtures exercised the corrected shutdown and same-chat two-turn path with a private fixture executable. This is not real-provider qualification or fresh public-package installation evidence; matching package and live-docs readbacks remain separate.
+
+## 0.204.1 — Bounded SDK log iteration (release candidate)
+
+- The TypeScript SDK's `processes.streamLogs()` reads log pages on demand with a total observation budget, page limit and explicit end reason. It preserves binary and PTY chunks, drains retained terminal output, and stops on gaps or unavailable output without resetting the cursor.
+- This candidate corrects the initial implementation included in the 0.204.0 source: an earlier request timeout or caller cancellation remains an error when joined cleanup later crosses the total budget. Only the iterator's own deadline ends with `deadline`; it does not mean the remote process completed.
+- Aborting observes and joins the local read; it does not cancel the remote process. A supplied transport that ignores abort may outlast the budget. There is no prefetch or automatic retry. See [the TypeScript API](https://cli.dreamlake.ai/dev/typescript-api#bounded-log-iteration-02041-candidate).
+
+CLI 0.203.2 does not include this iterator. These are candidate-version facts, not a claim that 0.204.1 is publicly available. Native/npm publication, installed SDK checks and live docs remain separate release steps; this release does not establish Python, Go, Rust or live-host parity.
+
+## 0.204.0 — Members can start function runs
+
+- `dl lakeshore update <connection> --members-may-run on` lets the members of an organization start Python functions on a management connection. It is off by default, only owners can change it, and `off` takes it back. Members can cancel their own runs also after that.
+- `dl lakeshore show` prints the setting where it can be on; `--json` has `membersMayRun`.
+- A server that does not know the setting is reported as such, and nothing is changed there.
+
+Members need `dreamlake-lakeshore` 0.6.2 or newer to start runs.
+
+## 0.203.2 — Registration diagnostics and inactive clean integration
+
+- Target relays retain a closed registration failure phase and code while registration is unobserved. A later exact GET that confirms registration clears the obsolete diagnostic. This adds no registration retry, event replay, lease extension or new recovery action; unknown transport outcomes remain unknown.
+- The package contains an internal, generated-test-only clean-commit runner integration. It stages a trusted exact commit into a private directory, binds the observed cwd through the existing canonical chat and common execution sandbox, and retains durable launch and settlement identities. It adds no public command or advertised clean capability. [Clean integration and limits](cli-sessions-control.md#inactive-clean-commit-integration)
+- Source-only cleanliness excludes dirty and untracked source files. It does not provide a clean HOME/configuration, a new provider account or OS/container isolation. Unknown work retains its journal and lock; an expired lease is not proof that the process stopped.
+
+Registration diagnostics and clean integration passed generated composition controls. Native/npm publication, fresh installed readback and live docs deployment remain separate release gates. Public clean and Claude context-fork activation remain off; real-provider clean qualification is still open. The bundled skill pin is unchanged.
+
+## 0.203.1 — Wait for any command
+
+- `dl sessions control wait-any` and the SDK's `sessions(ns).commands.waitAny()` observe 1–16 command IDs in one bounded request. They return the first observed terminal or unresolved lease state, or a timeout observation, without resending commands or falling back to serial waits. A matching server is required; older servers refuse the request. [Wait for any command](cli-sessions-control.md#wait-for-any-command-cli-02031)
+- Ctrl-C stops and joins the observation's transport; it does not cancel the commands. Ledger state does not prove delivery, process exit or descendant cleanup.
+- An internal clean-workspace helper can stage a trusted exact Git commit into a new private directory, excluding dirty and untracked files and refusing symlinks, gitlinks and unsafe repository metadata. It is not wired to a public command or runner capability and does not establish clean HOME, provider authentication or OS isolation.
+
+Closed-runner continuation remains available from CLI 0.203.0 with its existing explicit recovery and uncertainty limits. Claude context-fork activation remains off. Native/npm publication, fresh installed readback and live docs deployment are separate release checks.
+
+## 0.203.0 — Optional provenance for Memos and artifacts
+
+- Provenance is optional context, never a publishing requirement. `dl artifact push` no longer stops when the source is missing, when an older server does not report artifact source support, or when the checkout origin differs from the saved repository. It keeps the saved association, warns once and sends no mismatched source. If the server refuses the repository fields, the version is registered without them. [Artifact source](cli-artifacts.md#artifact-source-optional-provenance)
+- Pushes send `repoCommit` (the checkout `HEAD`) when it comes from the same repository as the sent or saved source, so servers that keep per-version provenance record the exact commit. `dl artifact meta set --clear-repo-url` removes the artifact-level association again.
+- Inside a GitHub checkout, `dl memos create` and Memo body writes send the repository, directory and `HEAD` commit (`X-DreamLake-Source-Repo`, `X-DreamLake-Source-Path`, `X-DreamLake-Source-Commit`). Servers without Memo source support ignore them. `dl memos create` accepts `--repo-url` and `--repo-path`. Set `DREAMLAKE_SOURCE_DETECTION=0` to turn automatic detection off. [Memo source](https://cli.dreamlake.ai/notes/source)
+- `dl sessions search "QUESTION" --semantic` finds saved sessions by meaning. Each result shows its relevance, best passage and a link that opens the session with that passage highlighted; `--json` lists every passage with its own link. A keyword search with no results suggests this form. The TypeScript SDK adds `sessions().semanticSearch()`. [Search by meaning](cli-sessions.md#search-by-meaning-02030)
+- New `dl memos source MEMO` shows, sets (`--repo-url`, `--repo-path`, optional `--commit`) or clears (`--clear`) a Memo's source through the metadata route. `dl memos list` shows a `SOURCE` column when a Memo has one, and `--json` includes `source`. The TypeScript SDK adds `memo.setSource()` and `MemoRow.source`.
 
 ## 0.202.11 — App write outcomes
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.210.0 c0324656; do not edit -->
 
 # Session control plane
 
@@ -58,10 +58,13 @@ error and retains uncertainty rather than admitting another command.
 
 ## Internal DSH managed caller (unreleased, disabled)
 
-The source contains an internal DSH consumer for the managed command controller.
-It is not a public runner option or an activated provider. The installed runtime,
-its manifest and composition, official profile and server admission still need
-separate qualification. Existing released commands and runtime pins are unchanged.
+The published CLI 0.207.0 contains an internal DSH consumer and v2 child-aware
+reader for the managed command controller. It is not a public runner option or
+an activated provider; both public launch pins remain unset. Generated installed
+fixtures cover the managed consumer with the default profile, but do not qualify
+a real provider or server admission. Public package installation is verified
+separately; public DSH admission remains disabled and no real-account qualification
+is claimed. Existing released commands and runtime pins are unchanged.
 
 A new managed command binds its exact canonical command, native session, request,
 attempt and original launch, then confirms registration before opening input once.
@@ -100,6 +103,8 @@ dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-h
 dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --target-worker-relay
 # CLI 0.202.8+: exclusive canonical AGY runner; full-access ceiling is explicit:
 dl sessions serve --agy --namespace my-team --state-dir /home/me/.dreamlake/runners/agy --allow-repo /home/me/project --max-agent-permission full-access
+# Source-only local Claude mode; requires a separately reviewed executable tuple.
+dl sessions serve --local-claude --namespace owner --state-dir /private/new-worker --allow-repo /workspace/repo
 ```
 
 The runner registers itself under your personal namespace with a stable key
@@ -382,6 +387,42 @@ reviewed candidate, with the same runner identity, confirmed retirement and
 no provider commands. This is not acceptance for every host or provider. An
 earlier uncertain attempt remains preserved; do not treat a later success as
 recovery of its unknown outcome. See [runner bindings](https://cli.dreamlake.ai/sandboxes#bind-a-runner-to-a-host).
+
+### Closed-recovery succession (CLI 0.203.0+)
+
+CLI 0.203.0 adds an explicit `--continue-closed` mode to `dl sessions recover-runner`.
+It starts a fresh private generation from a confirmed **closed recovery directory**,
+using the existing server's exact retired-runner registration condition. It does
+not repeat the first-recovery POST, create another sandbox or change the saved
+chat, root, environment, provider profile or predecessor directories. This mode
+is published; fresh native and npm installation checks passed. Real-provider
+acceptance remains open.
+
+Pass the closed recovery directory as `--from-state-dir`, a distinct new private
+`--state-dir`, and the same explicit `--namespace` and `--sandbox`. Both the closed
+recovery and its original setup ancestry remain immutable. The chain is bounded
+to 16 recovery directories and must be acyclic. Every preceding recovery journal
+must be empty: even a nonempty journal containing apparently completed work is
+refused. This is not general settled-work or crash recovery.
+
+The mode checks the current owner, namespace, host, sandbox and exact retired
+runner tuple, plus bounded complete pending/running/uncertain command lists.
+These command reads are a preflight, not an atomic idle or queue reservation:
+normal registration compares only the retired runner tuple. A concurrent command
+may arrive after the reads. Existing target-only admission and current-epoch
+claim fences still apply; the new foreground relay may accept newly admitted
+work. Coordinate exclusive dispatch when a task requires a dedicated runner.
+Only a confirmed normal registration response permits binding proof and the
+foreground relay. Normal registration has no operation-ID readback: after a lost
+or failed reply, even a matching observed epoch does not prove this invocation
+won. The state stays nonresumable and permits `--reconcile-only` GETs, never another
+registration, binding adoption or claim. Binding proof is reconciled only by its
+exact retained binding ID; an unknown create result is never recreated.
+
+The new local record uses version 2. Older clients and ordinary `serve` continue
+to refuse it. Never remove a marker, copy a runner key or edit a record/lock to
+work around that refusal. Source tests do not prove package publication or live
+provider acceptance.
 
 ### Codex outside the shared app-server
 
@@ -836,6 +877,42 @@ dl sessions control wait <command-id> --wait 120
 dl sessions control cancel <command-id>
 ```
 
+### Wait for any command (CLI 0.203.1)
+
+CLI 0.203.1 adds this command and SDK method. A matching server with the
+command-set observation endpoint is required; an older server refuses the
+request. Installing this CLI does not upgrade the server.
+
+```bash cli-help="sessions control wait-any"
+dl sessions control wait-any <command-id-a> <command-id-b> --wait 25 --json
+# A single immediate observation:
+dl sessions control wait-any <command-id-a> <command-id-b> --wait 0 --json
+```
+
+Pass 1–16 distinct lowercase 24-hex **command IDs**, in the desired order, not
+session or native-child IDs. The default `--wait` is 25 seconds; only integers
+from 0 through 25 are accepted. The SDK equivalent is
+`sessions(ns).commands.waitAny(commandIds, waitSeconds, { signal })`.
+Both make one GET, with no automatic retry or fallback to serial command waits.
+An older server's 404 is a refusal.
+
+The closed observation contains `version`, `observedAt`, `reason`, `terminalIds`,
+`unresolvedIds`, and the ordered `commands`. Each command reports only `id`,
+`status`, `cancelRequested`, and `leaseLapsed`. A completed, failed, cancelled or
+uncertain ledger row takes precedence (`terminal-observed`); otherwise a running
+row with a missing or lapsed lease gives `lease-unresolved`; otherwise the result
+is `timeout`. An uncertain row belongs to both ID subsets. A timeout is a valid
+observation, not an error, and none of these states proves delivery, process exit,
+or descendant cleanup.
+
+Ctrl-C stops and joins this observation's transport; it does **not** cancel any
+command. Use the separate `cancel` command when interruption is intended. The
+client allows the requested wait plus ten seconds for transport, authority checks,
+and bounded response reading (64 KiB). A transport timeout, authentication failure,
+or invalid response is an error, never a fabricated timeout observation. This
+finite client allowance does not guarantee that a stalled server database read
+has finished when the client stops observing.
+
 ## Live state and subagent events
 
 ```bash cli-help="sessions heartbeat"
@@ -1026,9 +1103,159 @@ inspect `partial`, `skipped` and `nextCursor` even when a page has no matches.
 `sessions tool-calls <conversation-id> --limit 50 --json` returns `toolCalls`
 and `nextCursor`. Pass that opaque value with `--cursor` for the next page.
 
+### Target registration diagnostics (CLI 0.203.2)
+
+While a target registration is unobserved, the relay retains only a closed
+`register` phase and the existing normalized failure code. It does not retain
+raw response bodies, URLs or provider output. If an exact GET later confirms
+the registration, the obsolete failure is cleared. An unknown transport outcome
+remains unknown; this diagnostic does not establish the historical cause of a
+lease failure and adds no POST, end event, replay or recovery action.
+
+### Inactive clean-commit integration
+
+CLI 0.203.2 contains a private, generated-test-only Claude headless integration
+for an exact trusted repository commit. It does not advertise a public clean
+capability, add a CLI selector, or infer support from an executable. Activation
+and real-provider qualification remain separate work.
+
+It uses the existing canonical chat binding and common execution sandbox and
+workspace writer. The runner stages the committed regular/executable files in
+a new private directory, records the manifest, and observes that directory's
+identity before a native process can start. Dirty and untracked source files are
+excluded. This is source provenance, not a new Git HEAD, a fresh provider
+account, a clean HOME/configuration, or OS/container isolation. The unchanged
+staging helper's file, byte, metadata and time bounds still apply.
+
+A completed second turn uses the same native session, sandbox and observed
+directory; it does not copy the source again. The native UUID and launch intent
+are durable before process creation. Lost observation, native-registration and
+finish replies permit only exact GET reconciliation, never resending those
+mutations. Registration binds the actual observed cwd before native events are
+published. A completed finish releases the common writer only after the owned
+process has joined and the exact settlement is read back.
+
+This first integration owns one fresh private runner generation. Unknown work,
+cancellation of admitted work, failed registration or an unconfirmed finish retains the journal
+and runner lock; an expired server lease does not prove the old process stopped.
+Retained command reads are observation-only, with no replay or automatic writer
+release. Even a normally retired clean generation cannot be automatically
+reopened in this slice. The durable root marker makes older ordinary runners
+refuse it before HTTP. Local inode and content checks assume cooperative
+writers; they do not prove absence of an unobserved transient replacement.
+
+In CLI 0.205.0, an idle stop joins the already-issued claim
+under its own finite transport timeout rather than aborting its reply. Only a
+known empty reply, current local authority and released journal work permit one
+guarded retirement. A late command is not executed; a late command, lost reply,
+timeout or malformed response retains the lock without retirement or retry.
+Retirement records offline status; it does not fence remote work.
+
 The opt-in `scripts/verify-native-session.ts` can verify a real provider against
 a clean disposable repository. `scripts/acceptance/codex-pod.Dockerfile` pins a
 Codex test image with system CA certificates: Node's bundled trust store alone
 does not establish that native Codex can validate TLS. The script stops and
 removes its test container/home after checking same-session resume; production
 runner homes remain retained. No credentials belong in the image or repository.
+
+#### Verified relay staging (source only)
+
+The internal `stageCleanRelay` helper stages explicitly selected full-file puts
+and deletes over an exact trusted commit. It snapshots the input and bytes before
+its first asynchronous step, verifies each expected base blob and mode, and
+checks a versioned overlay digest before creating the destination. It does not
+read dirty or untracked worktree files, apply shell patches, or run repository
+hooks. The original `stageCleanCommit` operation remains base-only.
+
+The closed overlay uses normalized relative paths and regular/executable files
+only. Duplicate paths, traversal, symlinks, gitlinks, file/directory conflicts,
+wrong base identities and digest mismatches are refused. The base and supplied
+overlay share the existing 64 MiB logical byte bound, including base files later
+deleted or replaced; each file is at most 8 MiB. The final tree has at most 10,000
+files and 20,000 entries, with paths bounded to 4,096 UTF-8 bytes and depth 64.
+Platform pathname limits may refuse a path below these ceilings. These are data
+bounds, not a process memory limit. One 60-second execution budget
+covers snapshot validation, Git reads and materialization; joined cooperative
+cleanup can exceed it.
+
+A distinct version-2 manifest records base provenance, the overlay digest,
+destination identity and sorted final file hashes and origins. It is not accepted
+as a version-1 clean-command manifest or an execution permit. An existing or
+partial destination is refused rather than resumed. Cleanup removes only still
+identical owned entries; a replacement or uncertain cleanup is retained. The
+source repository is unchanged, subject to the same cooperative-writer limits
+as committed-file staging.
+
+This source increment does not add a public relay/reset selector, change a chat
+binding, grant a workspace writer, provide fresh provider HOME/authentication or
+pin arbitrary tools. Provider execution and canonical command integration remain
+separate qualification work; it does not activate either public DSH runtime pin.
+
+### Ordinary local canonical sandbox (source only)
+
+A private qualified runner boundary can bind a fresh canonical Claude repo/headless
+thread to the existing common runner sandbox and workspace writer. Later turns
+reuse the exact native session, canonical chat/root, sandbox and observed directory
+identity. The source-only public selector is opt-in; its production compatibility
+table is empty. No real executable is qualified by this change, and ordinary
+`serve` remains unchanged. Unknown executable tuples refuse before registration.
+Generated installed npm/native fixtures exercised this source wiring with a private
+fixture executable. They do not qualify a real provider, activate backend admission
+or prove a fresh public package installation. The production qualification table
+remains empty.
+
+`--claude-binary /absolute/path` selects a location, never a supplied trusted hash.
+The selector uses the normal PATH when the flag is absent. It does not run a
+version probe or install/login/configure anything. It holds the exact executable,
+current HOME/profile and explicitly trusted repository identities; refuses unsafe
+or changed locations and loader overrides; and captures a bearer-scrubbed provider
+environment once. Default profile semantics remain ordinary HOME with no invented
+`CLAUDE_CONFIG_DIR`; an explicit override stays explicit. Profile metadata proves
+location and ownership, not login, account or model identity. Protected directories
+must belong to the current Unix user and not be group/world writable; executable
+ownership may also be root. Selection accepts at most 64 repository roots,
+4096-byte paths, a 1 GiB executable and 128 KiB environment, with a 10-second
+admission/observation deadline. Pending OS reads are joined; this is not a hard
+wall-clock limit.
+
+The mode is exclusive: no AGY, pod, sandbox-host, target relay, native toolbox,
+Codex standalone, clean-workspace or fork selection. After separate executable
+qualification and backend admission, it advertises only Claude/repo/headless plus
+the existing native-chat, runner-sandbox and local-sandbox capabilities. GUI and
+conversational launch use the same saved environment/runner and canonical thread;
+there is no second route or implicit worker bootstrap. The long-lived process
+must remain running. `--once` means at most one command and is unsuitable for an
+ongoing conversation.
+
+A new private state root is required. The fsynced `local-runner-v2` marker records
+only support/profile/repository identity and permission ceiling, never environment
+or credentials. Both old v1 roots and v2 roots refuse reopening even after graceful
+retirement. No lock deletion, automatic resume, binding adoption or recovery is
+provided here; a fresh worker does not continue an existing bound thread.
+
+In CLI 0.205.0, SIGINT or SIGTERM stops new claims and joins an
+issued claim under its existing `--poll` plus 10-second transport allowance
+(at most 35 seconds). A known empty reply, unchanged local authority and released
+journal permit one retirement request with a 10-second allowance. These are
+network budgets plus cooperative cleanup, not a hard wall-clock shutdown limit.
+A command delivered after stop is not executed; it remains unresolved with the
+lock retained. Lost, timed-out or invalid claim/retirement replies are never
+retried or treated as clean shutdown. Cancellation of already-admitted work
+keeps its existing join and uncertainty rules.
+
+This mode runs in an explicitly trusted existing repo. Dirty and untracked files
+remain ordinary workspace contents: no clean snapshot, HOME/account isolation or
+OS sandbox is implied. It excludes clean staging, worktrees, pods, targets,
+attention/toolbox and native forks. Legacy bindings are not adopted. Loss of the
+qualified capability or a changed path, inode, profile or canonical identity
+refuses subsequent effects rather than selecting a legacy execution path.
+
+Before invoking the provider, the runner durably records the exact claim and
+observes the common writer. Lost observation, registration and finish replies use
+an exact GET, never another POST or prompt. The separate local journal and root
+marker refuse ordinary-reader reuse; retained unknown work is observation-only,
+not automatically resumable. Only a known joined terminal outcome with acknowledged
+native events and exact server settlement releases the writer. Cancellation or
+uncertain cleanup retains custody; stopping a common sandbox does not itself kill
+processes or delete files. Fresh public installed readback and real same-chat
+selected-provider acceptance remain separate release gates.

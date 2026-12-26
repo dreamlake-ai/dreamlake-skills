@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Authoring and releases
 
@@ -58,6 +58,37 @@ Save this manifest in `bundles/workcell/bundles.json`.
   }
 }
 ```
+
+### Group exports with their source
+
+When you publish several formats of the same robot, choose one entry as
+the source. Add `derivedFrom` to each export. The gallery shows one stack
+for the robot. Expand the stack to choose a format, or open the source
+directly.
+
+For example, add these entries beside `arm` after exporting the two files.
+
+```json
+{
+  "arm-usd": {
+    "kind": "robot",
+    "derivedFrom": "#arm",
+    "model": "robots/arm/usd/arm.usda",
+    "uses": ["robots/arm/usd/"]
+  },
+  "arm-web": {
+    "kind": "robot",
+    "derivedFrom": "#arm",
+    "model": "robots/arm/web/arm.glb",
+    "uses": ["robots/arm/web/"]
+  }
+}
+```
+
+Pulling `#arm-web` downloads the web files. Use `deps` only if the
+viewer also needs files from another entry. Keep `#arm` in the same
+snapshot and point both exports directly to it.
+[Entry fields](docs-bundles-reference.md#common-fields)
 
 ### Compose the scene
 

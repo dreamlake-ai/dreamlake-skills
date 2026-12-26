@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.415 4cc3c19b6; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -418,24 +418,34 @@ rendered at `dreamlake.ai/<you>/artifacts`.
 
 ## Artifact source association
 
-Every CLI publication requires a GitHub repository and a source directory relative to its root. The catalog stores them as `repoUrl` and `repoPath`. Use `.` for the repository root or a path such as `apps/dashboard` for a subproject. Both fields are visible to artifact readers. The viewer’s **…** menu opens the GitHub repository. Record the directory that contains the editable source. The build can emit its files under a directory such as `dist/client`.
+Source is optional context. It helps people and agents find the code that produced an artifact. It is never required to publish, and a missing or mismatched source never stops a push.
 
-For a first push, run the command from the editable source directory in a checkout with a GitHub `origin`. The CLI infers the remote and directory when the output belongs to that same checkout. If a workspace contains a nested Git repository, run the command from the nested project to record its source. A later push reuses a complete saved association. For staged output outside the checkout, an older artifact with incomplete metadata, or a deliberate change of source, supply both options:
+The catalog stores the current project as `repoUrl` (an HTTPS GitHub repository root) and `repoPath` (a directory relative to the repository root, or `.`). Both fields are visible to artifact readers. The viewer’s **…** menu opens the repository.
+
+**Automatic.** When you push from a checkout with a GitHub `origin`, the CLI sends the repository, the directory and the current commit. A later push reuses the saved association. If the checkout belongs to a different repository, the CLI keeps the saved association and warns once.
+
+**Manual.** Supply both options to set or change the source, or edit it without uploading content:
 
 ```bash
 dl artifact push ./dist/client --site --id dashboard \
   --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
-dl artifact meta show dashboard --json
-```
-
-An explicit URL must be the HTTPS GitHub repository root. Checkout discovery also recognizes conventional GitHub SSH origins. Credentials, URL queries and fragments are rejected. Use forward slashes in the relative path. Absolute paths and traversal segments are rejected. A namespace manager can set or repair the association without uploading content or advancing the artifact version:
-
-```bash
 dl artifact meta set dashboard \
   --repo-url https://github.com/your-team/tools --repo-path apps/dashboard
+dl artifact meta set dashboard --clear-repo-url
 ```
 
-The association tracks a project directory across artifact versions. GitHub permissions govern access to its source. Existing artifacts remain readable. The CLI checks that the server supports both fields before it writes any content.
+Credentials, URL queries, fragments, absolute paths and traversal segments are rejected in explicit values. GitHub permissions govern access to the code.
+
+### Per-version source
+
+Each version keeps its own source, so a new version never overwrites the source of an older one. The catalog upsert (`POST /namespaces/:slug/artifacts/:artifactId`) accepts an optional `repoCommit` (a full 40-character SHA) with `version`. The server stores it on that version with the request’s `repoUrl`/`repoPath`, or with the saved repository when only `repoCommit` is sent. When the request carries the existing session headers, the server also stores the saved session ID. A malformed `repoCommit` is ignored, not rejected.
+
+Read it back:
+
+- `GET /namespaces/:slug/artifacts/:artifactId/history` (members): each entry in `versions` has `source: {repoUrl, repoPath, commit, sessionId} | null`.
+- `GET /namespaces/:slug/artifacts/:artifactId`: `versionSource` is the source of the latest version (or of the version a link is locked to). `sessionId` is shown to members only.
+
+Versions published without a source return `source: null`. Use the artifact-level `repoUrl`/`repoPath` as the fallback.
 
 ## Version it
 
@@ -445,6 +455,27 @@ the artifact creator and each version’s author and time, newest first.
 The picker includes older versions automatically. Hover or keyboard-focus a row
 to see its author before the time.
 Selecting a version loads its content.
+
+## Transfer an artifact to your team
+
+You can move a private artifact from your personal workspace to a team you belong to.
+Your team gets every version. The artifact stays private and the links you’ve shared still work.
+
+The artifact must be outside a Project. If your team already has an artifact with the same
+`artifactId`, the transfer stops. Changing the title or URL keeps the same ID.
+
+1. Open the artifact. In the toolbar, choose **Artifact actions (⋯) → Transfer**.
+2. Choose your team under **Destination workspace**.
+3. Review who will have access. Choose **Request Transfer** to send the request to your team’s **Transfers** inbox.
+   If you can approve it yourself, choose **Request and Accept Transfer**.
+
+After the move, open the artifact in your team’s **Artifacts** list and check the version picker.
+If the artifact reads from a [private Source](#private-managed-source-objects), someone who
+administers both the artifact and the Source must approve the connection again.
+
+Using the [CLI](https://cli.dreamlake.ai/ownership/#transfer-an-individual-resource)?
+Run `dl artifact list --json` in your personal workspace. Use `resourceId` from that list
+for the `ARTIFACT_ID` argument of `dl ownership transfer artifact`.
 
 ## Discuss an artifact
 

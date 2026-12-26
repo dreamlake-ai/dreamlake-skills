@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Memos
 
@@ -144,6 +144,12 @@ The skill's reference pages are fetched from this guide's published
 Markdown; its procedures are written in the
 [dreamlake-skills](https://github.com/dreamlake-ai/dreamlake-skills) repository.
 Correct a fact here first and a step there; see [Skills](https://docs.dreamlake.ai/dev/skills).
+
+## Source
+
+A memo can carry an optional GitHub source (repository, directory and commit).
+The CLI attaches it automatically from your checkout; you can add, change or
+clear it by hand. It is never required. See [Memo source](https://docs.dreamlake.ai/memos/activity#memo-source).
 
 ## Saved URLs
 

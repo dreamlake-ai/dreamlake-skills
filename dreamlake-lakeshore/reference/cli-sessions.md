@@ -1,6 +1,9 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.207.0 2263d335; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.210.0 c0324656; do not edit -->
 
 # Terminal sessions
+
+Use [folder and Bindr links](https://cli.dreamlake.ai/projects#link-sessions-and-agents-to-folders-and-bindrs)
+to file a reference to a saved session without opening it or sharing history.
 
 CLI **0.74.1 or later** provides `dl sessions`, which shares saved terminal
 descriptors with the DreamLake Sessions page. The matching `terminal-sessions`
@@ -140,8 +143,14 @@ uses `DREAMLAKE_TERMINAL_SESSION_ID` with `DREAMLAKE_SESSION_NAMESPACE`.
 No transcript is uploaded unless an export is explicitly selected.
 
 If the CLI says **Content saved; optional session metadata was not fully recorded**,
-do not repeat the content write. Retry `sessions register`, then `sessions link`
-using the returned saved ID; retry `upload-conversation` separately if needed.
+do not repeat the content write. A `terminal_session_copy_requires_explicit_namespace`
+conflict means that the native session is already saved in another namespace. Select
+that existing saved ID and use `sessions link` with its session namespace and the
+resource namespace; changing the working directory does not resolve this conflict.
+For `terminal_session_identity_ambiguous`, identify the exact saved session before
+linking. Do not enable `--allow-copy` merely to repair a missing resource link.
+For other registration failures, check identity and namespace before retrying
+`sessions register`; retry `upload-conversation` separately if needed.
 `terminal_access_denied` from `sessions targets` is an execution/discovery authority
 failure, not evidence that the Memo save failed. Metadata registration does not
 need target discovery. Do not change enrollment credentials to repair attribution.

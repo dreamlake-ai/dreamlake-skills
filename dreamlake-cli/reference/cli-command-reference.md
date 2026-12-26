@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.210.0 c0324656; do not edit -->
 
 # Command reference
 
@@ -145,7 +145,7 @@ See [Declaration collections](cli-collections.md).
 | `runnable version list <name>` | Versions, newest first (source is not included) |
 | `runnable version show <name> [version] [--at <ref>] [--source-only]` | One version; `version` is optional and defaults to `latest` |
 | `runnable import <name> [--at <latest\|prefix\|sha256>] --out <dir>` | Fetch source + signature + `PINNED.json`, pinned to one version |
-| `runconfig list [--provider <n>] [--host-key <hk>]` | List run configs, or the ones sharing a placement key |
+| `runconfig list [--provider <n>] [--host-key <hk>]` | List run configs, or the ones with the same host key |
 | `runconfig show <name>` | One run config, runtime and extras in full |
 
 > **Warning:** `-v, --version` is declared on the root program and Commander resolves a root
@@ -196,14 +196,13 @@ See [Provider lifecycle](cli-provider-lifecycle.md). Every one of these takes
 
 ## Fabric
 
-See [Snapshot & launch](cli-snapshot-launch.md).
+See [Code snapshots](cli-snapshot-launch.md). To run a Python function on a remote machine, use
+a [function run](https://docs.dreamlake.ai/lakeshore/function-runs).
 
 | Command | What it does |
 | --- | --- |
 | `snapshot [--server <url>] [--namespace <slug>]` | Archive this tree, upload it, register it; prints the snapshot id |
-| `launch <script> --queue <name>` | Snapshot, queue, wait. Exit code is the **script's** |
-| `launch <script> --arg <v> --arg <v>` | Pass arguments to the script |
-| `launch <script> --snapshot <ref> --no-wait` | Launch an existing snapshot and return the invocation id |
+| `launch <script>` | [Switched off](cli-snapshot-launch.md); the service answers `HOST_EXECUTION_REMOVED` |
 
 ## Sources
 

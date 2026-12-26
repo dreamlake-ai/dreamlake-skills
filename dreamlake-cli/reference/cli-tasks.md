@@ -1,9 +1,32 @@
-<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.210.0 c0324656; do not edit -->
 
-# Task operation examples
+# Pick up a task
 
-Verify the installed CLI version and target service before use. Replace the
-example paths, IDs, revisions and timestamps with values from your own tasks.
+A Task keeps the history of a piece of work in a Project. Look for the outcome
+you want. Someone may already have recorded a decision, a test or the next step.
+These reads work in a fresh shell. Replace the namespace and Project, then
+choose a path from the tree.
+
+```bash cli-help="tasks"
+dl tasks list --namespace ge --project my-project --tree
+dl tasks show vault/entries/write-recovery --namespace ge --project my-project --json
+dl tasks notes list vault/entries/write-recovery --namespace ge --project my-project
+dl tasks events list vault/entries/write-recovery --namespace ge --project my-project
+```
+
+If the outcome matches, continue on that task. Keep its ID for later writes.
+Read its linked Memo for the requirements and its events for the last verified
+result. If access fails, check the Project and permissions before creating
+anything. Create a task for a separate outcome someone can verify independently.
+Creating a task records the work. It never starts a job.
+
+**Hand off a useful result.** Link a check, commit or artifact as evidence.
+If work is blocked, leave the task open and record what would unblock it.
+Record the actual end and set the status separately. A task marked `done`
+still needs any requested human review. Reopen it if the same check fails again.
+
+Check `dl tasks --help` against your installed CLI. Replace sample paths, IDs,
+revisions and timestamps below with your own.
 
 ## Set scope once per session
 
@@ -42,7 +65,7 @@ when recording a known observation or retrying an uncertain write.
 
 Parents must already exist; `add` does not implicitly create missing ancestors. These tasks need no Memo content.
 
-```shell
+```bash cli-help="tasks add"
 dl tasks add vault --kind workstream --title 'Vault' --blurb 'Credential management'
 dl tasks add vault/entries --kind stage --title 'Entries' --blurb 'Entry lifecycle'
 dl tasks add vault/entries/write-recovery --title 'Write recovery' --blurb 'Safely retry writes' --to-json
@@ -92,7 +115,7 @@ Reorder supplies the full existing child-ID array in the desired order; it does 
 
 These lifecycle commands log the corresponding typed events. Example times describe actual task work, never PR creation/merge. The examples below address a task before any optional move above.
 
-```shell
+```bash cli-help="tasks progress"
 dl tasks start vault/entries/write-recovery --at '2026-09-13T20:00:00Z' --event-id recovery-start-001 --if-match REV_BEFORE_START
 dl tasks progress vault/entries/write-recovery --mode discrete --completed 3 --total 5 --unit checks --at '2026-09-13T20:15:00Z' --event-id recovery-progress-003 --if-match REV_BEFORE_PROGRESS
 dl tasks progress vault/entries/write-recovery --mode discrete --completed 5 --total 5 --unit checks --at '2026-09-13T20:25:00Z' --event-id recovery-progress-005 --if-match REV_BEFORE_FINISH_PROGRESS
@@ -114,7 +137,8 @@ This records 0.375 / 1 fraction. Progress is an absolute snapshot: omitting tota
 
 ## Log a contextual event and list events
 
-```shell
+```bash cli-help="tasks events add"
+dl tasks events add vault/entries/write-recovery --type evidence --kind test --url https://example.org/checks/123 --description 'Retry preserved one write'
 dl tasks events add vault/entries/write-recovery --type message --message 'Replay test passed; human acceptance pending.' --at '2026-09-13T20:28:00Z' --event-id recovery-message-001
 dl tasks events list vault/entries/write-recovery --limit 50 --to-json
 ```
@@ -125,14 +149,15 @@ A message event never changes completion/acceptance state. Events should carry e
 
 These are references to existing Memos/sections. Linking does not create or edit Memo content. Use IDs returned by existing Memos APIs and resolve section anchors against the actual document.
 
-```shell
+```bash cli-help="tasks notes add"
 dl tasks notes add vault/entries/write-recovery --role agent_prompt --note-id MEMO_ID_PROMPT --section recovery-agent
 dl tasks notes add vault/entries/write-recovery --role comment --note-id MEMO_ID_DISCUSSION --section review-feedback
 dl tasks notes add vault/entries/write-recovery --role details --note-id MEMO_ID_DESIGN
+dl tasks notes add vault/entries/write-recovery --role acceptance --note-id MEMO_ID_CHECKS
 dl tasks notes list vault/entries/write-recovery --to-json
 ```
 
-The detail panel groups links by role and opens the linked memo item. Comments use Memos content for this first proposal, not a new Comment collection. A separate comment/post API or immutable discussion timeline is not implied. Prompt revision pinning is optional and must match Memos capabilities; record what the agent actually read when execution evidence needs it.
+The detail panel groups links by role. Use `agent_prompt` for instructions, `details` for design, `comment` for feedback and `acceptance` for the checks a reviewer should apply. Linking the checks leaves the acceptance decision open. Record the Memo revision the agent read if you need to reproduce a run.
 
 ## Soft-delete, restore and deprecate
 

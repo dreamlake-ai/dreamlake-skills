@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Related resources and activity
 
@@ -101,6 +101,47 @@ Authorized API requests can attach `X-DreamLake-Session-Provider` (`codex`,
 and optionally `X-DreamLake-Session-Name`. IDs are scoped to the authenticated
 owner. Existing `X-DreamLake-Agent-Id` and `X-DreamLake-Agent-Name` are accepted as
 legacy agent context. This attribution is self-reported, not execution proof.
+
+## Memo source
+
+A memo can record an optional **source**: the GitHub repository directory, and
+optionally the commit, it was last written from. Source is context that helps
+people and agents find the code behind a memo. It never grants access, never
+changes content, and is never required to create or edit a memo. The Related
+sidebar shows it as a **Source** row next to **Contributing sessions** when present.
+
+**Automatic.** Memo creation and body writes (`PUT`/`PATCH .../notes/:noteId/body`,
+`.../sections/:anchor` writes and `.../stream`) accept these optional headers:
+
+| Header | Value |
+|---|---|
+| `X-DreamLake-Source-Repo` | `https://github.com/<owner>/<repo>` |
+| `X-DreamLake-Source-Path` | Directory relative to the repository root; `.` (default) for the root |
+| `X-DreamLake-Source-Commit` | Full 40-character commit SHA |
+
+After a successful write the server updates the source (last write wins). The
+update is best-effort within the same short budget as session attribution. A
+missing or malformed header is ignored; it never fails or retries the write. A
+malformed commit drops only the commit. The CLI sends these headers when it runs
+inside a checkout with a GitHub `origin`.
+
+**Manual.** `POST /namespaces/:slug/notes` and `PATCH /namespaces/:slug/notes/:noteId`
+accept optional `repoUrl`, `repoPath` and `repoCommit`. The PATCH needs the same
+permission as a rename. `repoUrl: null` clears the source; `repoCommit: null`
+clears only the commit. Malformed explicit values return `400`
+(`invalid_repo_url`, `invalid_repo_path`, `invalid_repo_commit`, or
+`repo_url_required` when `repoPath`/`repoCommit` is sent for a memo without a source).
+
+```bash
+dl memos source <memo>                                   # print the current source
+dl memos source <memo> --repo-url https://github.com/acme/tools --repo-path docs
+dl memos source <memo> --clear
+```
+
+**Read it back.** Memo read, list and content responses include
+`source: {repoUrl, repoPath, commit, updatedAt} | null`. Open the repository at
+`https://github.com/<owner>/<repo>/tree/<commit or HEAD>/<repoPath>` to recover the
+context the memo was written in.
 
 ## Relationships
 

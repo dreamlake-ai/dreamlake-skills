@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/runnable-upload.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runnable-upload.md at 0.210.0 c0324656; do not edit -->
 
 # Register UDFs and agents
 
@@ -102,8 +102,7 @@ The default kind is UDF. Use a manifest to register a shared repo/snapshot point
 or a collection of definitions. Agent frontmatter still carries projects/context.
 
 The private registration API and the execution control plane have separate
-snapshot identities. Never pass a registry snapshot ID to `launch --snapshot`
-without a verified bridge.
+snapshot identities. A registry snapshot ID is not a `dl snapshot` ID.
 
 With a GitHub snapshot, the registration preflight verifies each uploaded source
 against that exact local Git commit and captures its file paths for the Files

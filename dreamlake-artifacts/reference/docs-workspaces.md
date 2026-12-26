@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.415 4cc3c19b6; do not edit -->
 
 # Profiles and workspaces
 
@@ -263,6 +263,37 @@ The **BINDRS** aggregate and search results are flat and keep each row's path,
 so a file filed on its own, or several files with the same name, can still be
 told apart. Within a group, files in deeper folders keep their folder path
 relative to the Run.
+
+## Link sessions and agents to folders and Bindrs
+
+Keep the session where you reviewed a change and the agent that helped
+with it beside the project files. Both can appear in several folders and
+Bindrs. Removing one link leaves the others in place.
+
+1. Open a project folder or Bindr. Choose **Add file** (+), then **Link session or agent**.
+2. Choose **Session** or **Agent**, select the namespace and find the item.
+3. Add the link and look for it under **Sessions and agents**.
+
+You can also start from the other side. Choose **Folders and bindrs** in
+the saved session's actions or the agent definition's header. Click
+**Link a folder or bindr**. Choose the
+destination namespace and project, then select a folder or Bindr.
+
+To remove one reference, open **Manage links** in the folder or Bindr and
+choose **Unlink** beside the item. The session or agent remains available
+in its original namespace.
+
+You need permission to read both sides to see a link. To change it, you
+must own the saved session or be able to edit the agent, and have write
+access to the destination. Linking grants no access to private history,
+terminal controls or agent execution. An agent linked to a folder does
+not gain the folder's contents as instructions or skills. A history-only
+reader can recognize a session in a collection they can open, without
+being able to list that session's other links. Unlisted locations stay
+out of reverse discovery unless you have independent access.
+
+See [CLI and TypeScript examples](https://cli.dreamlake.ai/projects#link-sessions-and-agents-to-folders-and-bindrs)
+and [built-in agent tools](https://docs.dreamlake.ai/agents/resource-tools#organize-saved-sessions-and-agent-definitions).
 
 ## Project workspace search
 

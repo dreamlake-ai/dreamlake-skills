@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/collections.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/collections.md at 0.210.0 c0324656; do not edit -->
 
 # Declaration collections
 
@@ -203,7 +203,7 @@ dl runconfig list --host-key hk1_2f6c9d
 ```
 
 `--host-key` answers exactly one question: which configs resolve to the same
-placement key, i.e. which ones could share a worker.
+host key, i.e. which ones describe the same host.
 
 ## The nine commands
 
@@ -249,9 +249,9 @@ environment it runs in", make two calls and correlate them yourself.
 **3 · `hostKey` is derived, display-only and non-authoritative.**
 The server recomputes it on every write and never accepts it from a request
 body — `dl declare` refuses a payload containing `hostKey` locally,
-rather than letting you believe a value you sent was stored. The Python SDK's
-copy, stamped at submit time, is the one a scheduler uses. A **null** `hostKey`
-does not mean "no placement"; it means the key could not be computed, most
+rather than letting you believe a value you sent was stored. No scheduler reads it:
+a [function run](https://docs.dreamlake.ai/lakeshore/function-runs) says what it needs in Python
+and does not use this record. A **null** `hostKey` means the key could not be computed, most
 often because `runtime.resources` contains a float. `runconfig show` says that
 in place of a bare dash.
 
