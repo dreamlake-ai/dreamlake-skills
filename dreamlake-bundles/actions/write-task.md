@@ -2,7 +2,8 @@
 
 Keep everything about a task in one folder: what the robot must do, how it is
 scored, and policies that solve it. The robot, scene and starting positions go
-in a `kind: env` entry, whose folder holds an `env.py`.
+in a `kind: env` entry, whose folder holds an `env.py`. A complete small example to
+copy is on https://docs.dreamlake.ai/bundles/robot-tasks/.
 
 ```text
 <anywhere>/<task>/
@@ -14,7 +15,9 @@ in a `kind: env` entry, whose folder holds an `env.py`.
 └── oracles/<name>.py # optional: policies that solve it
 ```
 
-Only the two text files are required. Leave out what the task does not need.
+Only the two text files are required to write the task down. To score a policy,
+`vuer-lab` needs `score.py` and `verifier.py` too. An older task with one
+`tests/verifier.py` still runs, but do not write a new one that way.
 
 1. **Write `instruction.md`.** State the goal and any limit that a sensible
    person would not expect. Describe entities and results. List steps only when
@@ -39,6 +42,7 @@ file `events.jsonl` that `dreamlake-eval` writes.
 
 | | `score.py` | `verifier.py` |
 | --- | --- | --- |
+| Holds | `class Score` with `needs`, `__init__(scene)`, `step(scene, ledger)` | `verify(ledger)`, which returns the verdict and a reason |
 | Runs | In the simulation, after every step | Once, after the episode |
 | Sees | The simulation | Only the ledger |
 | Writes | A number per step, such as `height_m` or `reward` | The verdict and the few numbers a report shows |
@@ -78,11 +82,16 @@ vuer-lab --bundle . --task <task> verify runs/1         # judge again after a ne
 vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all starts
 ```
 
-This needs `vuer-lab[eval,dash]` 0.2.1 or newer, the `dl` command and a login.
+`--dash` works only together with `--out`. Dash and the upload need the `dl` command and
+a login. Use `vuer-lab[eval,dash]` 0.2.3 or newer.
 On a DreamLake machine in GitHub Actions, leave out `--out`, `--dash` and the upload:
 the results are kept by themselves. See the `cicd` action of `dreamlake-lakeshore`.
 
-Tasks for agents without a robot can use Harbor's own format. Use the
+To control the simulation from another computer, set `VUER_ENV_TOKEN` and run
+`vuer-lab --bundle . --task <task> serve`. It listens on 127.0.0.1 only, so use an SSH
+tunnel. The client gets what a policy may see and no verdict: score with `evaluate`.
+
+These tasks are not Harbor tasks. Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.
 
 [Publish](publish.md) the bundle when the user asks. See the
