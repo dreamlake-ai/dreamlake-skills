@@ -2,7 +2,7 @@
 
 First complete [task identity setup](identity.md); reuse it in every shell call.
 
-Set `MEMO_ID` to an ID or slug from `dl memos list`. Add
+Set `MEMO_ID` to the verified linked Memo ID or an ID or slug from `dl memos list`. Add
 `--namespace <slug>` when the memo belongs to an organization. Check the
 installed CLI before choosing a read contract:
 

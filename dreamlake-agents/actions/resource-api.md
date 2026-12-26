@@ -1,5 +1,11 @@
 # Use a DreamLake resource API
 
+For Project task tracking use `dreamlake-tasks`. Discover the task list and
+read operations before requesting a write. Check the Project, linked Memo,
+events and latest revision. Follow the returned operation schema. If the
+catalog only exposes creation, report the missing read operation and avoid
+creating a duplicate. Keep session execution separate from tracking.
+
 1. Inspect the offered tools, then use resource discovery to find the intended
    family and operation. Page through discovery rather than guessing an absent
    route. Read that operation's exact input schema and availability guidance.

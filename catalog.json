@@ -40,10 +40,10 @@
       "files": 14
     },
     "dreamlake-cli": {
-      "description": "Install and log in to the DreamLake CLI, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows; routes compute and domain work elsewhere.",
+      "description": "Set up DreamLake CLI, discover Project guidance and skills, select an environment, transfer data, browse Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows. Routes compute and domain work elsewhere.",
       "requires": [],
       "tools": null,
-      "files": 19
+      "files": 20
     },
     "dreamlake-datasets": {
       "description": "Visualize data on DreamLake: inspect and upload or link a Source, verify workflow paths, configure preset .dreamrc views, or publish custom Source-owned static applications with the CLI or SDK.",
@@ -140,7 +140,7 @@
         "dreamlake-memos"
       ],
       "tools": null,
-      "files": 10
+      "files": 11
     },
     "dreamlake-workflows": {
       "description": "Design a DreamLake WorkflowSpec v1 from a natural-language data-production, labeling or training goal, validate it against the bundled schema, publish it to the right namespace with the CLI, and recover from validation errors.",

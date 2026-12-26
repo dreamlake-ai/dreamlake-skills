@@ -5,14 +5,13 @@ description: Design and operate DreamLake task folders, subtasks, waterfall and 
 
 # DreamLake Tasks
 
-Requires `dreamlake-cli`. Task is an optional tracking structure: it owns stable
-identity, folder and subtask structure, title and blurb, kind, status, progress
-and timing; Memos provide optional content. It captures the design delivered on
-2026-09-14 (record: https://docs.dreamlake.ai/dev/notes/tasks/; workspace issue
-#301 under #247); that record is a historical receipt, not an availability check.
+Use `dreamlake-cli` for Project scope. For a handoff, resume, blocker or
+release check, start with [pick up a task](actions/resume.md). Keep evidence
+with the outcome so a new session can continue without chat history.
+For SDK-only requests, check the SDK. For execution use `dreamlake-workflows`.
 
 ## Before every operation
-
+- Use the project-discovery action of `dreamlake-cli` for the current Project folder.
 - Verify installed `dl tasks --help` and the current server contract. Do
   not run a proposed command against production, substitute an unrelated command
   or claim an example was executed; if a capability is absent, continue design
@@ -29,6 +28,7 @@ and timing; Memos provide optional content. It captures the design delivered on
 
 | Request | Action |
 | --- | --- |
+| Find existing work, report a blocker or finish a handoff | [resume](actions/resume.md) |
 | Create folder-like tasks and subtasks | [create](actions/create.md) |
 | Read status, the waterfall and one task | [status](actions/status.md) |
 | Rename, move within the Project, reorder children | [restructure](actions/restructure.md) |
