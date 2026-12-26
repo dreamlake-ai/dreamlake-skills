@@ -12,7 +12,7 @@ training algorithm or provision compute. Pick the action that matches the task.
 | Request | Action |
 | --- | --- |
 | Record parameters, metrics, logs, Tracks and artifacts through Python; prepare an RL logging fixture | [Record an experiment](actions/record.md) |
-| Missing curves, partial overview, images/video or a per-run `.dashrc` | [Configure the dashboard](actions/dashboard.md) |
+| Missing curves, partial overview, images/video or a per-run `.dreamrc` | [Configure the dashboard](actions/dashboard.md) |
 | A planned sweep (configs × seeds) with retries, resumes or reconnects, and comparing seeds | [Plan and run a sweep](actions/sweep.md) |
 
 Use the setup action of `dreamlake-cli` for installation and login. Instrumentation
