@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.215.2 f9f12ffb; do not edit -->
 
 # Execute a registered Python UDF
 
@@ -117,8 +117,8 @@ After `pnpm install --frozen-lockfile`, use an existing owned target/enrollment:
 
 ```bash
 pnpm exec tsx examples/registered-udf/demo.ts \
-  --target geyang/aws/ge-cpu-20261009 \
-  --enrollment-id 6ac9961b87b6b2979ecfaf3b \
+  --target bob/aws/cpu-worker \
+  --enrollment-id 0123456789abcdef01234567 \
   --request-id registry-bridge-20261015-01
 ```
 
@@ -129,9 +129,8 @@ The fixed request ID intentionally recovers the recorded demonstration rather
 than launching another process. Use a new deliberate ID only for a new experiment.
 It retains registry/run evidence and removes only its temporary local files.
 
-Actual acceptance on October 15, 2026: managed host-run
-`geyang/6ad08163f65936f6c41ab689`, succeeded, CPython 3.12.3 at `/usr/bin/python3`,
-worker machine `host-1d796efb5a9edb3acd60ac9463d4e209`, result A/42. The complete
+Actual acceptance on October 15, 2026: the managed host-run
+succeeded with CPython 3.12.3 at `/usr/bin/python3`, result A/42. The complete
 receipt and regression scope are in `examples/registered-udf/receipt.json` and
 its README in the source repository. The original evidence was captured from the source build against the deployed
 service; distribution acceptance is recorded separately for each release.

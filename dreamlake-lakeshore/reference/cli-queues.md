@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.215.2 f9f12ffb; do not edit -->
 
 # Mount a queue server
 
@@ -59,8 +59,8 @@ a successful listing does not establish enrollment or job execution capability.
    The CLI does not read an admin token or reuse a saved Lakeshore CLI login.
 
    Your DreamLake namespace and Lakeshore namespace are separate. For example,
-   `--namespace geyang --lakeshore-namespace default` stores the mount in
-   DreamLake's `geyang` and accesses Lakeshore's `default`. Neither is inferred
+   `--namespace bob --lakeshore-namespace default` stores the mount in
+   DreamLake's `bob` and accesses Lakeshore's `default`. Neither is inferred
    from the other.
 
 3. **Look inside the server.** `lab` identifies your mount. Queue names appear as
@@ -84,7 +84,7 @@ For scripts, provide both namespaces explicitly and read a token from stdin:
 ```bash
 cat /path/to/lakeshore-access-token | dl queues mount \
   --uri "$LAKESHORE_URL" --prefix lab \
-  --namespace geyang --lakeshore-namespace default --token-stdin --json
+  --namespace bob --lakeshore-namespace default --token-stdin --json
 ```
 
 The file must contain an **access token**, not the server admin token.
@@ -189,9 +189,9 @@ A management-only host, such as a launch server, can stay reachable without
 consuming any queue. Take the worker ID from `dl queues workers lab`:
 
 ```bash cli-help="queues worker-claims"
-dl queues worker-claims lab WORKER_ID --namespace geyang
-dl queues worker-claims lab WORKER_ID --namespace geyang --disable
-dl queues worker-claims lab WORKER_ID --namespace geyang --enable --json
+dl queues worker-claims lab WORKER_ID --namespace bob
+dl queues worker-claims lab WORKER_ID --namespace bob --disable
+dl queues worker-claims lab WORKER_ID --namespace bob --enable --json
 ```
 
 Without a flag, the command shows the current value. `--disable` stops the
@@ -216,9 +216,9 @@ is meant to serve function runs. Take the worker ID from `dl queues workers lab`
 where the column `compute_node` shows which workers are compute nodes:
 
 ```bash cli-help="queues worker-compute"
-dl queues worker-compute lab WORKER_ID --namespace geyang
-dl queues worker-compute lab WORKER_ID --namespace geyang --enable
-dl queues worker-compute lab WORKER_ID --namespace geyang --disable --json
+dl queues worker-compute lab WORKER_ID --namespace bob
+dl queues worker-compute lab WORKER_ID --namespace bob --enable
+dl queues worker-compute lab WORKER_ID --namespace bob --disable --json
 ```
 
 Without a flag, the command shows the current value. If the machine is a compute
@@ -245,16 +245,16 @@ pool siblings are ignored, and nothing is created automatically. Create the
 queue first:
 
 ```bash cli-help="queues create"
-dl queues create lab fixture --namespace geyang
-dl queues create lab sampler --kind boltzmann --temperature 0.5 --namespace geyang
+dl queues create lab fixture --namespace bob
+dl queues create lab sampler --kind boltzmann --temperature 0.5 --namespace bob
 ```
 
 FIFO (default) and priority queues take the highest priority first, oldest first on ties. FILO reverses that tie break. Boltzmann samples eligible jobs with weight exp(priority / temperature). A smaller positive temperature favors higher priorities. The queue stays active with operator-managed capacity. Ordering requires a control plane that implements the selected policy.
 
 ```bash cli-help="queues worker-pin"
-dl queues worker-pin lab WORKER_ID --namespace geyang
-dl queues worker-pin lab WORKER_ID --namespace geyang --queue fixture --host geyang/dev/worker
-dl queues worker-pin lab WORKER_ID --namespace geyang --clear --host geyang/dev/worker --json
+dl queues worker-pin lab WORKER_ID --namespace bob
+dl queues worker-pin lab WORKER_ID --namespace bob --queue fixture --host bob/dev/worker
+dl queues worker-pin lab WORKER_ID --namespace bob --clear --host bob/dev/worker --json
 ```
 
 Without `--queue` or `--clear`, the command shows the stored pin. Changing it
@@ -291,15 +291,15 @@ reported tracking records. Use the Slurm commands below for scheduler jobs.
 Discover configured clusters in your authorized DreamLake namespace:
 
 ```bash cli-help="queues slurm clusters"
-dl queues slurm clusters --namespace geyang
+dl queues slurm clusters --namespace bob
 ```
 
 Pass an exact cluster ID from that listing:
 
 ```bash cli-help="queues slurm jobs"
-dl queues slurm jobs CLUSTER_ID --namespace geyang
-dl queues slurm jobs CLUSTER_ID --namespace geyang --details
-dl queues slurm jobs CLUSTER_ID --namespace geyang --json
+dl queues slurm jobs CLUSTER_ID --namespace bob
+dl queues slurm jobs CLUSTER_ID --namespace bob --details
+dl queues slurm jobs CLUSTER_ID --namespace bob --json
 ```
 
 The default table shows scheduler job ID, user, job name, partition and observed

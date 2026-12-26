@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/cicd.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/cicd.md at 0.215.2 f9f12ffb; do not edit -->
 
 # CI/CD with GitHub Actions
 
@@ -124,7 +124,7 @@ for evidence. Jobs whose labels match no pool are recorded as `unmatched` and
 get no runner.
 
 ```bash cli-help="cicd pools"
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567
 dl cicd pools list my-team
@@ -132,7 +132,7 @@ dl cicd pools delete my-team/2123456789abcdef01234567
 ```
 
 ```bash cli-help="cicd pools create"
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567 --evidence-prefix ci \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/assets

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/collaboration.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/collaboration.md at 0.215.2 f9f12ffb; do not edit -->
 
 # Live collaboration
 
@@ -346,9 +346,9 @@ never prevents a Memo save. A new attribution-only session is private and has no
 terminal launch target; existing session visibility stays unchanged.
 
 ```bash cli-help="memos contributors"
-dl memos contributors release-plan --namespace geyang --json
+dl memos contributors release-plan --namespace bob --json
 # If hasMore is true, continue with the returned nextCursor:
-dl memos contributors release-plan --namespace geyang --cursor LINK_CURSOR --json
+dl memos contributors release-plan --namespace bob --cursor LINK_CURSOR --json
 ```
 
 One page returns `sessions`, `hasMore` and `nextCursor`. Each visible session has

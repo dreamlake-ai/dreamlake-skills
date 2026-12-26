@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.215.2 f9f12ffb; do not edit -->
 
 # Environments
 
@@ -299,7 +299,7 @@ The overview keeps three things separate:
 | Runtime | Read-only local instance observations; missing observations remain unknown |
 
 Since 0.88.1, managed Nymph commands accept trusted home-directory aliases, such
-as `/home/geyang` pointing to `/export/work/geyang`. The CLI resolves the home
+as `/home/bob` pointing to `/srv/shared/bob`. The CLI resolves the home
 directory before locating the existing enrollment; it does not re-enroll the
 machine or change its permissions. The home target must belong to the current
 user, with trusted owners and no group/other-writable directories in either

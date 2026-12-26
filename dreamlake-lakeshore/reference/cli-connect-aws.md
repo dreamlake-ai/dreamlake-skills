@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/connect-aws.md at 0.215.0 8c0319f5; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/connect-aws.md at 0.215.2 f9f12ffb; do not edit -->
 
 # Connect AWS to DreamLake
 
@@ -10,9 +10,7 @@ explicit option, not a prerequisite.
 
 The [public starter archive](https://cli.dreamlake.ai/recipes/aws-starter-1.0.0.tar.gz)
 and its [provenance manifest](https://cli.dreamlake.ai/recipes/aws-starter-1.0.0.json)
-provide the reviewed recipe without requiring GitHub access. The
-[Recipes Bindr](https://dreamlake.ai/geyang/dreamlake?bindr=6acc03033b0d79eacb518ed5)
-provides its human-readable entry point. Contributors with repository access can
+provide the reviewed recipe without requiring GitHub access. Contributors with repository access can
 also inspect [the source](https://github.com/dreamlake-ai/provider-setups/tree/main/04_dreamlake_starter).
 The manifest records the source revision; verify the archive before extraction.
 The CLI itself packages the underlying Terraform module as `aws-jump-worker`.
