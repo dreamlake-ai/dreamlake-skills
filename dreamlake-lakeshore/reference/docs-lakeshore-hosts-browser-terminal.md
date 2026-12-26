@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.418 42058fb77; do not edit -->
 
 # Browser terminal
 
@@ -961,6 +961,35 @@ both people must be current members of that organization.
 Only the session owner can see or change the people on the access list. Select
 **Remove** to revoke one person's direct access. Public or organization access
 continues to follow its own settings.
+
+### Share your session history with an organization
+
+Sessions you save in an organization are private to you. You can let every
+current member of that organization find them under **Available** and read them,
+for all your sessions there at once:
+
+```http
+PUT /namespaces/:namespace/terminal-sessions/history-sharing
+{"organization": true}
+```
+
+This is your own setting. It covers your existing and future sessions in that
+organization and never changes another member's sessions. `GET` on the same path
+returns the current value. Members get exactly what a person on a session's
+access list gets: the title and the user and assistant messages, with no
+terminal, host details or archive Source. Nobody outside the organization can
+read them. Search finds these sessions by title, not by message text.
+
+One session can differ from your setting:
+
+```http
+PUT /namespaces/:namespace/terminal-sessions/:id/history-shares/organization
+{"shared": false}
+```
+
+Use `true` to share only that session, or `null` to follow your setting again.
+Access ends as soon as you turn sharing off or either person leaves the
+organization. Built-in agent conversations are never included.
 
 ### Share a session with a team
 
