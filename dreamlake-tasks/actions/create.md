@@ -1,5 +1,8 @@
 # Create folder-like tasks and subtasks
 
+[Look for the same outcome](resume.md) before adding a task. Keep the check
+that would establish success in the blurb or a linked Memo.
+
 Parents must already exist; `add` does not create missing ancestors, so create
 them first. These tasks need no Memo content.
 
