@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.417 5dfd5f5a6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cict.md at 0.1.418 42058fb77; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -361,7 +361,7 @@ with RTX rendering. For a new project choose **Use this template** on GitHub
 and create the repository **private**. For an existing one, two changes to a
 workflow are enough: the `runs-on` label, and a step that keeps your output
 directory as the run's evidence,
-[`dreamlake-ai/cict-evidence`](https://github.com/dreamlake-ai/cict-evidence).
+[`dreamlake-ai/cicd-evidence`](https://github.com/dreamlake-ai/cicd-evidence).
 Your code needs no DreamLake imports or paths. The template's README covers
 headless rendering, large installs and system libraries on these machines.
 
@@ -376,7 +376,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: uv sync --frozen               # uv is on PATH, its cache already set
       - run: uv run python ci/run_suite.py --out outputs
-      - uses: dreamlake-ai/cict-evidence@v1 # keep outputs/, pass or fail
+      - uses: dreamlake-ai/cicd-evidence@v1 # keep outputs/, pass or fail
         if: always()
         with:
           path: outputs
@@ -412,7 +412,7 @@ by later runs without any setup in the workflow.
 
 ## Declare evidence
 
-The [`dreamlake-ai/cict-evidence`](https://github.com/dreamlake-ai/cict-evidence)
+The [`dreamlake-ai/cicd-evidence`](https://github.com/dreamlake-ai/cicd-evidence)
 step does this for you from any output directory (with `include`/`exclude`
 globs). To do it yourself: only files listed in the manifest are copied to the
 Source. Write them under `$DREAMLAKE_RUN_DIR`, then write the manifest last:

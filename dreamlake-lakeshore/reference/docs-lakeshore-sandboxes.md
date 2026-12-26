@@ -1,0 +1,239 @@
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.418 42058fb77; do not edit -->
+
+# Sandboxes
+
+A sandbox is a container on a remote machine that stays open. Your program runs commands in
+it and copies files in and out, until you end it.
+
+```python file="sandbox.py"
+import dreamlake.lakeshore as dls
+
+with dls.Sandbox.create() as sb:
+    print(sb.exec("python --version").stdout)
+```
+
+The end of `with` ends the sandbox, also after an error or Ctrl-C. With a GPU and your own files:
+
+```python
+# Open for one hour at most.
+cfg = dls.RunConfig(resources={"gpu": 1}, timeout_s=3600)
+
+with dls.Sandbox.create(config=cfg) as sb:
+    sb.upload("train.py", "train.py")
+    r = sb.exec("python train.py --steps 1000", check=True)
+    print(r.stdout)
+    sb.download("model.pt", "model.pt")
+```
+
+You need `dreamlake-lakeshore` 0.7.0 or newer. Log in and choose the compute connection
+[as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
+
+The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
+
+## Sandbox or function
+
+Use a [function](docs-lakeshore-function-runs.md) when you know beforehand what will run. Use a
+sandbox when the next step depends on the last one, as for an agent that writes and tests code.
+
+|           | Function                             | Sandbox                                               |
+| --------- | ------------------------------------ | ----------------------------------------------------- |
+| Your code | Your project is sent with every run. | It starts empty. You upload what you need.            |
+| You get   | The return value                     | The output and exit status of each command, and files |
+| It ends   | When the function returns            | When you end it, or [at a limit](#when-it-ends)       |
+
+The rest is the same: [resources and their defaults](docs-lakeshore-function-runs.md#say-what-the-function-needs),
+[installed packages](docs-lakeshore-function-runs.md#your-code-and-packages), internet access,
+the queue, and who may start one. The sandbox has the Python version of the program that opens it.
+
+## Open a sandbox
+
+`dls.Sandbox.create()` returns when the sandbox is ready. If all machines are busy, it waits and
+says why. Ctrl-C cancels it.
+
+| Argument         | Meaning                                                                      | Default                                                 |
+| ---------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `config`         | A `RunConfig`, or a dict such as `{"resources": {"gpu": 1}}`                 | 1 core, 2 GiB of memory (16 GiB with a GPU), 10 minutes |
+| `queue`          | The queue it waits in                                                        | `"default"`                                             |
+| `output`         | A `dls.Output`: where [files are kept](#files-that-are-kept)                 | Your private Source                                     |
+| `idle_timeout_s` | End it when nobody has used it for this many seconds. `None` turns this off. | `600`                                                   |
+
+In `config` you can set `resources`, `timeout_s`, `env`, `run_setup`, `priority`, `compute` and
+`keep_files`. `timeout_s` is how long the sandbox may stay open, for all commands together.
+`run_setup` runs once, before you get the sandbox.
+
+> **Warning:** Do not put a token or a password into `env`, a command or a file. In an organization, all members
+>   can read the start of each command and its output. See [who can see your
+>   runs](docs-lakeshore-function-runs.md#who-can-see-your-runs).
+
+## Run commands
+
+`exec` waits for the end of the command, like `subprocess.run`.
+
+```python
+# A string goes to bash.
+r = sb.exec("ls -l | wc -l")
+
+# A list runs as it is, without a shell.
+r = sb.exec(["python", "eval.py", "--name", "run 1"])
+
+r = sb.exec("python -m pytest", cwd="project", env={"SEED": "1"},
+            timeout_s=60, check=True)
+```
+
+- **A command that fails** raises no error. Look at `r.returncode`, or pass `check=True` to get
+  `dls.CommandFailed`.
+- **A command that takes too long** is stopped after its own `timeout_s`, with
+  `dls.CommandTimeout`. The sandbox stays open.
+- **Every command is a new process.** Files stay for the next one. `cd` and `export` do not, so
+  use `cwd` and `env`.
+- **Out of memory:** a process is killed, usually with `returncode` 137, and a message says so.
+  The sandbox usually stays open.
+- **Ctrl-C** during `exec` stops the command. The sandbox stays open, unless `with` ends it.
+- **Your network fails or your computer sleeps:** the command goes on, and `exec` waits until the
+  connection is back. No command runs twice. If you come back more than an hour later, the output
+  can be missing. If the sandbox has ended by then, `exec` can raise [the reason](#errors) instead.
+- **Your login expires:** the next call asks for `dl login`. After that, the same `sb` works again.
+
+`start` returns at once, like `subprocess.Popen`. Use it for live output or several commands at once.
+
+```python
+server = sb.start("python serve.py --port 8000")
+for line in server.stdout:    # lines as they come
+    if "ready" in line:
+        break
+print(sb.exec("python client.py").stdout)
+server.kill()
+```
+
+You get a `Process` with `stdout`, `stderr`, `returncode`, `poll()`, `wait(timeout=None)` and
+`kill()`. You need not read the output. A command that writes faster than the connection takes it
+is slowed down for some seconds, and then output can be missing.
+
+**Output that has arrived is not lost.** After Ctrl-C, you can go on reading where you were. After
+the end of the sandbox, a loop gives the lines that are left and then raises. `read()` raises
+first: call it again to get the text.
+
+## Copy files
+
+```python
+# Between your computer and the sandbox: a file or a folder
+sb.upload("project", "project")
+sb.download("project/out", "results/run-1")
+sb.write_text("config.json", '{"lr": 0.001}')
+text = sb.read_text("metrics.json")
+
+# Between DreamLake and the sandbox
+sb.upload(dls.Source("my-team/robot-logs") / "run-042", "data")
+sb.download("checkpoints", dls.Output("my-team/experiments/ppo"))
+```
+
+- **The second argument is the new name.** A file of that name is replaced, a folder is merged.
+- **With a `/` at its end, it is the folder to copy into:** `sb.upload("train.py", "src/")` makes
+  `src/train.py`.
+- **Paths in the sandbox** start at `/workspace`. You can write there and in `/tmp`. On your
+  computer, `~` is your home folder.
+- **DreamLake files** go straight to the machine and back, not through your computer.
+- **A folder is uploaded with everything in it**, also what `.gitignore` names. Files that
+  [look like credentials](docs-lakeshore-function-runs.md#your-code-and-packages) and links that lead out
+  of the folder are left out, and a message names them. A file that you name yourself is always sent.
+- **Large files** between your computer and the sandbox need storage named `code-staging` in the
+  connected Lakeshore namespace, with credentials that may read and write objects below `transfer/`.
+  Without that storage you can upload 1 MiB and download 8 MiB at a time. For larger files, use a
+  `dls.Source` or a `dls.Output`, which need no such storage.
+
+**Where a download to DreamLake goes.** Each sandbox has a folder of its own below the place that
+you name, and a file keeps its path from `/workspace` on. A message says where. The last line above
+makes:
+
+```text
+my-team/experiments/ppo/<date and time>-<random>/<sandbox ID>/checkpoints/…
+```
+
+The same path again replaces the older file. If the path is a link, you get the content that it
+leads to, under the name of the link. Links inside a folder are left out, and a message names them.
+
+## Files that are kept
+
+DreamLake saves the files that your commands create or change in `/workspace`, also when the
+sandbox ends at a limit. They go to your private Source `function-files-<your name>`, or to the
+`output` that you chose, in a folder like the one above. Get them after the end of the sandbox:
+
+```python
+with dls.Sandbox.create() as sb:
+    sb.exec("echo 0.93 > score.txt")
+
+files = dls.outputs(sb.id)          # waits until they are saved
+files.folder.download("results")    # results/<sandbox ID>/score.txt
+```
+
+**While your program has the sandbox open, `dls.outputs` raises an error.** Leave `with` or call
+`sb.terminate()` first. Before the end, use `sb.download`.
+
+Files that you uploaded and nobody changed are not saved, and neither is `/tmp`. The
+[rules for functions](docs-lakeshore-function-runs.md#files-that-a-function-writes) say what else is
+skipped. To save nothing, set `RunConfig(keep_files=False)`.
+
+`dls.logs(sb.id)` returns the log with the commands and their output.
+
+## When it ends
+
+A sandbox ends for good when one of these happens:
+
+- The `with` block ends, or you call `sb.terminate()` or `dls.cancel(sb.id)`.
+- It has been open for `timeout_s`.
+- Nobody has used it for `idle_timeout_s`. It is in use while a program that opened it, or found it
+  with `get`, is connected, and while a command or a copy runs. A process that a command left in the
+  background does not count.
+- It uses more disk than it has, the whole container runs out of memory, or its machine fails.
+
+Commands that still run end with it, and `exec` raises the [error](#errors) that says why.
+
+**A computer that sleeps is not connected.** Choose a longer `idle_timeout_s` if you work on a laptop.
+
+**Without `with`, it stays open when your program ends**, until nobody has used it for
+`idle_timeout_s` or `timeout_s` is over, whichever comes first. It holds its GPU until then. Note
+`sb.id`: the next program needs it.
+
+```python
+sb = dls.Sandbox.get(sandbox_id)
+print(sb.exec("ls").stdout)
+sb.terminate()                      # frees the GPU
+```
+
+If the first program named the compute in its code, name it here too:
+`dls.Sandbox.get(sandbox_id, compute="my-team/gpu-cluster")`.
+
+## Limits
+
+| Limit                                      | Value                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Commands and copies at the same time       | 64. More wait for their turn.                                                         |
+| Output of `exec`                           | The last 8 MiB of `stdout` and of `stderr`. For more, use `start` or write to a file. |
+| Output of `start` that you have not read   | The last 64 MiB of each                                                               |
+| Output while your program is not connected | The last 8 MiB of each                                                                |
+| The log of a sandbox                       | About 2,500 commands and 8 MiB of output                                              |
+| Upload from a `dls.Source`                 | 1,000 files at a time                                                                 |
+| Not supported                              | Secrets, keyboard input, your own image, root, ports that are open to the outside     |
+| `async` code                               | Use `await asyncio.to_thread(sb.exec, "ls")`                                          |
+
+## Errors
+
+| Error                                    | What it means                                                                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `CommandFailed`                          | The command failed and you asked for `check=True`. The error has `returncode`, `stdout` and `stderr`.            |
+| `CommandTimeout`                         | The command ran longer than its own `timeout_s`.                                                                 |
+| `TimeoutError` from `wait(timeout)`      | The command has not ended yet. It goes on.                                                                       |
+| `FileNotFoundError`                      | The file, the `cwd` or the program in a list does not exist. In a string, a missing program is `returncode` 127. |
+| `PermissionError`                        | A copy names a path outside `/workspace` and `/tmp`.                                                             |
+| `RunCancelled`                           | The sandbox was ended or cancelled.                                                                              |
+| `RunTimeout`                             | The sandbox was open for `timeout_s`, or nobody used it for `idle_timeout_s`.                                    |
+| `DiskLimitExceeded`, `OutOfMemory`       | The sandbox needed more than its `disk` or `memory`, and has ended. Ask for more.                                |
+| `WorkerLost`, `PlatformError`            | The machine stopped responding, or the sandbox failed there. Create a new one.                                   |
+| `Unsatisfiable`                          | No machine is large enough, or none can run sandboxes. The message says what is missing.                         |
+| `SetupFailed`                            | A command in `run_setup` failed.                                                                                 |
+| `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                               |
+| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes. Ask its operator to update it.                                    |
+| `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                     |
+
+Errors about the login, the compute connection and Sources are
+[those of a function run](docs-lakeshore-function-runs.md#when-something-goes-wrong).
