@@ -10,7 +10,7 @@ Read that page first, and do not guess a parameter that it does not list. The sa
 `docs.dreamlake.ai/agents/sandboxes` are something else: processes on a host, without isolation.
 
 1. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.7.0 or
-   newer: `pip install -U dreamlake-lakeshore`.
+   newer. For `asyncio`, it must be 0.8.0 or newer: `pip install -U dreamlake-lakeshore`.
 2. Write the script. Ask only for the resources that the commands need, and set `timeout_s` for
    all of them together. No code is sent by itself: upload what the commands need.
 
@@ -32,6 +32,10 @@ Read that page first, and do not guess a parameter that it does not list. The sa
      raises nothing by itself.
    - `cd` and `export` do not last until the next command. Use `cwd` and `env`.
    - For live output, or a server that runs meanwhile: `sb.start(…)`.
+   - For a program that uses `asyncio`, or for many sandboxes at the same time:
+     `dls.AsyncSandbox`. It has the same names, with `await` and `async with`. Other calls block,
+     such as `dls.outputs`, `dls.logs`, `dls.cancel` and the download of a `dls.Source`: write
+     `await asyncio.to_thread(…)`.
    - The second argument of `upload` and `download` is the new name. With a `/` at its end, it is
      the folder to copy into.
    - Read which files `upload` left out: those that look like credentials stay behind, and stderr

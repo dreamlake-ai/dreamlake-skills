@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.419 d96349c2a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.421 ed1e71d45; do not edit -->
 
 # Sandboxes
 
@@ -25,7 +25,8 @@ with dls.Sandbox.create(config=cfg) as sb:
     sb.download("model.pt", "model.pt")
 ```
 
-You need `dreamlake-lakeshore` 0.7.0 or newer. Log in and choose the compute connection
+You need `dreamlake-lakeshore` 0.7.0 or newer. For [`asyncio`](#use-it-with-asyncio), you need
+0.8.0 or newer. Log in and choose the compute connection
 [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
 
 The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
@@ -203,6 +204,52 @@ sb.terminate()                      # frees the GPU
 If the first program named the compute in its code, name it here too:
 `dls.Sandbox.get(sandbox_id, compute="my-team/gpu-cluster")`.
 
+## Use it with asyncio
+
+`dls.AsyncSandbox` is the same sandbox for programs that use `asyncio`: the same names, parameters,
+results and errors, with `await`. This opens 20 sandboxes at the same time. If there is no room for
+all, the others wait:
+
+```python file="many.py"
+import asyncio
+import dreamlake.lakeshore as dls
+
+async def attempt(seed):
+    async with dls.AsyncSandbox.create() as sb:
+        r = await sb.exec(["python", "-c", f"print({seed} ** 2)"], check=True)
+        return int(r.stdout)
+
+async def main():
+    print(await asyncio.gather(*(attempt(seed) for seed in range(20))))
+
+asyncio.run(main())
+```
+
+Lines of output come with `async for`:
+
+```python
+server = await sb.start("python serve.py --port 8000")
+async for line in server.stdout:
+    if "ready" in line:
+        break
+await server.kill()
+```
+
+- **Without `async with`:** `sb = await dls.AsyncSandbox.create()`, and `await sb.terminate()` in a
+  `finally`. Otherwise the sandbox stays open after an error or a cancel.
+- **`sb.id` and `server.returncode` are plain values.** All methods need `await`, also `poll()`.
+- **Cancelling a task stops what it does:** the command of an `exec`, a sandbox that is not open yet,
+  a copy. `asyncio.timeout()` and `TaskGroup` cancel in the same way. If you cancel `wait()` or a
+  read, the command goes on, and no output is lost.
+- **Without a network, nothing can be stopped.** Cancelling a command then takes about 10 seconds, and
+  the end of `async with` about 20. A message says what may still run.
+- **Other calls block**, such as `dls.outputs`, `dls.logs`, `dls.cancel` and the download of a
+  `dls.Source`. Use a thread: `await asyncio.to_thread(dls.outputs, sb.id)`, after the end of the
+  sandbox.
+- **Hundreds at the same time need many connections:** about two for each sandbox with a running
+  command. If your system does not allow so many, a message says so. Run `ulimit -n 8192` in the shell
+  first. macOS usually allows 256.
+
 ## Limits
 
 | Limit                                      | Value                                                                                 |
@@ -214,7 +261,6 @@ If the first program named the compute in its code, name it here too:
 | The log of a sandbox                       | About 2,500 commands and 8 MiB of output                                              |
 | Upload from a `dls.Source`                 | 1,000 files at a time                                                                 |
 | Not supported                              | Secrets, keyboard input, your own image, root, ports that are open to the outside     |
-| `async` code                               | Use `await asyncio.to_thread(sb.exec, "ls")`                                          |
 
 ## Errors
 
