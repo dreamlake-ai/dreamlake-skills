@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.215.2 f9f12ffb; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Host enrollment
 
@@ -465,14 +465,14 @@ Add `--check-target` to read the target's prerequisites. It changes nothing on
 the target and does not contact the server:
 
 ```shell
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --dry-run --check-target
 ```
 
 ```text
 Target prerequisites, read from the target (nothing was changed there):
-  Target: linux, Unix user lucid
+  Target: linux, Unix user bob
     OpenSSL with Ed25519: ok
-    User lingering: missing - rerun without --dry-run and with --enable-linger (runs "sudo -n loginctl enable-linger lucid"), or run it there yourself
+    User lingering: missing - rerun without --dry-run and with --enable-linger (runs "sudo -n loginctl enable-linger bob"), or run it there yourself
     systemd user manager: ok
     sshd for web terminal: ok
     /run/sshd for web terminal: ok
@@ -514,13 +514,13 @@ on the target is on record. The JSON receipt carries the same as
 `linger: { user, changed, sudo }`.
 
 ```text
-User lingering: turned on for lucid on the target by this run (sudo -n loginctl enable-linger lucid)
-User lingering: turned on for lucid on the target by this run (loginctl enable-linger, without sudo)
-User lingering: already on for lucid; --enable-linger ran nothing
+User lingering: turned on for bob on the target by this run (sudo -n loginctl enable-linger bob)
+User lingering: turned on for bob on the target by this run (loginctl enable-linger, without sudo)
+User lingering: already on for bob; --enable-linger ran nothing
 ```
 
 ```shell
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --enable-linger
 ```
 
 Use `--lakeshore-id` when your namespace has multiple control-plane connections.
@@ -616,15 +616,15 @@ the target, and it works with `--local` and `--ssh`.
 
 ```bash
 # A new host over SSH: managed, with web terminal and both grants.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 \
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 \
   --managed --web-terminal --allow upload,command-execution --yes
 # Read the target and show what a conversion would act on. Nothing is changed.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate --dry-run
 # Convert an existing standard enrollment in place.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate \
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate \
   --allow upload,command-execution --yes
 # A host that was moved or renamed on the server since it was enrolled.
-dl hosts enroll --ssh lucid@node-054 --name acme/lab/node-054 --from-name alice/lab/node-054 \
+dl hosts enroll --ssh bob@gpu-node-04 --name acme/lab/gpu-node-04 --from-name alice/lab/gpu-node-04 \
   --managed --migrate --dry-run
 ```
 
@@ -671,9 +671,9 @@ changes nothing and does not contact the server. Without `--migrate`,
 
 ```text
 Conversion of the existing standard enrollment, in place:
-  Local state: <state directory> (keyed to alice/lab/node-054; stays in place)
+  Local state: <state directory> (keyed to alice/lab/gpu-node-04; stays in place)
   Service: dreamlake-host-<id>.service; restarted once, definition unchanged
-  Machine ID: <machine-id>; label alice/lab/node-054
+  Machine ID: <machine-id>; label alice/lab/gpu-node-04
   Web terminal: on (unchanged)
   nymph.toml: one access_file line is added; every table is kept as written, including [file_explorer], [file_explorer.roots]
   Dropped tables: none
@@ -683,7 +683,7 @@ The receipt of a conversion reports the result:
 
 ```text
 Managed access: converted from a standard enrollment; allowed: upload, command-execution
-Local state stays keyed to alice/lab/node-054: <state directory>
+Local state stays keyed to alice/lab/gpu-node-04: <state directory>
 Kept as written: [file_explorer], [file_explorer.roots]
 Previous configuration: <state directory>/backup-unmanaged-<time>
 ```
@@ -903,17 +903,17 @@ dl hosts enroll --local --name bob/dev/my-mac --json
 # Enroll without the Ripple metrics collector.
 dl hosts enroll --local --name bob/dev/my-mac --no-ripple
 # Managed enrollment: a local access policy, with the named grants.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --allow upload,command-execution --yes
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --allow upload,command-execution --yes
 # Read the target and show what converting its standard enrollment would act on.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate --dry-run
 # Read the target's prerequisites without changing anything.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --dry-run --check-target
 # Turn on user lingering with passwordless sudo if it is off, then enroll.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --enable-linger
 # Also install this CLI's version on the target.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --install-cli
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --install-cli
 # An IPv6 link-local target needs its zone ID.
-dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
+dl hosts enroll --ssh 'bob@fe80::1%en0' --name acme/lab/gpu-node-01
 ```
 
 A successful default summary starts with:
@@ -1054,9 +1054,9 @@ including a zone ID, which a link-local address (`fe80::…`) needs. Brackets ar
 optional and are removed before the address is passed to `ssh`:
 
 ```shell
-dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
-dl hosts enroll --ssh 'lucid@[fe80::a236:9fff:feb3:53f9%en7]' --name acme/lab/node-051
-dl hosts enroll --ssh '-p 2222 lucid@[2001:db8::10]' --name acme/lab/node-051
+dl hosts enroll --ssh 'bob@fe80::1%en0' --name acme/lab/gpu-node-01
+dl hosts enroll --ssh 'bob@[fe80::1%en0]' --name acme/lab/gpu-node-01
+dl hosts enroll --ssh '-p 2222 bob@[2001:db8::10]' --name acme/lab/gpu-node-01
 ```
 
 The zone ID is 1 to 32 letters, digits, dots, underscores or hyphens. The

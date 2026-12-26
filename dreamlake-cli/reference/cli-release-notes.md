@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.215.2 f9f12ffb; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Release notes
+
+## 0.215.4 — Neutral addresses in the examples
+
+- Neutral addresses and machine names in the help, the docs and the AWS template.
+- The AWS template still refuses the protected workspace instance. It now compares a digest of the instance ID.
+
+## 0.215.3 — Memo saves with changes far apart
+
+- Saving a memo no longer fails when its changes are far apart.
 
 ## 0.215.2 — Neutral examples in the help
 
@@ -359,11 +368,11 @@ Bundle pushes now explain when a bundle is in the Trash or has been permanently 
 
 ## 0.188.1 — Offline artifact source reference
 
-The embedded CLI skill now documents the required Git remote and project-relative source directory. Read the reference offline with `dl skill read dreamlake-cli --local --file reference/cli-artifacts.md`. [Artifact source association](cli-artifacts.md#artifact-source-association)
+The embedded CLI skill now documents the required Git remote and project-relative source directory. Read the reference offline with `dl skill read dreamlake-cli --local --file reference/cli-artifacts.md`. [Artifact source association](cli-artifacts.md#artifact-source-optional-provenance)
 
 ## 0.188.0 — Artifact source association
 
-Every artifact published with `dl artifact push` records a Git remote and a source directory relative to the repository root. Push from the editable source directory to infer both from the checkout. For staged builds, supply `--repo-url` and `--repo-path` together. Use `.` for the repository root. Read both fields with `dl artifact meta show <id> --json`, and use `dl artifact meta set` to repair older associations without publishing another version. [Artifact source association](cli-artifacts.md#artifact-source-association)
+Every artifact published with `dl artifact push` records a Git remote and a source directory relative to the repository root. Push from the editable source directory to infer both from the checkout. For staged builds, supply `--repo-url` and `--repo-path` together. Use `.` for the repository root. Read both fields with `dl artifact meta show <id> --json`, and use `dl artifact meta set` to repair older associations without publishing another version. [Artifact source association](cli-artifacts.md#artifact-source-optional-provenance)
 
 ## 0.187.0 — Rename a bundle
 
@@ -975,7 +984,8 @@ product docs 0.1.170.
 This release also includes `dl launch SCRIPT --mount [namespace/]prefix` from
 the merged mounted-launch work. It submits through a management connection's
 stored credential, with a stable invocation ID for recovery. Requires the
-matching backend. See [Launch through a mount](cli-snapshot-launch.md#launch-through-a-mount).
+matching backend. `dl launch` has since been switched off: see
+[Change from `dl launch`](cli-snapshot-launch.md#change-from-dl-launch).
 
 ## 0.130.0 — Whole-agent releases
 

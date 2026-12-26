@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.215.2 f9f12ffb; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Execute a registered Python UDF
 
@@ -119,18 +119,18 @@ After `pnpm install --frozen-lockfile`, use an existing owned target/enrollment:
 pnpm exec tsx examples/registered-udf/demo.ts \
   --target bob/aws/cpu-worker \
   --enrollment-id 0123456789abcdef01234567 \
-  --request-id registry-bridge-20261015-01
+  --request-id YOUR_REQUEST_ID
 ```
 
 This task-owned fixture registers A, edits the local file to B, deliberately loses
 one real accepted submission response, recovers the same run, verifies A returns
 `{"version":"A","sum":42}`, and checks a terminal retry returns that run too.
-The fixed request ID intentionally recovers the recorded demonstration rather
-than launching another process. Use a new deliberate ID only for a new experiment.
+The same request ID recovers its earlier run rather than launching another
+process. Use a new ID only for a new experiment.
 It retains registry/run evidence and removes only its temporary local files.
 
 Actual acceptance on October 15, 2026: the managed host-run
-succeeded with CPython 3.12.3 at `/usr/bin/python3`, result A/42. The complete
-receipt and regression scope are in `examples/registered-udf/receipt.json` and
+succeeded with CPython 3.12.3 at `/usr/bin/python3`, result A/42. The
+receipt, without record and machine identifiers, and the regression scope are in `examples/registered-udf/receipt.json` and
 its README in the source repository. The original evidence was captured from the source build against the deployed
 service; distribution acceptance is recorded separately for each release.
