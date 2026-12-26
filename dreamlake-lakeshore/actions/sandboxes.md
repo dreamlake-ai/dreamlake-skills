@@ -67,24 +67,28 @@ members = {
 }
 with dls.SandboxGroup.create(members, config={"timeout_s": 3600}) as g:
     print("group", g.id)
-    g["server"].start("python -m http.server 8000 --bind 0.0.0.0")
+    g["server"].start("python -m http.server 8000 --bind 0.0.0.0 --protocol HTTP/1.1")
     g["client"].upload("client.py", "client.py")
     r = g["client"].exec("python client.py", timeout_s=600)
     print(r.returncode, r.stdout, r.stderr)
 ```
 
-`g["server"]` is a sandbox, so the steps above hold for it. The page has a complete example under
+Run commands and copy files in `g["server"]` as in step 2. The page has a complete example under
 "Groups". Mind these:
 
 - **The server listens on `0.0.0.0`**, or the others cannot reach it. `create` and `start` do not
   wait for it: let the client try again until it answers. The image has no `curl`; use Python.
 - **Name every sandbox in `create`.** None can be added or started again later.
 - **Set `disk` for each.** The default is 50 GiB for each, and one machine must have it for all.
-- **Keep connections open**, with one `requests.Session` or `httpx.Client`. With a new connection
-  for each request, a busy client gets "Network is unreachable".
+- **Keep connections open**, with one `requests.Session` or `httpx.Client`, and a server that keeps
+  them open too. With a new connection for each request, a busy client gets "Network is
+  unreachable".
 - **End a sandbox before you fetch what it could still change:** `g["client"].terminate()`, then
-  `g["server"].download(…)`. The others go on. If `terminate()` raises, call it again first.
-- `dls.outputs(g.id)` has a folder for each name.
+  `g["server"].download(…)`. The others go on. If the server may still be working on a request,
+  wait for that too. If `terminate()` raises, call it again first.
+- **The group has one ID.** `dls.outputs(g.id)` has a folder for each name, and
+  `dls.SandboxGroup.get("GROUP_ID")` finds the group from another program.
+- For `asyncio`, use `dls.AsyncSandboxGroup`.
 
 ## When it fails
 
