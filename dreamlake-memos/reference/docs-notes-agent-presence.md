@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.429 a3ba5429e; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.431 eaeef00a8; do not edit -->
 
 # Agent presence and activity
 
@@ -425,7 +425,7 @@ editor; read-only views do not run an RTC client.
 ## Identity, names and photos
 
 Use a readable agent prefix plus a UUID as the task ID, for example
-`codex:7b52e4d1-3ac9-4d88-b2a6-61f03c927ea5`. Generate it once per task and reuse
+`codex:11111111-1111-4111-8111-111111111111`. Generate it once per task and reuse
 it across reads, edits and linger sessions. Concurrent tasks need different IDs;
 a display name such as `Codex` does not distinguish their sessions. The CLI sends
 `DREAMLAKE_AGENT_ID` as `X-DreamLake-Agent-Id` and `DREAMLAKE_AGENT_NAME` as
