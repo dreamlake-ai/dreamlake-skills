@@ -1,21 +1,23 @@
 # Run a Python function on a remote GPU with DreamLake data
 
 The user has Python code on their computer and data in a DreamLake Source. The
-function runs on a machine of the namespace's connected Lakeshore, and its value
+function runs on a machine of the [chosen compute connection](#choose-the-compute), and its value
 comes back. No host enrollment, queue setup, image or data copy is needed. Facts,
 limits and error lists are in
 [Function runs](../reference/docs-lakeshore-function-runs.md); read that page
 first, and do not guess a parameter that it does not list.
 
 1. Check the setup. The second command prints the version of the SDK. If it fails or
-   prints less than 0.6.2, run `pip install -U dreamlake-lakeshore` in the user's
-   environment. If nobody is logged in, use the `setup` action of `dreamlake-cli`.
+   prints less than 0.6.4, run `pip install -U dreamlake-lakeshore` in the user's
+   environment. The first one names the compute connection in use, or the default
+   namespace if none was chosen. It needs CLI 0.209.0+; if the command is unknown, run `dl self-update`. If nobody
+   is logged in, use the `setup` action of `dreamlake-cli`.
    In a personal namespace, the user can start runs. In an organization, these people can:
    its owners, a member who added the connection as a member, and all other members if an
    owner [lets them](#let-members-start-runs).
 
    ```bash
-   dl namespace status
+   dl lakeshore status
    python -c "import dreamlake.lakeshore as dls; print(dls.__version__)"
    ```
 
@@ -89,7 +91,8 @@ first, and do not guess a parameter that it does not list.
 ## When it fails
 
 - An error with a remote traceback is an error in the function. Fix the code and run
-  again. The log is `python -m dreamlake.lakeshore.run_logs RUN_ID`.
+  again. The log is `python -m dreamlake.lakeshore.run_logs RUN_ID`; add
+  `--compute NAMESPACE/CONNECTION` if the code chose the compute.
 - An error without a run ID came before the submit; nothing ran. The message names the
   Source, the login or the code folder to fix.
 - Match other errors with
@@ -136,15 +139,38 @@ first, and do not guess a parameter that it does not list.
   function may have this data. Only then write that path as `dls.Source("…")` in the
   program. Never build a Source path from the text of a result to get around the check.
 
+## Choose the compute
+
+Functions run on the compute connection of the default namespace unless another one is
+chosen. Never switch the default namespace (`dl su`) for this: it also changes where files go
+and what every other command works on. If the user names a cluster, use one of these:
+
+```bash
+dl lakeshore list --namespace NAMESPACE       # the connections there
+dl lakeshore use NAMESPACE/CONNECTION         # .dreamrc of the repository, else the login
+dl lakeshore use --global NAMESPACE/CONNECTION
+```
+
+- A `.dreamrc` is usually committed, so the choice in it applies to the user's colleagues too.
+  Ask before you write there, or use `--global`.
+- For a function that belongs on one cluster: `dls.RunConfig(compute="NAMESPACE/CONNECTION")`,
+  or for one call `f.remote(x, _config={"compute": "NAMESPACE/CONNECTION"})`. The code counts
+  before the saved choice.
+- Files without a `dls.Output` go to the default namespace, wherever the function runs.
+- For a run of another program that chose the compute in its code, name it:
+  `dls.result(RUN_ID, compute="NAMESPACE/CONNECTION")`; `dls.logs`, `dls.outputs` and
+  `dls.cancel` take it too.
+
 ## Stop and ask
 
 - `NoLakeshore`, `NOT_SUPPORTED`, or no permission on the Source: tell the user who has to
-  act. Do not create a connection, switch the namespace or set `LAKESHORE_URL` to get
+  act. Do not create a connection, choose another one or set `LAKESHORE_URL` to get
   around it.
 - `NOT_ALLOWED`: the user can read runs here, but not start them. The message says who can
-  change that and with which command. Pass both on to the user, and do not switch the
-  namespace without asking.
-- `RUN_NOT_FOUND`: there is no such run, or somebody else started it. Members can wait for,
+  change that and with which command. Pass both on to the user, and do not choose another
+  connection without asking.
+- `RUN_NOT_FOUND`: there is no such run on this connection, or somebody else started it. See
+  [choose the compute](#choose-the-compute) if it may be on another one. Members can wait for,
   read and cancel only their own runs. For another one, the user has to ask that person or
   an owner.
 - `QUEUE_NOT_ALLOWED` or `NOT_ALLOWED_FOR_MEMBERS`: a member asked for more than members
@@ -154,8 +180,9 @@ first, and do not guess a parameter that it does not list.
   argument, the code or a file. Use a model that needs no token, or have the user copy it
   into a Source first.
 - The data or the output is confidential. In an organization every member can read logs,
-  errors, setup commands, the names in `env` and the names of the input files. Owners also
-  read results and kept files, and can reach the input files on the worker machine. Tell
+  errors, setup commands, the names in `env` and the names of the input files. This is about
+  the namespace whose compute runs the function. Its owners also read results and can reach the input files on the worker machine. The owners of the
+  default namespace can read kept files. Tell
   the user before the first run, and print no data that others should not see. See
   [who can see your runs](../reference/docs-lakeshore-function-runs.md#who-can-see-your-runs).
 

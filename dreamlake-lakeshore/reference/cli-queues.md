@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.207.0 2263d335; do not edit -->
 
 # Mount a queue server
 
@@ -27,6 +27,8 @@ personal queue mount when that inspection registration is needed.
 These are not disjoint machine categories. The same Host can support general
 development and also run one or more queue-consuming worker processes. A queue
 mount's inability to Add Host does not mean Add Host is globally unavailable.
+Function runs go only to machines that an owner has made
+[compute nodes](#choose-which-machines-run-functions).
 
 ## Configure optional queue inspection access
 
@@ -106,8 +108,8 @@ All commands support `--namespace <DreamLake namespace>` and `--json`.
 `--offset`.
 
 This first slice registers a server and reads its collections. Job submission
-and changes to queues or workers are separate work. For direct Python queue
-usage, see the [dreamlake-lakeshore Python SDK](https://docs.dreamlake.ai/lakeshore/quickstart).
+and changes to queues or workers are separate work. To run a Python function on a
+connected server, see [Function runs](https://docs.dreamlake.ai/lakeshore/function-runs).
 
 ## Ownership, execution, and namespace names
 
@@ -203,6 +205,33 @@ that, not the requested one.
 Only future claims change. A job the worker already claimed keeps running; cancel
 it separately if needed. A long poll already in progress stops claiming at its
 next attempt. Changing the switch needs `lakeshore:use` on the mount.
+
+## Choose which machines run functions
+
+> Requires a Lakeshore control plane and a DreamLake server that know compute
+> nodes. Otherwise the command says so, and nothing changes.
+
+A machine is only a host until an owner makes it a compute node: a machine that
+is meant to serve function runs. Take the worker ID from `dl queues workers lab`,
+where the column `compute_node` shows which workers are compute nodes:
+
+```bash cli-help="queues worker-compute"
+dl queues worker-compute lab WORKER_ID --namespace geyang
+dl queues worker-compute lab WORKER_ID --namespace geyang --enable
+dl queues worker-compute lab WORKER_ID --namespace geyang --disable --json
+```
+
+Without a flag, the command shows the current value. If the machine is a compute
+node and gets no function runs now, it also says why, for example that the
+machine is offline or that its worker offers no container resources. The switch
+alone does not make a worker offer resources; that is part of the worker’s own
+configuration.
+
+The value survives restarts and updates of the worker. It is off again after an
+owner removes the worker or revokes its keys, and for a new enrollment. After
+`--disable`, runs that are already on the machine go on. Commands that somebody
+starts on the machine by name work either way. Changing the switch needs
+`lakeshore:use` on the mount, as for `worker-claims`.
 
 ## Pin a worker to dedicated queues
 

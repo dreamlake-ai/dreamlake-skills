@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.207.0 2263d335; do not edit -->
 
 # Host enrollment
 
@@ -11,7 +11,9 @@ an authorized execution connection owned by the same DreamLake namespace as the
 host name prefix; choose that connection before [enrollment](#enrollment).
 
 A Runtime worker is a process that associates with a queue and consumes jobs.
-The same Host can be used for development and run worker processes. Configure
+The same Host can be used for development and run worker processes. It gets no
+function runs until an owner makes it a
+[compute node](cli-queues.md#choose-which-machines-run-functions). Configure
 worker queue association and consumption separately, then verify an actual job
 completes; Host online status does not establish Runtime worker readiness. A
 queue mount is client queue-access configuration, not Host or worker registration.

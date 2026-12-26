@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.397 f6a84498b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.414 745693397; do not edit -->
 
 # Enroll a host
 
@@ -40,6 +40,35 @@ and machine identity. See [connection authorization](https://docs.dreamlake.ai/l
 Do not use a Vault-backed queue mount ID: an online mount still returns HTTP 409
 `queue_mount_execution_unsupported`. A cross-owner connection ID can return
 `lakeshore_not_found`. See [connection selection](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake).
+
+### Compute nodes
+
+A machine that you connect is a host: you can open terminals and run commands on
+it. [Function runs](docs-lakeshore-function-runs.md) go only to **compute nodes**, the
+machines that an owner has switched on for them. For every new machine, this is off.
+A compute node also needs Docker, and a worker with function runs turned on in its
+configuration.
+
+As an owner, find the worker's ID in the list, then switch it on or off:
+
+```bash
+dl queues workers <connection> --namespace <namespace>
+dl queues worker-compute <connection> <worker-id> --enable --namespace <namespace>
+dl queues worker-compute <connection> <worker-id> --disable --namespace <namespace>
+```
+
+Without a flag, `worker-compute` shows the setting. If a compute node gets no
+function runs at the moment, it also says why, for example because the machine is
+offline. If `dl` does not know the command, run `dl self-update`.
+
+On the website, open `https://dreamlake.ai/<namespace>/topology` and select the
+worker. Its page has the same switch, **Compute node**. The page of a queue lists
+the compute nodes that serve it.
+
+When you switch a compute node off, the runs on it go on, and new ones go to the
+other compute nodes. If none is left, new runs are refused. Terminals, and commands
+that somebody starts on the machine, work with both settings. Restarts and updates
+keep the setting. It is off again if you remove the worker or enroll the machine anew.
 
 ### Pending control-plane change: SSH access for the enrolling owner
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/providers.md at 0.202.11 5fe3a646; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/providers.md at 0.207.0 2263d335; do not edit -->
 
 # Provider registrations
 
@@ -12,6 +12,13 @@ scoped provider access where needed). The control-plane/service IAM role is for
 service infrastructure: do not use or broaden it for launches. Ambient service
 credentials, an operator Vault IAM user, or direct hosted-backend provider
 execution are not substitutes for the configured server.
+
+**Exception:** a [function run](https://docs.dreamlake.ai/lakeshore/function-runs)
+(`@dls.udf` with `.remote()`, `.submit()` or `.map()`) goes to a worker on a machine that is
+already enrolled. It starts no machine and provisions nothing, so this boundary does not
+apply to it. Nothing changes for enrolling or starting machines, or for an
+[elastic queue](https://docs.dreamlake.ai/lakeshore/queues/elastic), which can start machines
+for waiting runs.
 
 Verify the selected server, its user configuration, execution identity and the
 deployed routing before any launch or provisioning action. If that route is
