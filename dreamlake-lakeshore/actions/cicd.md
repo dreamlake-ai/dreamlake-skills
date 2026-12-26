@@ -6,7 +6,7 @@ what each run did. Authenticate and select the intended environment first (the
 evidence contract and every limit are in the
 [product guide](../reference/docs-lakeshore-cicd.md); commands and flags are in
 the [CLI reference](../reference/cli-cicd.md). These commands need CLI
-0.212.0 or later; check `dl cicd --help`
+0.213.0 or later; check `dl cicd --help`
 before using them. A `github_runners_disabled`
 answer means the server has the integration off: stop and report that; there
 is no other route.
@@ -49,9 +49,8 @@ namespace registered).
 
 ## Connect GitHub
 
-Any member of the namespace can do this and the steps below. No admin is needed.
-On `403 access_rule`, an owner has limited it to some teams: show the user the message
-and stop.
+Any member of the namespace can do this and the steps below. On GitHub, the user must
+be an admin of every repository they select (`403 installation_not_managed` if not).
 
 1. `dl cicd github installations NS`. If the repository's organization or
    account is not bound, run `dl cicd github connect NS` and give the user the
@@ -133,9 +132,8 @@ An evaluation on a DreamLake machine needs no step for this, and no `--out` or
 
 - Each start is written to Dash while the job runs, if the trust lists exactly one
   Dash project to write to. With several, add `--dash NS/PROJECT`.
-- After the job, the machine keeps every folder with a `cicd.json` report, and JUnit
-  XML files. Evaluations and Dash link each start to each other.
-- Any other program must list its files itself, in `$DREAMLAKE_RESULTS_PATH`. Follow
+- After the job, the machine keeps every folder with a `cicd.json` report. Evaluations and Dash link each start to each other.
+- Any other program, such as pytest with a JUnit file, must list its files itself, in `$DREAMLAKE_RESULTS_PATH`. Follow
   [Declare evidence](../reference/docs-lakeshore-cicd.md#declare-evidence). The
   machine then keeps only that list, so do not add one to an evaluation.
 
