@@ -18,7 +18,11 @@ Use `--no-python` for an asset-only bundle. In an existing project, run `dl bund
 
 Keep entries together when they release together. Pin independently released
 assets in `deps`. For an asset-only repo, keep its model and resource paths
-beside `bundles.json`, such as `robots/arm/`. For a Python repo, use this layout.
+beside `bundles.json`. Init makes the recommended folders (`assets/<group>/<id>/`,
+`scenes/`, `envs/`, `tasks/`, `collections/`, `generators/`, `licences/`): use them for
+a new bundle, and keep the layout of an existing one. Give variants of one asset
+a common name prefix so that a collection can select them. For a Python repo, use
+this layout.
 
 ```text
 tabletop/
