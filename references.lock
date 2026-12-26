@@ -1338,6 +1338,7 @@
         "sha256": "5f79f9fafabcdad5b076b1d2345ec5055c231b5f13bd58800ad957c1564f3f71"
       }
     ],
+    "dreamlake-runbooks": [],
     "dreamlake-scenes": [
       {
         "url": "https://docs.dreamlake.ai/scene-generation",

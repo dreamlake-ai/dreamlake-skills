@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.25.1",
+  "version": "v2026.12.26",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain agents, organize agents and sessions in folders and Bindrs, use resource APIs, arrange Threads, run authorized remote commands, manage Assistant connections, act in connected apps such as Gmail or Slack, and delegate to the user’s DreamBot.",
@@ -108,6 +108,15 @@
       "requires": [],
       "tools": null,
       "files": 5
+    },
+    "dreamlake-runbooks": {
+      "description": "Find a written runbook in a repository, Project or Memo, follow it step by step and stop where a person is needed; write a new runbook or correct one after a run.",
+      "requires": [
+        "dreamlake-cli",
+        "dreamlake-memos"
+      ],
+      "tools": null,
+      "files": 4
     },
     "dreamlake-scenes": {
       "description": "Build, validate and publish MuJoCo (MJCF) and URDF scenes on DreamLake: source and measure assets, derive placements, author the base scene, compose layered stacks, validate physics per body, package, push, preview, pull back byte-identical, version, delete and restore.",
