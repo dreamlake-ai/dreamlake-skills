@@ -20,10 +20,9 @@ open step with `how.cli`, `how.api`, `how.ui` and, when a person must act,
 
 1. Run `dl cicd status NS --json`. If `ready` is true, hand the developer the
    `workflow` line and stop: it names every usable `runs-on` label (ask which
-   fits the job, or match the spec in `platform show`) and the evidence
-   contract. `results.json` is the manifest of files to keep; CI/CD does not
-   read a result format or compare runs, so the job's own steps decide whether
-   it passes. `route` is the path being followed
+   fits the job, or match the spec in `platform show`) and how to
+   [keep the results](#keep-the-results). The job's own steps decide whether it
+   passes. `route` is the path being followed
    (DreamLake GPU once enabled or when nothing else has started); `readyVia`
    says which one is ready.
 2. Do `next`: run its `how.cli` after filling every `<placeholder>` from the
@@ -116,6 +115,25 @@ before writing a launch layer: ask only for resources one node has.
    new runners for its labels: confirm first. `runner_pool_busy` means jobs
    still need it; wait for them, do not retry in a loop.
 5. Hand the developer `runs-on: <pool label>` and the same two guide sections.
+
+## Keep the results
+
+An evaluation on a DreamLake machine needs no step for this, and no `--out` or
+`--dash`:
+
+```yaml
+- run: dl login --github NS
+- run: dl bundle pull NS/BUNDLE -o tasks
+- run: vuer-lab --bundle tasks --task TASK evaluate policy.py
+```
+
+- Each start is written to Dash while the job runs, if the trust lists exactly one
+  Dash project to write to. With several, add `--dash NS/PROJECT`.
+- After the job, the machine keeps every folder with a `cicd.json` report, and JUnit
+  XML files. Evaluations and Dash link each start to each other.
+- Any other program must list its files itself, in `$DREAMLAKE_RESULTS_PATH`. Follow
+  [Declare evidence](../reference/docs-lakeshore-cicd.md#declare-evidence). The
+  machine then keeps only that list, so do not add one to an evaluation.
 
 ## Log in from GitHub Actions
 
