@@ -1,0 +1,10 @@
+{
+  "name": "dreamlake-runbooks",
+  "description": "Find a written runbook in a repository, Project or Memo, follow it step by step and stop where a person is needed; write a new runbook or correct one after a run.",
+  "requires": [
+    "dreamlake-cli",
+    "dreamlake-memos"
+  ],
+  "docs": [],
+  "tools": null
+}

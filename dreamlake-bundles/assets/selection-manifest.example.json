@@ -31,7 +31,7 @@
       "bundle": "example-org/kitchen-props",
       "requestedVersion": 4,
       "q": "cup",
-      "kind": "object",
+      "kind": "entity",
       "indexed": {
         "version": 4,
         "rootHash": "blake3:<from the response>",
@@ -51,7 +51,7 @@
     {
       "indexedRef": "example-org/kitchen-props@4#cup-small-a01",
       "effectiveHash": "blake3:<from the hit>",
-      "kind": "object",
+      "kind": "entity",
       "native": {
         "title": "Small cup",
         "sourceIds": ["cup_small_a01"],
