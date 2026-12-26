@@ -2,7 +2,8 @@
 
 The user has Python code on their computer and data in a DreamLake Source. The
 function runs on a machine of the [chosen compute connection](#choose-the-compute), and its value
-comes back. No host enrollment, queue setup, image or data copy is needed. Facts,
+comes back. No host enrollment, queue setup, image or data copy is needed. If each step
+depends on the output of the last one, use a [sandbox](sandboxes.md) instead. Facts,
 limits and error lists are in
 [Function runs](../reference/docs-lakeshore-function-runs.md); read that page
 first, and do not guess a parameter that it does not list.
@@ -156,6 +157,9 @@ dl lakeshore use --global NAMESPACE/CONNECTION
 - For a function that belongs on one cluster: `dls.RunConfig(compute="NAMESPACE/CONNECTION")`,
   or for one call `f.remote(x, _config={"compute": "NAMESPACE/CONNECTION"})`. The code counts
   before the saved choice.
+- Another namespace may [share a connection](lakeshore.md#share-a-connection-with-another-namespace)
+  with the user's. The code and the data then go to machines of other people, whose members can
+  read the log. Ask before you choose it.
 - Files without a `dls.Output` go to the default namespace, wherever the function runs.
 - For a run of another program that chose the compute in its code, name it:
   `dls.result(RUN_ID, compute="NAMESPACE/CONNECTION")`; `dls.logs`, `dls.outputs` and

@@ -1,6 +1,6 @@
 ---
 name: dreamlake-lakeshore
-description: Run a Python function on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CT jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CT runner task. Not for uploads, Memos, artifacts, scenes or datasets.
+description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CT jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CT runner task. Not for uploads, Memos, artifacts, scenes or datasets.
 ---
 
 # DreamLake Lakeshore and compute
@@ -18,7 +18,7 @@ or service IAM, substitute ambient service credentials or an operator Vault IAM
 user, or execute provider launches directly from the hosted backend. If that
 route is missing or unverified, stop new launch and provisioning actions and
 report the gap; read-only inspection may continue. The full rule is in [machines](actions/machines.md).
-**Exception:** a [function run](actions/function-runs.md) (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) goes to
+**Exception:** a [function run](actions/function-runs.md) (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) or a [sandbox](actions/sandboxes.md) goes to
 a worker on a machine that is already enrolled. It starts no machine and provisions nothing, so this rule does not apply.
 Nothing changes for enrolling or starting machines, or for an elastic queue, which can start machines for waiting runs.
 
@@ -27,7 +27,8 @@ Nothing changes for enrolling or starting machines, or for an elastic queue, whi
 | Request | Action |
 | --- | --- |
 | Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch`, `runner=` or `image=` | [function runs](actions/function-runs.md) |
-| Connect Lakeshore: Add Host, Runtime workers, queue mounts, shared connection upkeep | [lakeshore](actions/lakeshore.md) |
+| Run commands one after the other in a remote container that stays open (`dls.Sandbox`) | [sandboxes](actions/sandboxes.md) |
+| Connect Lakeshore: Add Host, Runtime workers, queue mounts, connection upkeep; share a compute connection with another namespace | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
 | Hosts, IP addresses, system inventory, enrollments, Nymph upgrades, metrics, SSH/exec, power, catalog visibility, agent terminal sessions | [hosts](actions/hosts.md) |
 | Create a named tmux session, reopen an exact session reference, or author a tmux action directive | [tmux](actions/tmux.md) |
@@ -42,8 +43,7 @@ Nothing changes for enrolling or starting machines, or for an elastic queue, whi
 | Rename or relocate an existing Infrastructure registration (CLI, Python SDK or agent tools) | [move an Infrastructure registration](actions/infrastructure-move.md) |
 | "Connect AWS to DreamLake" with the curated starter | [connect-aws](actions/connect-aws.md) |
 
-Each action is one task: commands first, exceptions after. Flag detail is in
-`reference/` or `dl <command> --help`.
+Each action is one task. Flag detail is in `reference/` or `dl <command> --help`.
 
 ## Boundaries
 

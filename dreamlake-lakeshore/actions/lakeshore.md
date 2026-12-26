@@ -86,6 +86,30 @@ runs there go on and new ones need another compute node; if none is left, they a
 The website has the same switch on the worker's page at
 `https://dreamlake.ai/NAMESPACE/topology`. If `dl` does not know the command, update it.
 
+## Share a connection with another namespace
+
+Everybody in the other namespace can then start function runs and open sandboxes on the user's
+machines (CLI CLI_VERSION+). Do this only if the user is an owner and names both the connection
+and the other namespace.
+
+```bash
+dl lakeshore share NAMESPACE/CONNECTION --with OTHER_NAMESPACE
+dl lakeshore shares NAMESPACE/CONNECTION
+dl lakeshore unshare NAMESPACE/CONNECTION --with OTHER_NAMESPACE
+```
+
+- Without a terminal, `share` changes nothing. It prints what a share means and whose namespace it
+  is. Show the user that text. Add `--yes` only after the user agrees to it.
+- `It is not known whether the change was made`: run `shares` before you try again.
+- After `unshare`, runs that are already there go on. Whoever started one can still cancel it.
+- The other side sees the connection with `dl lakeshore list --shared` and
+  [chooses it](function-runs.md#choose-the-compute). It is never chosen by itself.
+
+Who sees what, and which connections can be shared, is in
+[Share a connection](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#share-a-connection-with-another-namespace).
+To let the members of the own organization start runs, see
+[let members start runs](function-runs.md#let-members-start-runs).
+
 ## Queue mount: client access configuration
 
 Use the [queue reference](../reference/cli-queues.md) to inspect resources. Reuse an

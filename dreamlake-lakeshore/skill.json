@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-lakeshore",
-  "description": "Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
+  "description": "Run Python functions or sandboxes on remote GPUs with DreamLake data, and operate the compute: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
   "requires": [
     "dreamlake-cli",
     "dreamlake-memos",
