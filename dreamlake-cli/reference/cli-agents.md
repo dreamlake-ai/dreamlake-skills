@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Agents
 
@@ -68,7 +68,7 @@ relative path in the request. For example, save this as `source-request.txt`,
 replacing `TEST_SOURCE_ID` with the ID of a disposable test Source you own:
 
 ```text
-Use Source file operations on namespace marvin, Source ID TEST_SOURCE_ID.
+Use Source file operations on namespace alice, Source ID TEST_SOURCE_ID.
 Under prefix workspaces/v1/agent-chat-test, create scene/manifest.json with
 exact content {} followed by a newline, using create-only semantics.
 If the path already exists, read it without overwriting it. Read back the file

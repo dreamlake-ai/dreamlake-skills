@@ -1,16 +1,16 @@
-<!-- generated from https://cli.dreamlake.ai/runs.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runs.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Tracked host runs
 
 `dl run` submits a persistent run to an enrolled host through the authenticated DreamLake API. The server and nymph must support tracked runs, the enrollment must be online, and the target must have `uv`. This client change does not deploy those services. Host enrollment and resource provisioning are separate steps.
 
 ```shell
-dl run --target fortyfive/bos14/bos14-ctrl \
+dl run --target my-team/lab/control \
   --include train.py --include pyproject.toml \
   --request-id train-trial-001 \
   --uv-run train.py --epochs 10
 
-dl run --target fortyfive/bos14/bos14-ctrl --no-wait \
+dl run --target my-team/lab/control --no-wait \
   --uvx --from ruff ruff --version
 ```
 

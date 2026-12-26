@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/scenes.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/scenes.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Scenes
 
@@ -53,8 +53,8 @@ dl scene push ./kitchen-g1 --allow-local
 Each push prints what was uploaded vs reused, and the web URL:
 
 ```txt file="output"
-✓ pushed geyang/cassie v2 — 20 files (1 uploaded 12.4 KB, 19 reused)
-  open:      https://dreamlake.ai/geyang/scenes/cassie
+✓ pushed bob/cassie v2 — 20 files (1 uploaded 12.4 KB, 19 reused)
+  open:      https://dreamlake.ai/bob/scenes/cassie
 ```
 
 The `open:` URL targets the **web app** of the active environment, not its

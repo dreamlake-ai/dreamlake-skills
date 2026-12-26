@@ -49,7 +49,7 @@ Enable TASKS_ENABLED=true only after tasks:ensure-indexes succeeds. Startup veri
 UI: /:namespace/tasks?project=:slug and /:namespace/tasks/:id?project=:slug. Folder outline, waterfall, explicit start/end/status/progress controls, reorder/move, soft delete/restore, linked Memos and event history. Display **title** + blurb. Open recorded work uses a striped bar to now; unknown start/end are not fabricated. Refresh reads the current projection.
 
 ```markdown
-1. **Write recovery** — Safely retry a write. <!-- task: [write-recovery](https://dreamlake.ai/ge/tasks/TASK_ID?project=my-project) -->
+1. **Write recovery** — Safely retry a write. <!-- task: [write-recovery](https://dreamlake.ai/bob/tasks/TASK_ID?project=my-project) -->
 
    Parent-context detail belongs to this source Note.
 ```

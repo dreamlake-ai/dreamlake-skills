@@ -83,7 +83,7 @@ without a person at the keyboard, set two variables explicitly:
 | Variable | Why |
 |---|---|
 | `DREAMLAKE_API_KEY` | The identity the work is attributed to: an [API token](https://docs.dreamlake.ai/api-tokens) of the end user, so that the agent acts as them. In GitHub Actions, use a [trusted repository](https://docs.dreamlake.ai/lakeshore/cicd#trust-a-github-repository) instead |
-| `DREAMLAKE_REMOTE` | Which deployment to talk to; otherwise the CLI uses whatever environment is active on that machine |
+| `DREAMLAKE_REMOTE` | Which deployment to talk to; otherwise the CLI uses whatever environment is active on that machine. `DREAMLAKE_API_KEY` must be a token of that deployment, because a saved login goes only to its own server |
 
 ## Repository layout
 

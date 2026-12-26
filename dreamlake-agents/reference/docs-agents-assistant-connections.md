@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Assistant connections for agents
 
@@ -193,7 +193,7 @@ what you're asking for:
 |---|---|
 | Something for yourself ("send the result to my Slack"), a task result, an update in a channel | **DreamBot**, as a "DreamBot report for @you" in your DM with DreamBot or in a channel you and DreamBot are both in |
 | A message to another person | **DreamBot**, by [relay from Slack](#relaying-a-message-from-slack): mention that person to your DreamBot in Slack |
-| Speaking as yourself ("reply to Ge for me", "send it as me") | **Your own Slack account**, through your connected Slack app and its own approval rules |
+| Speaking as yourself ("reply to Alice for me", "send it as me") | **Your own Slack account**, through your connected Slack app and its own approval rules |
 
 A DreamBot post uses the same report rules as `dreambot -p --report` (see
 [Report a finished task to Slack](docs-agents-dreambot-local-agents.md#report-a-finished-task-to-slack)):

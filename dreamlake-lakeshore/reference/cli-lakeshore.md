@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Lakeshore resources
 
@@ -111,9 +111,9 @@ or its 24-hex id, and prints `config` in full.
 
 ## Permissions
 
-Read needs `ADMIN` or `READ`; **create, update and delete need `ADMIN`**. A
-member with `READ` gets a 403 on every write verb, which is why the CLI's 403
-messages name the verb rather than saying "forbidden".
+Every member may read and create rows, and change the **name and description**
+of any row. Its config, its secret and its deletion need the person who created
+it or an owner.
 
 ## Beyond CRUD
 

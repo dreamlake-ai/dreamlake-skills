@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Bundle CLI reference
 
@@ -239,8 +239,7 @@ A full push, including a dry run, warns when the payload appears to include loca
 
 ## Rename a bundle
 
-Renaming requires namespace admin authority, which personal namespace owners
-and organization owners have. Use the current canonical name and a bare new name.
+Every member of the namespace can rename a bundle. Use the current canonical name and a bare new name.
 
 ```bash cli-help="bundle rename"
 dl bundle rename example/lab-tools workshop-tools --json

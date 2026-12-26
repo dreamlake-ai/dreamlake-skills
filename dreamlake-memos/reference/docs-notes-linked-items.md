@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Linked memo items
 
@@ -16,8 +16,8 @@ Turn a list item into a memo while keeping the parent list compact.
 New Memo references use `:memo[full-id]`. Existing Markdown links remain supported:
 
 ```markdown
-1. :memo[6aa9951250d9de84058e8ebb]
-   - [ ] Discuss :memo[6aa989ea6aff1e1960afc51f] before the demo.
+1. :memo[0123456789abcdef0123101b]
+   - [ ] Discuss :memo[0123456789abcdef0123101c] before the demo.
 ```
 
 Use the full ID returned by DreamLake. After creation, copy the returned
@@ -44,8 +44,8 @@ The renderer also accepts saved `:note[<full-memo-id>]`,
 `#note:<full-memo-id>` and `:note{id="<full-memo-id>"}` references. Preserve existing
 source, attributes and fragments exactly; do not bulk-rewrite stored content.
 
-For an artifact, use `:artifact[geyang/pitch-deck]`; saved
-`:artifact{namespace="geyang" id="pitch-deck"}` and `#artifact:geyang/pitch-deck`
+For an artifact, use `:artifact[bob/pitch-deck]`; saved
+`:artifact{namespace="bob" id="pitch-deck"}` and `#artifact:bob/pitch-deck`
 remain supported. Brackets hold primary content; braces are only named attributes.
 This is the remark-directive Markdown extension convention, not core CommonMark;
 DreamLake defines resource semantics. Bare `:note{ID}` / `:artifact{namespace/id}`
@@ -63,11 +63,11 @@ Every path starts with the DreamLake namespace. Experiments ids are the ones in
 the Experiments URL, `/<namespace>/experiments/<project id>/<experiment id>`.
 
 ```markdown
-:dashboard[geyang/398712/baselines]
-:dashboard[geyang/398712]
-:experiment[geyang/398712/exp-3]
-:project[geyang/demo-project]
-:folder[geyang/demo-project/datasets/2026]
+:dashboard[bob/398712/baselines]
+:dashboard[bob/398712]
+:experiment[bob/398712/exp-3]
+:project[bob/demo-project]
+:folder[bob/demo-project/datasets/2026]
 ```
 
 - `:dashboard[<namespace>/<project id>/<folder path>]` shows that folder's

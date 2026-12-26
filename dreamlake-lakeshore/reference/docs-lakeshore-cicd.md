@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -7,7 +7,7 @@ minutes of compute per change. DreamLake lets a GitHub Actions job run on your
 DreamLake machines by changing one line of the workflow:
 
 ```yaml
-runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404   # a DreamLake GPU, or your own pool's label
+runs-on: dreamlake-gpu-rtx5090   # a DreamLake GPU, or your own pool's label
 ```
 
 The job can run on either of two kinds of machines:
@@ -58,7 +58,8 @@ bundle or write to Dash, [trust its repository](#trust-a-github-repository).
 
 ## Set up (once)
 
-Any member of the namespace can do this. Only GitHub asks for more: to connect it,
+Any member of the namespace can do this, unless an owner limited it with an
+[access rule](https://docs.dreamlake.ai/workspaces/access-rules). Only GitHub asks for more: to connect it,
 your GitHub user must be an admin of every repository you select. DreamLake records
 who made each change. Removing a pool, a connection or a trust deletes no stored
 result, and you can add it again.
@@ -128,7 +129,7 @@ Another spec on the same cluster (more time, another GPU type) is steps 3–6
 again with a different launch layer; another cluster is all six.
 
 ```bash
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider <slurm-provider-id> \
   --evidence-source <source-id> \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/shared/assets
@@ -160,18 +161,11 @@ that it is enabled for your namespace.
 
 | Label | Per job: GPU | CPU | Memory | Time limit | Price |
 | --- | --- | --- | --- | --- | --- |
-| `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $2.75 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtx5090-8h-ubuntu-2404` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $2.75 / GPU-hour |
-| `blacksmith-4vcpu-gpu-rtxpro6000-ubuntu-2404` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $3.50 / GPU-hour |
+| `dreamlake-gpu-rtx5090` | 1 × RTX 5090 | 8 | 32 GB | 2 h | $2.75 / GPU-hour |
+| `dreamlake-gpu-rtx5090-8h` | 1 × RTX 5090 | 8 | 32 GB | 8 h | $2.75 / GPU-hour |
+| `dreamlake-gpu-rtxpro6000` | 1 × RTX PRO 6000 | 8 | 32 GB | 2 h | $3.50 / GPU-hour |
 
-Machine names use `blacksmith-4vcpu-{machine-type}-ubuntu-2404`. Copy the exact
-label from Setup. This is a naming change: the provider's per-job specification
-above remains authoritative (the current GPU providers allocate 8 CPUs). Existing
-`dreamlake-gpu-*` labels remain compatibility aliases, including queued jobs;
-new workflows and examples should use the canonical names. Machine IDs, prices,
-namespace access, concurrency limits and evidence destinations are unchanged.
-These labels route to DreamLake's existing GPU providers. The ordinary
-`blacksmith-4vcpu-ubuntu-2404` CPU label is outside this integration.
+The older names, such as `blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404`, still work.
 
 - **Concurrency.** Each namespace runs a limited number of DreamLake GPU jobs
   at once (2 by default), and each machine type has a limit across all
@@ -288,7 +282,7 @@ env:
   DREAMLAKE_ACTIVITY: data-generation
 jobs:
   generate:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404
+    runs-on: dreamlake-gpu-rtx5090
 ```
 
 A value is literal text or `${{ inputs.<name> }}` (also with `|| 'fallback'`).
@@ -371,7 +365,7 @@ permissions:
   id-token: write # for dl login --github
 jobs:
   evaluate:
-    runs-on: blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404 # or a pool's label
+    runs-on: dreamlake-gpu-rtx5090 # or a pool's label
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -442,6 +436,61 @@ Set by default, unless the pool or your workflow sets them first:
 
 So `uv`, `pip`, Hugging Face and PyTorch downloads are paid once and reused
 by later runs without any setup in the workflow.
+
+### Run the job in a container image
+
+Name an image with GitHub's own `container:` syntax. The machine starts it with the
+GPU and runs every step in it:
+
+```yaml
+jobs:
+  evaluate:
+    runs-on: dreamlake-my-gpu # your machine's label
+    permissions:
+      contents: read
+      packages: read # for a private image on ghcr.io
+    container: ghcr.io/my-org/robot-sim:1.4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python evaluate.py
+```
+
+An image on ghcr.io is read with the job's own GitHub token. For another private
+registry, set `container.credentials` from repository secrets. Your checkout, the
+caches, `DREAMLAKE_RUN_DIR` and the variables above work as they do without a
+container, and results are found the same way.
+
+A machine without usable Docker runs the image with Apptainer, which must be installed
+on its nodes. Then these limits apply:
+
+- **No root.** Steps run as the machine's user, so `apt-get install` fails. Put
+  packages in the image. `pip install` and `npm install` work.
+- **What the image must have.** A shell (`sh`), `git` for a full checkout, and
+  `libegl1` for headless rendering. The `uv` that DreamLake adds to `PATH` is not in
+  the container.
+- **The first use on a node is slow.** The image is downloaded and converted: about
+  half a minute for `python:3.12`, about three minutes for a 4 GB PyTorch image. Later
+  jobs on that node start it in seconds.
+- **Images kept.** Up to 100 GB in the node cache, the least recently used removed
+  first. DreamLake GPU has one node cache for each namespace; pools that run as the same
+  cluster account share one.
+- **Free disk.** Older images also go when less than 40 GB would stay free on the node.
+  An image that a running job uses stays. A job is refused only when less than 10 GB
+  would stay free while its image is prepared, which takes about four times the download
+  size. If images of several jobs do not fit together, the later job waits.
+- **Access is checked for every job**, also when the image is already on the node, so
+  the registry must be reachable.
+- **Not available:** `services:`, `container.ports`, `uses: docker://…`, actions built
+  from a Dockerfile, and `container.options` other than `--gpus`, `--shm-size` and
+  `--ipc`. A port that a step opens is reachable on the machine without `ports`.
+- **`container.volumes`** may name only the job's own folders: its checkout, run folder
+  and caches. A pool's owner allows more in the pool's `env`, as
+  `DREAMLAKE_CONTAINER_MOUNTS: /data:/models`.
+- **Not a security boundary.** A container does not protect the machine or other jobs
+  from the code in it. Use images you trust.
+
+A pool's `env` can also change two of these numbers: `DREAMLAKE_IMAGE_CACHE_GB` (100) and
+`DREAMLAKE_NODE_CACHE_MIN_FREE_GB` (40).
 
 ## Declare evidence
 
@@ -714,6 +763,8 @@ Two ways are supported by design:
 | --- | --- |
 | The job waits in GitHub for a runner | Check the run's routing with `dl cicd runs list`. |
 | `403 installation_not_managed` when you connect GitHub | Your GitHub user is not an admin of every selected repository. Ask an owner of the GitHub organization to connect it, or select fewer repositories. |
+| `403 access_rule` | An [access rule](https://docs.dreamlake.ai/workspaces/access-rules) of the organization does not let you change or run CI/CD here. The message says which team may. |
+| `409 repository_not_visible` | Access rules name repositories here, and DreamLake cannot see this one. Check the name, or add the repository to the DreamLake GitHub App. |
 | Routing `unbound` | The App installation is not bound to a namespace. Run `dl cicd github connect`. |
 | Routing `unmatched` | No pool or DreamLake GPU label covers every `runs-on` label. Check the machine catalog and `dl cicd pools list`. |
 | Waiting for a GPU | The namespace or the machine type is at its limit; the job starts when a slot frees. |
@@ -730,11 +781,16 @@ Two ways are supported by design:
 | Routing `rejected` | A public repository or an inactive installation. |
 | Waiting: the runner did not start; retrying | Starting the runner failed on something that passes (the cluster connection, GitHub, a busy provider), so DreamLake tries again on its own: up to six attempts over about 40 minutes. `dl cicd runs show` gives the runner `waiting` with the error code; the check says when the next attempt is. |
 | Runner `failed` | The runner could not be started: refused at once (access or setup), or after six failed attempts. The DreamLake check fails with the error code, and `dl cicd runs show` gives it too. GitHub keeps the job queued, so cancel the workflow run and re-run its failed jobs. |
+| `Executing the custom container implementation failed. Please contact your self hosted runner administrator.` | GitHub adds this line to every failed step in a [container](#run-the-job-in-a-container-image), also when only your command failed. The reason is in the lines above it. |
+| `… does not exist, or this job may not pull it` | The image name is wrong, or the job has no access. On ghcr.io give the job `permissions: packages: read` and give the repository access to the package; elsewhere set `container.credentials`. |
 | No evidence | The job wrote no `cicd.json` report in its checkout folder, and [declared no files](#declare-evidence). |
 | Evidence `failed` | The manifest was missing, unreadable or listed an invalid path. |
 | Evidence `pending` for long | The runner may still be flushing files, or the cluster connection blipped. DreamLake persists up to five attempts and resumes interrupted evidence collection after a server restart. |
 
 ## API
+
+Where the table says member, an [access rule](https://docs.dreamlake.ai/workspaces/access-rules) for
+`cicd.change` or `cicd.run` can limit it. The machines of CI/CD do not need `machines.launch`.
 
 | Method | Path | Permission |
 | --- | --- | --- |
@@ -764,7 +820,7 @@ Two ways are supported by design:
 | POST | `/namespaces/:ns/cicd/runs/:run/cancel` | member: cancel the run's GitHub workflow run (every job in it); `already: true` when it had finished |
 | GET | `/namespaces/:ns/cicd/runs/:run/comparison` | removed: always `410 comparison_removed` |
 | GET | `/namespaces/:ns/cicd/runners/:runner/page` | public (`DREAMLAKE_RUN_URL`): redirects to the run of the job the runner took, or to the namespace's Evaluations page |
-| GET | `/namespaces/:ns/cicd/dispatch/repositories?installationId=` | `lakeshore:read`: repositories the installation reaches, for Run workflow |
+| GET | `/namespaces/:ns/cicd/dispatch/repositories?installationId=` | `lakeshore:read`: repositories the installation reaches, for Run workflow. `id` is GitHub's number for the repository, which access rules use |
 | GET | `/namespaces/:ns/cicd/dispatch/workflows?installationId=&repository=` | `lakeshore:read`: the repository's active workflow files |
 | GET | `/namespaces/:ns/cicd/dispatch/branches?installationId=&repository=` | `lakeshore:read`: branches, default first (`null` when the App may not list them) |
 | GET | `/namespaces/:ns/cicd/dispatch/inputs?installationId=&repository=&workflow=&ref=` | `lakeshore:read`: whether the workflow at that ref can be run by hand and its declared inputs; `inputs: null` with a `reason` when the file cannot be read (`contents_permission_required`, `workflow_not_found`, `workflow_unreadable`); `jobs` gives each job's `runs-on` label sets (a literal matrix expands; `null` when an expression decides; `input`/`fallback` when a workflow_dispatch input decides, with its options as the sets) |

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/embeds.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/embeds.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Embeds and query arguments
 
@@ -22,15 +22,15 @@ the Memo. The value both enables the embed and sets its aspect ratio.
 the ratio. This is the default model; it responds when the Memo panel resizes.
 
 ```markdown
-:artifact[geyang/dashboard]{embed="4:3"}
-:artifact[geyang/pitch-deck#slide-3]{embed="16:9"}
+:artifact[bob/dashboard]{embed="4:3"}
+:artifact[bob/pitch-deck#slide-3]{embed="16:9"}
 ```
 
 **Fixed width with ratio:** request a pixel width and derive height from the
 ratio. Width still shrinks to fit a narrower document.
 
 ```markdown
-:artifact[geyang/dashboard]{embed="4:3" width="640"}
+:artifact[bob/dashboard]{embed="4:3" width="640"}
 ```
 
 **Fixed height:** use an explicit height for a scrollable report or web page.
@@ -38,7 +38,7 @@ Height overrides the ratio; width remains responsive unless specified.
 
 ```markdown
 :preview[https://example.com/report]{title="Report" embed="true" height="480"}
-:artifact[geyang/dashboard]{embed="4:3" width="640" height="400"}
+:artifact[bob/dashboard]{embed="4:3" width="640" height="400"}
 ```
 
 **Content zoom:** the default `zoom="fit"` gives responsive content the embed's
@@ -82,7 +82,7 @@ Keep the artifact reference or page URL in brackets. Put embed options and
 content-specific query arguments together in braces:
 
 ```markdown
-:artifact[geyang/video-viewer]{embed="4:3" view="contact-sheet" columns="4" frames="12"}
+:artifact[bob/video-viewer]{embed="4:3" view="contact-sheet" columns="4" frames="12"}
 :preview[https://example.com/video]{embed="16:9" view="storyboard" start="30"}
 ```
 
@@ -100,7 +100,7 @@ For the first example, the artifact receives
 `art.`; do not prefix directive arguments. A fragment stays in the reference:
 
 ```markdown
-:artifact[geyang/video-viewer#scene-3]{embed="16:9" view="player" start="30"}
+:artifact[bob/video-viewer#scene-3]{embed="16:9" view="player" start="30"}
 ```
 
 Preview arguments are merged into the URL query. Brace arguments replace an

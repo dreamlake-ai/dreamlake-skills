@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/usage.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/usage.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Usage and billing
 
@@ -62,7 +62,7 @@ this namespace paid for in another workspace appear as their own rows, labeled
 
 ```bash cli-help="usage gpu runs"
 dl usage gpu runs --namespace acme-robotics
-dl usage gpu runs --namespace acme-robotics --job gh-184848445-151327984649
+dl usage gpu runs --namespace acme-robotics --job gh-91234567-48812345678
 dl usage gpu runs --namespace acme-robotics --all --json
 ```
 

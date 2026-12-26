@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Host enrollment
 
@@ -9,6 +9,9 @@ browser terminals and remote commands. It does not require creating a queue,
 mounting a queue server, or starting a queue consumer. The current backend uses
 an authorized execution connection owned by the same DreamLake namespace as the
 host name prefix; choose that connection before [enrollment](#enrollment).
+
+Every member of an organization may add hosts under its name. An owner can limit
+this with an [access rule](https://cli.dreamlake.ai/organizations#access-rules).
 
 A Runtime worker is a process that associates with a queue and consumes jobs.
 The same Host can be used for development and run worker processes. It gets no
@@ -194,8 +197,8 @@ the personal namespace unless `--namespace` is supplied; a full name already
 contains its namespace, and a conflicting flag is rejected.
 
 ```bash cli-help="hosts status"
-dl hosts status geyang/workstations/worker
-dl hosts status HOST_ID --namespace geyang --json
+dl hosts status bob/workstations/worker
+dl hosts status HOST_ID --namespace bob --json
 dl hosts status 'acme-robotics/lab/*' --plain
 dl hosts status 'acme-robotics/lab/*' --page 2 --page-size 100 --json
 ```
@@ -225,8 +228,8 @@ Exact `hosts status` and `hosts enrollments` lookups by ID or full name still wo
 List filters affect visibility, never authorization:
 
 ```bash
-dl hosts list --namespace geyang --all --archived include
-dl hosts list --namespace geyang --all --archived only
+dl hosts list --namespace bob --all --archived include
+dl hosts list --namespace bob --all --archived only
 ```
 
 `--all` controls connection state; `--archived` controls catalog visibility.
@@ -240,16 +243,16 @@ includes offline and archived hosts and rejects ambiguous matches. Partial names
 and wildcards are not accepted. Use the revision returned by the read; `0` below illustrates a record with no prior catalog changes.
 
 ```bash cli-help="hosts lifecycle"
-dl hosts lifecycle geyang/dev/my-host --json
-dl hosts lifecycle HOST_ID --namespace geyang --json
+dl hosts lifecycle bob/dev/my-host --json
+dl hosts lifecycle HOST_ID --namespace bob --json
 ```
 
 ```bash cli-help="hosts archive"
-dl hosts archive geyang/dev/my-host --request-id archive-example-1 --expected-revision 0 --json
+dl hosts archive bob/dev/my-host --request-id archive-example-1 --expected-revision 0 --json
 ```
 
 ```bash cli-help="hosts restore"
-dl hosts restore geyang/dev/my-host --request-id restore-example-1 --expected-revision 1 --json
+dl hosts restore bob/dev/my-host --request-id restore-example-1 --expected-revision 1 --json
 ```
 
 Every accepted new request increments the revision, including archiving an
@@ -284,8 +287,8 @@ host ID. The namespace rules match `hosts status`; wildcards are not accepted.
 This is read-only and does not retire, revoke, restart, or delete anything.
 
 ```bash cli-help="hosts enrollments"
-dl hosts enrollments geyang/workstations/worker
-dl hosts enrollments HOST_ID --namespace geyang --json
+dl hosts enrollments bob/workstations/worker
+dl hosts enrollments HOST_ID --namespace bob --json
 ```
 
 The output separates the host ID, canonical enrollment ID, and runtime machine
@@ -318,8 +321,8 @@ Select a host and an exact enrollment ID from `hosts enrollments`; the CLI does
 not choose an enrollment or combine readings across enrollments.
 
 ```bash cli-help="hosts metrics"
-dl hosts metrics geyang/workstations/worker --enrollment ENROLLMENT_ID
-dl hosts metrics HOST_ID --namespace geyang --enrollment ENROLLMENT_ID --resolution 60 --json
+dl hosts metrics bob/workstations/worker --enrollment ENROLLMENT_ID
+dl hosts metrics HOST_ID --namespace bob --enrollment ENROLLMENT_ID --resolution 60 --json
 ```
 
 Text shows the latest CPU percentage, RAM and disk bytes, source sample timestamp,
@@ -345,8 +348,8 @@ access, revoked enrollment, identity, or transport failures exit nonzero.
 ## Check observed action capability
 
 ```bash cli-help="hosts check"
-dl hosts check geyang/workstations/worker --enrollment ENROLLMENT_ID --action ssh
-dl hosts check HOST_ID --namespace geyang --enrollment ENROLLMENT_ID --action tracked-run --json
+dl hosts check bob/workstations/worker --enrollment ENROLLMENT_ID --action ssh
+dl hosts check HOST_ID --namespace bob --enrollment ENROLLMENT_ID --action tracked-run --json
 ```
 
 Both `--enrollment` and `--action` are required. The command reads the backend's
@@ -377,16 +380,16 @@ get `host_not_found`. Setting the target on one enrollment never changes any
 other.
 
 ```bash cli-help="hosts ripple-target get"
-dl hosts ripple-target get geyang/workstations/worker --enrollment ENROLLMENT_ID
-dl hosts ripple-target get HOST_ID --namespace geyang --enrollment ENROLLMENT_ID --json
+dl hosts ripple-target get bob/workstations/worker --enrollment ENROLLMENT_ID
+dl hosts ripple-target get HOST_ID --namespace bob --enrollment ENROLLMENT_ID --json
 ```
 
 ```bash cli-help="hosts ripple-target set"
-dl hosts ripple-target set geyang/workstations/worker --enrollment ENROLLMENT_ID --version v0.5.0
+dl hosts ripple-target set bob/workstations/worker --enrollment ENROLLMENT_ID --version v0.5.0
 ```
 
 ```bash cli-help="hosts ripple-target clear"
-dl hosts ripple-target clear geyang/workstations/worker --enrollment ENROLLMENT_ID
+dl hosts ripple-target clear bob/workstations/worker --enrollment ENROLLMENT_ID
 ```
 
 The host selector and `--namespace` follow `hosts metrics`; `--enrollment` is
@@ -439,13 +442,13 @@ enrollment), not process arguments or logs.
 For a Linux SSH target, check the account before enrollment:
 
 ```shell
-ssh bos14-ctrl 'systemctl --user show-environment >/dev/null && loginctl show-user "$(id -un)" -p Linger --value'
+ssh control 'systemctl --user show-environment >/dev/null && loginctl show-user "$(id -un)" -p Linger --value'
 ```
 
 If this prints `no`, enable lingering for that account:
 
 ```shell
-ssh bos14-ctrl 'loginctl enable-linger "$(id -un)"'
+ssh control 'loginctl enable-linger "$(id -un)"'
 ```
 
 If local policy denies this operation, ask the host administrator to enable it.
@@ -462,14 +465,14 @@ Add `--check-target` to read the target's prerequisites. It changes nothing on
 the target and does not contact the server:
 
 ```shell
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --dry-run --check-target
 ```
 
 ```text
 Target prerequisites, read from the target (nothing was changed there):
-  Target: linux, Unix user lucid
+  Target: linux, Unix user bob
     OpenSSL with Ed25519: ok
-    User lingering: missing - rerun without --dry-run and with --enable-linger (runs "sudo -n loginctl enable-linger lucid"), or run it there yourself
+    User lingering: missing - rerun without --dry-run and with --enable-linger (runs "sudo -n loginctl enable-linger bob"), or run it there yourself
     systemd user manager: ok
     sshd for web terminal: ok
     /run/sshd for web terminal: ok
@@ -511,13 +514,13 @@ on the target is on record. The JSON receipt carries the same as
 `linger: { user, changed, sudo }`.
 
 ```text
-User lingering: turned on for lucid on the target by this run (sudo -n loginctl enable-linger lucid)
-User lingering: turned on for lucid on the target by this run (loginctl enable-linger, without sudo)
-User lingering: already on for lucid; --enable-linger ran nothing
+User lingering: turned on for bob on the target by this run (sudo -n loginctl enable-linger bob)
+User lingering: turned on for bob on the target by this run (loginctl enable-linger, without sudo)
+User lingering: already on for bob; --enable-linger ran nothing
 ```
 
 ```shell
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --enable-linger
 ```
 
 Use `--lakeshore-id` when your namespace has multiple control-plane connections.
@@ -592,9 +595,9 @@ The JSON receipt is unchanged: read `webTerminal.status` (`ready`, `pending` or
 `disabled`).
 
 ```bash
-dl hosts enroll --local --name geyang/dev/my-mac --web-terminal
+dl hosts enroll --local --name bob/dev/my-mac --web-terminal
 # Enroll without browser shell access.
-dl hosts enroll --local --name geyang/dev/my-mac --no-web-terminal
+dl hosts enroll --local --name bob/dev/my-mac --no-web-terminal
 ```
 
 A [managed enrollment](#managed-enrollment) is the exception: with `--managed`,
@@ -613,15 +616,15 @@ the target, and it works with `--local` and `--ssh`.
 
 ```bash
 # A new host over SSH: managed, with web terminal and both grants.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 \
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 \
   --managed --web-terminal --allow upload,command-execution --yes
 # Read the target and show what a conversion would act on. Nothing is changed.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate --dry-run
 # Convert an existing standard enrollment in place.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate \
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate \
   --allow upload,command-execution --yes
 # A host that was moved or renamed on the server since it was enrolled.
-dl hosts enroll --ssh lucid@node-054 --name acme/lab/node-054 --from-name alice/lab/node-054 \
+dl hosts enroll --ssh bob@gpu-node-04 --name acme/lab/gpu-node-04 --from-name alice/lab/gpu-node-04 \
   --managed --migrate --dry-run
 ```
 
@@ -668,9 +671,9 @@ changes nothing and does not contact the server. Without `--migrate`,
 
 ```text
 Conversion of the existing standard enrollment, in place:
-  Local state: <state directory> (keyed to alice/lab/node-054; stays in place)
+  Local state: <state directory> (keyed to alice/lab/gpu-node-04; stays in place)
   Service: dreamlake-host-<id>.service; restarted once, definition unchanged
-  Machine ID: <machine-id>; label alice/lab/node-054
+  Machine ID: <machine-id>; label alice/lab/gpu-node-04
   Web terminal: on (unchanged)
   nymph.toml: one access_file line is added; every table is kept as written, including [file_explorer], [file_explorer.roots]
   Dropped tables: none
@@ -680,7 +683,7 @@ The receipt of a conversion reports the result:
 
 ```text
 Managed access: converted from a standard enrollment; allowed: upload, command-execution
-Local state stays keyed to alice/lab/node-054: <state directory>
+Local state stays keyed to alice/lab/gpu-node-04: <state directory>
 Kept as written: [file_explorer], [file_explorer.roots]
 Previous configuration: <state directory>/backup-unmanaged-<time>
 ```
@@ -714,9 +717,9 @@ metrics off.
 
 ```bash
 # Enroll without the metrics collector; later runs remember this choice.
-dl hosts enroll --local --name geyang/dev/my-mac --no-ripple
+dl hosts enroll --local --name bob/dev/my-mac --no-ripple
 # Install the collector on an existing enrollment.
-dl hosts enroll --local --name geyang/dev/my-mac --ripple
+dl hosts enroll --local --name bob/dev/my-mac --ripple
 ```
 
 The choice belongs to the enrollment and is stored on the target, next to the
@@ -894,29 +897,29 @@ These output changes require CLI 0.52.1.
 
 ```bash cli-help="hosts enroll"
 # Human-readable output (default).
-dl hosts enroll --local --name geyang/dev/my-mac
+dl hosts enroll --local --name bob/dev/my-mac
 # Structured output for scripts.
-dl hosts enroll --local --name geyang/dev/my-mac --json
+dl hosts enroll --local --name bob/dev/my-mac --json
 # Enroll without the Ripple metrics collector.
-dl hosts enroll --local --name geyang/dev/my-mac --no-ripple
+dl hosts enroll --local --name bob/dev/my-mac --no-ripple
 # Managed enrollment: a local access policy, with the named grants.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --allow upload,command-execution --yes
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --allow upload,command-execution --yes
 # Read the target and show what converting its standard enrollment would act on.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --managed --migrate --dry-run
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --managed --migrate --dry-run
 # Read the target's prerequisites without changing anything.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --dry-run --check-target
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --dry-run --check-target
 # Turn on user lingering with passwordless sudo if it is off, then enroll.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --enable-linger
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --enable-linger
 # Also install this CLI's version on the target.
-dl hosts enroll --ssh lucid@node-051 --name acme/lab/node-051 --install-cli
+dl hosts enroll --ssh bob@gpu-node-01 --name acme/lab/gpu-node-01 --install-cli
 # An IPv6 link-local target needs its zone ID.
-dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
+dl hosts enroll --ssh 'bob@fe80::1%en0' --name acme/lab/gpu-node-01
 ```
 
 A successful default summary starts with:
 
 ```text
-Registered geyang/dev/my-mac. Nymph is online.
+Registered bob/dev/my-mac. Nymph is online.
 Host ID: <host-id>
 Enrollment ID: <enrollment-id>
 Machine ID: <machine-id>
@@ -935,10 +938,10 @@ is added in CLI 0.52.0. No loopback connection or SSH credentials are needed.
 The default web terminal option additionally requires the system OpenSSH server.
 
 ```bash
-dl hosts enroll -n geyang/lab/current-computer --local --dry-run
-dl hosts enroll -n geyang/lab/current-computer --local \
+dl hosts enroll -n bob/lab/current-computer --local --dry-run
+dl hosts enroll -n bob/lab/current-computer --local \
   --request-id current-computer-001
-dl hosts status geyang/lab/current-computer --json
+dl hosts status bob/lab/current-computer --json
 ```
 
 `--local` is mutually exclusive with `--ssh` and SSH credential-saving options.
@@ -954,7 +957,7 @@ tracked-run support and `uv` available to the user service):
 
 ```bash
 printf 'import socket; print("Hello from", socket.gethostname())\n' > hello.py
-dl run --target geyang/lab/current-computer --include hello.py \
+dl run --target bob/lab/current-computer --include hello.py \
   --request-id local-hello-001 --timeout-seconds 60 --uv-run python hello.py
 ```
 
@@ -1018,22 +1021,22 @@ a real Mac against the deployed control plane.
 ## Register another computer
 
 ```shell
-dl hosts enroll -p fortyfive/bos14 -n bos14-ctrl --ssh bos14-ctrl
-dl hosts status fortyfive/bos14/bos14-ctrl --json
-dl hosts status 'fortyfive/bos14/*' --json
+dl hosts enroll -p my-team/lab -n control --ssh control
+dl hosts status my-team/lab/control --json
+dl hosts status 'my-team/lab/*' --json
 ```
 
 For configuration-only validation:
 
 ```shell
-dl hosts enroll -p fortyfive/bos14 -n bos14-ctrl \
-  --ssh bos14-ctrl --dry-run
+dl hosts enroll -p my-team/lab -n control \
+  --ssh control --dry-run
 
 # Equivalent full name, with structured output:
-dl hosts enroll -n fortyfive/bos14/bos14-ctrl \
-  --ssh '-i "/Users/ge/My Keys/key" \
-    -J ge@bastion.example.com \
-    -p 2222 geyang@bos14-ctrl.internal' --dry-run --json
+dl hosts enroll -n my-team/lab/control \
+  --ssh '-i "/Users/bob/My Keys/key" \
+    -J bob@bastion.example.com \
+    -p 2222 bob@control.lab.internal' --dry-run --json
 ```
 
 Names accept `namespace/group/host/user` (preferred) and legacy `namespace/group/host`. A matching explicit
@@ -1051,9 +1054,9 @@ including a zone ID, which a link-local address (`fe80::…`) needs. Brackets ar
 optional and are removed before the address is passed to `ssh`:
 
 ```shell
-dl hosts enroll --ssh 'lucid@fe80::a236:9fff:feb3:53f9%en7' --name acme/lab/node-051
-dl hosts enroll --ssh 'lucid@[fe80::a236:9fff:feb3:53f9%en7]' --name acme/lab/node-051
-dl hosts enroll --ssh '-p 2222 lucid@[2001:db8::10]' --name acme/lab/node-051
+dl hosts enroll --ssh 'bob@fe80::1%en0' --name acme/lab/gpu-node-01
+dl hosts enroll --ssh 'bob@[fe80::1%en0]' --name acme/lab/gpu-node-01
+dl hosts enroll --ssh '-p 2222 bob@[2001:db8::10]' --name acme/lab/gpu-node-01
 ```
 
 The zone ID is 1 to 32 letters, digits, dots, underscores or hyphens. The
@@ -1113,18 +1116,18 @@ Enrollment does not edit any other shell file to work around this.
 ## JSON input
 
 ```shell
-dl hosts enroll --config ./bos14-host.json --dry-run --json
+dl hosts enroll --config ./lab-host.json --dry-run --json
 ```
 
 ```json
 {
-  "name": "fortyfive/bos14/bos14-ctrl",
+  "name": "my-team/lab/control",
   "ssh": {
-    "host": "bos14-ctrl.internal",
-    "user": "geyang",
+    "host": "control.lab.internal",
+    "user": "bob",
     "port": 2222,
-    "identityFile": "/Users/ge/.ssh/bos14_ed25519",
-    "jumpHost": "ge@bastion.example.com",
+    "identityFile": "/Users/bob/.ssh/lab_ed25519",
+    "jumpHost": "bob@bastion.example.com",
     "options": { "ServerAliveInterval": "30" }
   }
 }
@@ -1165,18 +1168,18 @@ only suppresses progress. JSON/noninteractive calls never prompt automatically.
 
 ```shell
 # Re-enter the target password securely after enrollment (masked prompt).
-dl hosts enroll -n fortyfive/bos14/bos14-ctrl --ssh bos14-ctrl \
-  --save-credentials --target-password ge/bos14/login
+dl hosts enroll -n my-team/lab/control --ssh control \
+  --save-credentials --target-password bob/lab/login
 
 # Explicit, separate target and jump-key exports.
-dl hosts enroll -n fortyfive/bos14/bos14-ctrl --ssh '-J jump bos14-ctrl' \
-  --save-credentials --target-key ge/bos14/key=/secure/target-key \
-  --jump-key jump=ge/jump/key=/secure/jump-key
+dl hosts enroll -n my-team/lab/control --ssh '-J jump control' \
+  --save-credentials --target-key bob/lab/key=/secure/target-key \
+  --jump-key jump=bob/jump/key=/secure/jump-key
 
 # Automation: exact UTF-8 bytes from a protected file/pipe, never argv secrets.
-dl hosts enroll -n fortyfive/bos14/bos14-ctrl --ssh bos14-ctrl \
-  --save-credentials --target-password ge/bos14/login \
-  --password-fd ge/bos14/login=3 --json 3</secure/target-password
+dl hosts enroll -n my-team/lab/control --ssh control \
+  --save-credentials --target-password bob/lab/login \
+  --password-fd bob/lab/login=3 --json 3</secure/target-password
 ```
 
 Selecting a target never selects its jump credentials or other keys. Personal
@@ -1196,7 +1199,7 @@ or secret rereads:
 
 ```shell
 dl vault bind --host-id HOST_ID --enrollment-id ENROLLMENT_ID \
-  --entry-id ENTRY_ID --entry-revision 1 --role target --endpoint bos14-ctrl \
+  --entry-id ENTRY_ID --entry-revision 1 --role target --endpoint control \
   --kind password
 dl vault bindings --host-id HOST_ID --enrollment-id ENROLLMENT_ID
 ```
@@ -1237,12 +1240,12 @@ from dreamlake.host_credentials import HostCredential
 
 client = DreamLakeClient()
 result = client.hosts.enroll(
-    "fortyfive/bos14/bos14-ctrl", ssh="-J jump bos14-ctrl",
-    request_id="bos14-save-001", save_credentials=True,
+    "my-team/lab/control", ssh="-J jump control",
+    request_id="lab-save-001", save_credentials=True,
     credentials=[
-        HostCredential("target", "bos14-ctrl", "ge/bos14/login", "password",
+        HostCredential("target", "control", "bob/lab/login", "password",
                        password=getpass("Password to save: ")),
-        HostCredential("jump", "jump", "ge/jump/key", "private_key",
+        HostCredential("jump", "jump", "bob/jump/key", "private_key",
                        key_file="/secure/jump-key"),
     ],
 )
@@ -1279,7 +1282,7 @@ Provider configuration, launch layers, credentials and bootstrap prerequisites
 are the same as for `providers instances launch`.
 
 ```bash cli-help="hosts create"
-dl hosts create geyang/PROVIDER_ID --host-name geyang/dev/worker \
+dl hosts create bob/PROVIDER_ID --host-name bob/dev/worker \
   --layer development --request-id create-worker-01
 ```
 
@@ -1292,8 +1295,8 @@ Inspect the provider binding and cloud-observed power state before choosing a
 power operation. Use the exact enrollment ID reported by this command.
 
 ```bash cli-help="hosts power"
-dl hosts power geyang/dev/worker
-dl hosts power HOST_ID --namespace geyang --json
+dl hosts power bob/dev/worker
+dl hosts power HOST_ID --namespace bob --json
 ```
 
 Power commands apply to the machine, not just the Nymph process. They require a
@@ -1305,22 +1308,22 @@ Start, stop, restart and terminate preserve the Host catalog record and do not
 revoke enrollment credentials. `restart` uses the provider's reboot operation.
 
 ```bash cli-help="hosts start"
-dl hosts start geyang/dev/worker --enrollment ENROLLMENT_ID \
+dl hosts start bob/dev/worker --enrollment ENROLLMENT_ID \
   --request-id start-worker-01
 ```
 
 ```bash cli-help="hosts stop"
-dl hosts stop geyang/dev/worker --enrollment ENROLLMENT_ID \
+dl hosts stop bob/dev/worker --enrollment ENROLLMENT_ID \
   --request-id stop-worker-01
 ```
 
 ```bash cli-help="hosts restart"
-dl hosts restart geyang/dev/worker --enrollment ENROLLMENT_ID \
+dl hosts restart bob/dev/worker --enrollment ENROLLMENT_ID \
   --request-id restart-worker-01
 ```
 
 ```bash cli-help="hosts terminate"
-dl hosts terminate geyang/dev/worker --enrollment ENROLLMENT_ID \
+dl hosts terminate bob/dev/worker --enrollment ENROLLMENT_ID \
   --request-id terminate-worker-01 --volumes delete-on-termination
 ```
 
@@ -1343,12 +1346,12 @@ client with an authenticated host-key pin and a temporary per-session key.
 No inbound SSH port is required on the target for the Nymph relay path.
 
 ```bash cli-help="ssh"
-dl ssh geyang/dev/worker
-dl ssh HOST_ID --namespace geyang --enrollment ENROLLMENT_ID
+dl ssh bob/dev/worker
+dl ssh HOST_ID --namespace bob --enrollment ENROLLMENT_ID
 ```
 
 ```bash cli-help="hosts ssh"
-dl hosts ssh geyang/dev/worker --duration 900
+dl hosts ssh bob/dev/worker --duration 900
 ```
 
 Select an exact host by ID or full name. A single ready SSH enrollment is selected
@@ -1459,12 +1462,12 @@ with `Host API request failed (HTTP 503)` when the namespace has more than 100
 connectable enrollments; update the CLI.
 
 ```bash cli-help="exec"
-dl exec geyang/dev/worker -- uname -a
-dl exec geyang/dev/worker --timeout 30 -- sh -c 'printf "%s\n" "$HOME"'
+dl exec bob/dev/worker -- uname -a
+dl exec bob/dev/worker --timeout 30 -- sh -c 'printf "%s\n" "$HOME"'
 ```
 
 ```bash cli-help="hosts exec"
-dl hosts exec geyang/dev/worker -- python3 -c 'print("hello")'
+dl hosts exec bob/dev/worker -- python3 -c 'print("hello")'
 ```
 
 Place the remote command after `--`. Arguments are passed literally; invoke
@@ -1477,7 +1480,7 @@ are common, and CLI 0.167.0 and later explains each:
 | `dl exec host bash -c 'a; b'` | Without `--`, `-c` is read as an option of `dl exec`. The error now points at `--`. |
 
 ```shell
-dl exec geyang/dev/worker -- sh -c 'cd /tmp; ls | wc -l'
+dl exec bob/dev/worker -- sh -c 'cd /tmp; ls | wc -l'
 ```
  Output streams
 to local stdout/stderr and the command returns the remote exit status. SSH
@@ -1496,11 +1499,11 @@ has received this capability.
 
 ```bash cli-help="tmux new"
 # Create only; a pre-existing name is a conflict, never an attachment
-dl tmux new work --host geyang/dev/worker
+dl tmux new work --host bob/dev/worker
 # Omit the name to request a fresh generated name
-dl tmux new --host geyang/dev/worker
+dl tmux new --host bob/dev/worker
 # Explicitly attach to the result once creation succeeds
-dl tmux new work-2 --host geyang/dev/worker --open
+dl tmux new work-2 --host bob/dev/worker --open
 ```
 
 `new` creates a detached named session and prints its durable directive when
@@ -1531,7 +1534,7 @@ dl tmux open ':tmux[aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb/work]'
 
 ```bash cli-help="tmux list"
 # Read the last collected metadata; this does not trigger a scan
-dl tmux list --host geyang/dev/worker
+dl tmux list --host bob/dev/worker
 ```
 
 ```bash cli-help="tmux resolve"
@@ -1555,22 +1558,22 @@ redirect its old name through a reused numeric tmux ID. These references identif
 live terminals; `:session[ID]` identifies a separately saved agent conversation.
 Ephemeral browser shells do not receive durable tmux references.
 
-The command palette uses `/tmux new work --host geyang/dev/worker`. In notes and
-chat, `:tmux[new work --host geyang/dev/worker]` is an explicit creation action;
+The command palette uses `/tmux new work --host bob/dev/worker`. In notes and
+chat, `:tmux[new work --host bob/dev/worker]` is an explicit creation action;
 rendering or previewing it does not execute it. Activating it requests a new
 session. `:tmux[...enrollment/server/name...]` instead opens an existing named
 reference. The shared actions are `new`, `open`, `list` and `resolve`.
 
 Action arguments support single or double quote grouping and backslash escapes;
 there is no shell expansion, variable substitution, command substitution, pipe or
-redirect execution. For example, `new "work-item" --host geyang/dev/worker`
+redirect execution. For example, `new "work-item" --host bob/dev/worker`
 requests the literal name `work-item`. Quoting does not expand the allowed new-name
 character set; existing reference names retain their exact percent-encoded text. Unknown or repeated options and ambiguous
 host selections fail explicitly. CLI output and retry flags (`--json`, `--wait`,
 `--request-id`, `--open`) are CLI options, not directive action arguments.
 
 ```bash cli-help="hosts tmux new"
-dl hosts tmux new work --host geyang/dev/worker
+dl hosts tmux new work --host bob/dev/worker
 ```
 
 ```bash cli-help="hosts tmux open"
@@ -1578,7 +1581,7 @@ dl hosts tmux open ':tmux[aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb/work]'
 ```
 
 ```bash cli-help="hosts tmux list"
-dl hosts tmux list --host geyang/dev/worker
+dl hosts tmux list --host bob/dev/worker
 ```
 
 ```bash cli-help="hosts tmux resolve"
@@ -1598,7 +1601,7 @@ const result = await dl.tmux.create(enrollment, { requestId, name: 'work' });
 const operation = await dl.tmux.operation(enrollment, requestId);
 const reference = parseTmuxReference(':tmux[aaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbb/work]');
 const resolved = await dl.tmux.resolve(reference);
-const inventory = await dl.tmux.list('geyang', hostId, enrollment);
+const inventory = await dl.tmux.list('bob', hostId, enrollment);
 ```
 
 Creation calls `POST /terminal-references/:enrollment/tmux/sessions` with
@@ -1630,19 +1633,19 @@ explicit; `dl-session` is a tmux name, not a default machine or saved agent sess
 
 ```bash cli-help="tmux"
 # Explicit create-only operation
-dl tmux new work --host geyang/dev/worker
+dl tmux new work --host bob/dev/worker
 # Read cached session metadata
-dl tmux list --host geyang/dev/worker
+dl tmux list --host bob/dev/worker
 # Compatibility: create or return to dl-session on this host
-dl tmux geyang/dev/worker
+dl tmux bob/dev/worker
 # A separate named terminal; --sess and --session are interchangeable
-dl tmux geyang/dev/worker --sess work
+dl tmux bob/dev/worker --sess work
 ```
 
 ```bash cli-help="hosts tmux"
-dl hosts tmux new work --host geyang/dev/worker
+dl hosts tmux new work --host bob/dev/worker
 # Compatibility: create or attach
-dl hosts tmux geyang/dev/worker --session work
+dl hosts tmux bob/dev/worker --session work
 ```
 
 Detach with **Ctrl-B, then D**, and run the same command to reconnect. Creation
@@ -1675,15 +1678,15 @@ host needs a ready SSH enrollment (web terminal), Python 3, and the service that
 `hosts enroll` installed. No inbound SSH port or saved SSH credential is used.
 
 ```bash cli-help="hosts upgrade"
-dl hosts upgrade geyang/dev/worker --nymph-version 0.1.32 --dry-run
-dl hosts upgrade geyang/dev/worker --nymph-version 0.1.32
-dl hosts upgrade 'geyang/lab/*' --nymph-version 0.1.32 --concurrency 4 --max-failures 2
-dl hosts upgrade --all --namespace geyang --nymph-version 0.1.32 --json
+dl hosts upgrade bob/dev/worker --nymph-version 0.1.32 --dry-run
+dl hosts upgrade bob/dev/worker --nymph-version 0.1.32
+dl hosts upgrade 'bob/lab/*' --nymph-version 0.1.32 --concurrency 4 --max-failures 2
+dl hosts upgrade --all --namespace bob --nymph-version 0.1.32 --json
 ```
 
 ```bash cli-help="hosts rollback"
-dl hosts rollback geyang/dev/worker
-dl hosts rollback geyang/dev/worker --upgrade-id 20261029-001 --json
+dl hosts rollback bob/dev/worker
+dl hosts rollback bob/dev/worker --upgrade-id 20261029-001 --json
 ```
 
 Select hosts by host ID, `namespace/group/host[/user]` or a quoted `namespace/group/*`,
@@ -1918,7 +1921,7 @@ enrollment, machine keys, saved sessions and running work; it does not restart N
 A username suffix must match the enrolled Unix account. Namespace changes use `hosts move`.
 
 ```bash cli-help="hosts rename"
-dl hosts rename HOST_ID --name fortyfive/bos14/bos14-ctrl/geyang --expected-name fortyfive/bos14/bos14-ctrl-geyang
+dl hosts rename HOST_ID --name my-team/lab/control/bob --expected-name my-team/lab/control-bob
 ```
 
 After an uncertain response, reuse the same Host ID, `--name` and `--expected-name`.
@@ -1946,14 +1949,14 @@ them. To give someone their own account, enroll a separate Unix user on the
 machine and grant that enrollment.
 
 ```bash cli-help="hosts access"
-dl hosts access list fortyfive/bos14/bos14-ctrl
-dl hosts access grant fortyfive/bos14/bos14-ctrl --enrollment ENROLLMENT_ID --user alice
-dl hosts access grant fortyfive/bos14/bos14-ctrl --enrollment ENROLLMENT_ID --team robotics
-dl hosts access revoke fortyfive/bos14/bos14-ctrl GRANT_ID
+dl hosts access list my-team/lab/control
+dl hosts access grant my-team/lab/control --enrollment ENROLLMENT_ID --user alice
+dl hosts access grant my-team/lab/control --enrollment ENROLLMENT_ID --team robotics
+dl hosts access revoke my-team/lab/control GRANT_ID
 ```
 
 ```bash cli-help="hosts access list"
-dl hosts access list fortyfive/bos14/bos14-ctrl
+dl hosts access list my-team/lab/control
 dl hosts access list HOST_ID --namespace fortyfive --json
 ```
 
@@ -1973,9 +1976,9 @@ that list a Host with team grants get
 incomplete list: update the client.
 
 ```bash cli-help="hosts access grant"
-dl hosts access grant fortyfive/bos14/bos14-ctrl --enrollment ENROLLMENT_ID --user alice
+dl hosts access grant my-team/lab/control --enrollment ENROLLMENT_ID --user alice
 dl hosts access grant HOST_ID --namespace fortyfive --enrollment ENROLLMENT_ID --user @alice --json
-dl hosts access grant fortyfive/bos14/bos14-ctrl --enrollment ENROLLMENT_ID --team robotics
+dl hosts access grant my-team/lab/control --enrollment ENROLLMENT_ID --team robotics
 ```
 
 `grant` needs the exact enrollment ID (from `dl hosts enrollments`) and exactly
@@ -1991,7 +1994,7 @@ what a server without team grants answers to `--team`),
 `host_access_grant_limit` or `host_not_found` (you do not own that Host).
 
 ```bash cli-help="hosts access revoke"
-dl hosts access revoke fortyfive/bos14/bos14-ctrl GRANT_ID
+dl hosts access revoke my-team/lab/control GRANT_ID
 dl hosts access revoke HOST_ID GRANT_ID --namespace fortyfive --json
 ```
 

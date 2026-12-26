@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Terminal sessions
 
@@ -36,7 +36,7 @@ in a browser signed in to the account that backed it up. Unsynced edits may rema
 
 ```bash cli-help="threads"
 dl threads --namespace example-org
-dl threads 1ad5a956-c5fa-47c0-a9dc-9d29d2612c42 --session saved-session
+dl threads 01a00000-0000-7000-8000-000000000002 --session saved-session
 ```
 
 In the browser command palette, use `/new thread Launch review` to save the current panels and `/thread Launch review` to reopen them.
@@ -242,7 +242,7 @@ custom Claude configuration root. `--codex-session` remains the Codex-compatible
 UUID option. The default provider is Codex.
 
 ```bash
-dl sessions create --provider claude --session <uuid> --target <target-id> --cwd /absolute/repository --namespace geyang
+dl sessions create --provider claude --session <uuid> --target <target-id> --cwd /absolute/repository --namespace bob
 ```
 
 The descriptor reports the agent tool separately from `modelProvider`. Its
@@ -263,21 +263,21 @@ Linking requires resource write access and session read access. Every list check
 both permissions again; sharing a resource does not share its terminal.
 
 ```bash cli-help="sessions link"
-dl sessions link SESSION_ID --namespace geyang \
+dl sessions link SESSION_ID --namespace bob \
   --resource-namespace fortyfive --note MEMO_ID --json
-dl sessions link SESSION_ID --namespace geyang \
+dl sessions link SESSION_ID --namespace bob \
   --resource-namespace fortyfive --artifact loss-plot --json
-dl sessions link SESSION_ID --namespace geyang \
+dl sessions link SESSION_ID --namespace bob \
   --resource-namespace fortyfive --annotation training-run --json
 ```
 
 ```bash cli-help="sessions unlink"
-dl sessions unlink SESSION_ID --namespace geyang \
+dl sessions unlink SESSION_ID --namespace bob \
   --resource-namespace fortyfive --artifact loss-plot --json
 ```
 
 ```bash cli-help="sessions resources"
-dl sessions resources SESSION_ID --namespace geyang --page-size 25 --json
+dl sessions resources SESSION_ID --namespace bob --page-size 25 --json
 ```
 
 `resources` returns bounded pages (maximum 50); continue with its `nextCursor`.
@@ -418,12 +418,12 @@ existing enrolled-host terminal access as the web page; it creates no machines,
 enrollments, or permissions.
 
 ```bash cli-help="sessions"
-dl sessions targets --namespace geyang
-dl sessions list --namespace geyang
+dl sessions targets --namespace bob
+dl sessions list --namespace bob
 ```
 
 ```bash cli-help="sessions targets"
-dl sessions targets --namespace geyang --json
+dl sessions targets --namespace bob --json
 ```
 
 Choose `--target` from the returned inventory. Its exact enrollment is discovered
@@ -436,8 +436,8 @@ be saved as a session. Re-enrollment does not silently retarget saved sessions.
 This is the terminal equivalent of selecting a saved session in the web page:
 
 ```bash cli-help="sessions resume"
-dl sessions resume 01a13cbc-d4a7-7893-81cc-39696769c454 \
-  --namespace geyang --target TARGET_ID \
+dl sessions resume 01a00000-0000-7000-8000-000000000001 \
+  --namespace bob --target TARGET_ID \
   --cwd /home/ubuntu/workspace-3
 ```
 
@@ -485,10 +485,10 @@ ticket. `resume --json` explicitly **saves only** and reports `executed: false`.
 ## Save and reopen
 
 ```bash cli-help="sessions create"
-dl sessions create --namespace geyang \
+dl sessions create --namespace bob \
   --target TARGET_ID \
   --cwd /home/ubuntu/workspace-3 \
-  --codex-session 01a13cbc-d4a7-7893-81cc-39696769c454 \
+  --codex-session 01a00000-0000-7000-8000-000000000001 \
   --name 'Workspace 3' --json
 ```
 
@@ -497,18 +497,18 @@ target/enrollment, working directory, and conversation inputs resolve to the
 existing descriptor. A successful registration alone is not execution proof.
 
 ```bash cli-help="sessions list"
-dl sessions list --namespace geyang --json
+dl sessions list --namespace bob --json
 # Your sessions by title prefix (0.199.0+).
-dl sessions --prefix rel --namespace geyang
+dl sessions --prefix rel --namespace bob
 dl sessions --prefix release --archived include --page-size 10 --json
 ```
 
 ```bash cli-help="sessions show"
-dl sessions show SESSION_ID --namespace geyang --json
+dl sessions show SESSION_ID --namespace bob --json
 ```
 
 ```bash cli-help="sessions open"
-dl sessions open SESSION_ID --namespace geyang
+dl sessions open SESSION_ID --namespace bob
 ```
 
 `list` and `show` read saved metadata, not live process state. The terminal service
@@ -530,7 +530,7 @@ The following commands require CLI **0.75.0 or later** and the matching
 managed-session gateway. CLI 0.74.3 and earlier do not provide them.
 
 ```bash cli-help="sessions status"
-dl sessions status SESSION_ID --namespace geyang --json
+dl sessions status SESSION_ID --namespace bob --json
 ```
 
 `status` reads the saved descriptor first (`/terminal-sessions/:id/metadata`)
@@ -550,7 +550,7 @@ succeeds. `list` and `show` remain saved metadata only. A status response is a
 timestamped observation; `sessions watch` is the continuous view.
 
 ```bash cli-help="sessions start"
-dl sessions start SESSION_ID --namespace geyang --json
+dl sessions start SESSION_ID --namespace bob --json
 ```
 
 When tmux is available, `start` explicitly starts the agent in detached, managed
@@ -566,7 +566,7 @@ If Codex exits immediately, `start` reports its observed state and exits nonzero
 `open` declines the attachment. Use `status` to inspect the retained pane state.
 
 ```bash cli-help="sessions reconnect"
-dl sessions reconnect SESSION_ID --namespace geyang
+dl sessions reconnect SESSION_ID --namespace bob
 ```
 
 `reconnect` requires a terminal and attaches only to an existing live runtime.
@@ -575,7 +575,7 @@ detaches while keeping the process running. If a start or stop request loses
 its response, inspect `status` before retrying.
 
 ```bash cli-help="sessions stop"
-dl sessions stop SESSION_ID --namespace geyang --yes --json
+dl sessions stop SESSION_ID --namespace bob --yes --json
 ```
 
 `stop` ends the managed remote program and disconnects all its viewers. It first
@@ -603,8 +603,8 @@ Use explicit `sync` to discover and register recent conversations without openin
 a terminal or sending any input to Codex:
 
 ```bash cli-help="sessions sync"
-dl sessions sync --namespace geyang --target TARGET_ID --json
-dl sessions sync --namespace geyang --all --json
+dl sessions sync --namespace bob --target TARGET_ID --json
+dl sessions sync --namespace bob --all --json
 ```
 
 Choose exactly one `--target` or `--all`. One invocation reads at most one page
@@ -638,9 +638,9 @@ refresh, search, and listing never trigger discovery.
 The matching registry supports bounded pagination and saved-metadata filtering:
 
 ```bash
-dl sessions list --namespace geyang --sort recent --page-size 50 --json
-dl sessions list --namespace geyang --sort recent --page-size 50 --cursor CURSOR --json
-dl sessions list --namespace geyang --query workspace --machine MACHINE_ID --json
+dl sessions list --namespace bob --sort recent --page-size 50 --json
+dl sessions list --namespace bob --sort recent --page-size 50 --cursor CURSOR --json
+dl sessions list --namespace bob --query workspace --machine MACHINE_ID --json
 ```
 
 Registry and discovery cursors are different. Continue registry pages with the
@@ -679,7 +679,7 @@ CLI 0.79.0 adds conversation archives to the session affiliations introduced in
 Select an exact export to upload its readable conversation text:
 
 ```bash cli-help="sessions upload-conversation"
-dl sessions upload-conversation SESSION_ID --namespace geyang \
+dl sessions upload-conversation SESSION_ID --namespace bob \
   --file /absolute/path/to/conversation.jsonl --json
 ```
 
@@ -772,7 +772,7 @@ for watch/control. Aliases do not change permissions or launch behavior.
 dl sess search "tmux"
 dl session search "release" --machine MACHINE_ID --sort recent
 dl sess search "release" --search-in title
-dl sessions search "RTC" --owner geyang --page-size 25 --json
+dl sessions search "RTC" --owner bob --page-size 25 --json
 dl sessions search "how did we fix the gripper calibration" --semantic
 ```
 
@@ -854,7 +854,7 @@ merely because a query has no matches. Explicit examples:
 
 ```bash
 dl sessions list --query RTC
-dl sessions list --owner geyang --query RTC
+dl sessions list --owner bob --query RTC
 dl sessions list --team fortyfive --query RTC
 dl sessions list --scope available --query RTC
 ```

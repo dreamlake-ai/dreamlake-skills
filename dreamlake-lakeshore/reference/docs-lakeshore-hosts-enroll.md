@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Enroll a host
 
@@ -21,6 +21,7 @@ Organization members can enroll their own machines under the organization's
 namespace. For example, if you enroll `acme/lab/workstation`, your DreamLake
 account owns that private host. Other members can connect only after you
 [share an enrollment](docs-lakeshore-hosts-browser-terminal.md#share-a-machine-with-a-teammate).
+No owner has to approve, unless an [access rule](https://docs.dreamlake.ai/workspaces/access-rules) for `hosts.add` says otherwise.
 The execution connection has its own [access controls](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#organization-resources).
 
 Host enrollment currently uses an authorized **execution connection** owned by
@@ -192,7 +193,7 @@ portable references to existing sessions.
 
 ## Inspect in Compute
 
-The [Compute dashboard](https://github.com/dreamlake-ai/dreamlake-ai/pull/310) uses `/:namespace/compute` for the host inventory and `/:namespace/compute/hosts/:hostId` for details. It preserves enrollment instructions, Unix-user identity, verified heartbeat status and a link to tracked runs. Search a group with a pattern such as `fortyfive/bos14/*`, or search `offline`. **Enroll host** opens the CLI handoff; copy the command for another host, or use `--local` on the computer being enrolled.
+The [Compute dashboard](https://github.com/dreamlake-ai/dreamlake-ai/pull/310) uses `/:namespace/compute` for the host inventory and `/:namespace/compute/hosts/:hostId` for details. It preserves enrollment instructions, Unix-user identity, verified heartbeat status and a link to tracked runs. Search a group with a pattern such as `my-team/lab/*`, or search `offline`. **Enroll host** opens the CLI handoff; copy the command for another host, or use `--local` on the computer being enrolled.
 
 Deployed to production on September 15, 2026 (05:10 UTC September 16). The old `/:namespace/hosts` list and detail links redirect to Compute. Host APIs, CLI commands and these guide URLs retain their existing names. See the [UI review guide](https://docs.dreamlake.ai/lakeshore/hosts/testing#review-the-live-host-ui).
 
@@ -364,10 +365,10 @@ and changing the identity is rejected. Keep the new ID for reconciliation:
 **CLI**
 
 ```shell
-dl hosts enroll -n fortyfive/bos14/bos14-ctrl \
-  --ssh bos14-ctrl --request-id bos14-idle-repair-001 \
+dl hosts enroll -n my-team/lab/control \
+  --ssh control --request-id lab-idle-repair-001 \
   --no-save-credentials
-dl hosts status fortyfive/bos14/bos14-ctrl
+dl hosts status my-team/lab/control
 ```
 
 **Python**
@@ -377,12 +378,12 @@ from dreamlake import DreamLakeClient
 
 client = DreamLakeClient()
 result = client.hosts.enroll(
-    "fortyfive/bos14/bos14-ctrl",
-    ssh="bos14-ctrl",
-    request_id="bos14-idle-repair-001",
+    "my-team/lab/control",
+    ssh="control",
+    request_id="lab-idle-repair-001",
     save_credentials=False,
 )
-host = client.hosts.status("fortyfive/bos14/bos14-ctrl")
+host = client.hosts.status("my-team/lab/control")
 ```
 
 See the [patch release and owned-host idle validation](https://docs.dreamlake.ai/dev/notes/host-enrollment)
@@ -395,11 +396,11 @@ The target needs Python 3, OpenSSL, a systemd user manager with linger enabled b
 **CLI**
 
 ```shell
-ssh bos14-ctrl true
-dl hosts enroll -p fortyfive/bos14 -n bos14-ctrl \
-  --ssh bos14-ctrl --request-id bos14-first-enrollment
-dl hosts status fortyfive/bos14/bos14-ctrl
-dl hosts status 'fortyfive/bos14/*'
+ssh control true
+dl hosts enroll -p my-team/lab -n control \
+  --ssh control --request-id lab-first-enrollment
+dl hosts status my-team/lab/control
+dl hosts status 'my-team/lab/*'
 ```
 
 **Python**
@@ -408,14 +409,14 @@ dl hosts status 'fortyfive/bos14/*'
 from dreamlake import DreamLakeClient
 client = DreamLakeClient()
 result = client.hosts.enroll(
-    name="bos14-ctrl", prefix="fortyfive/bos14", ssh="bos14-ctrl",
-    request_id="bos14-first-enrollment", wait_seconds=60,
+    name="control", prefix="my-team/lab", ssh="control",
+    request_id="lab-first-enrollment", wait_seconds=60,
 )
-host = client.hosts.status("fortyfive/bos14/bos14-ctrl")
-group = client.hosts.status("fortyfive/bos14/*")
+host = client.hosts.status("my-team/lab/control")
+group = client.hosts.status("my-team/lab/*")
 ```
 
-Preferred names are `<namespace>/<group>/<host-name>/<unix-user>`, for example `fortyfive/bos14/bos14-ctrl/geyang`. The final component must match the enrolled Unix account. Legacy `<namespace>/<group>/<host-name>` names remain valid. `-p fortyfive/bos14 -n bos14-ctrl` and `-n fortyfive/bos14/bos14-ctrl` identify the same host; conflicting prefixes fail. Keep the machine name (`bos14-ctrl`), and use `bos14-node-000` for another host. Wildcards inspect existing hosts only. A namespace prefix grants no authorization.
+Preferred names are `<namespace>/<group>/<host-name>/<unix-user>`, for example `my-team/lab/control/bob`. The final component must match the enrolled Unix account. Legacy `<namespace>/<group>/<host-name>` names remain valid. `-p my-team/lab -n control` and `-n my-team/lab/control` identify the same host; conflicting prefixes fail. Keep the machine name (`control`), and use `gpu-node-01` for another host. Wildcards inspect existing hosts only. A namespace prefix grants no authorization.
 
 The API checks namespace access before target identity creation. Nymph's private key stays on the target; a short-lived grant binds its public key to host, Unix user, and enrollment. The initial implementation reserves the name to its owner and rejects another identity. Adding a second Unix user to the same host requires a future explicit linking workflow; names alone cannot authorize it.
 
@@ -424,37 +425,37 @@ The API checks namespace access before target identity creation. Nymph's private
 `--ssh` accepts an SSH-config alias, `user@host`, or a quoted argument vector without a repeated `ssh` executable. Existing local SSH configuration remains useful:
 
 ```ssh-config
-Host bos14-ctrl
-  HostName bos14-ctrl.internal
-  User geyang
+Host control
+  HostName control.lab.internal
+  User bob
   Port 2222
-  ProxyJump ge@bastion.example.com
+  ProxyJump bob@bastion.example.com
   IdentityFile ~/.ssh/id_ed25519
 ```
 
 ```shell
-dl hosts enroll -p fortyfive/bos14 -n bos14-ctrl \
-  --ssh '-J ge@bastion.example.com
+dl hosts enroll -p my-team/lab -n control \
+  --ssh '-J bob@bastion.example.com
     -p 2222
     -i /path/to/id_ed25519
-    geyang@bos14-ctrl.internal'
+    bob@control.lab.internal'
 ```
 
-Multiline strings preserve argument boundaries without shell expansion. There must be one destination and no appended remote command. Agent forwarding is not required. Never put passwords or private-key contents in arguments or JSON. Verify password access with `ssh geyang@bos14-ctrl.internal`; CLI terminal/password and separate jump-host prompt behavior still need real acceptance. Python always uses noninteractive SSH and fails if a password or passphrase prompt is needed.
+Multiline strings preserve argument boundaries without shell expansion. There must be one destination and no appended remote command. Agent forwarding is not required. Never put passwords or private-key contents in arguments or JSON. Verify password access with `ssh bob@control.lab.internal`; CLI terminal/password and separate jump-host prompt behavior still need real acceptance. Python always uses noninteractive SSH and fails if a password or passphrase prompt is needed.
 
 ## Configuration and dry-run
 
-Save this as `bos14-host.json`. Identity-file paths refer to local bootstrap credentials, not uploaded key contents.
+Save this as `lab-host.json`. Identity-file paths refer to local bootstrap credentials, not uploaded key contents.
 
 ```json
 {
-  "name": "fortyfive/bos14/bos14-ctrl",
+  "name": "my-team/lab/control",
   "ssh": {
-    "host": "bos14-ctrl.internal",
-    "user": "geyang",
+    "host": "control.lab.internal",
+    "user": "bob",
     "port": 2222,
     "identityFile": "/path/to/id_ed25519",
-    "jumpHost": "ge@bastion.example.com",
+    "jumpHost": "bob@bastion.example.com",
     "options": { "ServerAliveInterval": "30" }
   }
 }
@@ -463,14 +464,14 @@ Save this as `bos14-host.json`. Identity-file paths refer to local bootstrap cre
 **CLI**
 
 ```shell
-dl hosts enroll --config ./bos14-host.json --dry-run --json
+dl hosts enroll --config ./lab-host.json --dry-run --json
 ```
 
 **Python**
 
 ```python
-plan = client.hosts.plan(config="bos14-host.json")
-preview = client.hosts.enroll(config="bos14-host.json", dry_run=True)
+plan = client.hosts.plan(config="lab-host.json")
+preview = client.hosts.enroll(config="lab-host.json", dry_run=True)
 ```
 
 Explicit name/prefix fields override configuration fields; SSH replaces the whole SSH object. Unknown fields, invalid ports, unsupported options, and conflicts fail before effects. Dry-run returns `status: "validated"`, `enrolled: false`, and `authorizationVerified: false`; it contacts no server/host and reads no key. Direct-on-target enrollment without SSH is not implemented.
@@ -485,7 +486,7 @@ Credential saving happens after enrollment in native CLI 0.15/Python 0.12 with a
 
 ## Live infrastructure is a separate delivery state
 
-The September 12 bos14 demonstration had a signed Slurm heartbeat directly to `dev-api.lakeshore.dreamlake.ai:443` with trusted TLS and no laptop tunnel. Operator SSH still needs VPN. That recorded deployment required a fresh token after process restart; merged reconnect code does not prove it was upgraded. Production `api.lakeshore.dreamlake.ai` was verified as a separate fresh TLS-protected instance with zero workers. Neither observation establishes production host-API rollout or workload execution.
+The September 12 lab-cluster demonstration had a signed Slurm heartbeat directly to `dev-api.lakeshore.dreamlake.ai:443` with trusted TLS and no laptop tunnel. Operator SSH still needs VPN. That recorded deployment required a fresh token after process restart; merged reconnect code does not prove it was upgraded. Production `api.lakeshore.dreamlake.ai` was verified as a separate fresh TLS-protected instance with zero workers. Neither observation establishes production host-API rollout or workload execution.
 
 ## Related documentation
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Session control plane
 
@@ -580,19 +580,19 @@ from `dl sessions runners` and a path on that runner:
 ```
 
 ```bash cli-help="sessions environments create"
-dl sessions environments create "Remote review" --config review-environment.json --request-id env-review-1 --namespace geyang --json
+dl sessions environments create "Remote review" --config review-environment.json --request-id env-review-1 --namespace bob --json
 ```
 
 ```bash cli-help="sessions environments list"
-dl sessions environments list --namespace geyang --json
+dl sessions environments list --namespace bob --json
 ```
 
 ```bash cli-help="sessions environments show"
-dl sessions environments show <environment-id> --namespace geyang --json
+dl sessions environments show <environment-id> --namespace bob --json
 ```
 
 ```bash cli-help="sessions environments launch"
-dl sessions environments launch <environment-id> --revision 1 --request-id review-launch-1 --provider claude --prompt "Review this checkout" --namespace geyang --json
+dl sessions environments launch <environment-id> --revision 1 --request-id review-launch-1 --provider claude --prompt "Review this checkout" --namespace bob --json
 ```
 
 Keep the request ID and exact input after a lost response. Repeating them returns
@@ -607,15 +607,15 @@ of a persistent native chat connection. Native chat and browser navigation
 acceptance are separate from these environment operations.
 
 ```bash cli-help="sessions environments update"
-dl sessions environments update <environment-id> --revision 1 --name "Code review" --namespace geyang --json
+dl sessions environments update <environment-id> --revision 1 --name "Code review" --namespace bob --json
 ```
 
 ```bash cli-help="sessions environments archive"
-dl sessions environments archive <environment-id> --revision 2 --namespace geyang --json
+dl sessions environments archive <environment-id> --revision 2 --namespace bob --json
 ```
 
 ```bash cli-help="sessions environments unarchive"
-dl sessions environments unarchive <environment-id> --revision 3 --namespace geyang --json
+dl sessions environments unarchive <environment-id> --revision 3 --namespace bob --json
 ```
 
 Updates use an expected revision and replace the complete configuration when
@@ -630,7 +630,7 @@ created }`; the command includes the immutable environment provenance and uses
 the existing command observation/cancellation methods.
 
 ```ts
-const api = dl.sessions('geyang');
+const api = dl.sessions('bob');
 const env = await api.environments.get(environmentId);
 const { command } = await api.environments.launch(env.id, {
   requestId: 'review-launch-1', environmentRevision: env.revision,

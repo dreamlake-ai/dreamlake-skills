@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Markdown authoring
 
@@ -206,8 +206,8 @@ to edit its original source. Omit `color` for yellow; an explicitly empty or
 invalid color remains literal.
 `==text==` and raw HTML `<mark>` are not supported highlight syntax.
 
-Add `user="geyang" comment="Check the source"` alongside `color` to attach plain-text
-metadata: `:highlight[Key finding]{user="geyang" comment="Check the source"}`.
+Add `user="bob" comment="Check the source"` alongside `color` to attach plain-text
+metadata: `:highlight[Key finding]{user="bob" comment="Check the source"}`.
 Use the inline/sidebar comments toggle: inline shows no annotation cards or hover
 popups. Sidebar mode shows compact metadata cards in the table-of-contents column,
 following passages visible in the current viewport. Click highlighted text in the
@@ -245,7 +245,7 @@ they do not automatically gain the app’s color renderer.
 Use `:memo[id]` to reference another Memo. Existing Markdown links remain supported:
 
 ```markdown
-:memo[6ab5aaeed3b4339ea2f4c162]
+:memo[0123456789abcdef01231018]
 :artifact[namespace/artifact-id]
 :bundle[namespace/bundle@4#entry]
 :viewer[namespace/bundle@4#entry]

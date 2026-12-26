@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/cicd.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/cicd.md at 0.215.4 1b20d5b7; do not edit -->
 
 # CI/CD with GitHub Actions
 
@@ -45,8 +45,8 @@ dl cicd github connect my-team
 browser signed in to DreamLake as the same user, install the App on an
 organization or account and select repositories. GitHub returns to the
 DreamLake setup page, which binds the installation to the namespace after
-checking that your GitHub user can access it. Starting the binding requires
-the namespace's execution-admin permission.
+checking that your GitHub user can access it. Every member of the namespace
+may connect it, unless an [access rule](https://cli.dreamlake.ai/organizations#access-rules) says otherwise.
 
 ```bash cli-help="cicd github installations"
 dl cicd github installations my-team --json
@@ -74,7 +74,7 @@ dl cicd github trust my-team --repo acme/sim --branch main --workflow evaluate.y
 - `--max-minutes` is how long a job's token works: 5 to 360, default 60.
 
 The jobs act as you, so they lose access when you do. Adding a trust needs your own
-login and the same permission as `github connect`. A private repository must be
+login, not an API token; every member may. A private repository must be
 visible to a GitHub App installation of the namespace; otherwise the answer is
 `repository_not_visible`.
 
@@ -124,7 +124,7 @@ for evidence. Jobs whose labels match no pool are recorded as `unmatched` and
 get no runner.
 
 ```bash cli-help="cicd pools"
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567
 dl cicd pools list my-team
@@ -132,7 +132,7 @@ dl cicd pools delete my-team/2123456789abcdef01234567
 ```
 
 ```bash cli-help="cicd pools create"
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider 0123456789abcdef01234567 \
   --evidence-source 1123456789abcdef01234567 --evidence-prefix ci \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/assets
@@ -231,7 +231,7 @@ installation, so the workflow must declare `workflow_dispatch:` and every
 `--ref` it runs the repository's default branch; `--installation` picks the
 GitHub account when several are connected. Its DreamLake jobs run, queue and
 are billed like any other, and `dl cicd runs show` names you in `by`. GitHub
-shows the run as started by the DreamLake App. Needs `lakeshore:use`; only
+shows the run as started by the DreamLake App. Every member may; only
 private repositories, at most 10 runs a minute per namespace. When GitHub's
 answer is lost the run may have started: check the repository's Actions page.
 `dispatch` exits 1 when GitHub did not start the run and 2 when the outcome is
@@ -280,7 +280,7 @@ dl cicd platform start my-team --source 1123456789abcdef01234567
 
 `start` creates the `cicd-evidence` Source for results, or uses `--source`,
 and records you as the person who authorizes those writes. Creating a Source
-needs the namespace admin role.
+needs a namespace owner; with `--source`, any member who can write that Source may.
 
 ```bash cli-help="cicd platform source"
 dl cicd platform source my-team --source 1123456789abcdef01234567
@@ -340,7 +340,7 @@ job gets on each, read from its launch layer. A provider without a bound host,
 a launch layer or a GPU in it cannot back a machine type.
 
 ```bash cli-help="cicd platform admin machine"
-dl cicd platform admin machine gpu-rtx5090 --label blacksmith-4vcpu-gpu-rtx5090-ubuntu-2404 \
+dl cicd platform admin machine gpu-rtx5090 --label dreamlake-gpu-rtx5090 \
   --provider 0123456789abcdef01234567 --limit 6 --enable \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/shared/robot-assets
 dl cicd platform admin machine gpu-rtx5090 --disable

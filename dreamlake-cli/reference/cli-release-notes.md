@@ -1,6 +1,37 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Release notes
+
+## 0.215.4 — Neutral addresses in the examples
+
+- Neutral addresses and machine names in the help, the docs and the AWS template.
+- The AWS template still refuses the protected workspace instance. It now compares a digest of the instance ID.
+
+## 0.215.3 — Memo saves with changes far apart
+
+- Saving a memo no longer fails when its changes are far apart.
+
+## 0.215.2 — Neutral examples in the help
+
+- Neutral example names in the help and the docs.
+
+## 0.215.1 — Neutral examples
+
+- Neutral example names in an error message of the TypeScript client.
+
+## 0.215.0 — A saved login stays with its server
+
+- The login that `dl login` saves is sent only to the server it was saved for. With `--remote`, `--url` or `DREAMLAKE_REMOTE` set to another server, a command stops before it asks that server, and says how to log in there. `--token` and `DREAMLAKE_API_KEY` work for any server, as before. [Overrides and storage](cli-environments.md#overrides-and-storage)
+
+## 0.214.0 — Access rules, and more that every member may do
+
+- `dl org rule` limits who may add hosts, launch machines, or change and run CI/CD, for an organization, one provider or one GitHub repository. Without a rule every member may. `dl org rule set` names teams and people, and prints the old and the new rule. TypeScript: `dl.accessRules(org)`. [Access rules](cli-organizations.md#access-rules)
+- When a rule stops you, every command shows the server's sentence, which says who may.
+- Members no longer need an owner to launch machines on a provider, to connect GitHub and run CI/CD, to rename a bundle, to create a team, to change an organization's name and description, or to accept a shared project. Help, hints and these pages now say so. [Permissions](cli-organizations.md#permissions)
+- When DreamLake does not answer for a moment (HTTP 502, 503 or 504), most commands and the TypeScript client ask twice more, but only for reads. If that fails too, they say "DreamLake did not answer, try again". A write is not sent again.
+- `dl bundle --help` lists the files of a robot task and says that `vuer-lab evaluate` runs it. `--kind` lists the entry kinds. `dl benchmarks` says which releases `show` and `run` accept.
+- The DreamLake GPU label in the examples is `dreamlake-gpu-rtx5090`. [CI/CD with GitHub Actions](https://cli.dreamlake.ai/cicd)
+- These changes need the matching DreamLake server.
 
 ## 0.213.0 — API tokens, trusted GitHub repositories, and `dl cicd`
 
@@ -56,7 +87,7 @@ This is a release candidate. Required source and native packaging checks, produc
 - TypeScript `processes(sandboxId).run()` starts literal argv once and observes sequential log pages within explicit time, page and output limits. It does not write or close stdin, cancel the process, or retry a start. Partial progress and uncertain outcomes remain explicit. [Bounded SDK runs](https://cli.dreamlake.ai/sandboxes#run-literal-argv-with-bounded-output)
 - Includes the internal DSH v2 child-aware reader and journal reconciliation. Both public launch pins remain unset; this does not activate DSH or qualify a real provider. Generated installed-consumer evidence is separate from public-package and live-provider qualification. [Internal managed caller](cli-sessions-control.md#internal-dsh-managed-caller-unreleased-disabled)
 
-CLI 0.207.0 is published from source `8e549856` through publisher run `51838123127`. Fresh isolated native and npm installations passed on Linux x64, and all eight platform binaries matched their published hashes; this does not claim execution on all eight platforms. All 1,047 shipped SDK files matched the reviewed build, including 1,044 compiled JavaScript/declaration files. Embedded skills passed 170 file readbacks across the native and npm distributions.
+CLI 0.207.0 is published from source `8e549856`. Fresh isolated native and npm installations passed on Linux x64, and all eight platform binaries matched their published hashes; this does not claim execution on all eight platforms. All 1,047 shipped SDK files matched the reviewed build, including 1,044 compiled JavaScript/declaration files. Embedded skills passed 170 file readbacks across the native and npm distributions.
 
 The public installed TypeScript SDK passed 64 bounded-run cases and 208 directory-list cases on each of Node and Bun: 272 distinct cases, 544 executions. These generated loopback checks do not establish live TypeScript host or provider qualification. Matching backend and consented host support remain required; docs publication is a separate step.
 
@@ -337,11 +368,11 @@ Bundle pushes now explain when a bundle is in the Trash or has been permanently 
 
 ## 0.188.1 — Offline artifact source reference
 
-The embedded CLI skill now documents the required Git remote and project-relative source directory. Read the reference offline with `dl skill read dreamlake-cli --local --file reference/cli-artifacts.md`. [Artifact source association](cli-artifacts.md#artifact-source-association)
+The embedded CLI skill now documents the required Git remote and project-relative source directory. Read the reference offline with `dl skill read dreamlake-cli --local --file reference/cli-artifacts.md`. [Artifact source association](cli-artifacts.md#artifact-source-optional-provenance)
 
 ## 0.188.0 — Artifact source association
 
-Every artifact published with `dl artifact push` records a Git remote and a source directory relative to the repository root. Push from the editable source directory to infer both from the checkout. For staged builds, supply `--repo-url` and `--repo-path` together. Use `.` for the repository root. Read both fields with `dl artifact meta show <id> --json`, and use `dl artifact meta set` to repair older associations without publishing another version. [Artifact source association](cli-artifacts.md#artifact-source-association)
+Every artifact published with `dl artifact push` records a Git remote and a source directory relative to the repository root. Push from the editable source directory to infer both from the checkout. For staged builds, supply `--repo-url` and `--repo-path` together. Use `.` for the repository root. Read both fields with `dl artifact meta show <id> --json`, and use `dl artifact meta set` to repair older associations without publishing another version. [Artifact source association](cli-artifacts.md#artifact-source-optional-provenance)
 
 ## 0.187.0 — Rename a bundle
 
@@ -953,7 +984,8 @@ product docs 0.1.170.
 This release also includes `dl launch SCRIPT --mount [namespace/]prefix` from
 the merged mounted-launch work. It submits through a management connection's
 stored credential, with a stable invocation ID for recovery. Requires the
-matching backend. See [Launch through a mount](cli-snapshot-launch.md#launch-through-a-mount).
+matching backend. `dl launch` has since been switched off: see
+[Change from `dl launch`](cli-snapshot-launch.md#change-from-dl-launch).
 
 ## 0.130.0 — Whole-agent releases
 
@@ -1488,7 +1520,7 @@ replacement. [Guide](cli-vault-operations.md#entry-expiry).
 ## 0.88.1 — Trusted home aliases for Nymph settings
 
 - Managed Nymph commands accept trusted home-directory aliases such as
-  `/home/geyang -> /export/work/geyang`, resolving the home before looking up
+  `/home/bob -> /srv/shared/bob`, resolving the home before looking up
   the existing enrollment. This avoids rejecting an otherwise private setup.
 - Settings beneath the resolved home still reject symlinks. Home ownership,
   directory permissions and private-file checks remain enforced. No enrollment
@@ -2168,7 +2200,7 @@ from 0.21.0 with the Vault uncertain-write transport fix released in 0.20.2.
 
 - Add synthetic OTP import regressions for a later source changing during an earlier upload. Both content replacement and symlink swaps stop dispatch while preserving completed entries. No runtime change or new deployment; [audit and recovery boundaries](https://cli.dreamlake.ai/dev/notes/vault-otp-source-audit).
 
-- **2026-09-15:** CLI **0.20.1** and Python **0.16.1** are published with `keep_alive_s = -1` for enrolled user-systemd hosts. Owned bos14 acceptance passed with unchanged process IDs and zero restarts after Python **324.72s** and CLI **302.83s** idle windows. Existing hosts can use the paired repair commands; preserve the original request ID when reconciling an uncertain response. [Publication and live evidence](https://github.com/dreamlake-ai/dreamlake-workspace/pull/520). Reboot survival and completed hosted private execution remain separate open acceptance checks.
+- **2026-09-15:** CLI **0.20.1** and Python **0.16.1** are published with `keep_alive_s = -1` for enrolled user-systemd hosts. Owned lab-cluster acceptance passed with unchanged process IDs and zero restarts after Python **324.72s** and CLI **302.83s** idle windows. Existing hosts can use the paired repair commands; preserve the original request ID when reconciling an uncertain response. [Publication and live evidence](https://github.com/dreamlake-ai/dreamlake-workspace/pull/520). Reboot survival and completed hosted private execution remain separate open acceptance checks.
 
 ## 0.20.2 — published native transport fix
 
@@ -2277,7 +2309,7 @@ Paired Python release: 0.12.0. Source implementation is merged in
 [CLI #47](https://github.com/dreamlake-ai/dreamlake-cli/pull/47),
 [Python #34](https://github.com/fortyfive-labs/dreamlake/pull/34), and
 [backend #336](https://github.com/dreamlake-ai/dreamlake-workspace/pull/336).
-CLI publication is verified on npm and native downloads; all platform binaries match the release manifest and latest points to 0.15.0. Python 0.12.0 is published on PyPI/GitHub. Hosted acceptance remains pending. Earlier bos14 checks used a
+CLI publication is verified on npm and native downloads; all platform binaries match the release manifest and latest points to 0.15.0. Python 0.12.0 is published on PyPI/GitHub. Hosted acceptance remains pending. Earlier lab-cluster checks used a
 synthetic source snapshot, not these release artifacts. See the [Vault Dev Note](https://docs.dreamlake.ai/dev/notes/vault-runtime/).
 
 ## Unreleased — populated-prefix KMS migration

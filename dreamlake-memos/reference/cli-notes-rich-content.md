@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/rich-content.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Rich content and HTML
 
@@ -11,7 +11,7 @@ Saving source and verifying its visible rendering are separate checks.
 ```markdown
 :highlight[Review this sentence]
 :highlight[Key finding]{color="#60a5fa"}
-:highlight[Review needed]{user="geyang" comment="Check the source"}
+:highlight[Review needed]{user="bob" comment="Check the source"}
 :color[Important]{color="red"}
 ```
 
@@ -37,7 +37,7 @@ colors, tables, references, and current rendering limits.
 ### Highlight metadata from the CLI
 
 `user` and `comment` are optional quoted strings. Use the canonical public user
-handle, such as `geyang`, rather than an internal user ID or display name. A single
+handle, such as `bob`, rather than an internal user ID or display name. A single
 leading `@` is accepted without rewriting saved source. The app resolves exact
 personal-profile handles for sidebar names and avatars; missing profiles and
 legacy names remain unresolved, with no fuzzy account matching. Attribution is
@@ -60,8 +60,8 @@ including `de637cdb`; the CLI source syntax is unchanged.
 Both supported forms can carry a comment:
 
 ```markdown
-:highlight[Review needed]{user="geyang" comment="Check the source"}
-:highlight{text="Review needed" user="geyang" comment="Check the source"}
+:highlight[Review needed]{user="bob" comment="Check the source"}
+:highlight{text="Review needed" user="bob" comment="Check the source"}
 ```
 
 Attribute-only comments require a frontend containing the scanner fix from
@@ -77,7 +77,7 @@ SNAPSHOT=$(mktemp)
 dl memos read --legacy --note "$MEMO_ID" --json > "$SNAPSHOT"
 REV=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["etag"])' "$SNAPSHOT")
 dl memos replace ':highlight[Review needed]' \
-  --text ':highlight[Review needed]{user="geyang" comment="Check the source"}' \
+  --text ':highlight[Review needed]{user="bob" comment="Check the source"}' \
   --note "$MEMO_ID" --if-match "$REV"
 dl memos read "$MEMO_ID" --json
 rm "$SNAPSHOT"

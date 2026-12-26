@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/collaboration.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Collaboration and review
 
@@ -85,7 +85,7 @@ a leave advances it, so delayed opens or retries cannot undo the leave. Reopenin
 uses the fresh generation.
 
 Once two distinct humans have joined, an agent with a verified associated user
-can display `geyang · Embr`. With one human it displays `Embr`. The association
+can display `bob · Embr`. With one human it displays `Embr`. The association
 belongs to that agent's recorded creator, independently of who is viewing the
 conversation. Older agents without a verified creator retain their ordinary
 name. Other open views refresh the roster within their normal 20-second room
@@ -96,9 +96,9 @@ refresh interval.
 Use three tags for reviewable edits stored directly in the memo:
 
 ```markdown
-:insert[new text]{user="geyang"}
-:delete[existing text]{user="geyang"}
-:replace[existing text]{with="replacement text" user="geyang"}
+:insert[new text]{user="bob"}
+:delete[existing text]{user="bob"}
+:replace[existing text]{with="replacement text" user="bob"}
 ```
 
 `user` is optional display attribution. `replace` requires `with`; an empty
@@ -114,7 +114,7 @@ all three kinds; optional named attributes follow in a separate pair of braces:
 and I:insert[ think this works]
 and I:insert{ think this works}
 :delete{old text}{reason="No longer needed"}
-:replace{old text}{with="new text" user="geyang"}
+:replace{old text}{with="new text" user="bob"}
 ```
 
 A suggestion can directly follow ordinary text without an intervening space.
@@ -149,7 +149,7 @@ limited to insert, delete, and replace; use comments for questions or discussion
 
 Comments use `:comment[text]` for text stored in the memo and
 `:comment[cmt_<24 hex digits>]` for a saved comment reference. Both accept optional
-`{user="geyang"}` attribution and `mode="inline"` to keep an occurrence inline. Braces after a bracket contain metadata only;
+`{user="bob"}` attribution and `mode="inline"` to keep an occurrence inline. Braces after a bracket contain metadata only;
 there is no `type`, `text`, `ref`, or `userId` field. Attribution is a display
 label; the server records the authenticated creator separately. Escape brackets
 and backslashes with a backslash. Use `\cmt_...` inside brackets when an ID-shaped

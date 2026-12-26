@@ -71,7 +71,8 @@ detail header take anonymous and signed-in readers:
   or later.
 - **Unattended runs**: set `DREAMLAKE_API_KEY` (whose identity the push is
   attributed to) and `DREAMLAKE_REMOTE` (which deployment), or the CLI uses
-  whatever login is active on that machine.
+  whatever login is active on that machine. The token must be of that deployment:
+  a saved login goes only to its own server.
 - The push uploads everything under the directory — stage a clean copy
   ([package](package.md)).
 

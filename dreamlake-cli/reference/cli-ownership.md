@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/ownership.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/ownership.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Ownership transfers
 
@@ -210,9 +210,9 @@ For whole-Project execution, use `project move` in CLI 0.63.0; the older helper
 below selects reviewed Memos explicitly and never fills the complete plan itself.
 
 ```bash cli-help="project transfer-preview"
-dl project transfer-preview dreamlake --namespace geyang --to-namespace fortyfive
+dl project transfer-preview dreamlake --namespace bob --to-namespace fortyfive
 # Explicitly include only reviewed Memos already filed in this project.
-dl project transfer-preview dreamlake --namespace geyang --to-namespace fortyfive --include-note MEMO_ID --json
+dl project transfer-preview dreamlake --namespace bob --to-namespace fortyfive --include-note MEMO_ID --json
 ```
 
 Requires current source namespace transfer authority and access to destination capability

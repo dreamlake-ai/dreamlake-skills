@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -45,7 +45,7 @@ at once. Stopping the process (Ctrl+C) stops only the wait. The task keeps runni
 The output is one JSON line on standard output:
 
 ```json
-{"type":"result","subtype":"success","is_error":false,"result":"Two comments wait for you…","session_id":"6b24551ca49485237b059b8e","duration_ms":8120,"num_turns":1,"usage":{"input_tokens":5210,"output_tokens":340},"version":1,"task":"6b24551ca49485237b059b8e:6b24551ca49485237b059b8f","message_id":"6b24551ca49485237b059b8f","pinned":{"permission_mode":"auto"},"status":"completed","text":"Two comments wait for you…","sources":[],"approvals":[],"run":{"model":"MODEL_ID"},"mode":"task","request_id":"70fb4f142f2d12ce7e517601"}
+{"type":"result","subtype":"success","is_error":false,"result":"Two comments wait for you…","session_id":"0123456789abcdef01231001","duration_ms":8120,"num_turns":1,"usage":{"input_tokens":5210,"output_tokens":340},"version":1,"task":"0123456789abcdef01231001:0123456789abcdef01231002","message_id":"0123456789abcdef01231002","pinned":{"permission_mode":"auto"},"status":"completed","text":"Two comments wait for you…","sources":[],"approvals":[],"run":{"model":"MODEL_ID"},"mode":"task","request_id":"0123456789abcdef01231003"}
 ```
 
 The first fields follow the result envelope of `claude -p --output-format json`.

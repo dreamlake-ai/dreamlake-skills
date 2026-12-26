@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Environments
 
@@ -151,6 +151,17 @@ For one-off commands you can override the active env:
 | Token | `DREAMLAKE_API_KEY` |
 | Web app URL (receipt `open:` links) | `DREAMLAKE_WEB_URL` |
 
+The saved login goes only to the server it was saved for. To use another server for
+one command, give its token too:
+
+```bash
+DREAMLAKE_REMOTE=https://api.example.com DREAMLAKE_API_KEY=<its token> dl bundle list
+```
+
+Without that token the command stops before it sends anything, and says how to log in
+there. After `dl login --env <name> --url <url>`, `dl auth env use <name>` switches
+between servers.
+
 The effective connection lives in two files shared with the Python SDK
 (all `chmod 600`):
 
@@ -288,7 +299,7 @@ The overview keeps three things separate:
 | Runtime | Read-only local instance observations; missing observations remain unknown |
 
 Since 0.88.1, managed Nymph commands accept trusted home-directory aliases, such
-as `/home/geyang` pointing to `/export/work/geyang`. The CLI resolves the home
+as `/home/bob` pointing to `/srv/shared/bob`. The CLI resolves the home
 directory before locating the existing enrollment; it does not re-enroll the
 machine or change its permissions. The home target must belong to the current
 user, with trusted owners and no group/other-writable directories in either
@@ -306,13 +317,13 @@ requested. Configure or upgrade Nymph first when that prerequisite is missing.
 ```bash cli-help="nymph setup"
 dl nymph setup --name alice/computers/laptop --lakeshore-id CONNECTION_ID
 # An organization enrollment, with web terminal and both grants, in one run.
-dl nymph setup --name acme/lab/node-051 --web-terminal --allow upload,command-execution --yes
+dl nymph setup --name acme/lab/gpu-node-01 --web-terminal --allow upload,command-execution --yes
 # Show what a conversion of the existing standard enrollment would act on.
-dl nymph setup --name acme/lab/node-051 --migrate --dry-run
+dl nymph setup --name acme/lab/gpu-node-01 --migrate --dry-run
 # Convert it in place and keep upload and command execution allowed.
-dl nymph setup --name acme/lab/node-051 --migrate --allow upload,command-execution --yes
+dl nymph setup --name acme/lab/gpu-node-01 --migrate --allow upload,command-execution --yes
 # A host that was moved or renamed on the server: name where it was first enrolled.
-dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate --dry-run
+dl nymph setup --name acme/lab/gpu-node-04 --from-name alice/lab/gpu-node-04 --migrate --dry-run
 ```
 
 ### One-step managed setup
@@ -354,8 +365,8 @@ Running setup again keeps what the enrollment already has:
 
 ### Enrollments in an organization namespace
 
-`--name` accepts any namespace in which your login may manage hosts, for example
-`acme/lab/node-051` while you are signed in as `alice`. You do not need to
+`--name` accepts your own namespace and every organization you are a member of, for example
+`acme/lab/gpu-node-01` while you are signed in as `alice`. You do not need to
 select the namespace first: `dl su` and `dl namespace use` neither grant nor
 restrict this. Without `--name`, the enrollment stays in your personal
 namespace as `<personal namespace>/computers/<hostname>`.
@@ -365,7 +376,7 @@ your login may manage hosts there. It asks before it creates an identity key,
 a policy or a service. A refusal names the namespace and what to run:
 
 ```text
-This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespaces it belongs to with dl namespace list and ask an owner of 'acme' for host access, or enroll under your own namespace: dl nymph setup --name alice/lab/node-051
+This login cannot manage hosts in namespace 'acme' (HTTP 403). List the namespaces it belongs to with dl namespace list and ask an owner of 'acme' to add you as a member (every member can add hosts), or enroll under your own namespace: dl nymph setup --name alice/lab/gpu-node-01
 ```
 
 `dl nymph access`, `dl nymph config` and `dl nymph restart` change only files on
@@ -389,9 +400,9 @@ run. With `--migrate`, setup converts it in place.
 
 ```bash
 # See what would be converted. This reads this computer only.
-dl nymph setup --name acme/lab/node-051 --migrate --dry-run
+dl nymph setup --name acme/lab/gpu-node-01 --migrate --dry-run
 # Convert, and keep upload and command execution allowed.
-dl nymph setup --name acme/lab/node-051 --migrate --allow upload,command-execution --yes
+dl nymph setup --name acme/lab/gpu-node-01 --migrate --allow upload,command-execution --yes
 ```
 
 A conversion makes no enrollment request. It changes three things on this
@@ -439,8 +450,8 @@ directory and service stay keyed to the name it was first enrolled under. Name
 the current server name with `--name` and the first name with `--from-name`:
 
 ```bash
-dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate --dry-run
-dl nymph setup --name acme/lab/node-054 --from-name alice/lab/node-054 --migrate \
+dl nymph setup --name acme/lab/gpu-node-04 --from-name alice/lab/gpu-node-04 --migrate --dry-run
+dl nymph setup --name acme/lab/gpu-node-04 --from-name alice/lab/gpu-node-04 --migrate \
   --allow upload,command-execution --yes
 ```
 

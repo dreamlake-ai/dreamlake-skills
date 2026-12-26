@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/jobs.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/jobs.md at 0.215.4 1b20d5b7; do not edit -->
 
 # External job tracking
 
@@ -11,13 +11,13 @@ work, discover processes, collect output, or grant runner control. Existing
 
 ## Register external work
 
-Find the exact host ID with `dl hosts list --namespace geyang --json`.
+Find the exact host ID with `dl hosts list --namespace bob --json`.
 `--host` accepts only the lowercase 24-character hexadecimal `Host.id`, not a
 host name, enrollment ID, or the illustrative `h_...` IDs in design examples.
 The selected host must be owned and accessible in the selected namespace.
 
 ```bash cli-help="jobs register"
-dl jobs register --namespace geyang --name train-baseline \
+dl jobs register --namespace bob --name train-baseline \
   --host 0123456789abcdef01234567 --request-id train-baseline-01
 ```
 
@@ -36,10 +36,10 @@ condition. `cancelled` reports cancellation performed elsewhere; it does not sto
 a process. A successful report command exits zero even when reporting `failed`.
 
 ```bash cli-help="jobs report"
-dl jobs report 89abcdef0123456789abcdef --namespace geyang --state running
-dl jobs report 89abcdef0123456789abcdef --namespace geyang \
+dl jobs report 89abcdef0123456789abcdef --namespace bob --state running
+dl jobs report 89abcdef0123456789abcdef --namespace bob \
   --state succeeded --exit-code 0
-dl jobs report fedcba9876543210fedcba98 --namespace geyang \
+dl jobs report fedcba9876543210fedcba98 --namespace bob \
   --state failed --exit-code 7 --message 'Training process exited with an error'
 ```
 
@@ -51,7 +51,7 @@ changed payloads at an existing timestamp, and timestamps more than 60 seconds
 in the future. Seconds or three fractional digits are accepted, always with `Z`.
 
 ```bash
-dl jobs report 89abcdef0123456789abcdef --namespace geyang \
+dl jobs report 89abcdef0123456789abcdef --namespace bob \
   --state running --reported-at 2026-10-12T12:00:00.000Z --json
 ```
 
@@ -65,9 +65,9 @@ No program output is automatically captured or indexed.
 ## Read reported state and age
 
 ```bash cli-help="jobs list"
-dl jobs list --namespace geyang
-dl jobs list --namespace geyang --host 0123456789abcdef01234567 --state running
-dl jobs list --namespace geyang --page 2 --page-size 50 --json
+dl jobs list --namespace bob
+dl jobs list --namespace bob --host 0123456789abcdef01234567 --state running
+dl jobs list --namespace bob --page 2 --page-size 50 --json
 ```
 
 Lists return one page, with `page`, `pageSize`, `total`, `totalPages`, and `readAt`.
@@ -77,8 +77,8 @@ state filters remain explicit. Access and namespace failures are errors, never
 substituted with an empty list.
 
 ```bash cli-help="jobs status"
-dl jobs status 89abcdef0123456789abcdef --namespace geyang
-dl jobs status 89abcdef0123456789abcdef --namespace geyang --json
+dl jobs status 89abcdef0123456789abcdef --namespace bob
+dl jobs status 89abcdef0123456789abcdef --namespace bob --json
 ```
 
 Text labels the **reported state**, last report age, and freshness. Registration

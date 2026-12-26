@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Project access
 
@@ -403,22 +403,21 @@ from direct user and team grants. Each has its own lifecycle, and ending one
 never removes the other.
 
 **Lifecycle.** A current Project ADMIN invites a namespace with `READ` (the
-default) or `WRITE`. An invitation grants nothing until the recipient accepts:
-the organization's owner, or the person who owns a personal namespace.
-Ordinary members of the recipient organization do not see invitations.
+default) or `WRITE`. An invitation grants nothing until the recipient accepts it:
+any member of the organization, or the person who owns a personal namespace.
 
 In the web app, open the owning Project's **Access** page, choose **Share to
 namespace**, and send an invitation to the intended namespace. Use **Copy
 invitation link** on the pending invitation or role upgrade and send the link
-to a recipient owner. Opening the link lets that owner review the current
-proposal. Access changes only when the owner explicitly accepts it. Forwarding
+to a member of the recipient. Opening the link lets them review the current
+proposal. Access changes only when a member of that namespace accepts it. Forwarding
 the link gives another person no additional rights. Once accepted, members
 can find the Project under **Shared with this space** on their Projects page.
 
 - **Upgrade** (`READ` to `WRITE`) is a new proposal. The accepted `READ` stays in
-  force until the recipient owner accepts. They can also decline only the upgrade.
+  force until a member of the recipient accepts. They can also decline only the upgrade.
 - **Downgrade** (`WRITE` to `READ`) applies at once.
-- **Revision guard.** Accepting names the `revision` the owner read. If the
+- **Revision guard.** Accepting names the `revision` that the person read. If the
   proposal changed in the meantime the accept answers `409 SHARE_REVISION_MISMATCH`.
   Repeating an accept that already succeeded returns the same share.
 - **Rechecked on accept.** The person who proposed must still be a Project ADMIN
@@ -578,12 +577,12 @@ references and the separately accepted public, CLI-embedded and server pins.
   with body `{ "targetNamespace": "...", "role": "READ" | "WRITE" }` (`role`
   defaults to `READ`), and `DELETE …/namespace-shares/:shareId`.
 - Namespace shares, recipient side: `GET /namespaces/:namespace/shared-projects`.
-  Members get accepted shares; the owner also gets invitations and pending upgrades.
+  Members get accepted shares, invitations and pending upgrades.
   `POST …/shared-projects/:shareId/accept` takes `{ "revision": N }`.
   `DELETE …/shared-projects/:shareId` declines or leaves. To decline the
   proposal shown on an invitation link, send `?scope=proposal&revision=N`.
   A changed revision returns `409`. Declining an upgrade preserves the
-  accepted role. Accept and decline are for the recipient owner only.
+  accepted role. Any member of the recipient can accept. Declining and leaving are for its owner.
 - A share object is `{ id, projectId, projectSlug, sourceNamespace,
   targetNamespace, role, proposedRole, revision }`. `role` is `null` while only
   invited. List responses are `{ "shares": [...] }`, a `POST` returns one share

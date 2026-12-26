@@ -24,7 +24,7 @@ source, never from a task event.
 
 ```bash
 TASK_API='https://api.example.invalid'
-TASK_RESOURCE="$TASK_API/namespaces/ge/projects/my-project/tasks/TASK_ID_RECOVERY"
+TASK_RESOURCE="$TASK_API/namespaces/bob/projects/my-project/tasks/TASK_ID_RECOVERY"
 curl --fail-with-body "$TASK_RESOURCE/status" -H "Authorization: Bearer $TASK_TOKEN"
 curl --fail-with-body "$TASK_RESOURCE/events" -H "Authorization: Bearer $TASK_TOKEN" \
   -H 'Content-Type: application/json' --data-binary @- <<'JSON'

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/layout.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/layout.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Layout control
 
@@ -46,9 +46,9 @@ inspection and substitute them before running this example:
   "action": "open",
   "view": {
     "kind": "artifact",
-    "resource": "geyang/demo",
+    "resource": "bob/demo",
     "title": "Demo",
-    "content": { "namespace": "geyang", "artifactId": "demo" }
+    "content": { "namespace": "bob", "artifactId": "demo" }
   },
   "destination": { "role": "preview", "select": "last" },
   "mode": "preview",

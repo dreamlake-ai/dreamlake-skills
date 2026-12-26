@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Browser terminal
 
@@ -880,8 +880,8 @@ preview. The cache stays in the browser tab; it is not sent to DreamLake or
 included in saved session metadata.
 
 For example, select the machine that already owns the conversation, enter
-`/home/ubuntu/workspace-3` and `01a13cbc-d4a7-7893-81cc-39696769c454`. Opening runs
-`codex resume 01a13cbc-d4a7-7893-81cc-39696769c454 -C /home/ubuntu/workspace-3`
+`/home/ubuntu/workspace-3` and `01a00000-0000-7000-8000-000000000001`. Opening runs
+`codex resume 01a00000-0000-7000-8000-000000000001 -C /home/ubuntu/workspace-3`
 inside a stable tmux session when tmux is available. Reopening that configuration
 attaches to the running process. Closing its browser viewer detaches from it.
 

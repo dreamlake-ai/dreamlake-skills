@@ -1,8 +1,17 @@
-<!-- generated from https://cli.dreamlake.ai/providers.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/providers.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Provider registrations
 
 `dl providers` stores provider configuration in DreamLake and associates it with your host enrollment. These commands require a server with the provider registration API from [workspace PR #321](https://github.com/dreamlake-ai/dreamlake-workspace/pull/321). Added in CLI 0.14.0; the corresponding Python API is in 0.11.0.
+
+## Who may launch
+
+Every member of an organization may launch on its providers, through a launch
+server on their own host or their own Slurm login, and end what they started.
+An owner may end any machine or job, and can limit launches with an
+[access rule](https://cli.dreamlake.ai/organizations#access-rules). Changing a provider needs the person
+who registered it or an owner. This needs the server that
+matches CLI 0.214.0.
 
 ## Required launch boundary
 

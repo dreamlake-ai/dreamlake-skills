@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.429 a3ba5429e; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -111,7 +111,7 @@ Credentials stay server-side, encrypted — never in files or URLs.
 | --- | --- | --- |
 | S3 bucket | Connection: access key or role | `aws s3 cp --recursive ./my-dataset s3://bucket/prefix` |
 | Hugging Face repo | Connection: OAuth, token or public | `hf upload you/dataset ./my-dataset --repo-type dataset` |
-| Any source (managed files) | `dl source create` (namespace owner) | `dl source upload ./my-dataset -r --source <name> --to <prefix>` |
+| Any source (managed files) | `dl source create` (any member) | `dl source upload ./my-dataset -r --source <name> --to <prefix>` |
 
 Uploads land in the source's managed layer, never in your bucket or repo. An
 uploaded file at a path that also exists in the connected storage takes
@@ -183,6 +183,10 @@ namespace. They can edit, change settings, delete it, and manage Editors and
 share links where its audience permits. Source administrators see the owner's
 user ID in `ownerUserId`. A transfer to another namespace ends these creator
 permissions. Existing Sources retain their previous permissions.
+
+Any member can rename, describe, disable and enable a Source that all members can open.
+A restricted Source stays with its owner and administrators, and so does disabling a
+public or link-shared one.
 
 External imports, connection changes and explicit storage profile selection
 require namespace administrator access. To create a private managed Source,
@@ -471,7 +475,6 @@ work negotiation; older claims receive a retry without acquiring a lease. These
 contracts do not grant remote execution or enable future automatic uploads.
 
 Component admission is enabled after the compatibility deployment
-[`44750784681`](https://github.com/dreamlake-ai/dreamlake-workspace/actions/runs/44750784681)
 and independent API/history-worker and search drain verification on November 20,
 2026. Rollback must retain reader floor `dc36ef830a5758c7c0a9774e79ca5b455d5cb498`
 or newer: older builders would incorrectly include children in legacy previews.

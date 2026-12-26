@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/auth.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/auth.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Authentication and namespaces
 
@@ -170,10 +170,10 @@ dl auth status --json
 ✓ Signed in
 
   Profile             personal
-  Account             geyang
+  Account             bob
   Environment         prod
   Server              https://api.dreamlake.ai
-  Personal namespace  geyang
+  Personal namespace  bob
   Default namespace   fortyfive
   Namespace source    local
   Config scope        local

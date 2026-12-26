@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.422 969639ed4; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.429 a3ba5429e; do not edit -->
 
 # Bundles Reference
 
@@ -669,8 +669,8 @@ A push has three steps.
 ### Rename a bundle
 
 `POST /namespaces/:ns/bundles/:name/rename` takes `{"newName":"workshop-tools"}`
-and returns the updated bundle summary. The caller needs namespace admin
-authority. Use the current canonical name of a live bundle and a bare name
+and returns the updated bundle summary. Any member of the namespace
+can do this, and can rename it back. Use the current canonical name of a live bundle and a bare name
 in the same namespace. A name or alias already in use, including a pending
 alias or a reserved upload name, returns 409 without changing either bundle.
 
@@ -809,7 +809,7 @@ The [CLI reference](https://cli.dreamlake.ai/bundles/reference) gives all flags.
 | `dl bundle cat <ref\|dir#entry\|dir\|file> [--strip-comments]` | Print a manifest: the source as written for a local path, the stored form for a remote reference. `--strip-comments` prints plain JSON. |
 | `dl bundle pull <ns/name[@v]>[#entry] [-o dir] [--full] [--lazy]` | Get a bundle version, or one entry and its closure. `--full` gets the full bundle plus the refs of the entry. `--lazy` writes only the manifests and `.dreamlake/bundle-index.json`. Use `dl bundle fetch` or a bundle file API for individual files. The client verifies each file by its BLAKE3 hash. |
 | `dl bundle preview <ref> --render \| --file <img> [--gallery] [--video <clip.mp4>]` | Add a preview to an entry or a bundle. |
-| `dl bundle rename <ns/bundle> <new-name>` | Rename a bundle and retain the previous name for reads. Requires namespace admin authority. |
+| `dl bundle rename <ns/bundle> <new-name>` | Rename a bundle and retain the previous name for reads. Any member of the namespace can. |
 | `dl bundle info <ref>` | Show a bundle or an entry. |
 | `dl bundle list` | List bundles. |
 | `dl bundle versions <ns/name>` | List versions. |

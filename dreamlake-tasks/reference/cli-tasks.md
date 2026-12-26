@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.213.0 dc94cac2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/tasks.md at 0.215.4 1b20d5b7; do not edit -->
 
 # Pick up a task
 
@@ -8,10 +8,10 @@ These reads work in a fresh shell. Replace the namespace and Project, then
 choose a path from the tree.
 
 ```bash cli-help="tasks"
-dl tasks list --namespace ge --project my-project --tree
-dl tasks show vault/entries/write-recovery --namespace ge --project my-project --json
-dl tasks notes list vault/entries/write-recovery --namespace ge --project my-project
-dl tasks events list vault/entries/write-recovery --namespace ge --project my-project
+dl tasks list --namespace bob --project my-project --tree
+dl tasks show vault/entries/write-recovery --namespace bob --project my-project --json
+dl tasks notes list vault/entries/write-recovery --namespace bob --project my-project
+dl tasks events list vault/entries/write-recovery --namespace bob --project my-project
 ```
 
 If the outcome matches, continue on that task. Keep its ID for later writes.
@@ -88,7 +88,7 @@ The UI opens the selected task/folder in an outline and waterfall. Its detail pa
 Resolve the Task in its Project, then print the reference.
 
 ```bash cli-help="tasks show"
-dl tasks show vault/entries/write-recovery --namespace ge --project my-project --directive
+dl tasks show vault/entries/write-recovery --namespace bob --project my-project --directive
 ```
 
 The result uses `:task[namespace/project/full-task-id]`. Copy it into Chat or a Memo as
@@ -178,7 +178,7 @@ The base URL is intentionally a non-service example domain. Use the actual suppo
 
 ```shell
 TASK_API='https://api.example.invalid'
-TASK_RESOURCE="$TASK_API/namespaces/ge/projects/my-project/tasks/TASK_ID_RECOVERY"
+TASK_RESOURCE="$TASK_API/namespaces/bob/projects/my-project/tasks/TASK_ID_RECOVERY"
 curl --fail-with-body "$TASK_RESOURCE/status" \
   -H "Authorization: Bearer $TASK_TOKEN"
 
