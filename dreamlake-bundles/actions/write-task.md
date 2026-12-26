@@ -1,14 +1,19 @@
 # Write a robot task
 
 Write the task as text and pictures. Leave the robot, scene and starting
-positions to a `kind: env` entry.
+positions to a `kind: env` entry, whose folder holds an `env.py`.
 
 ```text
 tasks/<task>/
 ├── instruction.md    # what the robot is told
 ├── verifier.md       # what counts as done
-└── figures/          # pictures both files show
+├── figures/          # pictures both files show
+└── tests/
+    └── verifier.py   # optional: the checks as code
 ```
+
+Only the two text files are required. `tests/` follows the layout of a Harbor
+task.
 
 1. **Write `instruction.md`.** State the goal and any limit the policy will be
    judged on. Describe entities and results. List steps only when the steps
@@ -27,7 +32,8 @@ tasks/<task>/
 
 ## Write the verifier code
 
-When the user wants the checks as code, write `verifier.py` from `verifier.md`.
+When the user wants the checks as code, write `tests/verifier.py` from
+`verifier.md`.
 
 - Put each limit that the text leaves open in a named constant at the top.
   Report these choices to the user.
@@ -37,6 +43,22 @@ When the user wants the checks as code, write `verifier.py` from `verifier.md`.
 - If a rule is about order, check the whole attempt. The end state is not enough.
 - If a vision model judges a check, pin the model and prompt with the code.
 - Do not show this code to the agent that writes the policy.
+
+## Score coding agents with Harbor
+
+Harbor runs each attempt in a container. When the user wants this, add its
+files to the same folder:
+
+| File | Holds |
+| --- | --- |
+| `task.toml` | Time limits and resources |
+| `environment/Dockerfile` | The container the agent works in |
+| `tests/test.sh` | Runs the agent's policy with `tests/verifier.py` and writes the score to `/logs/verifier/reward.txt` |
+| `solution/solve.sh` | A reference answer that passes |
+
+Keep the checks out of `environment/`, or the agent can read them. Run the
+reference answer first: it must pass. An attempt that does nothing must fail.
+Use the `dreamlake-harbor` skill to publish and run the benchmark.
 
 [Publish](publish.md) the bundle when the user asks. See the
 [manifest fields](../reference/docs-bundles-reference.md#common-fields).
