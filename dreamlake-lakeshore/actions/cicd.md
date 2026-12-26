@@ -50,6 +50,8 @@ namespace registered).
 ## Connect GitHub
 
 Any member of the namespace can do this and the steps below. No admin is needed.
+On `403 access_rule`, an owner has limited it to some teams: show the user the message
+and stop.
 
 1. `dl cicd github installations NS`. If the repository's organization or
    account is not bound, run `dl cicd github connect NS` and give the user the
