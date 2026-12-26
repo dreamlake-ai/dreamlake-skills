@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-cli",
-  "description": "Set up DreamLake CLI, discover Project guidance and skills, select an environment, transfer data, browse Sources, grant Project access, move whole Projects, transfer ownership, link writes to agent sessions, manage Vault, register UDFs, push workflows. Routes compute and domain work elsewhere.",
+  "description": "Set up DreamLake CLI, discover Project guidance and skills, select a namespace, transfer data, manage Sources and Project access, transfer ownership, link agents and sessions to folders and Bindrs, trace session writes, manage Vault, register UDFs and push workflows. Routes domain tasks.",
   "requires": [],
   "docs": [
     "https://cli.dreamlake.ai/",

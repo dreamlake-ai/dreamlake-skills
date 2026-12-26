@@ -60,6 +60,11 @@ report the incomplete check and pause work that depends on it.
   file identity and revision. Reject binary or truncated guidance.
   Avoid recursive downloads and Source or browser file tools. If a safe read
   is unavailable, report the gap.
+- To find agents linked directly to the verified folder, follow
+  [session-links](session-links.md). Check the folder's exact ID and namespace.
+  Use `dl agents list --project lab --namespace acme` for project filings.
+  Keep folder references and project filings distinct. A visible reference
+  alone never selects instructions or authorizes reading session history.
 - Check relevant, explicitly selected or directly linked agent definitions and
   instruction Memos once, within authorized scope. Verify namespace and full
   IDs, including the Memo ID behind a filing. For a [linked agent](../reference/cli-agents.md)
