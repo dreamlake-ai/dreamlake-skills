@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.213.0 61dfc02e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.213.0 dc94cac2; do not edit -->
 
 # Sources
 
@@ -67,7 +67,7 @@ the external store).
 > **Note:** DreamDB sources — structured collections and records, with video sliced into
 > fragments — are created and pushed with the DreamLake Python SDK, not with this
 > CLI; see [DreamDB](https://docs.dreamlake.ai/lakeshore/dreamdb/). To render a
-> Source's files with a `.dreamrc`, see
+> Source's files with a `.dashrc`, see
 > [docs.dreamlake.ai/sources](https://docs.dreamlake.ai/sources/).
 
 ## Who can do what
@@ -448,9 +448,10 @@ Use `--entry` to select an HTML entry relative to the build directory (default:
 printed. The returned URL opens this Source's Visualize tab.
 
 The command uploads a new generation under `.dreamlake/visualization/<digest>/`
-and then updates `visualize` in the managed root `.dreamrc` using its current
-revision. Other configuration keys and old generations are preserved. A missing
-managed `.dreamrc` is created only when no resolved external configuration exists;
+and then updates `visualize` in the Source's managed root `.dreamrc` or `.dashrc`
+using its current revision. Other configuration keys and old generations are
+preserved. A Source with neither file gets a `.dashrc`; the command creates one
+only when no resolved external configuration exists;
 materialize an existing external configuration first. Upload failures leave the
 pointer unchanged; concurrent config edits fail the conditional write.
 
@@ -463,7 +464,7 @@ per build. Symlinks and special files are rejected. The TypeScript API exports
 read local directories or CLI login state.
 
 See [Custom Source visualization](https://docs.dreamlake.ai/sources/custom-visualization)
-for `.dreamrc`, the browser's read-only data bridge, isolation and Python examples.
+for the configuration, the browser's read-only data bridge, isolation and Python examples.
 
 ## Saved URLs
 

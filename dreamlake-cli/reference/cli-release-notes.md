@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.213.0 61dfc02e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.213.0 dc94cac2; do not edit -->
 
 # Release notes
 
@@ -8,13 +8,16 @@
 - `dl tokens create` makes a named token for a script: limited to the bundles and Dash projects you name (or `--full`), always expiring, and revocable with `dl tokens revoke`. Use it as `DREAMLAKE_API_KEY`. TypeScript: `dl.tokens`. [API tokens](cli-auth.md#api-tokens)
 - `dl cicd github trust` lets the workflows of a GitHub repository sign in without a stored key. In the job, `dl login --github <namespace>` signs in the later steps for a short time, and sets `DREAMLAKE_DASH` when the job may write to exactly one Dash project. TypeScript: `dl.cicd(ns).trusts`. [Trusted repositories](https://cli.dreamlake.ai/cicd#trusted-repositories)
 - `dl profile` says when an API token was refused or the server could not be reached, and saved sessions hide API tokens that appear in their text.
-- These commands need the matching DreamLake server.
+- `dl codex` now saves a session that started subagents. Before, it counted their files as separate sessions and saved none. When it cannot save one, the command it prints keeps the namespace and stays private. [Start Codex under DreamLake](cli-sessions.md)
+- The token and CI/CD commands need the matching DreamLake server.
 
 ## 0.212.0 — Updates add a missing DreamBot
 
 - `dl self-update` now installs DreamBot (`dreambot`) when it is missing. After an automatic update, your next `dl` command installs it in the background. An existing `dreambot` is never replaced, and adding DreamBot itself does not change the CLI version, channel, pin or login. [How updates add DreamBot](cli-installation.md#dreambot)
 - **If you installed with `--cli-only` before this release,** the installer did not record that choice, so an update installs DreamBot. To prevent it, create the empty file `~/.dreamlake/cli-only` before you update. From this release on, the installers record the choice for you.
 - On Windows, only `dl self-update` installs DreamBot. Other commands tell you how to add it.
+- `dl sessions upload-conversation` accepts Codex subagent exports and files up to 256 MiB, and says why a file is refused, with a `code` and `hint` in `--json`. A subagent's upload leaves out the history copied from its parent. [Conversation upload](cli-sessions.md#optional-conversation-upload-0790)
+- Session registration retries when another update is in progress.
 - New installs and `dreambot self-update` get DreamBot 0.1.3. When `dreambot -p` loses the answer to a request, it now keeps the request ID and tries once more without starting the task twice. If the outcome is still unknown, it reports `outcome_unknown` and the command to run next. To get it on a computer that already has DreamBot, run `dreambot self-update`.
 
 ## 0.211.0 — Share a compute connection

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.213.0 61dfc02e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/dreamrc.md at 0.213.0 dc94cac2; do not edit -->
 
 # The .dreamrc reference
 
@@ -177,7 +177,10 @@ remains separate from manifest validation.
 
 ## Visualization and scenes
 
-A dataset visualization `.dreamrc` uses `version: 1`, optional `name` and
+Charts and Source views use `.dashrc`. A `.dreamrc` still works there, and is read
+first when a Source has both. Compute settings stay in `.dreamrc`.
+
+A dataset visualization file uses `version: 1`, optional `name` and
 `storage`, required `dataset`, and required `views`. It is validated by the
 visualization package, not the execution SDK. Its complete schema is indexed in
 [visualization configuration](cli-dreamrc-visualization.md).

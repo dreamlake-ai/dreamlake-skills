@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.213.0 61dfc02e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.213.0 dc94cac2; do not edit -->
 
 # Terminal sessions
 
@@ -210,7 +210,8 @@ names the saved session and the recipe that lets a runner message it (below).
 names its thread only in its own rollout file. The wrapper runs
 `codex -C <cwd> --sandbox <mode> …`, then adopts the **one** rollout created in
 this directory at or after the moment the launch began (a rollout from before
-it, however recent, is another session's), registers it, writes its env file
+it, however recent, is another session's; rollouts of the session's own subagents
+are not counted), registers it, writes its env file
 and uploads the transcript; with none it reports `no rollout created`, with
 several it names them, and in both cases registers nothing and prints the
 `sessions register --provider codex --session <thread-id>` line to run by

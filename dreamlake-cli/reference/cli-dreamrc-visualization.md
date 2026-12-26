@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/dreamrc/visualization.md at 0.213.0 61dfc02e; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/dreamrc/visualization.md at 0.213.0 dc94cac2; do not edit -->
 
-# Visualization .dreamrc
+# Visualization .dashrc
+
+Put these fields in `.dashrc`. A `.dreamrc` with the same fields still works, and is
+read first when a Source has both. Execution and registration settings stay in
+`.dreamrc`.
 
 Visualization configuration remains owned by `@dreamlake/viz/dataset-viz`.
 The execution and registration loaders do not reinterpret these fields.
