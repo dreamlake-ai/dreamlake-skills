@@ -47,7 +47,9 @@ There are two kinds of machines. Ask which the user wants if it is not clear:
 register) or **their own machines** (a runner pool on a Slurm cluster their
 namespace registered).
 
-## Connect GitHub (namespace admin)
+## Connect GitHub
+
+Any member of the namespace can do this and the steps below. No admin is needed.
 
 1. `dl cicd github installations NS`. If the repository's organization or
    account is not bound, run `dl cicd github connect NS` and give the user the
@@ -68,7 +70,7 @@ namespace registered).
    - *Not enabled*: tell the user the DreamLake team enables it per namespace;
      there is nothing to run.
    - *Enabled, not started*: `dl cicd platform start NS` (or `--source ID` for
-     an existing Source). It needs the namespace admin role and makes the
+     an existing Source). It makes the
      caller the person who authorizes evidence writes; confirm that with the
      user first.
    - *Paused*: report it; new jobs will not start.
@@ -81,7 +83,7 @@ namespace registered).
    `DREAMLAKE_TASK`. Whole-namespace usage and cost (tokens, storage,
    transfer) is on `https://dreamlake.ai/<ns>/settings/billing`, not in the CLI.
 4. If `platform show` says the authorizer can no longer write, jobs wait in
-   the queue. A namespace admin re-authorizes with `dl cicd platform source NS
+   the queue. A member who can edit the Source re-authorizes with `dl cicd platform source NS
    --source <current Source>`; say who can do it rather than retrying.
 
 ## Use their own machines
