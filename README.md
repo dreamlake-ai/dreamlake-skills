@@ -20,7 +20,7 @@ drifts from what is actually released.
 | `dreamlake-runbooks` | Find a written runbook in a repository, Project or Memo, follow it step by step and stop where a person is needed; write a new runbook or correct one after a run. | `dreamlake-cli`, `dreamlake-memos` |
 | `dreamlake-agents` | Create and maintain DreamLake agent definitions, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections, and delegate tasks to the user's DreamBot with dreambot -p. | `dreamlake-cli`, `dreamlake-links` |
 | `dreamlake-session-archives` | Configure local session Sources and archives, inspect native relationships, and manage personal session names and list placement without changing provider records or granting remote execution. | `dreamlake-cli`, `dreamlake-lakeshore` |
-| `dreamlake-lakeshore` | Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners. | `dreamlake-cli`, `dreamlake-memos`, `dreamlake-ripple` |
+| `dreamlake-lakeshore` | Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CD GitHub Actions runners. | `dreamlake-cli`, `dreamlake-memos`, `dreamlake-ripple` |
 | `dreamlake-ripple` | Install the Ripple CPU and memory collector (formerly lakeshore-host-metrics) on Linux or macOS, read local samples without an account, run it as a systemd service or launchd agent reporting an operator-enabled enrolled host, and check or remove it. Not for enrolling hosts. | — |
 | `dreamlake-memos` | Work with DreamLake collaborative Memos through the CLI: find, read, edit with revision guards, save or recover versions, follow live collaboration, attach files and media, create memos, set summaries, file into Projects, link list items to Memos or artifacts, transfer a standalone Memo. | `dreamlake-cli` |
 | `dreamlake-tasks` | Design and operate DreamLake task folders, subtasks, waterfall and status views, progress events and linked Memos for prompts, comments, details and acceptance; for task tracking inside a Project, not execution scheduling, and only after checking the installed CLI and target server. | `dreamlake-cli` |
@@ -82,7 +82,7 @@ without a person at the keyboard, set two variables explicitly:
 
 | Variable | Why |
 |---|---|
-| `DREAMLAKE_API_KEY` | The identity the work is attributed to: inject the end user's token so the agent acts as them |
+| `DREAMLAKE_API_KEY` | The identity the work is attributed to: an [API token](https://docs.dreamlake.ai/api-tokens) of the end user, so that the agent acts as them. In GitHub Actions, use a [trusted repository](https://docs.dreamlake.ai/lakeshore/cicd#trust-a-github-repository) instead |
 | `DREAMLAKE_REMOTE` | Which deployment to talk to; otherwise the CLI uses whatever environment is active on that machine |
 
 ## Repository layout

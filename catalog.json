@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "v2026.12.26-3-g150c6044",
+  "version": "v2026.12.26.2",
   "skills": {
     "dreamlake-agents": {
       "description": "Create and maintain agents, organize agents and sessions in folders and Bindrs, use resource APIs, arrange Threads, run authorized remote commands, manage Assistant connections, act in connected apps such as Gmail or Slack, and delegate to the user’s DreamBot.",
@@ -43,7 +43,7 @@
       "description": "Set up DreamLake CLI, discover Project guidance and skills, select a namespace, transfer data, manage Sources and Project access, transfer ownership, link agents and sessions to folders and Bindrs, trace session writes, manage Vault, register UDFs and push workflows. Routes domain tasks.",
       "requires": [],
       "tools": null,
-      "files": 20
+      "files": 21
     },
     "dreamlake-datasets": {
       "description": "Visualize data on DreamLake: inspect and upload or link a Source, verify workflow paths, configure preset .dreamrc views, or publish custom Source-owned static applications with the CLI or SDK.",
@@ -70,7 +70,7 @@
       "files": 7
     },
     "dreamlake-lakeshore": {
-      "description": "Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CT GitHub Actions runners.",
+      "description": "Run a Python function on a remote GPU with DreamLake data, and operate the compute behind it: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CD GitHub Actions runners.",
       "requires": [
         "dreamlake-cli",
         "dreamlake-memos",

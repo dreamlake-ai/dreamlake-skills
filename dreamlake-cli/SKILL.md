@@ -1,6 +1,6 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 ---
 
 # DreamLake CLI
@@ -12,6 +12,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Request | Action |
 | --- | --- |
 | Install, log in, switch saved profiles, choose an environment or repository/global default namespace; machine identity, telemetry, Nymph | [setup](actions/setup.md) |
+| Create, list or revoke a DreamLake API token; log in from CI, a server or a script | [api-tokens](actions/api-tokens.md) |
 | Add, upgrade, restore, or install a bundle dependency | [bundle-project](actions/bundle-project.md) |
 | Author and publish a bundle or prepare entry thumbnails | [bundle-publish](actions/bundle-publish.md) |
 | Upload or download episode data; browse, upload or edit managed text in a Source | [data](actions/data.md) |
@@ -23,7 +24,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Find a past session or conversation by meaning, exact words or title start; give the user its highlight link | [session-search](actions/session-search.md) |
 | Link saved sessions or agents to project folders and Bindrs, find or remove those links, relate Memos, Artifacts and Annotations, inspect activity, manage Threads, send to a saved session or upload a conversation | [session-links](actions/session-links.md) |
 | Import or restore cloud configuration; Terraform state snapshots in Vault | [cloud-vault](actions/cloud-vault.md) |
-| Store a third-party API key in `pass` and Vault; load it into the variable a tool reads | [api-keys](actions/api-keys.md) |
+| Store a third-party (not DreamLake) API key in `pass` and Vault; load it into the variable a tool reads | [api-keys](actions/api-keys.md) |
 | Register UDF or agent definitions from `.dreamrc` | [runnable-register](actions/runnable-register.md) |
 | Execute one registered Python UDF on an owned host | [registered-udf](actions/registered-udf.md) |
 | Read the receipt of an earlier bound UDF execution (`runnable execute` and `dl launch` are switched off) | [bound-execution](actions/bound-execution.md) |
@@ -63,13 +64,13 @@ provider execution from the hosted backend; the rule, its evidence standard and 
   before/after version checkpoints. Default to pending redlines unless the current
   instruction authorizes direct edits. Inspect installed help; recover metadata
   without replaying successful content writes.
-- Plain text is for people and agents; add `--json` only when a program parses the output.
+- Add `--json` only when a program parses the output.
 - Check the installed `dl --version` against each action's version floor. A
-  merged change, updated docs or an installed skill does not prove that the
-  executable or the server supports a command.
+  merged change, updated docs or an installed skill does not prove that a command works.
 - Use the Python or TypeScript SDK only for explicit SDK integration or a documented CLI capability gap.
+- Never print an API token into chat or a file; in GitHub Actions, trust the repository instead of storing one.
 - **Where usage is**: `dl usage --namespace <ns>` (GPU, tokens, storage, transfer; money for
-  the owner), else `https://dreamlake.ai/<ns>/settings/billing`; `dl cict usage` is CI/CT GPU only.
+  the owner), else `https://dreamlake.ai/<ns>/settings/billing`; `dl cicd usage` is CI/CD GPU only.
 
 ## Canonical source
 

@@ -64,6 +64,9 @@ requested action. Keep credentials out of status reports, transcripts and saved
 notes. Check status after changing saved authentication. Do not infer that a
 DreamLake login authenticates GitHub or authorizes changes to Git credentials.
 
+To log in from CI or a script, use [API tokens](api-tokens.md); never copy the
+output of `dl auth token` there.
+
 For an SDK-only request, use that SDK's documented profile or namespace API
 and check its installed version; do not silently change the CLI's active profile.
 For details, follow [authentication](../reference/cli-auth.md),
