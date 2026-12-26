@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/projects.md at 0.210.0 c0324656; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/projects.md at 0.210.1 fe475d7e; do not edit -->
 
 # Projects & data
 
@@ -45,8 +45,7 @@ Either kind of subject can link to either destination. For an extra check on
 adds and removals, pass `--project-id PROJECT_ID` with the destination project's
 ID. The server refuses the change if the target belongs to another project.
 
-Adding a link again
-keeps one reference. With `--json`, a successful add returns `{"linked":true}`.
+Adding a link again keeps one reference. With `--json`, a successful add returns `{"linked":true}`.
 
 ### Check both directions
 
@@ -77,8 +76,8 @@ runs an agent or changes who can use it.
 
 If a request fails, check the IDs, namespaces and your permissions. An
 unreadable or missing item can return 404. A refused request is different
-from a successful empty page. After an interrupted request, list both sides
-before trying again.
+from a successful empty page. If a write returns 409 or the request ends
+before you receive a result, list both sides. Retry only if the change is still needed.
 
 ### TypeScript
 
@@ -91,6 +90,21 @@ const folder = {kind: 'folder', id: folderId, namespaceSlug: 'lab'} as const
 await client.associations.add(session, folder)
 const page = await client.associations.list(folder, {pageSize: 10})
 await client.associations.remove(session, folder)
+```
+
+To find **all** folders linked to an agent, read each page in the agent's
+namespace. Keep the subject and filters the same and pass `nextCursor` as the
+next request's `cursor` until it returns `null`.
+
+```ts
+const agent = {kind: 'agent', id: agentId, namespaceSlug: 'lab'} as const
+const folders = []
+let cursor: string | undefined
+do {
+  const page = await client.associations.list(agent, {pageSize: 10, cursor})
+  folders.push(...page.items.filter(item => item.kind === 'folder'))
+  cursor = page.nextCursor ?? undefined
+} while (cursor)
 ```
 
 ## Streaming is the default for new Project moves

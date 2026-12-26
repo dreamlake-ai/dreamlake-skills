@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.2 38013aa9; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.3 4cb1331f; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -269,6 +269,43 @@ and episode list rows never use it.
 
 `sort` accepts `name`, `name-desc`, or `none`. Path globs support `*` within a
 segment, not recursive `**`. Folder datasets need a glob.
+
+### Find MCAP files in nested folders
+
+For files such as `2026/12/30/some-quick-test/arm.01.mcap`, put this
+configuration at the root above `2026`. In a DreamLake Source, you can
+use `.dashrc`. If the folder already has a `.dreamrc`, edit it there.
+DreamLake reads `.dreamrc` first when both files exist.
+
+Use one wildcard per folder level
+you want to match. With `auto`, the MCAP reader lists only the root.
+
+```yaml
+version: 1
+dataset:
+  format: mcap
+  episodes: "2026/12/30/*/*.mcap"
+views:
+  - view: metaPanel
+  - view: fields
+```
+
+Each matching file is one episode. Within this dataset, its ID is the
+entire relative path, including `.mcap`. The default `metaPanel` shows
+that path for nested MCAP files. Root files keep their short headings.
+A host can supply its own heading.
+
+For two folders containing `arm.01.mcap`, both `{episode_name}` values
+are `arm.01`. Use `{episode_path}.vtt` to select a different sidecar
+beside each file, such as `2026/12/30/some-quick-test/arm.01.mcap.vtt`.
+
+When saving a selection across datasets, include the workspace, Source
+and dataset root. Source requests use paths relative to the Source.
+If the dataset starts in a subfolder, include that subfolder once.
+
+The [Dash experiment prefix](https://docs.dreamlake.ai/ml-dash/guides/experiments)
+identifies a run. Its local `.dash/` directory has no special meaning in
+a Source. Use the paths listed by the Source.
 
 <span id="datasetlabels--names-the-container-got-wrong" />
 <span id="datasetannotations--tracks-that-live-beside-the-data" />

@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.2 38013aa9; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/views.md at 0.39.3 4cb1331f; do not edit -->
 
 <span id="view-components" />
 
@@ -721,7 +721,7 @@ views:
 ```
 
 This live example composes an authored robot from a sibling USDA layer and
-renders its geometry and colors. Download the [config](https://viz.dreamlake.ai/examples/usd/.dreamrc),
+renders its geometry and colors. Download the [config](https://viz.dreamlake.ai/examples/usd/.dashrc),
 [scene](https://viz.dreamlake.ai/examples/usd/pick.usda), [second scene](https://viz.dreamlake.ai/examples/usd/place.usda),
 [robot layer](https://viz.dreamlake.ai/examples/usd/robot.usda) and [scene index](https://viz.dreamlake.ai/examples/usd/scene-index.json), [pick thumbnail](https://viz.dreamlake.ai/examples/usd/pick.jpg), [place thumbnail](https://viz.dreamlake.ai/examples/usd/place.jpg) and [HTTP index](https://viz.dreamlake.ai/examples/usd/index.json)
 to run it on your own static server.
