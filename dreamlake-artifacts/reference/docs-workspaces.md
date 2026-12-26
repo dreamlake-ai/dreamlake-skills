@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Profiles and workspaces
 
@@ -49,7 +49,7 @@ private resources.
 
 The profile rail shows **Follow** below the @handle on every profile except your
 own. Signed out, **Follow** points to **Sign In** at the top right: it is
-briefly highlighted, with a hint such as "Sign in to follow Tom Tao" for a few
+briefly highlighted, with a hint such as "Sign in to follow Alice" for a few
 seconds. Choosing that **Sign In** while the hint shows returns you to the same
 profile and completes that one follow. Once the hint expires or is dismissed,
 or if you choose **Sign Up** or leave the profile, signing in does not follow

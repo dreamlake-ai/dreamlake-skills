@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/harbor.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Harbor
 
@@ -38,7 +38,7 @@ The following protocols each accept one sample with their released configuration
 | Memo read | Published named-agent definition at a supported revision | Performs a fresh read against the released task. The selected definition revision is recorded with the run. |
 | SuperMimic BONES16 native tracking | Fixed update-100 robot policy and checkpoint | Evaluates 16 training motions. Read the mean and frame-weighted normalized returns and failed-motion count. The Source archive includes per-motion metrics. |
 
-The verified examples include a [baseline comparison](https://dreamlake.ai/fortyfive/harbor/runs?run=f4c041e5-1f2e-82fc-a03c-5f5850cefce1), a [two-turn agent run](https://dreamlake.ai/fortyfive/harbor/runs?run=97afbd82-816c-832b-84d5-562f4c75b728) and a [policy run](https://dreamlake.ai/fortyfive/harbor/runs?run=cfc4893e-451f-812b-a059-e60ed788e1dc). Run URLs require the submitting account. A missing numeric reward appears as **Unavailable**. A verified zero is displayed as **0**.
+The verified examples include a baseline comparison, a two-turn agent run and a policy run. Run URLs require the submitting account. A missing numeric reward appears as **Unavailable**. A verified zero is displayed as **0**.
 
 ## Publish a test and benchmark
 

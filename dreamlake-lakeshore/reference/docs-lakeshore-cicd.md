@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/cicd.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Evaluations with GitHub Actions
 
@@ -129,7 +129,7 @@ Another spec on the same cluster (more time, another GPU type) is steps 3–6
 again with a different launch layer; another cluster is all six.
 
 ```bash
-dl cicd pools create my-team --name bos14-gpu \
+dl cicd pools create my-team --name my-gpu \
   --provider <slurm-provider-id> \
   --evidence-source <source-id> \
   --env DREAMLAKE_ROBOT_ASSETS_CACHE=/work/shared/assets

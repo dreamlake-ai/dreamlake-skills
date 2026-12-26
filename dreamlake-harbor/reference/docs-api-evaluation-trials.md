@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/api/evaluation-trials.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Query evaluation trials
 
@@ -9,14 +9,14 @@ Send an authenticated POST to `/namespaces/{namespace}/sources/{sourceId}/evalua
   "snapshot": "be9b0de2cd3d299bd81094426a4d90d1eca474e87a3cd51568bd365f352c7dc1",
   "sha256": "2c62b0efcb829d10d86d31235331ddb2986573a042ae482d71b6ed2483662c13",
   "view": "stats",
-  "evaluationId": "a015a85e-78eb-4663-85fc-50e75b391882",
+  "evaluationId": "10a00000-0000-4000-8000-000000000001",
   "metric": "wall_seconds"
 }
 ```
 
-This example uses Source ID `6b1b64866da32ba37209354d` in namespace `fortyfive`. Its two completed trials took 3.892 and 4.044 seconds. The expected median is 3.968 seconds.
+In this example the Source has ID `0123456789abcdef01234567` in namespace `my-team`. Its two completed trials took 3.892 and 4.044 seconds. The expected median is 3.968 seconds.
 
-Use the same request from a terminal with `dl benchmarks trials query --namespace fortyfive --source 6b1b64866da32ba37209354d --file query.json` (CLI 0.183.0 or newer). Keep the two snapshot pins from the example above when changing views. Responses identify the exact query, input hashes and source evaluation IDs. Each list supports `limit` (1–200) and returns `total`, `nextOffset` and a `nextCursor` bound to the selection. Pass the returned cursor or a numeric offset on a later page. Changing the selected metric, filter or snapshot invalidates the cursor.
+Use the same request from a terminal with `dl benchmarks trials query --namespace my-team --source 0123456789abcdef01234567 --file query.json` (CLI 0.183.0 or newer). Keep the two snapshot pins from the example above when changing views. Responses identify the exact query, input hashes and source evaluation IDs. Each list supports `limit` (1–200) and returns `total`, `nextOffset` and a `nextCursor` bound to the selection. Pass the returned cursor or a numeric offset on a later page. Changing the selected metric, filter or snapshot invalidates the cursor.
 
 | View | Result |
 | --- | --- |
@@ -44,7 +44,7 @@ For `view: "series"` supply the evaluation and job condition plus the SHA-256 of
 {
   "snapshot": "be9b0de2cd3d299bd81094426a4d90d1eca474e87a3cd51568bd365f352c7dc1",
   "sha256": "2c62b0efcb829d10d86d31235331ddb2986573a042ae482d71b6ed2483662c13",
-  "evaluationId": "a015a85e-78eb-4663-85fc-50e75b391882",
+  "evaluationId": "10a00000-0000-4000-8000-000000000001",
   "condition": "fresh",
   "view": "series",
   "metric": "wall_seconds",

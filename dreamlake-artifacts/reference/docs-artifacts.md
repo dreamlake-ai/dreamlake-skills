@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.426 aea3c9be7; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -326,7 +326,7 @@ padding does not crop or stretch the image.
 ## Reference an artifact from a Memo (development preview)
 
 ```markdown
-:artifact[geyang/pitch-deck]
+:artifact[bob/pitch-deck]
 ```
 
 Click the copy icon in the artifact header to copy
@@ -342,8 +342,8 @@ This copy action does not create a share link or change permissions.
 Use the owner namespace and stable artifact ID returned by the artifact CLI.
 Brackets hold primary content; optional named attributes belong in braces, following
 the [remark-directive extension](https://github.com/remarkjs/remark-directive), not core CommonMark.
-DreamLake defines the resource semantics. Saved `:artifact{namespace="geyang" id="pitch-deck"}`
-and `#artifact:geyang/pitch-deck` also work in the local development
+DreamLake defines the resource semantics. Saved `:artifact{namespace="bob" id="pitch-deck"}`
+and `#artifact:bob/pitch-deck` also work in the local development
 UI. The tag resolves the title and opens the artifact panel to the right of the Memo without changing
 permissions or visibility. Static API HTML preserves the reference as an unresolved,
 atomic source span; it does not embed artifact content or share-token URLs.
@@ -351,7 +351,7 @@ Production deployment is not yet verified. See [Memos reference syntax](https://
 
 ### Slide and section reference syntax
 
-`:artifact[geyang/pitch-deck#slide-3]` retains an existing target ID; `#/3` is
+`:artifact[bob/pitch-deck#slide-3]` retains an existing target ID; `#/3` is
 valid only if the artifact defines that route. Clicking sends the fragment to
 the reusable panel through `dreamlake.route.hash`, retaining its running iframe. See [fragment syntax](https://docs.dreamlake.ai/memos/writing#fragment-reference-syntax-development-preview).
 
@@ -704,7 +704,7 @@ The artifact render iframe uses a meaningful resource path and ordinary local
 query/fragment state:
 
 ```text
-https://artifacts.dreamlake.ai/geyang/pitch-deck?slide=3&view=chart#overview
+https://artifacts.dreamlake.ai/bob/pitch-deck?slide=3&view=chart#overview
 ```
 
 There is no internal instance ID in its URL. The path identifies the resource;
@@ -715,7 +715,7 @@ The frame never receives the viewer's authentication or share token.
 The corresponding shareable **viewer** link is:
 
 ```text
-https://dreamlake.ai/geyang/artifacts/pitch-deck?art.slide=3&art.view=chart#overview
+https://dreamlake.ai/bob/artifacts/pitch-deck?art.slide=3&art.view=chart#overview
 ```
 
 Only this outer viewer query uses `art.` to distinguish artifact state from
@@ -822,7 +822,7 @@ does not mean this feature is deployed. No server API or CLI change is required.
 
 Use `:artifact[namespace/id]` to open the shared artifact viewer beside a Memo,
 including Memos within a project. Append the artifact's own hash route to select
-a slide: `:artifact[geyang/landing-pages#slide-3]`. Clicking a second reference to
+a slide: `:artifact[bob/landing-pages#slide-3]`. Clicking a second reference to
 the same artifact selects its existing panel and applies the new fragment. The
 artifact receives it through `dreamlake.route.hash`; its own code defines what
 that fragment means. The surrounding Memo/project URL stays unchanged.

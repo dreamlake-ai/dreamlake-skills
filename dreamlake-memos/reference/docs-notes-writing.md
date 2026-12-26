@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Writing and formatting
 
@@ -144,7 +144,7 @@ are not placeholders.
 ```markdown
 Owner: [ owner name ]
 Launch: [ launch date ]
-Review #note:6aa9951250d9de84058e8ebb before publishing.
+Review #note:0123456789abcdef0123101b before publishing.
 ```
 
 References take precedence: Markdown links such as `[guide](https://docs.dreamlake.ai/memos)`,
@@ -191,8 +191,8 @@ color directives as source text.
 Attach optional `user` and `comment` strings to a highlight:
 
 ```markdown
-:highlight[Review needed]{user="geyang" comment="Confirm the delivery date"}
-:highlight[Key finding]{color="#60a5fa" user="geyang" comment="Check the source"}
+:highlight[Review needed]{user="bob" comment="Confirm the delivery date"}
+:highlight[Key finding]{color="#60a5fa" user="bob" comment="Check the source"}
 :highlight[重点 🤖]{comment="First line\nSecond line"}
 ```
 
@@ -204,7 +204,7 @@ Cards follow the passages visible in the current viewport; a dense group scrolls
 inside the column. Narrow panes fall back to inline mode. Read-only sidebar
 cards show metadata without edit controls.
 
-`user` is the canonical public user handle, such as `geyang`, not an internal
+`user` is the canonical public user handle, such as `bob`, not an internal
 user ID or a display name. A single leading `@` is accepted; the saved source is
 not rewritten. Autocomplete inserts the canonical handle. Compact sidebar cards
 show the handle. Legacy display-name values remain literal; the app never guesses
@@ -233,7 +233,7 @@ SNAPSHOT=$(mktemp)
 dl memos read --legacy --note "$MEMO_ID" --json > "$SNAPSHOT"
 REV=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["etag"])' "$SNAPSHOT")
 dl memos replace ':highlight[Review needed]' \
-  --text ':highlight[Review needed]{user="geyang" comment="Check the source"}' \
+  --text ':highlight[Review needed]{user="bob" comment="Check the source"}' \
   --note "$MEMO_ID" --if-match "$REV"
 dl memos read "$MEMO_ID" --json
 rm "$SNAPSHOT"
@@ -285,8 +285,8 @@ Use `:memo[id]` for new Memo references. Existing Markdown links remain supporte
 Markdown directive notation:
 
 ```markdown
-:memo[6ab5aaeed3b4339ea2f4c162]
-:artifact[geyang/pitch-deck]
+:memo[0123456789abcdef01231018]
+:artifact[bob/pitch-deck]
 :bindr[bindr-id]
 :asset-reference[asset-id]{caption="plot"}
 :placeholder[owner name]
@@ -305,8 +305,8 @@ Artifact headers use a copy icon and copy the complete artifact reference,
 including its owner namespace. Copying either reference does not create a share
 link or change access.
 
-Saved `:note[<full-memo-id>]`, `#note:<full-memo-id>`, `#artifact:geyang/pitch-deck`,
-`:note{id="note-id"}`, `:artifact{namespace="geyang" id="pitch-deck"}` and all
+Saved `:note[<full-memo-id>]`, `#note:<full-memo-id>`, `#artifact:bob/pitch-deck`,
+`:note{id="note-id"}`, `:artifact{namespace="bob" id="pitch-deck"}` and all
 existing attribute-only rich components remain accepted. Do not bulk-rewrite
 stored memos. Bare `:note{ID}` and `:artifact{namespace/id}` are invalid.
 Secondary attributes currently include asset `caption`; values are double-quoted
@@ -340,9 +340,9 @@ Existing Markdown links with URL fragments also remain supported.
 Artifact directives can also retain a slide target:
 
 ```markdown
-:memo[6ab5aaeed3b4339ea2f4c162#overview]
-:artifact[geyang/pitch-deck#slide-3]
-:artifact[geyang/pitch-deck#/3]
+:memo[0123456789abcdef01231018#overview]
+:artifact[bob/pitch-deck#slide-3]
+:artifact[bob/pitch-deck#/3]
 ```
 
 Existing `:note[id#overview]` and `:note[id]{fragment="overview"}` remain
@@ -353,7 +353,7 @@ remain literal. Static API HTML maps the complete reference atomically without
 fetching metadata or creating capabilities.
 
 Artifact references pass their fragment to the panel's local `dreamlake.route`.
-For example, `:artifact[geyang/landing-pages#slide-3]` opens the landing-page copy
+For example, `:artifact[bob/landing-pages#slide-3]` opens the landing-page copy
 at stage 3. Selecting another slide updates the existing iframe without reloading
 it or changing the surrounding Memo/project URL. Memo-section scrolling remains
 separate from this artifact behavior. An existing artifact ID or an author-defined hash route must supply

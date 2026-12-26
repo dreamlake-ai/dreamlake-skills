@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/cli-editing.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/cli-editing.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Read, edit and search from the CLI
 
@@ -8,7 +8,7 @@
 
 ```bash
 dl memos read --legacy design-doc                     # slug
-dl memos read --legacy 6aa948b3fea6e541282b747e       # id
+dl memos read --legacy 0123456789abcdef0123101a       # id
 dl memos read --legacy "Design Doc"                   # exact title
 
 # Every example below uses $MEMO_ID. Set it once — any of the three forms:
@@ -19,7 +19,7 @@ MEMO_ID=design-doc
 
 ```python
 dl.memo("<namespace>/design-doc")
-dl.memo("6aa948b3fea6e541282b747e")                  # id alone, no namespace
+dl.memo("0123456789abcdef0123101a")                  # id alone, no namespace
 ```
 
 A memo you may not read answers exactly as one that does not exist.

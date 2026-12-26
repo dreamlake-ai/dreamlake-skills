@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.426 aea3c9be7; do not edit -->
 
 # Agent presence and activity
 
@@ -318,8 +318,8 @@ Successful reads default to `text/plain; charset=utf-8` (also available with
 
 ```text
 Observed at: 2026-09-26T08:00:00.000Z
-- human: "Ge" (id: "ge"; client: "browser-session-123")
-- agent: "Codex" (id: "agent:owner-id:agent-id"; client: "note-agent-session-456"); owner: "Ge" (id: "owner-id"); intent: "I'm reviewing this sequence to make the pacing clearer."; expiresAt: 1790409660000
+- human: "Alice" (id: "alice"; client: "browser-session-123")
+- agent: "Codex" (id: "agent:owner-id:agent-id"; client: "note-agent-session-456"); owner: "Alice" (id: "owner-id"); intent: "I'm reviewing this sequence to make the pacing clearer."; expiresAt: 1790409660000
 ```
 
 An observed empty text roster says `No participants present.` after the observation time.

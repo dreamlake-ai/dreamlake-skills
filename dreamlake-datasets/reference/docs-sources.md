@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.425 6bbe5fb61; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.426 aea3c9be7; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -475,7 +475,6 @@ work negotiation; older claims receive a retry without acquiring a lease. These
 contracts do not grant remote execution or enable future automatic uploads.
 
 Component admission is enabled after the compatibility deployment
-[`44750784681`](https://github.com/dreamlake-ai/dreamlake-workspace/actions/runs/44750784681)
 and independent API/history-worker and search drain verification on November 20,
 2026. Rollback must retain reader floor `dc36ef830a5758c7c0a9774e79ca5b455d5cb498`
 or newer: older builders would incorrectly include children in legacy previews.
