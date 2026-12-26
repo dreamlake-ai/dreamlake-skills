@@ -83,13 +83,19 @@ vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all start
 ```
 
 `--dash` works only together with `--out`. Dash and the upload need the `dl` command and
-a login. Use `vuer-lab[eval,dash]` 0.2.3 or newer.
+a login. Use `vuer-lab[eval,dash]` 0.2.4 or newer.
 On a DreamLake machine in GitHub Actions, leave out `--out`, `--dash` and the upload:
 the results are kept by themselves. See the `cicd` action of `dreamlake-lakeshore`.
 
 To control the simulation from another computer, set `VUER_ENV_TOKEN` and run
 `vuer-lab --bundle . --task <task> serve`. It listens on 127.0.0.1 only, so use an SSH
 tunnel. The client gets what a policy may see and no verdict: score with `evaluate`.
+
+To score a policy that runs on another computer, run `vuer-lab act policy.py` there, with
+the same `VUER_ENV_TOKEN`, and give its address to the evaluation:
+`vuer-lab --bundle . --task <task> evaluate wss://HOST:8768 --out runs/1`. Outside
+127.0.0.1, `act` needs `--host`, `--cert` and `--key`. Give the policy's files to `act` with
+`--input`. The simulation, the ledger and the verdict stay with the evaluation.
 
 These tasks are not Harbor tasks. Tasks for agents without a robot can use Harbor's own format. Use the
 `dreamlake-harbor` skill for those.
