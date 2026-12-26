@@ -140,7 +140,7 @@
         "dreamlake-memos"
       ],
       "tools": null,
-      "files": 10
+      "files": 11
     },
     "dreamlake-workflows": {
       "description": "Design a DreamLake WorkflowSpec v1 from a natural-language data-production, labeling or training goal, validate it against the bundled schema, publish it to the right namespace with the CLI, and recover from validation errors.",

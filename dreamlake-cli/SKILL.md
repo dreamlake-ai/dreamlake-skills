@@ -38,7 +38,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Publish, version, share, restore artifacts | `dreamlake-artifacts` |
 | Configure local session Sources, archive destinations, upload consent and historical coverage | `dreamlake-session-archives` |
 | Read, edit, version, attach, inline images, references, transfer a Memo | `dreamlake-memos` |
-| Task folders, subtasks, progress, events, linked Memos | `dreamlake-tasks` |
+| Resume Project work, record blockers or evidence, link Memos, track task progress | `dreamlake-tasks` |
 | Create agent definitions, discover resource APIs, or delegate a task or lookup to your own DreamBot with `dreambot -p` | `dreamlake-agents` |
 | Author, remix and validate bundles | `dreamlake-bundles` |
 | Curate, search and pull asset libraries | `dreamlake-libraries` |
