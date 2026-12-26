@@ -27,7 +27,7 @@ Nothing changes for enrolling or starting machines, or for an elastic queue, whi
 | Request | Action |
 | --- | --- |
 | Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch`, `runner=` or `image=` | [function runs](actions/function-runs.md) |
-| Run commands one after the other in a remote container that stays open (`dls.Sandbox`) | [sandboxes](actions/sandboxes.md) |
+| Run commands one after the other in a remote container that stays open (`dls.Sandbox`), or in several that talk to each other (`dls.SandboxGroup`) | [sandboxes](actions/sandboxes.md) |
 | Connect Lakeshore: Add Host, Runtime workers, queue mounts, connection upkeep; share a compute connection with another namespace | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
 | Hosts, IP addresses, system inventory, enrollments, Nymph upgrades, metrics, SSH/exec, power, catalog visibility, agent terminal sessions | [hosts](actions/hosts.md) |

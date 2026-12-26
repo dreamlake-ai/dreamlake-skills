@@ -10,7 +10,8 @@ Read that page first, and do not guess a parameter that it does not list. The sa
 `docs.dreamlake.ai/agents/sandboxes` are something else: processes on a host, without isolation.
 
 1. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.7.0 or
-   newer. For `asyncio`, it must be 0.8.0 or newer: `pip install -U dreamlake-lakeshore`.
+   newer, for `asyncio` 0.8.0 or newer, and for a [group](#several-containers-for-one-task) 0.9.0
+   or newer: `pip install -U dreamlake-lakeshore`.
 2. Write the script. Ask only for the resources that the commands need, and set `timeout_s` for
    all of them together. No code is sent by itself: upload what the commands need.
 
@@ -53,6 +54,38 @@ Read that page first, and do not guess a parameter that it does not list. The sa
    `sb.terminate()`: while the program has the sandbox open, it is an error. Before the end, use
    `sb.download`.
 
+## Several containers for one task
+
+Use `dls.SandboxGroup` when the containers must reach each other over the network, such as a server
+and the program that tests it. If they do not talk to each other, open single sandboxes: a group
+needs one machine with room for all of them.
+
+```python
+members = {
+    "server": {"resources": {"cpu": 1, "disk": "5GiB"}},
+    "client": {"resources": {"cpu": 1, "disk": "5GiB"}, "env": {"SERVER": "http://server:8000"}},
+}
+with dls.SandboxGroup.create(members, config={"timeout_s": 3600}) as g:
+    print("group", g.id)
+    g["server"].start("python -m http.server 8000 --bind 0.0.0.0")
+    g["client"].upload("client.py", "client.py")
+    r = g["client"].exec("python client.py", timeout_s=600)
+    print(r.returncode, r.stdout, r.stderr)
+```
+
+`g["server"]` is a sandbox, so the steps above hold for it. The page has a complete example under
+"Groups". Mind these:
+
+- **The server listens on `0.0.0.0`**, or the others cannot reach it. `create` and `start` do not
+  wait for it: let the client try again until it answers. The image has no `curl`; use Python.
+- **Name every sandbox in `create`.** None can be added or started again later.
+- **Set `disk` for each.** The default is 50 GiB for each, and one machine must have it for all.
+- **Keep connections open**, with one `requests.Session` or `httpx.Client`. With a new connection
+  for each request, a busy client gets "Network is unreachable".
+- **End a sandbox before you fetch what it could still change:** `g["client"].terminate()`, then
+  `g["server"].download(…)`. The others go on. If `terminate()` raises, call it again first.
+- `dls.outputs(g.id)` has a folder for each name.
+
 ## When it fails
 
 - `RunTimeout`: the sandbox was open for `timeout_s`, or nobody used it for `idle_timeout_s`. It
@@ -61,7 +94,7 @@ Read that page first, and do not guess a parameter that it does not list. The sa
   resources cannot change. Create a new one with more.
 - `NO_STORAGE`: the file is too large to upload from here. Put it in a Source and upload that.
   For a download, use a `dls.Output`.
-- `NOT_SUPPORTED`, or `Unsatisfiable` with `no machine here can run sandboxes yet`: tell the user
+- `NOT_SUPPORTED`, or `Unsatisfiable` with `no machine here can run … yet`: tell the user
   who has to act. The message says it. Do not run the commands on a host instead.
 - Other errors are [those of a function run](function-runs.md#when-it-fails).
 
