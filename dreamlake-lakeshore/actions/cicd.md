@@ -49,7 +49,9 @@ namespace registered).
 
 ## Connect GitHub
 
-Any member of the namespace can do this and the steps below. On GitHub, the user must
+Any member of the namespace can do this and the steps below. If the answer is
+`403 access_rule` or `409 repository_not_visible`, use the `access-rules` action of
+`dreamlake-cli`. On GitHub, the user must
 be an admin of every repository they select (`403 installation_not_managed` if not).
 
 1. `dl cicd github installations NS`. If the repository's organization or

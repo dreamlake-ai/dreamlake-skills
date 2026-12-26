@@ -13,7 +13,7 @@ For one file, omit `--recursive`; use `--to` to select a destination prefix.
 Per-command file-count and size limits:
 [Upload files into a Source](../reference/cli-sources.md#upload-files-into-a-source). For an unanswered
 request, retry with the same `--idempotency-key` so it cannot create a second
-write. `upload` never creates or links a source: a namespace owner creates an
+write. `upload` never creates or links a source: any member of the namespace can create an
 empty managed-only Source with `dl source create`, and external storage
 can be linked with `dl source import` using a supported connector or in the dashboard ([connect](connect.md)). Recursive uploads skip identical managed files. Uploading changed content to an existing
 managed path replaces it and shadows the same path in the external layer, so

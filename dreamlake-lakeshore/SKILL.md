@@ -6,9 +6,7 @@ description: Run a Python function, or commands in a sandbox, on a remote GPU wi
 # DreamLake Lakeshore and compute
 
 Running Python on DreamLake compute, and the compute itself: connecting machines,
-inspecting them, provisioning more, and the infrastructure and cloud connections
-behind it. CLI install, login and environment are the `setup` action of
-`dreamlake-cli` (installed with this skill); read it first.
+inspecting them, provisioning more, and the infrastructure and cloud connections behind it. CLI install, login and environment are the `setup` action of `dreamlake-cli` (installed with this skill); read it first.
 
 ## Launch-server requirement (safety rule, read before any launch)
 
@@ -21,6 +19,8 @@ report the gap; read-only inspection may continue. The full rule is in [machines
 **Exception:** a [function run](actions/function-runs.md) (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) or a [sandbox](actions/sandboxes.md) goes to
 a worker on a machine that is already enrolled. It starts no machine and provisions nothing, so this rule does not apply.
 Nothing changes for enrolling or starting machines, or for an elastic queue, which can start machines for waiting runs.
+
+Every member may add hosts, launch machines, and change and run CI/CD: do not send them to an owner first. On `403 access_rule`, use the `access-rules` action of `dreamlake-cli`.
 
 ## Actions
 

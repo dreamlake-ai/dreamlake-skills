@@ -37,6 +37,15 @@ dedicated role's Terraform policy with an identity authorized to administer it.
 IAM policies can change after creation. Distinguish IAM from Kubernetes RBAC,
 network access and explicit denies; never switch to service credentials.
 
+Every member may launch, but only through their own launch server or their own Slurm
+login. When the provider's launch server belongs to somebody else, say so; do not
+change its binding to get past it. Whoever started a machine, Pod or job can end it,
+and so can an owner. For `403 access_rule`, use the `access-rules` action of
+`dreamlake-cli`.
+
+The next steps on accounts are for a namespace owner. A member does not need them: with
+`--host-name`, the launch makes the account of the new machine itself.
+
 Create one namespace-owned service account for each Nymph daemon. Give it only
 explicit project or host grants needed by its workload; the namespace owner
 manages access. A service account is not a human login and does not inherit the
