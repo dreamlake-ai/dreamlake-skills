@@ -38,8 +38,9 @@ client, service or requested SDK lacks the operation, explain that gap.
 ## Link a contributing session
 
 The CLI uses a saved terminal session ID and namespace when supplied. Otherwise
-it resolves a native UUID from `CODEX_THREAD_ID` or from `CLAUDE_SESSION_ID`
-(falling back to `CLAUDE_CODE_SESSION_ID`). Simultaneous Codex and Claude IDs
+it resolves a native UUID from `CODEX_THREAD_ID`, from `CLAUDE_SESSION_ID`
+(falling back to `CLAUDE_CODE_SESSION_ID`) or, from CLI 0.216.0, from the
+`ANTIGRAVITY_CONVERSATION_ID` of Antigravity (AGY). IDs of two agents at once
 are ambiguous. `DREAMLAKE_AGENT_ID` alone does not establish session identity.
 For Memo edits the server records confirmed changes using presence/session
 headers. After an Artifact push the CLI attempts a separate session link.
@@ -84,7 +85,9 @@ terminal start is needed. New organization sessions are private. New personal se
 `DREAMLAKE_SESSION_VISIBILITY=private` before the write for a private new record;
 existing privacy is preserved. If that metadata step fails, never replay the
 write: run `dl sessions register --provider codex --session <native-uuid>
---cwd /original/directory`, then link the returned saved ID as above. See
+--cwd /original/directory`, then link the returned saved ID as above. From CLI
+0.216.0, `--provider agy` does the same for an AGY session; it is private by
+default, and DreamLake cannot store its transcript or send to it. See
 [registration and visibility](../reference/cli-sessions.md#registration-and-visibility-0820).
 
 ## Upload a conversation export (CLI 0.79.0+, opt-in)
