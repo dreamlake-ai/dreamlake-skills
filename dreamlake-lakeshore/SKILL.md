@@ -18,7 +18,7 @@ route is missing or unverified, stop new launch and provisioning actions and
 report the gap; read-only inspection may continue. The full rule is in [machines](actions/machines.md).
 **Exception:** a [function run](actions/function-runs.md) (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) or a [sandbox](actions/sandboxes.md) goes to
 a worker on a machine that is already enrolled. It starts no machine and provisions nothing, so this rule does not apply.
-Nothing changes for enrolling or starting machines, or for an elastic queue, which can start machines for waiting runs.
+Nothing changes for enrolling or starting machines. Do not rely on an elastic queue: it cannot run functions on machines that it starts, and starts none on the DreamLake service today.
 
 Every member may add hosts, launch machines, and change and run CI/CD: do not send them to an owner first. On `403 access_rule`, use the `access-rules` action of `dreamlake-cli`.
 

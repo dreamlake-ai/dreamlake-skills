@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.429 a3ba5429e; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.431 eaeef00a8; do not edit -->
 
 # Function runs
 
@@ -119,7 +119,7 @@ DREAMLAKE_LOG=info python first_run.py
 ```
 
 ```text
-… INFO  run=01MAM2ZY3H763FQTGN4XHH92KA submitted to queue default in 78 ms: cpu=4 memory=32768MiB disk=51200MiB gpu=any:1 …
+… INFO  run=01ARZ3NDEKTSV4RRFFQ69G5FAV submitted to queue default in 78 ms: cpu=4 memory=32768MiB disk=51200MiB gpu=any:1 …
 [dreamlake] queued 0.2 s, starting on gpu-1
 [dreamlake] inputs 0.0 s (cached)
 [dreamlake] container 0.2 s
@@ -128,7 +128,7 @@ GPU: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition
 [dreamlake] succeeded, 2.4 s in total
 ```
 
-`01MAM2Z…` is the **run ID**. Every error ends with it. Keep it if you want to ask
+`01ARZ3N…` is the **run ID**. Every error ends with it. Keep it if you want to ask
 for help or read the log later.
 
 ## Say what the function needs
@@ -607,7 +607,7 @@ Traceback (most recent call last):
     print(stats.remote(data / "run-042/actions.npy"))
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 dreamlake.lakeshore.errors.RemoteValueError: ValueError: no actions in this file
-[run 01MAM30WW29N9ZE799NFG3W7BY, attempt 0]
+[run 01ARZ3NDEKTSV4RRFFQ69G5FAV, attempt 0]
 ```
 
 The first traceback points to the line in `stats` that raised the exception.
