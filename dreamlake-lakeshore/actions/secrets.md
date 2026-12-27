@@ -53,7 +53,9 @@ errors and who can read a secret are in
    - `.map()` and `dls.Sandbox.create(config=cfg)` take the same `cfg`.
    - In `run_setup` and in commands, write `$HF_TOKEN`, never the value.
    - In a [group](sandboxes.md#several-containers-for-one-task), give `secrets` to the sandboxes that
-     need them, not to the whole group. Give none to one that runs code you do not trust.
+     need them, not to the whole group. Each one gets only its own. Give none to one that runs code
+     you do not trust. Do not give the log of the group to anybody who controls the program in one
+     sandbox and must not know the secrets of the others.
    - An entry with fields: name one after a dot, `"NAMESPACE/aws.secret_key"`.
    - An entry of a team or an organization: only the path is different.
 4. Keep the value out of everything that comes back to you. In a sandbox with secrets, never run `env`,
