@@ -6,13 +6,14 @@ description: Author, publish, version and manage DreamLake artifacts, including 
 # DreamLake Artifacts
 
 Read only the action needed. For new content: author → publish → share when
-requested. For every new artifact interface, follow the [interface design defaults](actions/uikit.md) unless the user specifies a different design, stack or format.
+requested. For new and updated interfaces, follow the [interface design defaults](actions/uikit.md)
+unless the user specifies a different design, stack or format.
 Prefer skills and publishing conventions over artifact-specific runtime machinery.
 
 | Request | Action |
 | --- | --- |
 | Create or repair content; choose a single file or built site | [author](actions/author.md) |
-| Design and verify an artifact interface | [UIKit](actions/uikit.md) |
+| Design an interface, its themes, 3D staging and responsive playback | [UIKit](actions/uikit.md) |
 | Charts using shared Viz components | [charts](actions/charts.md) |
 | Slides, tabs, deep links, back/forward | [routing](actions/routing.md) |
 | Publish or update a version, tags, metadata or cover; attach, fix or read optional GitHub source | [publish](actions/publish.md) |
