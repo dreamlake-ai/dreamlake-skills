@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.39.3 4cb1331f; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/dataset-viz/spec.md at 0.40.0 a95cf06e; do not edit -->
 
 <span id="write-the-dreamrc" />
 
@@ -506,7 +506,7 @@ browser:
 | Key | Default | Effect |
 | --- | --- | --- |
 | `layout` | `grid` | `grid` or `row`, or `{ mode, timeline }`. `mode` is the arrangement a recording starts in; readers can switch it. `timeline: footer` puts the timeline full width under the panels; `inline` keeps it among them in authored order. The default is `footer` in grid and `inline` in row. In List (row), `timeline` currently places only timelines whose view sets `showInList: true`; the others are not shown. |
-| `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CT evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups a grid with more than one visual panel — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
+| `gridColumns` | unset | Integer 1–12. Unset, the Source grid shows the authored views as written, and a host preview pane (CI/CD evidence) regroups them into its own responsive column count (2 when it gives none). Set, the host regroups a grid with more than one visual panel — metadata on top, panels in this many columns, timeline as footer unless `layout.timeline: inline` — and the authored count wins over the pane's. |
 | `row.height` | `144` | Height in px of the one List strip each recording gets. An authored `split: row` height does not set it. |
 | `row.compactHeight` | unset | Older name for the strip height, still accepted. Used only when `row.height` is unset. |
 | `row.itemWidth` | `320` | Width in px of every List tile except `metaPanel` and media stacks (`frameStack`, `videoStack`, `depthStack`), which keep their aspect ratios. Opted-in inline timelines use it too. |

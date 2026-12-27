@@ -1,6 +1,10 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.216.1 bd38204d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.216.2 bdf9aa5d; do not edit -->
 
 # Release notes
+
+## 0.216.2 — Antigravity (AGY): a refused message no longer locks the runner
+
+- When `dl sessions serve --agy` refuses a message before it starts AGY, only that message fails or is cancelled, and the runner goes on or stops cleanly. Before, it stopped and could not use its state folder again. This happened when a message arrived while the runner was stopping, was cancelled early, or had too little time left, when the folder could not be opened, and when the built-in agent asked for something that the runner does not allow. A chat whose first message is refused needs a new chat. [AGY runner](cli-sessions-control.md#canonical-agy-runner-cli-02028)
 
 ## 0.216.1 — A worker can finish its work before it stops
 

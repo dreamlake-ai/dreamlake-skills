@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.216.1 bd38204d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.216.2 bdf9aa5d; do not edit -->
 
 # Session control plane
 
@@ -76,6 +76,14 @@ If AGY ends before it opens a session, for example because it is not signed in,
 that turn fails and the runner takes the next message. A chat whose first message
 failed this way takes no more messages, so start a new chat. CLI 0.215.4 and
 earlier stop the runner instead and cannot use that state folder again.
+
+The runner also refuses some messages before it starts AGY: when it is already
+stopping, when the message was cancelled, when the folder cannot be opened, when
+too little time is left, or when `--allow-repo` or `--max-agent-permission` does
+not permit a message of the built-in agent. Only that message fails, or is
+cancelled. An existing chat goes on; a chat whose first message was refused needs
+a new chat. CLI 0.216.1 and earlier stop the runner in these cases and cannot use
+that state folder again.
 
 ## Internal DSH managed caller (unreleased, disabled)
 
