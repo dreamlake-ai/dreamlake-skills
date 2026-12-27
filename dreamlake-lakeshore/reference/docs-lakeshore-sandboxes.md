@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.431 eaeef00a8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.432 c5b102bf6; do not edit -->
 
 # Sandboxes
 
@@ -25,8 +25,8 @@ with dls.Sandbox.create(config=cfg) as sb:
     sb.download("model.pt", "model.pt")
 ```
 
-You need `dreamlake-lakeshore` 0.7.0 or newer. For [`asyncio`](#use-it-with-asyncio), you need
-0.8.0 or newer. Log in and choose the compute connection
+You need `dreamlake-lakeshore` 0.7.0 or newer, 0.8.0 or newer for [`asyncio`](#use-it-with-asyncio),
+and 0.9.0 or newer for [groups](#groups). Log in and choose the compute connection
 [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
 
 The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
@@ -250,17 +250,104 @@ await server.kill()
   command. If your system does not allow so many, a message says so. Run `ulimit -n 8192` in the shell
   first. macOS usually allows 256.
 
+## Groups
+
+Use a group when one task needs several containers that talk to each other and are otherwise apart,
+such as a server and the program that tests it. Its sandboxes start together on one machine and
+reach each other by name. Each has its own files, processes, memory, variables and `localhost`.
+
+```python file="group.py"
+import dreamlake.lakeshore as dls
+
+# HTTP/1.1 keeps connections open.
+SERVER = "python -m http.server 8000 --bind 0.0.0.0 --protocol HTTP/1.1"
+CLIENT = """
+import time
+import requests
+
+with requests.Session() as http:
+    while True:
+        try:
+            print(http.get("http://server:8000/hello.txt").text)
+            break
+        except requests.ConnectionError:    # the server is not ready yet
+            time.sleep(0.2)
+"""
+
+small = {"resources": {"memory": "1GiB", "disk": "5GiB"}}
+members = {"server": small, "client": small}
+
+with dls.SandboxGroup.create(members, config={"timeout_s": 1800}) as g:
+    g["server"].write_text("hello.txt", "Hello from the server")
+    g["server"].start(SERVER)
+    g["client"].write_text("client.py", CLIENT)
+    r = g["client"].exec("python client.py", check=True, timeout_s=60)
+    print(r.stdout)
+```
+
+`g["server"]` is a sandbox with everything on this page. The end of `with` ends the whole group.
+If the server never answers, `print(dls.logs(g.id))` shows why.
+
+`resources`, `env` and `run_setup` are for each sandbox. Everything else is for the whole group:
+`timeout_s`, `priority`, `compute` and `keep_files` in `config`, and `queue`, `output` and
+`idle_timeout_s` as [for one sandbox](#open-a-sandbox).
+
+- **Name all sandboxes at the start.** You cannot add one later. A name has up to 32 lowercase
+  letters, digits and `-`, and begins with a letter.
+- **One machine must have room for all of them.** Each gets 50 GiB of disk if you do not ask for
+  less, so six of them need 300 GiB. All GPUs of a group are of one type.
+- **`create` returns when all are ready.** If one cannot start or its `run_setup` fails, the group
+  ends, and the error names it.
+- **A server must listen on `0.0.0.0`**, not only on `localhost`. `create` does not wait for it, so
+  let the client try again until it answers. Nothing outside the group can connect to it.
+- **Keep connections open.** Use one `requests.Session` or `httpx.Client` for many requests, and a
+  server that keeps them open too. The number of new connections is [limited](#limits). Above that,
+  a new one fails at once with "Network is unreachable", and open ones go on.
+
+**End one of them** before you fetch a result that it could still change:
+
+```python
+# Returns when nothing runs in the client any more.
+g["client"].terminate()
+# result.json is a file that your server wrote.
+g["server"].download("result.json", "result.json")
+```
+
+The others go on. A server may still be working on a request that it received before that. If this
+can change the result, wait until it is done.
+
+Later commands in the ended sandbox raise `RunCancelled`. It cannot start again, and its resources
+stay reserved until the group ends. If `terminate()` raises an error, the sandbox may still run:
+call it again.
+
+**The group ends** for the same reasons as [one sandbox](#when-it-ends), and also when one of its
+sandboxes fails, for example because it uses more disk than it has. The error names it.
+
+**The group has one ID**, `g.id`, and `g["server"].id` is the same one. So `dls.cancel` ends the whole
+group. The [files that are kept](#files-that-are-kept) come from `dls.outputs(g.id)`, in a folder for
+each name, such as `<group ID>/server/…`. In `dls.logs(g.id)`, every line says which sandbox it is
+from. `dls.SandboxGroup.get(group_id)` finds an open group from another program.
+
+With `asyncio`, use `dls.AsyncSandboxGroup`:
+
+```python
+async with dls.AsyncSandboxGroup.create(members) as g:
+    r = await g["client"].exec("python --version")
+```
+
 ## Limits
 
-| Limit                                      | Value                                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Commands and copies at the same time       | 64. More wait for their turn.                                                         |
-| Output of `exec`                           | The last 8 MiB of `stdout` and of `stderr`. For more, use `start` or write to a file. |
-| Output of `start` that you have not read   | The last 64 MiB of each                                                               |
-| Output while your program is not connected | The last 8 MiB of each                                                                |
-| The log of a sandbox                       | About 2,500 commands and 8 MiB of output                                              |
-| Upload from a `dls.Source`                 | 1,000 files at a time                                                                 |
-| Not supported                              | Secrets, keyboard input, your own image, root, ports that are open to the outside     |
+| Limit                                      | Value                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Commands and copies at the same time       | 64 in a sandbox, 256 in a group. More wait for their turn.                                         |
+| Sandboxes in a group                       | 16                                                                                                 |
+| Connections from one sandbox to the others | In a group of 2: 4,096 open, and 12,288 new ones in two minutes. In a group of 6: 1,365 and 4,096. |
+| Output of `exec`                           | The last 8 MiB of `stdout` and of `stderr`. For more, use `start` or write to a file.              |
+| Output of `start` that you have not read   | The last 64 MiB of each                                                                            |
+| Output while your program is not connected | The last 8 MiB of each                                                                             |
+| The log of a sandbox or a group            | About 2,500 commands and 8 MiB of output. In a group, each sandbox has an equal part.              |
+| Upload from a `dls.Source`                 | 1,000 files at a time                                                                              |
+| Not supported                              | Secrets, keyboard input, your own image, root, ports that are open to the outside                  |
 
 ## Errors
 
@@ -278,7 +365,7 @@ await server.kill()
 | `Unsatisfiable`                          | No machine is large enough, or none can run sandboxes. The message says what is missing.                         |
 | `SetupFailed`                            | A command in `run_setup` failed.                                                                                 |
 | `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                               |
-| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes. Ask its operator to update it.                                    |
+| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, or groups of them. Ask its operator to update it.                 |
 | `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                     |
 
 Errors about the login, the compute connection and Sources are
