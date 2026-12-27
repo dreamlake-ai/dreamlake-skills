@@ -57,6 +57,8 @@ do not guess one that is in neither page.
    ```
 
    - Missing package: `run_setup=["pip install -q NAME"]`.
+   - A token, for example of Hugging Face or Weights & Biases: [secrets](secrets.md). Never put one
+     in `env`, `run_setup`, a `pip install` link, an argument, the code or a file.
    - A uv project, or a Python version other than 3.11 to 3.14: `uv` is in the container.
      Call `uv run --frozen main.py` in the function, as in
      [projects with uv](../reference/docs-lakeshore-function-runs.md#projects-with-uv).
@@ -109,6 +111,7 @@ do not guess one that is in neither page.
   Change where the program saves and run again. After the line `files that your functions
   write are not kept`, the files of each run are lost until a line says `kept again`: solve
   the reason that it gives before a long run.
+- `SecretError`: see [secrets](secrets.md#when-it-fails).
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
@@ -181,12 +184,10 @@ dl lakeshore use --global NAMESPACE/CONNECTION
   an owner.
 - `QUEUE_NOT_ALLOWED` or `NOT_ALLOWED_FOR_MEMBERS`: a member asked for more than members
   may have. The message names it. Leave it out, or ask an owner to start this run.
-- The function needs a secret, for example a Hugging Face or Weights & Biases token. There
-  is no way for secrets yet. Never put one in `env`, `run_setup`, a `pip install` link, an
-  argument, the code or a file. Use a model that needs no token, or have the user copy it
-  into a Source first.
+- The function needs a secret on compute that other people use: see
+  [who can read it](secrets.md#stop-and-ask).
 - The data or the output is confidential. In an organization every member can read logs,
-  errors, setup commands, the names in `env` and the names of the input files. This is about
+  errors, setup commands, the names in `env` and `secrets` and the names of the input files. This is about
   the namespace whose compute runs the function. Its owners also read results and can reach the input files on the worker machine. The owners of the
   default namespace can read kept files. Tell
   the user before the first run, and print no data that others should not see. See

@@ -28,6 +28,7 @@ Every member may add hosts, launch machines, and change and run CI/CD: do not se
 | --- | --- |
 | Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch`, `runner=` or `image=` | [function runs](actions/function-runs.md) |
 | Run commands one after the other in a remote container that stays open (`dls.Sandbox`), or in several that talk to each other (`dls.SandboxGroup`) | [sandboxes](actions/sandboxes.md) |
+| Give a function or a sandbox a token or a password from the Vault (`RunConfig(secrets=…)`) | [secrets](actions/secrets.md) |
 | Connect Lakeshore: Add Host, Runtime workers, queue mounts, connection upkeep; share a compute connection with another namespace | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
 | Hosts, IP addresses, system inventory, enrollments, Nymph upgrades, metrics, SSH/exec, power, catalog visibility, agent terminal sessions | [hosts](actions/hosts.md) |
@@ -72,9 +73,8 @@ Each action is one task. Flag detail is in `reference/` or `dl <command> --help`
 
 ## Canonical source
 
-Product facts live on the documentation sites, not in this skill: cli.dreamlake.ai
-(commands, starting at [Lakeshore](reference/cli-lakeshore.md)) and
-docs.dreamlake.ai (product). Every page is fetchable as Markdown at
+Product facts live on the documentation sites, not in this skill: cli.dreamlake.ai (commands, starting at
+[Lakeshore](reference/cli-lakeshore.md)) and docs.dreamlake.ai (product). Every page is fetchable as Markdown at
 `<page-url>.md`, and each site's full corpus at `<site>/llms-full.txt`.
 `reference/` holds the pages listed in `skill.json` `docs[]`, fetched by CI as
 `reference/<site>-<slug>.md`; do not edit them.
