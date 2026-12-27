@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.438 f4381d265; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.439 a84e48379; do not edit -->
 
 # Function runs
 
@@ -18,7 +18,8 @@ It’s a container that stays open for your commands and files.
 ## Before you start
 
 You need Python 3.11 through 3.14, `dl` 0.209.0 or newer and
-`dreamlake-lakeshore` 0.6.4 or newer, or 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md).
+`dreamlake-lakeshore` 0.6.4 or newer, 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md), and
+0.11.0 or newer for [an image that you choose](docs-lakeshore-own-images.md).
 The worker uses the Python version you submit from. We’ve tested submission
 on Linux. macOS and Windows are untested.
 
@@ -394,6 +395,10 @@ function starts. You can also use `pip install -r requirements.txt` or
 `pip install -e .`. The commands run without root privileges, so
 `apt-get install` fails.
 
+**What if I need a system package or another PyTorch?** I choose a public container image
+that has it, with `RunConfig(image="…")`. It must have the Python version I submit from.
+See [Own images](docs-lakeshore-own-images.md).
+
 ### Projects with uv
 
 If I start my program with `uv run --python 3.13 submit.py`, the function
@@ -567,7 +572,7 @@ your files and output depends on the namespace and who has access to the worker.
 
 | In an organization | What they can see and do |
 | --- | --- |
-| Members | Read the log, error messages, `run_setup` commands, variable names in `env` and `secrets`, and the names of input Sources and files. The log of a [sandbox](docs-lakeshore-sandboxes.md) has the start of each command, its output, and the paths of files that you copied. |
+| Members | Read the log, error messages, `run_setup` commands, the name of the `image`, variable names in `env` and `secrets`, and the names of input Sources and files. The log of a [sandbox](docs-lakeshore-sandboxes.md) has the start of each command, its output, and the paths of files that you copied. |
 | Members who may start runs because an owner allows it | Also read the return value of their own runs and cancel them, and nobody else’s. They can use only the sandboxes that they opened. |
 | Owners | Also read the return value and cancel runs. They can read kept files in the organization’s namespace, even when the Source is private. |
 | Owners, and whoever added the connection as a member | They can run commands in every open sandbox, and so read its secrets. Unless [the machine forbids commands](docs-lakeshore-hosts-nymph-permissions.md#commands-and-gates), they can also run commands on the worker and read input files, files being saved, output, the values in `env`, and [the values of `secrets`](docs-lakeshore-secrets.md#who-can-see-a-secret) while the run is running. |
@@ -624,9 +629,10 @@ you the run ID and attempt number. You can catch the errors below through
 | `NotLoggedIn` | Run `dl login`. |
 | `NoLakeshore` | The message tells you whether the namespace has no usable compute connection or several, or whether the one you named can’t be used. [Choose one](#choose-where-your-functions-run) with `dl lakeshore use <namespace>/<connection>`. |
 | `ControlPlaneError` with `NOT_ALLOWED` | You can view runs on this connection, but you can’t start, wait for or stop them. Ask an owner to [let members start runs](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#let-members-start-function-runs) or [choose another connection](#choose-where-your-functions-run). |
-| `ControlPlaneError` with `NOT_SUPPORTED` | Ask the operator to update the Lakeshore service. This version predates function runs. |
+| `ControlPlaneError` with `NOT_SUPPORTED` | Ask the operator to update the Lakeshore service. This version predates function runs, or something that you use, such as `image`. |
 | `TypeError` saying a class `came out of the result of a function` | You’re passing along a result from another program. [Name the class in the function](#go-on-with-a-result-in-a-new-program). |
 | `SecretError` | A path in `secrets` is wrong. The message lists all of them. See [Secrets](docs-lakeshore-secrets.md#errors). |
+| `ImageError` | The `image` does not exist, is private or is not for `linux/amd64`, or its registry doesn’t answer. See [Own images](docs-lakeshore-own-images.md#errors). |
 | `SourceNotFound` | Check the Source name and path with `dl source browse`. |
 | `SourcePermissionDenied` | Ask the Source owner for access. Writing to a `dls.Output` requires edit access. If a previous run returned the path, see [Pass data](#pass-data). |
 | `SourceUnsupported` | The Source’s storage can’t issue download links. Copy the files to DreamLake storage or S3. |
@@ -642,6 +648,7 @@ you the run ID and attempt number. You can catch the errors below through
 | `ModuleNotFoundError` | Install the missing package with `run_setup`. |
 | `SetupFailed` | Check the failed `run_setup` command shown in the message. |
 | `SecretError` | A secret was removed or has expired, or you lost access to it. See [Secrets](docs-lakeshore-secrets.md#errors). |
+| `ImageError` | The machine couldn’t download the `image`, or the image doesn’t have your Python version. The function hasn’t started. See [Own images](docs-lakeshore-own-images.md#errors). |
 | `OutOfMemory`, `DiskLimitExceeded` | Request more `memory` or `disk`. |
 | `CalledProcessError` with `exit status 137` or `SIGKILL` | A subprocess was killed. If it ran out of memory, a separate line names the limit. Request more memory, for example `resources={"memory": "32GiB"}`. |
 | `RunTimeout` | The function ran longer than `timeout_s`. |
@@ -669,6 +676,12 @@ If the code of another program chose the compute, name it here too:
 
 DreamLake keeps the log for up to 30 days. In an organization namespace,
 [everybody in your organization can read it](#who-can-see-your-runs).
+
+If a line in the log begins with `[worker:`, some of the output may be
+missing. The result of the function is not affected. This can happen after a
+problem on the machine, or when a function quickly prints very many lines,
+about a million. The log keeps only the first 8 MiB of output. Write large
+amounts of data to a [file](#files-that-a-function-writes) instead.
 
 ## Limits
 
@@ -708,9 +721,9 @@ where to run the function, the error names the removed field.
 | Before | Now |
 | --- | --- |
 | `RunConfig(runner=…, docker=…, kube=…)` | Remove these settings. Use `resources` to specify what the function needs. |
-| `RunConfig(image=…)` | Remove it. The platform supplies the image. Add any missing packages with `run_setup`. |
+| `RunConfig(image=…)` | Keep it if the image [has what a function needs](docs-lakeshore-own-images.md#what-the-image-needs). Otherwise remove it, and add missing packages with `run_setup`. |
 | `RunConfig(host_setup=…)` | Replace it with `run_setup`. Setup runs inside the container before your function starts. |
-| The same fields in `.dreamrc` | Remove them there too. Submission fails if the file still contains them. |
+| The same fields, or `image`, in `.dreamrc` | Remove them there too. Name an image in the code. Submission fails if the file still contains them. |
 | `dl launch train.py` | [Start the script from a function](#start-a-script-that-you-already-have). |
 | `dl runnable bind` and `dl runnable execute` | Import the function in a script, decorate it with `@dls.udf` and call `.remote()`. |
 

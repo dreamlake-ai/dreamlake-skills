@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.438 f4381d265; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.439 a84e48379; do not edit -->
 
 # Python API
 
@@ -13,7 +13,7 @@ pip install -U dreamlake-lakeshore
 import dreamlake.lakeshore as dls
 ```
 
-This page describes version 0.9.0. In your editor or in Python, `help(dls.result)` shows the full text.
+This page describes version 0.11.0. In your editor or in Python, `help(dls.result)` shows the full text.
 
 ## Define and call a function
 
@@ -41,6 +41,7 @@ works without parentheses too. `config` is a `RunConfig` or a dictionary with th
 | `env` | `{}` | Environment variables. Not for secrets. |
 | `secrets` | `{}` | Environment variables from your Vault, `{"NAME": "path"}`. See [Secrets](docs-lakeshore-secrets.md). |
 | `run_setup` | `[]` | Shell commands that run before the function |
+| `image` | `None` | A public container image, such as `"python:3.12-slim"`, instead of the platform’s. See [Own images](docs-lakeshore-own-images.md). |
 | `priority` | `0` | A higher number goes first |
 | `compute` | `None` | `"<namespace>/<connection>"`, if not the one you chose with `dl` |
 | `keep_files` | `True` | Save the files that the function writes |
