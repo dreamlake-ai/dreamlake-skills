@@ -57,6 +57,8 @@ do not guess one that is in neither page.
    ```
 
    - Missing package: `run_setup=["pip install -q NAME"]`.
+   - A system package, another PyTorch or a container image that the user names:
+     [own images](own-images.md).
    - A token, for example of Hugging Face or Weights & Biases: [secrets](secrets.md). Never put one
      in `env`, `run_setup`, a `pip install` link, an argument, the code or a file.
    - A uv project, or a Python version other than 3.11 to 3.14: `uv` is in the container.
@@ -211,9 +213,10 @@ connection that an owner added. The limits for members are in
 
 ## Older code
 
-`dl launch` and `dl runnable execute` are switched off, and `runner`, `docker`, `kube`,
-`image` and `host_setup` were removed from `RunConfig`. Do not look for a flag that
-brings them back;
+`dl launch` and `dl runnable execute` are switched off, and `runner`, `docker`, `kube` and
+`host_setup` were removed from `RunConfig`. Do not look for a flag that brings them back;
 [change the code](../reference/docs-lakeshore-function-runs.md#change-from-the-older-options).
+`image` in the code is fine if the image [has what a function needs](own-images.md). In a
+`.dreamrc`, `image` and all of the removed fields are errors.
 To run a command on one particular host, use
 [`dl run --target`](../reference/cli-runs.md).

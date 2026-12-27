@@ -1,6 +1,6 @@
 ---
 name: dreamlake-lakeshore
-description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake and tokens or other secrets from its Vault, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CD jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CD runner task. Not for uploads, Memos, artifacts, scenes or datasets.
+description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake, tokens or other secrets from its Vault and a container image of your choice, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CD jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CD runner task. Not for uploads, Memos, artifacts, scenes or datasets.
 ---
 
 # DreamLake Lakeshore and compute
@@ -26,9 +26,10 @@ Every member may add hosts, launch machines, and change and run CI/CD: do not se
 
 | Request | Action |
 | --- | --- |
-| Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch`, `runner=` or `image=` | [function runs](actions/function-runs.md) |
+| Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch` or `runner=` | [function runs](actions/function-runs.md) |
 | Run commands one after the other in a remote container that stays open (`dls.Sandbox`), or in several that talk to each other (`dls.SandboxGroup`) | [sandboxes](actions/sandboxes.md) |
 | Give a function or a sandbox a token or a password from the Vault (`RunConfig(secrets=…)`) | [secrets](actions/secrets.md) |
+| Run a function or a sandbox in a public container image, for a system package, a database or another PyTorch (`RunConfig(image=…)`) | [own images](actions/own-images.md) |
 | Connect Lakeshore: Add Host, Runtime workers, queue mounts, connection upkeep; share a compute connection with another namespace | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
 | Hosts, IP addresses, system inventory, enrollments, Nymph upgrades, metrics, SSH/exec, power, catalog visibility, agent terminal sessions | [hosts](actions/hosts.md) |
@@ -50,8 +51,7 @@ Each action is one task. Flag detail is in `reference/` or `dl <command> --help`
 
 - Uploads, Sources, Vault, Project moves, ownership transfer and session links
   are actions of `dreamlake-cli`; this skill names them and does not repeat them.
-- Running a registered UDF on a host is the `registered-udf` action of
-  `dreamlake-cli`; workflows are `dreamlake-workflows`.
+- Running a registered UDF on a host is the `registered-udf` action of `dreamlake-cli`; workflows are `dreamlake-workflows`.
 - Infrastructure Stacks move with a whole Project through the `projects`
   action of `dreamlake-cli`; `infra move` / `infra transfer` here cover a
   single Stack.
