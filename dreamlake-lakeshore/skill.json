@@ -25,7 +25,9 @@
     "https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal",
     "https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions",
     "https://docs.dreamlake.ai/lakeshore/cicd",
+    "https://docs.dreamlake.ai/lakeshore/setup",
     "https://docs.dreamlake.ai/lakeshore/function-runs",
+    "https://docs.dreamlake.ai/lakeshore/python-api",
     "https://docs.dreamlake.ai/lakeshore/sandboxes"
   ],
   "tools": null
