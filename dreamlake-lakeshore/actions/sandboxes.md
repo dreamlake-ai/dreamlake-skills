@@ -33,6 +33,8 @@ Read that page first, and do not guess a parameter that it does not list. The sa
      raises nothing by itself.
    - `cd` and `export` do not last until the next command. Use `cwd` and `env`.
    - A command needs a token: [secrets](secrets.md).
+   - A command needs a program that is not there, or the user names a container image:
+     [own images](own-images.md).
    - For live output, or a server that runs meanwhile: `sb.start(…)`.
    - For a program that uses `asyncio`, or for many sandboxes at the same time:
      `dls.AsyncSandbox`. It has the same names, with `await` and `async with`. Other calls block,
@@ -78,7 +80,8 @@ Run commands and copy files in `g["server"]` as in step 2. The page has a comple
 "Groups". Mind these:
 
 - **The server listens on `0.0.0.0`**, or the others cannot reach it. `create` and `start` do not
-  wait for it: let the client try again until it answers. The image has no `curl`; use Python.
+  wait for it: let the client try again until it answers. The platform's image has
+  no `curl`; use Python.
 - **Name every sandbox in `create`.** None can be added or started again later.
 - **Set `disk` for each.** The default is 50 GiB for each, and one machine must have it for all.
 - **Keep connections open**, with one `requests.Session` or `httpx.Client`, and a server that keeps
