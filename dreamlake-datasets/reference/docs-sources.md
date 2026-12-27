@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.434 a7c7e8ad9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.436 1bfd024d8; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}

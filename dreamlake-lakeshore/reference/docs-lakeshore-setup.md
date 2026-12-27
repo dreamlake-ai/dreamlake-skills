@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/setup.md at 0.1.434 a7c7e8ad9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/setup.md at 0.1.436 1bfd024d8; do not edit -->
 
 # Set up Lakeshore
 
@@ -53,14 +53,20 @@ The token must be allowed to enroll machines. For this and for the rights of tea
 On the machine, as the user that will run the worker:
 
 ```bash file="terminal"
+mkdir -p ~/.local/bin
+curl -fsSL https://dreamlake.ai/dreamlake/nymph/install.sh | bash -s -- --version v0.1.98 --dest ~/.local/bin
 dl nymph setup --name my-team/lab/gpu-node-01 --allow upload
 dl hosts status my-team/lab/gpu-node-01
 ```
 
+The first two commands install the worker program, Nymph. Function runs need version 0.1.89 or newer.
+Name the version as shown: without it, you get an older one. If the machine already has Nymph, check
+`nymph --version` first.
+
 The name is `<namespace>/<group>/<host>`; choose the last two parts yourself. Function runs need
-`--allow upload`. The first command installs the worker, Nymph, as a background service. The second one
+`--allow upload`. `dl nymph setup` starts the worker as a background service. `dl hosts status`
 should say `Connection: online`. If setup says that user lingering is off, add `--enable-linger`: then the
-worker runs while you are logged out. Add `--dry-run` to the first one to see the plan and change nothing.
+worker runs while you are logged out. Add `--dry-run` to the setup command to see the plan and change nothing.
 
 If you prefer to do this from your laptop over SSH, see [Enroll a host](docs-lakeshore-hosts-enroll.md).
 

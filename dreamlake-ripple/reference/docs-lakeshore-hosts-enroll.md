@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.434 a7c7e8ad9; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.436 1bfd024d8; do not edit -->
 
 # Enroll a host
 
@@ -128,8 +128,9 @@ For any other host, `systemctl --user status 'dreamlake-host-*'` shows the name 
 The first start can take some minutes. Then `dl queues worker-compute` no longer says
 that the worker offers no container resources.
 
-- An old worker does not start with this section. Before you add it,
-  [upgrade the worker](https://cli.dreamlake.ai/host-enrollment#upgrade-nymph-on-enrolled-hosts).
+- This needs Nymph 0.1.89 or newer. An older worker does not start with this section. Check
+  `nymph --version` before you add it. Enrollment installs an older version if you do not name one, so
+  you may have to [upgrade the worker](https://cli.dreamlake.ai/host-enrollment#upgrade-nymph-on-enrolled-hosts).
 - The local access policy must allow `upload`. See
   [Nymph permissions](https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions).
 - The worker always leaves 50 GiB of the disk free, and a run asks for 50 GiB more if it does not
@@ -174,7 +175,8 @@ dl hosts status YOUR_NAMESPACE/dev/my-computer --json
 ```
 
 Check `nymph --version` if it is already installed: enrollment reuses a binary
-on PATH and installs the latest release only when it is missing. Install `uv` for tracked
+on PATH and installs one only when it is missing. For [function runs](#turn-on-function-runs-in-the-worker),
+add `--nymph-version v0.1.98`. Install `uv` for tracked
 Python jobs; the generated service includes the standard user-local binary path.
 `--local` and SSH/credential-saving options are mutually exclusive. Dry-run is
 available with `--dry-run` and makes no changes. Local mode is currently CLI-only;
