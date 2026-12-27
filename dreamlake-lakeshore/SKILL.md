@@ -1,6 +1,6 @@
 ---
 name: dreamlake-lakeshore
-description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CD jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CD runner task. Not for uploads, Memos, artifacts, scenes or datasets.
+description: Run a Python function, or commands in a sandbox, on a remote GPU with data from DreamLake and tokens or other secrets from its Vault, and operate DreamLake compute through the CLI — connect Lakeshore (Add Host, Runtime workers, queue mounts), share a compute connection with another namespace, enroll and inspect hosts and terminal sessions, read Slurm and externally launched jobs, provision machines through a user-configured launch server, discover and collaborate on Infrastructure Stacks (manual or automated Terraform setup), connect AWS, run GitHub Actions CI/CD jobs on DreamLake machines. Use for "run this on a GPU" and any host, machine, queue, Stack, AWS-connection or CI/CD runner task. Not for uploads, Memos, artifacts, scenes or datasets.
 ---
 
 # DreamLake Lakeshore and compute

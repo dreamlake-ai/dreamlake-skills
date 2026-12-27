@@ -7,11 +7,15 @@ errors and who can read a secret are in
 
 1. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.10.0 or
    newer: `pip install -U dreamlake-lakeshore`. It needs a `dl login`; the Vault takes no API token.
-2. Look for the entry. `show` prints no value. If the user gave you no path, look in `dl vault list`.
+2. Look for the entry. This prints names and no values. An empty list means that there is none:
 
    ```bash
-   dl vault show --name NAMESPACE/huggingface/token
+   dl vault list -p NAMESPACE/huggingface --to-json
    ```
+
+   Look at `expiresAt` too: an entry that has expired stays in the list. Do not use `show` for this: it
+   also finds deleted entries. For an entry of an organization or a team, take the ID from
+   `dl vault scopes`, and begin each of these commands with `dl vault --scope ID`.
 
    If there is none, ask the user to store it. They run this in their own terminal and type the
    value there:
@@ -20,8 +24,12 @@ errors and who can read a secret are in
    dl vault add --name NAMESPACE/huggingface/token
    ```
 
+   `HTTP 409` means that the name is taken, perhaps by an entry that was deleted in the last 30 days.
+   Ask the user before you run `dl vault restore`.
+
    Never ask for the value in the conversation, and never run `dl vault get`. For a key that is in
-   `pass`, use the `api-keys` action of `dreamlake-cli`.
+   `pass`, follow steps 1 to 3 of the `api-keys` action of `dreamlake-cli`. Leave out its step 4, which
+   runs `dl vault get`.
 3. Name the path in the code. Always write `RunConfig(secrets=…)`: an SDK before 0.10.0 ignores
    `config={"secrets": …}` of a function without a message.
 
@@ -44,26 +52,29 @@ errors and who can read a secret are in
    - In a [group](sandboxes.md#several-containers-for-one-task), give `secrets` to the sandboxes that
      need them, not to the whole group. Give none to one that runs code you do not trust.
    - An entry with fields: name one after a dot, `"NAMESPACE/aws.secret_key"`.
-   - An entry of a team or an organization: only the path is different. `dl vault scopes` lists the
-     Vaults, and `dl vault --scope ID list` the entries of one.
-4. Do not print or return the value, and do not write it into a file. The log shows `***` for it, but
-   not for a value under 8 characters or in another form such as base64. Results, files and what
-   `exec` returns are not covered.
+   - An entry of a team or an organization: only the path is different.
+4. Keep the value out of everything that comes back to you. In a sandbox with secrets, never run `env`,
+   `printenv` or `set -x`, and never `cat` a file with credentials: what `exec` returns is not covered.
+   To see whether a variable is there, run `echo "${HF_TOKEN:+set}"`. Do not return the value from a
+   function or write it into a file. The log shows `***` for it, but not for a value under 8 characters
+   or in another form such as base64.
 
 ## When it fails
 
-- `SecretError` without a run ID: nothing was submitted. The message lists every wrong path with the
-  reason. Correct them all, then submit again.
-- `SecretError` with a run ID: the entry was deleted, made anew or has expired, or the user lost
-  access to it. Tell the user, and submit again after it is repaired.
+- `SecretError` without a run ID: nothing was submitted. If the message lists paths, correct them all,
+  then submit again. If it is about the login, a daily limit or the server, do what it says.
+- `SecretError` with a run ID: the function or the sandbox has not started. The message names the
+  variable and the reason, for example that its entry was deleted or has expired. Tell the user, and
+  submit again after it is repaired.
 - `NOT_SUPPORTED`, or `no machine here can run … with secrets yet`: tell the user who has to
   act. Do not put the value into `env` instead.
 
 ## Stop and ask
 
 - Before the first run with a secret on compute that other people use, tell the user who can read the
-  value while the run is running: everybody who can log in to the machine or run commands on it, and
-  in an open sandbox the owners of the organization. Suggest a key with few rights.
+  value while the run is running: everybody who can log in to the machine or run commands on it. In an
+  open sandbox, also the owners of the organization whose compute it is, and a member who added the
+  connection. Suggest a key with few rights.
 - Before you replace, delete or share an entry. Other programs may use it.
 - The value appeared in a log, a file or the conversation: tell the user to revoke the key where it
   was issued. Deleting the entry is not enough.
