@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/index.md at 0.39.3 4cb1331f; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/index.md at 0.40.0 a95cf06e; do not edit -->
 
 <span id="overview" />
 <span id="visualizing-an-episode" />
@@ -73,6 +73,7 @@ timeline, and video using this state.
 Use [timelines](https://viz.dreamlake.ai/components/episode-timeline) for labeled intervals,
 [video](https://viz.dreamlake.ai/components/episode-video-stack) or [image frames](https://viz.dreamlake.ai/components/episode-frame-stack)
 for cameras, and [overlays](https://viz.dreamlake.ai/components/media-overlay) for boxes and keypoints.
+[Robot replay](https://viz.dreamlake.ai/components/robot-replay) connects the gripper path to the same clock.
 [Parallel coordinates](https://viz.dreamlake.ai/components/parallel-coordinates) compare records across
 several metrics instead of time.
 
@@ -103,18 +104,18 @@ The hosted viewer and public npm package ship separately. Check the
 for the latest published release. To install it in a React application, run
 
 ```bash
-npm install --save-exact @dreamlake/viz@latest @dreamlake/uikit@0.3.2
+npm install --save-exact @dreamlake/viz@latest @dreamlake/uikit@latest
 ```
 
-The documentation below covers the hosted version. For an exact match, use
-the following pin once this version appears in the registry.
+These docs use the Waterfall player and scrubber in UI Kit 0.3.100.
+To match the examples, install this pair once both versions appear in the registry.
 
 ```bash
-npm install --save-exact @dreamlake/viz@0.39.3 @dreamlake/uikit@0.3.2
+npm install --save-exact @dreamlake/viz@0.40.0 @dreamlake/uikit@0.3.100
 ```
 
 The package includes ESM and TypeScript declarations. React, React DOM and
-UIKit (`^0.2.15 || ^0.3.2`) are peer dependencies. Parallel coordinates use UIKit's shared
+UI Kit (`^0.3.100`) are peer dependencies. Parallel coordinates use UI Kit's shared
 list selection and virtualization through its focused `/list` entry. Components use Tailwind v4 utilities. In a stylesheet at
 `src/styles.css`, import the Viz styles and register its published source:
 
