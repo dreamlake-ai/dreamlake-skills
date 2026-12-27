@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.215.4 1b20d5b7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.216.1 bd38204d; do not edit -->
 
 # Terminal sessions
 
@@ -53,7 +53,8 @@ The TypeScript SDK exports `threadsUrl(namespace)` and
 
 New sessions in a personal namespace default to public unless the creating
 command selects private visibility. Organization namespaces require private
-sessions, and native registration there defaults to private.
+sessions, and native registration there defaults to private. A registered
+Antigravity (AGY) session is private by default everywhere.
 Public uses DreamLake PUBLIC read semantics: anyone can read session metadata and
 an uploaded, redacted conversation. It does not grant terminal execution, resource
 editing, or access to linked private Memos/artifacts. Private and team sessions
@@ -67,7 +68,7 @@ option affects new records only. To change an existing session explicitly:
 dl sessions visibility <saved-id> --namespace <personal-namespace> --visibility private
 ```
 
-Register a native Codex/Claude UUID without a host, gateway, or terminal process:
+Register a native Codex, Claude or AGY UUID without a host, gateway, or terminal process:
 
 ```bash cli-help="sessions register"
 dl sessions register --provider codex --session <native-uuid> --cwd /absolute/repository --json
@@ -76,7 +77,15 @@ dl sessions register --provider claude --session <native-uuid> --cwd /absolute/r
 # From inside a Claude Code session: register it, print the saved ID and the control send recipe,
 # and write an env file other shells can source so their note/artifact writes link to it:
 dl sessions register --provider claude --session "${CLAUDE_SESSION_ID:-$CLAUDE_CODE_SESSION_ID}" --cwd "$PWD" --visibility private --write-env "$HOME/.dreamlake/sessions/current.env"
+# From inside an Antigravity (AGY) session:
+dl sessions register --provider agy --session "$ANTIGRAVITY_CONVERSATION_ID" --cwd "$PWD"
 ```
+
+An AGY registration saves metadata only. It appears in `sessions list`, and Memo
+and Artifact writes link to it. DreamLake cannot open it in a terminal, send it
+messages or store its transcript; continue it with `agy --conversation <uuid>` on
+its own machine. It needs a server release that accepts AGY registration; an older
+one answers HTTP 400.
 
 This returns a **saved descriptor ID**, distinct from the native UUID. In **CLI
 and TypeScript 0.141.0+** with the matching server release, registration
@@ -137,8 +146,9 @@ host registration with the same owner/provider/UUID and exact cwd can bind the
 same descriptor, preserving privacy and resource links.
 
 CLI 0.82.0+ automatically registers metadata after an acknowledged Memo/artifact
-content write when `CODEX_THREAD_ID` or `CLAUDE_SESSION_ID` supplies an exact native
-UUID. `CLAUDE_CODE_SESSION_ID`, which Claude Code exports to every command it
+content write when `CODEX_THREAD_ID`, `CLAUDE_SESSION_ID` or AGY's
+`ANTIGRAVITY_CONVERSATION_ID` supplies an exact native UUID. When the ids of two
+agents are set, one was started inside the other and neither is used. `CLAUDE_CODE_SESSION_ID`, which Claude Code exports to every command it
 runs, is accepted as the Claude fallback, so writes made from inside a Claude
 Code session link without any setup; an explicit `CLAUDE_SESSION_ID` wins when
 both are set. Set `DREAMLAKE_SESSION_VISIBILITY=private` for a private new registration,
@@ -292,9 +302,10 @@ terminal session ID is 24 hex characters and is scoped by `--namespace`.
 Memo creation and confirmed body/section changes are attributed by the Memo server,
 using the same optional identity as [Memo presence](cli-notes-collaboration.md).
 `DREAMLAKE_TERMINAL_SESSION_ID` selects an exact owned saved session; native
-`CODEX_THREAD_ID`, `CLAUDE_SESSION_ID` or `CLAUDE_CODE_SESSION_ID` supplies a typed
+`CODEX_THREAD_ID`, `CLAUDE_SESSION_ID`, `CLAUDE_CODE_SESSION_ID` or
+`ANTIGRAVITY_CONVERSATION_ID` supplies a typed
 session identity. Explicit `DREAMLAKE_SESSION_ID` plus
-`DREAMLAKE_SESSION_PROVIDER=codex|claude` is also supported. Ambiguous native
+`DREAMLAKE_SESSION_PROVIDER=codex|claude|agy` is also supported. Ambiguous native
 identities are not guessed. New attribution-only records start private, with no
 launch target or transcript upload. Existing session visibility is preserved.
 

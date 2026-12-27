@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.215.4 1b20d5b7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.216.1 bd38204d; do not edit -->
 
 # Session control plane
 
@@ -22,7 +22,8 @@ CLI 0.202.8 adds the `--agy` opt-in for AGY on a thread in the same canonical
 web chat. It is off by default and exclusive with the other runner modes.
 The matching backend, Studio and GUI admission gates must be enabled separately;
 installing this CLI does not enable them. It does not add AGY to generic
-`sessions control start` or native UUID registration.
+`sessions control start`. To save an AGY session you started yourself, use
+[`sessions register`](cli-sessions.md#registration-and-visibility-0820).
 
 ```bash
 # CLI 0.202.8+: a separate AGY runner, explicit namespace and trusted local repository:
@@ -37,15 +38,30 @@ agent requests. Lower permission modes are refused. Writer ownership is
 cooperative; this does not provide OS isolation against another process running
 as the same Unix user.
 
-Support selection currently accepts only the reviewed Linux x64 AGY 1.6.3
-executable with SHA-256
-`a62a01d46bbcd45ddc9a22cb67c187fcf1691158fb0a8eeb4b445146943c7feb`.
+The runner needs Linux x64 and AGY 1.6.3 or newer. When it starts, it asks AGY
+for its version and checks that AGY can resume sessions. It sends no prompt and
+needs no sign-in for this. An older AGY, or one that fails the check, is refused.
+
+AGY updates itself when you use it outside the runner. The runner notices this,
+repeats the check and uses the new version from the next message. While the
+installed AGY cannot be used, the runner takes no messages. It turns AGY's own
+update off for its turns.
+
+CLI 0.215.4 and earlier accept only the reviewed 1.6.3 executable.
+
 The default location is the current Unix user's `~/.local/bin/agy`;
-`--agy-binary /absolute/path` changes its location, never the accepted bytes.
+`--agy-binary /absolute/path` changes its location, never the check.
 The runner uses that user's ordinary signed-in profile, fixed ACP arguments,
 disabled default customizations and an allowlisted environment. It does not
-install AGY, sign in, copy tokens or change account settings. Selecting supported
-bytes does not prove a provider turn or authentication will succeed.
+install AGY, sign in, copy tokens or change account settings. Passing the check
+does not prove that a turn or the sign-in will succeed.
+
+AGY keeps a sign-in made over SSH in a file, and any other sign-in in the desktop
+keyring. It chooses by `SSH_CONNECTION`, `SSH_CLIENT` and `SSH_TTY`, which the
+runner passes on when they are set. Start the runner from the same kind of
+session you signed in from. If you signed in over SSH and start the runner from a
+service or another background process, set `SSH_TTY` for it. Otherwise AGY reports
+that authentication is required and the turn is refused.
 
 Each turn retains its opaque native identity, canonical binding and journal.
 Unknown registration, delivery or finish outcomes quarantine that state; they
@@ -55,6 +71,11 @@ at most 4095 worker events plus the final end, 256 KiB of text and 64 tools.
 Exceeding a bound may quarantine the turn; splitting the same text into many
 small events can reach the event limit first. An unjoined drain exits with an
 error and retains uncertainty rather than admitting another command.
+
+If AGY ends before it opens a session, for example because it is not signed in,
+that turn fails and the runner takes the next message. A chat whose first message
+failed this way takes no more messages, so start a new chat. CLI 0.215.4 and
+earlier stop the runner instead and cannot use that state folder again.
 
 ## Internal DSH managed caller (unreleased, disabled)
 
@@ -945,7 +966,7 @@ Who the relay speaks for is decided by trusted evidence, never by a lookup
 and never by the payload: `--session <id>` (with `--namespace`); else the
 native identity the provider itself set in the environment
 (`CLAUDE_CODE_SESSION_ID` for Claude Code hooks and tools, `CODEX_THREAD_ID`
-for Codex; an explicit `CLAUDE_SESSION_ID` wins), resolved through the env
+for Codex, `ANTIGRAVITY_CONVERSATION_ID` for AGY; an explicit `CLAUDE_SESSION_ID` wins), resolved through the env
 file `sessions register --write-env` wrote at
 `~/.dreamlake/sessions/<native-uuid>.env`; else the sourced
 `DREAMLAKE_TERMINAL_SESSION_ID` / `DREAMLAKE_SESSION_NAMESPACE` pair. An

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/providers.md at 0.215.4 1b20d5b7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/providers.md at 0.216.1 bd38204d; do not edit -->
 
 # Provider registrations
 
@@ -25,9 +25,9 @@ execution are not substitutes for the configured server.
 **Exception:** a [function run](https://docs.dreamlake.ai/lakeshore/function-runs)
 (`@dls.udf` with `.remote()`, `.submit()` or `.map()`) goes to a worker on a machine that is
 already enrolled. It starts no machine and provisions nothing, so this boundary does not
-apply to it. Nothing changes for enrolling or starting machines, or for an
-[elastic queue](https://docs.dreamlake.ai/lakeshore/queues/elastic), which can start machines
-for waiting runs.
+apply to it. Nothing changes for enrolling or starting machines. An
+[elastic queue](https://docs.dreamlake.ai/lakeshore/queues/elastic#what-works-today) cannot run
+functions on machines that it starts, and starts none on the DreamLake service today.
 
 Verify the selected server, its user configuration, execution identity and the
 deployed routing before any launch or provisioning action. If that route is
@@ -126,6 +126,20 @@ dl providers show team/research-slurm --json
 ```
 
 Keep the returned `resource.id`, `resource.revision`, `operationId` and your request ID. Every write requires an explicit request ID. Repeating the same request returns its original receipt. Reusing the ID with a different payload returns a conflict.
+
+### Providers of the `lakeshore` client
+
+The separate `lakeshore` client keeps its own [providers](https://docs.dreamlake.ai/lakeshore/providers), with other login rules.
+There, each of these providers needs a complete login of its own. Without one, creating or
+using the provider is refused with 400:
+
+| Provider | Login |
+| --- | --- |
+| EC2 | `aws_credentials`: the key ID and the secret key |
+| GCE | `gcp_sa_json`: the key file of a service account |
+| Kube | `kubeconfig`: the content of the file, with a token or a client certificate |
+
+Do not put these into a `dl providers` declaration, which never contains credentials.
 
 ## Associate your Slurm enrollment
 

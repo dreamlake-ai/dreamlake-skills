@@ -1,6 +1,22 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.215.4 1b20d5b7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.216.1 bd38204d; do not edit -->
 
 # Release notes
+
+## 0.216.1 — A worker can finish its work before it stops
+
+- On Linux, when the service of an enrolled host stops or restarts, commands and tracked runs that Nymph waits for can finish. Before, they ended at once. Nymph waits up to 60 seconds by default, and the service gives it 90 seconds.
+- **A Linux host that is already enrolled gets this only when you enroll it again**; that restarts Nymph once. `dl hosts upgrade` does not change it. For a worker of an Ssh provider, run `dl provider disconnect` and then `dl provider connect`.
+- A program that you left running in the background on the host, for example with `nohup`, is now ended without a warning after Nymph has stopped. Before, it got SIGTERM first.
+- `dl nymph restart` waits up to 120 seconds on Linux for the restart. Before, it was 30.
+- macOS does not change. The enrollment example for macOS no longer names an old Nymph version.
+
+## 0.216.0 — Antigravity (AGY): newer versions, and saved sessions
+
+- `dl sessions serve --agy` accepts AGY 1.6.3 or newer on Linux x64. Before, it accepted only one build of 1.6.3. It checks the installed AGY when it starts, and again when AGY has updated itself. [AGY runner](cli-sessions-control.md#canonical-agy-runner-cli-02028)
+- When the first message of a chat fails before AGY opens a session, for example because AGY is not signed in, the runner goes on with the next message. Before, it stopped and could not use its state folder again.
+- The runner finds a sign-in that you made over SSH, when `SSH_TTY`, `SSH_CLIENT` or `SSH_CONNECTION` is set for it.
+- When AGY has no model to use, the turn fails before the prompt is sent.
+- `dl sessions register --provider agy` saves an AGY session that you started yourself. It is private unless you choose otherwise, and Memo and Artifact writes from inside that session link to it. DreamLake cannot open it, send it messages or store its transcript. This needs the matching DreamLake server. [Sessions](cli-sessions.md)
 
 ## 0.215.4 — Neutral addresses in the examples
 

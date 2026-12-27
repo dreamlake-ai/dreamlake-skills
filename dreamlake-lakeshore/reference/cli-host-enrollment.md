@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.215.4 1b20d5b7; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.216.1 bd38204d; do not edit -->
 
 # Host enrollment
 
@@ -971,8 +971,7 @@ package manager if they are absent. For Homebrew:
 
 ```shell
 brew install python uv openssl@3
-dl hosts enroll --local --name YOUR_NAMESPACE/dev/my-mac \
-  --nymph-version v0.1.11
+dl hosts enroll --local --name YOUR_NAMESPACE/dev/my-mac
 dl hosts status YOUR_NAMESPACE/dev/my-mac --json
 ```
 
@@ -1266,6 +1265,8 @@ retains `unknown`; interruption after saving retains `saved_unbound` and its
 binding arguments. Neither recovery operation rereads a secret or reconnects SSH.
 
 Enrolled hosts use a persistent user service with `runtime.keep_alive_s = -1`, so an idle host remains available instead of exiting after five minutes. Re-enrolling the same host with the fixed client updates the generated configuration. Nymph’s default idle policy for other launch modes is unchanged. This fix is unreleased; deployed hosts require the updated client and reconfiguration.
+
+On Linux, a stop or restart of the service lets commands and runs that Nymph waits for finish: up to 60 seconds by default, and 90 seconds in all. Services written by older clients end commands at once. Enroll the host again to update the service; this restarts it once. `dl hosts upgrade` does not change the service file.
 
 Re-enrollment regenerates the service configuration. Restore reviewed custom settings, including `private_tracked`, after re-enrollment and verify a fresh signed capability poll before private submission. Re-enrollment does not preserve custom configuration.
 

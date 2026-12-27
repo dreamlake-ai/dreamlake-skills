@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.436 1bfd024d8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.437 19f1e804a; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
