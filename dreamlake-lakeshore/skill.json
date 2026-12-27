@@ -28,7 +28,8 @@
     "https://docs.dreamlake.ai/lakeshore/setup",
     "https://docs.dreamlake.ai/lakeshore/function-runs",
     "https://docs.dreamlake.ai/lakeshore/python-api",
-    "https://docs.dreamlake.ai/lakeshore/sandboxes"
+    "https://docs.dreamlake.ai/lakeshore/sandboxes",
+    "https://docs.dreamlake.ai/lakeshore/secrets"
   ],
   "tools": null
 }

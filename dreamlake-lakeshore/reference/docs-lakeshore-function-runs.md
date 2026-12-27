@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.437 19f1e804a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.438 f4381d265; do not edit -->
 
 # Function runs
 
@@ -18,7 +18,7 @@ It’s a container that stays open for your commands and files.
 ## Before you start
 
 You need Python 3.11 through 3.14, `dl` 0.209.0 or newer and
-`dreamlake-lakeshore` 0.6.4 or newer.
+`dreamlake-lakeshore` 0.6.4 or newer, or 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md).
 The worker uses the Python version you submit from. We’ve tested submission
 on Linux. macOS and Windows are untested.
 
@@ -156,18 +156,18 @@ settings reserve 500 GiB between them. If each one only needs 5 GiB, set
 `timeout_s` defaults to 600 seconds and applies to the function. Time spent
 waiting for a GPU or downloading the input doesn’t count. Use `run_setup`
 for shell commands that run before the function starts and `env` for
-environment variables.
+environment variables. A token or a password goes into [`secrets`](docs-lakeshore-secrets.md).
 
 I set `timeout_s` a little above the time I expect. DreamLake uses these limits
 to work out [when a large run can start](#wait-stop-come-back-later). A limit
 that’s far too high makes other people wait longer, and it can keep my own short
 run off a machine that has room.
 
-> **Warning:** Function runs don’t have a secret store. DreamLake saves `env` and
->   `run_setup` with the run, including any tokens in a package URL.
->   [Other people can read them](#who-can-see-your-runs). Keep credentials
->   out of your arguments, code and files as well. If a download requires
->   a token, put the package, model or data in a Source ahead of time.
+> **Warning:** DreamLake saves `env` and `run_setup` with the run, including any tokens
+>   in a package URL. [Other people can read them](#who-can-see-your-runs).
+>   Keep credentials out of your arguments, code and files as well. If a
+>   function needs a token, store it in your Vault and use
+>   [secrets](docs-lakeshore-secrets.md).
 
 ## Choose where your functions run
 
@@ -567,10 +567,10 @@ your files and output depends on the namespace and who has access to the worker.
 
 | In an organization | What they can see and do |
 | --- | --- |
-| Members | Read the log, error messages, `run_setup` commands, variable names in `env`, and the names of input Sources and files. The log of a [sandbox](docs-lakeshore-sandboxes.md) has the start of each command, its output, and the paths of files that you copied. |
+| Members | Read the log, error messages, `run_setup` commands, variable names in `env` and `secrets`, and the names of input Sources and files. The log of a [sandbox](docs-lakeshore-sandboxes.md) has the start of each command, its output, and the paths of files that you copied. |
 | Members who may start runs because an owner allows it | Also read the return value of their own runs and cancel them, and nobody else’s. They can use only the sandboxes that they opened. |
-| Owners | Also read the return value and cancel runs. They can run commands in every open sandbox. They can read kept files in the organization’s namespace, even when the Source is private. |
-| Owners, and whoever added the connection as a member | Unless [the machine forbids commands](docs-lakeshore-hosts-nymph-permissions.md#commands-and-gates), they can run commands on the worker and read input files, files being saved, output and the values in `env`. |
+| Owners | Also read the return value and cancel runs. They can read kept files in the organization’s namespace, even when the Source is private. |
+| Owners, and whoever added the connection as a member | They can run commands in every open sandbox, and so read its secrets. Unless [the machine forbids commands](docs-lakeshore-hosts-nymph-permissions.md#commands-and-gates), they can also run commands on the worker and read input files, files being saved, output, the values in `env`, and [the values of `secrets`](docs-lakeshore-secrets.md#who-can-see-a-secret) while the run is running. |
 
 This is about the namespace whose compute you use, also when it
 [shares a connection](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#share-a-connection-with-another-namespace)
@@ -587,6 +587,7 @@ with access to the worker may read.
 | --- | --- |
 | Log and return value | Up to 30 days. They may expire sooner if space runs out. |
 | Error text, `run_setup`, `env` and input names | As long as the run is listed. There’s currently no automatic deletion. |
+| Values of `secrets` | Never stored with the run. [A permission to read them once](docs-lakeshore-secrets.md#who-can-see-a-secret) is stored until the run starts. |
 | Arguments and code | Until a worker receives them. Code over 2 MiB stays in `code-staging` until someone deletes it. |
 | Kept files | Until you delete them from the Source. |
 | Input files on the worker | Until newer files need the space. |
@@ -625,6 +626,7 @@ you the run ID and attempt number. You can catch the errors below through
 | `ControlPlaneError` with `NOT_ALLOWED` | You can view runs on this connection, but you can’t start, wait for or stop them. Ask an owner to [let members start runs](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#let-members-start-function-runs) or [choose another connection](#choose-where-your-functions-run). |
 | `ControlPlaneError` with `NOT_SUPPORTED` | Ask the operator to update the Lakeshore service. This version predates function runs. |
 | `TypeError` saying a class `came out of the result of a function` | You’re passing along a result from another program. [Name the class in the function](#go-on-with-a-result-in-a-new-program). |
+| `SecretError` | A path in `secrets` is wrong. The message lists all of them. See [Secrets](docs-lakeshore-secrets.md#errors). |
 | `SourceNotFound` | Check the Source name and path with `dl source browse`. |
 | `SourcePermissionDenied` | Ask the Source owner for access. Writing to a `dls.Output` requires edit access. If a previous run returned the path, see [Pass data](#pass-data). |
 | `SourceUnsupported` | The Source’s storage can’t issue download links. Copy the files to DreamLake storage or S3. |
@@ -639,6 +641,7 @@ you the run ID and attempt number. You can catch the errors below through
 | `Unsatisfiable` | Compare your request with the machines listed in the message. If no machine has enough memory or disk, ask for less. Both have [a default](#say-what-the-function-needs). If there’s no compute node yet, or none that accepts function runs, ask an owner to [set one up](docs-lakeshore-hosts-enroll.md#compute-nodes). |
 | `ModuleNotFoundError` | Install the missing package with `run_setup`. |
 | `SetupFailed` | Check the failed `run_setup` command shown in the message. |
+| `SecretError` | A secret was removed or has expired, or you lost access to it. See [Secrets](docs-lakeshore-secrets.md#errors). |
 | `OutOfMemory`, `DiskLimitExceeded` | Request more `memory` or `disk`. |
 | `CalledProcessError` with `exit status 137` or `SIGKILL` | A subprocess was killed. If it ran out of memory, a separate line names the limit. Request more memory, for example `resources={"memory": "32GiB"}`. |
 | `RunTimeout` | The function ran longer than `timeout_s`. |
@@ -675,7 +678,7 @@ DreamLake keeps the log for up to 30 days. In an organization namespace,
 | Input files | 1,000 per run |
 | Kept files | 10,000 per run, 10 GiB each |
 | Your own code | 2 MiB compressed. Up to 100 MiB if the connected Lakeshore namespace has storage named `code-staging`, with credentials that may read and write objects below `code/`. |
-| Secrets | Not supported yet |
+| Secrets | 50 variables per function. See [Secrets](docs-lakeshore-secrets.md#limits). |
 | Log | 8 MiB of output per run |
 
 **What can I pass or return?** Functions accept and return text, bytes, numbers,

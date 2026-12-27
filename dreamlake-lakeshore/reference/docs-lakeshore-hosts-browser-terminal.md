@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.437 19f1e804a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.438 f4381d265; do not edit -->
 
 # Browser terminal
 
@@ -442,7 +442,10 @@ The recipient opens the organization's composer, types `/session <title>`,
 and selects the saved session. Only active sessions bound to the exact shared
 Unix enrollment in that namespace are eligible. This does not share the
 uploaded conversation archive or allow renaming, deleting, or resharing the
-session. Use a named history share for the archive. Revoking the person grant
+session. To let the same person read the messages as well, also
+[share the session's history](#share-saved-session-history-with-a-person) with
+them: they then keep the terminal and can read the conversation and its
+subagents beside it. One never includes the other. Revoking the person grant
 removes discovery and blocks further attaches; delegated connections stay
 subject to the host grant's normal closure rules.
 
@@ -947,7 +950,9 @@ The recipient can read the title and the session's user and assistant
 messages: the uploaded conversation or, when there is none, the messages of
 the archive bound to that exact session. Tool and system records are never
 included. A session with neither has only a title and basic session
-information. This grant gives no access to the terminal, host files, the
+information. The recipient can also open the session's Claude subagents, with
+the same limit; see [Subagents of a shared session](#subagents-of-a-shared-session).
+This grant gives no access to the terminal, host files, the
 archive Source or its other sessions, or linked resources; the Source stays
 private to its owner and administrators.
 
@@ -957,6 +962,23 @@ the owner and to current named recipients. `available: false` means the
 session has no readable bound archive. A page may hold fewer messages than
 `limit`, or none, while `nextCursor` is set; continue until it is `null`. For a session in an organization,
 both people must be current members of that organization.
+
+A session can be stored as a finished snapshot or as a live copy that grows
+while the session runs. The live copy is read when it holds the session from its
+start and reaches at least as far as the snapshot. The response then also has:
+
+- `live`: its computer may still add messages.
+- `followCursor`: set at the end of the stored messages. Pass it as `cursor`
+  later to get only what was added since; each answer carries a new one.
+  `409 session_history_changed` means another copy is read now: start again
+  without a cursor.
+- `previousCursor`: only when you start with `from=end`, which returns the
+  newest messages first. Pass it as `cursor` to get the ones before them.
+
+A snapshot is always read from its start, also with `from=end`.
+
+Session details and lists carry `sharedHistory: true` for someone who can already
+run or see the session and with whom its owner also shares the history.
 
 Only the session owner can see or change the people on the access list. Select
 **Remove** to revoke one person's direct access. Public or organization access
@@ -976,8 +998,8 @@ PUT /namespaces/:namespace/terminal-sessions/history-sharing
 This is your own setting. It covers your existing and future sessions in that
 organization and never changes another member's sessions. `GET` on the same path
 returns the current value. Members get exactly what a person on a session's
-access list gets: the title and the user and assistant messages, with no
-terminal, host details or archive Source. Nobody outside the organization can
+access list gets: the title and the user and assistant messages of the session
+and of its subagents, with no terminal, host details or archive Source. Nobody outside the organization can
 read them. Search finds these sessions by title, not by message text.
 
 One session can differ from your setting:
@@ -990,6 +1012,58 @@ PUT /namespaces/:namespace/terminal-sessions/:id/history-shares/organization
 Use `true` to share only that session, or `null` to follow your setting again.
 Access ends as soon as you turn sharing off or either person leaves the
 organization. Built-in agent conversations are never included.
+
+You can exclude up to 50 members from your organization sharing. This applies
+to existing and future sessions, even when you set `shared` to `true` on a
+single session.
+
+```http
+PUT /namespaces/:namespace/terminal-sessions/history-sharing/excluded
+{"handle": "@person"}
+```
+
+Excluded members cannot find or read your sessions through organization
+sharing. They keep any separate access, including sessions you share with
+them by name. If an excluded member leaves and rejoins, the exclusion still
+applies.
+
+Use `GET` on the same path to see your private list of excluded members.
+To remove an exclusion, use the member's `userId` from that list.
+
+```http
+DELETE /namespaces/:namespace/terminal-sessions/history-sharing/excluded/:userId
+```
+
+### Subagents of a shared session
+
+Claude subagents follow the session that started them. Whoever can read its
+shared history can list its subagents and read their messages; there is no
+separate setting. Access ends for both at the same moment, and every request
+checks it again.
+
+```http
+GET /namespaces/:namespace/terminal-sessions/:id/shared-history/subagents?limit=50&cursor=…
+GET /namespaces/:namespace/terminal-sessions/:id/shared-history/subagents/:subagentId/messages?limit=100&cursor=…
+```
+
+The list returns `{sessionId, available, subagents, nextCursor}`. Each subagent
+is `{id, observedAt, readable, live}`: `readable` is false while nothing of it
+is stored, and `live` is true while its computer may still add messages. The
+`id` is made for this session and works with no other.
+
+The messages return `{sessionId, subagentId, available, live, messages,
+nextCursor, followCursor}`, and each message is `{id, sequence, role, text,
+timestamp, truncated}`. Continue with `nextCursor` until it is `null`. Then
+`followCursor`, when set, asks later for messages added since; it returns a new
+one each time. `409 session_subagent_history_changed` means the subagent's file
+was stored again: read it from the start, without a cursor.
+
+Only the prompts given to the subagent and its written replies are returned.
+Tool calls and their results, thinking, reminders, command output and other
+records that the Claude client writes itself are left out, also when they are
+stored as user messages. A subagent that does not exist, belongs to another
+session or is not shared with you gets the same `404`. A message can still quote
+a path or command that its author wrote.
 
 ### Share a session with a team
 

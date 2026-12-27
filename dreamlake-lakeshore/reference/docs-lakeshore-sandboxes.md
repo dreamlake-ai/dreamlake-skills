@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.437 19f1e804a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.438 f4381d265; do not edit -->
 
 # Sandboxes
 
@@ -26,8 +26,8 @@ with dls.Sandbox.create(config=cfg) as sb:
 ```
 
 You need `dreamlake-lakeshore` 0.7.0 or newer, 0.8.0 or newer for [`asyncio`](#use-it-with-asyncio),
-and 0.9.0 or newer for [groups](#groups). Log in and choose the compute connection
-[as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
+0.9.0 or newer for [groups](#groups), and 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md). Log in and
+choose the compute connection [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
 
 The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
 
@@ -58,13 +58,13 @@ says why. Ctrl-C cancels it.
 | `output`         | A `dls.Output`: where [files are kept](#files-that-are-kept)                 | Your private Source                                     |
 | `idle_timeout_s` | End it when nobody has used it for this many seconds. `None` turns this off. | `600`                                                   |
 
-In `config` you can set `resources`, `timeout_s`, `env`, `run_setup`, `priority`, `compute` and
-`keep_files`. `timeout_s` is how long the sandbox may stay open, for all commands together.
-`run_setup` runs once, before you get the sandbox.
+In `config` you can set `resources`, `timeout_s`, `env`, `secrets`, `run_setup`, `priority`,
+`compute` and `keep_files`. `timeout_s` is how long the sandbox may stay open, for all commands
+together. `run_setup` runs once, before you get the sandbox.
 
 > **Warning:** Do not put a token or a password into `env`, a command or a file. In an organization, all members
->   can read the start of each command and its output. See [who can see your
->   runs](docs-lakeshore-function-runs.md#who-can-see-your-runs).
+>   can read the start of each command and its output. Store the token in your Vault and use
+>   [secrets](docs-lakeshore-secrets.md#use-it-in-a-sandbox).
 
 ## Run commands
 
@@ -288,9 +288,9 @@ with dls.SandboxGroup.create(members, config={"timeout_s": 1800}) as g:
 `g["server"]` is a sandbox with everything on this page. The end of `with` ends the whole group.
 If the server never answers, `print(dls.logs(g.id))` shows why.
 
-`resources`, `env` and `run_setup` are for each sandbox. Everything else is for the whole group:
-`timeout_s`, `priority`, `compute` and `keep_files` in `config`, and `queue`, `output` and
-`idle_timeout_s` as [for one sandbox](#open-a-sandbox).
+`resources`, `env`, [`secrets`](docs-lakeshore-secrets.md#use-it-in-a-sandbox) and `run_setup` are for each
+sandbox. Everything else is for the whole group: `timeout_s`, `priority`, `compute` and `keep_files`
+in `config`, and `queue`, `output` and `idle_timeout_s` as [for one sandbox](#open-a-sandbox).
 
 - **Name all sandboxes at the start.** You cannot add one later. A name has up to 32 lowercase
   letters, digits and `-`, and begins with a letter.
@@ -326,7 +326,9 @@ sandboxes fails, for example because it uses more disk than it has. The error na
 **The group has one ID**, `g.id`, and `g["server"].id` is the same one. So `dls.cancel` ends the whole
 group. The [files that are kept](#files-that-are-kept) come from `dls.outputs(g.id)`, in a folder for
 each name, such as `<group ID>/server/…`. In `dls.logs(g.id)`, every line says which sandbox it is
-from. `dls.SandboxGroup.get(group_id)` finds an open group from another program.
+from. If the group has secrets, read
+[who must not get this log](docs-lakeshore-secrets.md#use-it-in-a-sandbox). `dls.SandboxGroup.get(group_id)`
+finds an open group from another program.
 
 With `asyncio`, use `dls.AsyncSandboxGroup`:
 
@@ -347,7 +349,7 @@ async with dls.AsyncSandboxGroup.create(members) as g:
 | Output while your program is not connected | The last 8 MiB of each                                                                             |
 | The log of a sandbox or a group            | About 2,500 commands and 8 MiB of output. In a group, each sandbox has an equal part.              |
 | Upload from a `dls.Source`                 | 1,000 files at a time                                                                              |
-| Not supported                              | Secrets, keyboard input, your own image, root, ports that are open to the outside                  |
+| Not supported                              | Keyboard input, your own image, root, ports that are open to the outside                           |
 
 ## Errors
 
@@ -363,9 +365,10 @@ async with dls.AsyncSandboxGroup.create(members) as g:
 | `DiskLimitExceeded`, `OutOfMemory`       | The sandbox needed more than its `disk` or `memory`, and has ended. Ask for more.                                |
 | `WorkerLost`, `PlatformError`            | The machine stopped responding, or the sandbox failed there. Create a new one.                                   |
 | `Unsatisfiable`                          | No machine is large enough, or none can run sandboxes. The message says what is missing.                         |
+| `SecretError`                            | A path in `secrets` is wrong, or the secret was removed. See [Secrets](docs-lakeshore-secrets.md#errors).               |
 | `SetupFailed`                            | A command in `run_setup` failed.                                                                                 |
 | `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                               |
-| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, or groups of them. Ask its operator to update it.                 |
+| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, groups or secrets. Ask its operator to update it.                 |
 | `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                     |
 
 Errors about the login, the compute connection and Sources are

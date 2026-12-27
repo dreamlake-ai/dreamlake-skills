@@ -32,6 +32,7 @@ Read that page first, and do not guess a parameter that it does not list. The sa
    - Look at `returncode` after every command, or pass `check=True`. A command that fails
      raises nothing by itself.
    - `cd` and `export` do not last until the next command. Use `cwd` and `env`.
+   - A command needs a token: [secrets](secrets.md).
    - For live output, or a server that runs meanwhile: `sb.start(…)`.
    - For a program that uses `asyncio`, or for many sandboxes at the same time:
      `dls.AsyncSandbox`. It has the same names, with `await` and `async with`. Other calls block,
