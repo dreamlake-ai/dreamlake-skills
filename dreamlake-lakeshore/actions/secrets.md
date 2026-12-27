@@ -7,17 +7,19 @@ errors and who can read a secret are in
 
 1. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.10.0 or
    newer: `pip install -U dreamlake-lakeshore`. It needs a `dl login`; the Vault takes no API token.
-2. Look for the entry. This prints names and no values. An empty list means that there is none:
+2. Look for the entry. This prints names and no values:
 
    ```bash
-   dl vault list -p NAMESPACE/huggingface --to-json
+   dl vault list -p NAMESPACE --to-json
    ```
 
-   Look at `expiresAt` too: an entry that has expired stays in the list. Do not use `show` for this: it
-   also finds deleted entries. For an entry of an organization or a team, take the ID from
-   `dl vault scopes`, and begin each of these commands with `dl vault --scope ID`.
+   Use the name that the entry has. If several fit, ask the user which one to use. Look at `expiresAt`
+   too: an entry that has expired stays in the list. Do not use `show` for this: it also finds deleted
+   entries. For an entry of an organization or a team, take the `id` and the `prefix` from
+   `dl vault scopes`. Begin each of these commands with `dl vault --scope ID`, and write the prefix in
+   place of `NAMESPACE`.
 
-   If there is none, ask the user to store it. They run this in their own terminal and type the
+   If none fits, ask the user to store it. They run this in their own terminal and type the
    value there:
 
    ```bash
@@ -30,8 +32,9 @@ errors and who can read a secret are in
    Never ask for the value in the conversation, and never run `dl vault get`. For a key that is in
    `pass`, follow steps 1 to 3 of the `api-keys` action of `dreamlake-cli`. Leave out its step 4, which
    runs `dl vault get`.
-3. Name the path in the code. Always write `RunConfig(secrets=…)`: an SDK before 0.10.0 ignores
-   `config={"secrets": …}` of a function without a message.
+3. Name the path in the code. Write it exactly as `list` shows it. Always write
+   `RunConfig(secrets=…)`: an SDK before 0.10.0 ignores `config={"secrets": …}` of a function without a
+   message.
 
    ```python
    import dreamlake.lakeshore as dls
@@ -54,10 +57,10 @@ errors and who can read a secret are in
    - An entry with fields: name one after a dot, `"NAMESPACE/aws.secret_key"`.
    - An entry of a team or an organization: only the path is different.
 4. Keep the value out of everything that comes back to you. In a sandbox with secrets, never run `env`,
-   `printenv` or `set -x`, and never `cat` a file with credentials: what `exec` returns is not covered.
-   To see whether a variable is there, run `echo "${HF_TOKEN:+set}"`. Do not return the value from a
-   function or write it into a file. The log shows `***` for it, but not for a value under 8 characters
-   or in another form such as base64.
+   `printenv` or `set -x`, and never `cat` a file with credentials: what `exec` returns is not
+   covered, and neither is the error of `check=True`. To see whether a variable is there, run
+   `echo "${HF_TOKEN:+set}"`. Do not return the value from a function or write it into a file. The log
+   shows `***` for it, but not for a value under 8 characters or in another form such as base64.
 
 ## When it fails
 
