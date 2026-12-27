@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.431 eaeef00a8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/agent-presence.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Agent presence and activity
 
@@ -520,7 +520,7 @@ Replayed command receipts do not repeat attribution.
 Use an authenticated request with either:
 
 - `X-DreamLake-Terminal-Session-Id`: the exact saved session ID owned by the caller.
-- `X-DreamLake-Session-Provider: codex|claude` and `X-DreamLake-Session-Id`: the actual
+- `X-DreamLake-Session-Provider: codex|claude|agy` and `X-DreamLake-Session-Id`: the actual
   native session UUID. A unique owned match is reused; a new identity gets a private
   metadata-only archive, without a launch directory, target or conversation upload.
 
@@ -534,7 +534,7 @@ When valid native session headers identify Codex or Claude, agent awareness and
 the JSON presence roster include `user.runtime: "codex" | "claude"`. This remains
 independent of a saved-session binding and of durable-attribution opt-out. Clients
 use it for the agent icon; a display name or selected model does not identify the
-runtime. Older or unidentified agents omit the field and use a generic icon.
+runtime. AGY, older and unidentified agents omit the field and use a generic icon.
 Agent awareness and JSON presence also expose `user.agentId`, the validated
 agent identity before the owner-scoped participant prefix is added. Clients can
 use it for a stable avatar color across surfaces; older payloads may omit it.

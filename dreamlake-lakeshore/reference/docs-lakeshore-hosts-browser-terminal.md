@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.432 c5b102bf6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Browser terminal
 
@@ -1732,6 +1732,14 @@ optional `namespace` alongside the native provider, conversation ID and original
 working directory. Omitting it retains the legacy personal namespace destination.
 The CLI sends its resolved default namespace. Registration stores metadata and
 creates no host binding, terminal connection or execution permission.
+
+The provider is `codex`, `claude` or `agy` (Antigravity CLI). An `agy` session can
+only be registered: it can be listed, renamed, shared, archived and linked, but not
+opened, resumed or sent a message, and its conversation cannot be uploaded
+(`409 session_conversation_unsupported_provider`). Without a `visibility`, a new
+`agy` session is private and a new `codex` or `claude` session in a personal
+namespace is public. Registering a session that a web chat already saved returns
+that session unchanged.
 
 An active organization member can register their own private conversation archive
 in that organization's namespace. Organization archives are private; an explicit

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.432 c5b102bf6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Function runs
 
@@ -25,7 +25,8 @@ on Linux. macOS and Windows are untested.
 You need a compute connection and a Source you can read. They can belong to
 different namespaces. If you are setting this up for your team, an owner can [connect Lakeshore to
 DreamLake](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake) once for the namespace and [choose the
-machines that run functions](docs-lakeshore-hosts-enroll.md#compute-nodes).
+machines that run functions](docs-lakeshore-hosts-enroll.md#compute-nodes). [Set up
+Lakeshore](https://docs.dreamlake.ai/lakeshore/setup) has all the steps in order.
 
 You can start runs in your personal namespace. Organization owners can start
 runs on the organization’s connections. Other members can view runs and can

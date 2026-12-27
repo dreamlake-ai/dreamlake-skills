@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.431 eaeef00a8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -820,7 +820,8 @@ turns, never in scheduled work.
 | `repositories` (yours) | |
 | `repository_overview` | `repo`; `ref` optional |
 | `repository`, `issues`, `pull_requests`, `commits`, `files` | `repo` |
-| `issue`, `pull_request`, `comments`, `review_comments`, `pull_request_files` | `repo`, `number` |
+| `issue`, `pull_request`, `comments`, `reviews`, `review_comments`, `pull_request_files` | `repo`, `number` |
+| `checks`, `statuses`, `commit` | `repo`, `ref`: a branch, tag or commit; for a pull request, its `headSha` |
 | `search_issues`, `search_code` | `query`; `repo` optional |
 
 The machine needs Python 3 and a `gh` signed in to `github.com`. DreamLake runs
@@ -890,6 +891,33 @@ The result lists what is missing in `limits`, and DreamBot tells you:
 | `structure_unavailable:<reason>`, `nested_structure_unavailable:<reason>`, `manifest_unavailable:<reason>` | That part could not be read |
 | `empty_repository`, `commit_unavailable:<reason>` | There is no commit to read, or it could not be read |
 
+#### Example: review a pull request
+
+> Can lumen-forge/tidepool #42 be merged? Who approved it, and is CI green?
+
+DreamBot reads the pull request, its reviews and the checks of its `headSha`.
+
+- **`reviews`** lists formal reviews, oldest first: `APPROVED`,
+  `CHANGES_REQUESTED`, `COMMENTED` or `DISMISSED`. A reviewer can appear more
+  than once. Each review is for one `commitSha`, so an approval can be older than
+  the latest push. `review_comments` are the comments on lines of the diff; their
+  `reviewId` names the review they belong to.
+- **`checks`** lists the check runs of one commit, such as GitHub Actions jobs.
+  Beside the page, `checks` counts the results of all check runs and `statuses`
+  those of the older commit statuses, so a failure on a later page shows on the
+  first. `statuses` as an operation lists those one by one.
+
+| In `checks` | Meaning |
+| --- | --- |
+| Both `total` values are 0 | Nothing was reported on this commit. This is not a pass. |
+| `counted` is lower than `total` | More than 100 were reported, and only the first 100 are counted |
+| `problem` | That part could not be read, for example because the sign-in may not see it |
+| The same name twice | The commit has more than one run; compare `startedAt` |
+
+GitHub decides which checks and approvals a merge requires. This tool does not
+read those rules; `mergeableState` on the pull request is GitHub's own summary.
+Check logs are not read either: open the check's `url`.
+
 One answer holds at most 48 KiB of JSON, and quotes, control characters and
 non-Latin text can take more room there than in the file. Nothing is dropped
 silently:
@@ -898,8 +926,20 @@ silently:
 | --- | --- |
 | A README or file part | It stops earlier; pass `nextPart` as `part` and `nextSkip` as `skip` to continue exactly there |
 | A list, such as `comments` | `result_too_large` with `retry`: the smaller `limit` and the `page` that continue at the same place |
-| A directory, or the text of one issue or pull request | Shortened, with `entriesTruncated` or `bodyTruncated` |
+| A long text | Shortened, with `bodyTruncated`, `patchTruncated` or `messageTruncated`; read it whole as shown below |
+| A directory | Shortened, with `entriesTruncated` |
 | Structure or a build file in an overview | Shortened, with `structure_partial` or `truncated` |
+
+To read a shortened text whole, repeat the operation with one more argument. The
+answer has `text` from the start, and continues with `nextPart` and `nextSkip`
+like a file:
+
+| Text | Argument |
+| --- | --- |
+| Issue or pull request | `part` = 0 |
+| Comment, review or review comment | `id`, from its list |
+| Diff of one changed file | `path`. The first 100 files are searched; with `found` false, continue with `nextPage` as `page` |
+| Commit message | Operation `commit` with the commit as `ref` |
 
 Some fields are easy to misread:
 
@@ -907,7 +947,7 @@ Some fields are easy to misread:
 | --- | --- |
 | `mergedAt`, `mergeCommitSha` | Null for a pull request that is not merged. GitHub may return a test commit before a merge. DreamBot omits it. |
 | `requestedReviewers`, `requestedTeams` | The current review requests, not who has reviewed |
-| `patch` | Null when GitHub gives no text diff, for example for a binary file |
+| `patch` | Null when GitHub gives no text diff, for example for a binary or very large file. Read alone, it has `text` null and the note `no_text_diff`. |
 | `line`, `originalLine` | `line` is null when a review comment is outdated, and can be null for a comment on a whole file. `originalLine` is the line it was made on, when GitHub gives one. |
 | `id`, `inReplyTo` | A review comment with `inReplyTo` answers the comment with that `id` |
 | `date`, `committedAt` | When a commit was written, and when it was committed or rebased |

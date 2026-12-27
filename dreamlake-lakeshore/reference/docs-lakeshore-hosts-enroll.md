@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.432 c5b102bf6; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Enroll a host
 
@@ -47,8 +47,8 @@ Do not use a Vault-backed queue mount ID: an online mount still returns HTTP 409
 A machine that you connect is a host: you can open terminals and run commands on
 it. [Function runs](docs-lakeshore-function-runs.md) go only to **compute nodes**, the
 machines that an owner has switched on for them. For every new machine, this is off.
-A compute node also needs Docker, and a worker with function runs turned on in its
-configuration.
+A compute node also needs Docker, and a worker with
+[function runs turned on in its configuration](#turn-on-function-runs-in-the-worker).
 
 As an owner, find the worker's ID in the list, then switch it on or off:
 
@@ -70,6 +70,71 @@ When you switch a compute node off, the runs on it go on, and new ones go to the
 other compute nodes. If none is left, new runs are refused. Terminals, and commands
 that somebody starts on the machine, work with both settings. Restarts and updates
 keep the setting. It is off again if you remove the worker or enroll the machine anew.
+
+### Turn on function runs in the worker
+
+Each function runs in its own Docker container. The worker offers its machine for
+function runs only if its configuration file says so. Do these steps on the machine,
+as the user that the worker runs as.
+
+**1. Check Docker.** This must work without `sudo` and print `2`:
+
+```bash
+docker info --format '{{.CgroupVersion}}'
+```
+
+If Docker refuses access, add the user to the `docker` group and restart the machine, so that
+the worker gets the new group too. A member of this group can become root on the machine.
+
+For GPUs you also need NVIDIA driver 580 or newer, Docker 28.2 or newer and the NVIDIA Container
+Toolkit. Write the list of GPUs for Docker with their UUIDs as names:
+
+```bash
+sudo nvidia-ctk cdi generate --device-name-strategy=uuid --output=/etc/cdi/nvidia.yaml
+```
+
+**2. Get an image** for each Python version that people submit from. The standard image has
+PyTorch, NumPy and other common packages. It is not in a public registry. Build it from the
+repository `dreamlake-ai/dreamlake-lakeshore`; if you cannot open it, ask the
+people who run your Lakeshore service for the image.
+
+```bash
+git clone https://github.com/dreamlake-ai/dreamlake-lakeshore.git
+dreamlake-lakeshore/images/compute/build.sh py312
+```
+
+An image takes 7.5 GB on the disk.
+
+**3. Add this section to the worker's `nymph.toml`.** Leave the rest of the file as it is.
+
+```toml file="nymph.toml"
+[sandbox]
+enabled = true
+images = { "3.12" = "dreamlake-compute:py312" }
+```
+
+The key is the Python version of the function. Add an entry for each image that you built, for
+example `"3.11" = "dreamlake-compute:py311"`. For a host that you set up with `dl nymph setup`,
+the first command prints the path of the file and the second one restarts the worker:
+
+```bash
+dl nymph config --name <namespace>/<group>/<host>
+dl nymph restart --name <namespace>/<group>/<host>
+```
+
+For any other host, `systemctl --user status 'dreamlake-host-*'` shows the name of the service and, after
+`--config`, the path of the file. Restart it with `systemctl --user restart <service>`.
+
+The first start can take some minutes. Then `dl queues worker-compute` no longer says
+that the worker offers no container resources.
+
+- An old worker does not start with this section. Before you add it,
+  [upgrade the worker](https://cli.dreamlake.ai/host-enrollment#upgrade-nymph-on-enrolled-hosts).
+- The local access policy must allow `upload`. See
+  [Nymph permissions](docs-lakeshore-hosts-nymph-permissions.md).
+- The worker always leaves 50 GiB of the disk free, and a run asks for 50 GiB more if it does not
+  [say how much it needs](docs-lakeshore-function-runs.md#say-what-the-function-needs).
+- With several workers on one machine, turn this on for one of them only.
 
 ### Pending control-plane change: SSH access for the enrolling owner
 
@@ -104,13 +169,12 @@ the backend still authorizes the namespace and verifies the exact enrollment.
 
 ```shell
 dl hosts enroll -n YOUR_NAMESPACE/dev/my-computer --local \
-  --nymph-version v0.1.11 --request-id my-computer-first-enrollment
+  --request-id my-computer-first-enrollment
 dl hosts status YOUR_NAMESPACE/dev/my-computer --json
 ```
 
 Check `nymph --version` if it is already installed: enrollment reuses a binary
-on PATH; `--nymph-version` selects the installer version only when missing.
-Nymph v0.1.11 was verified with the first numbered guide. Install `uv` for tracked
+on PATH and installs the latest release only when it is missing. Install `uv` for tracked
 Python jobs; the generated service includes the standard user-local binary path.
 `--local` and SSH/credential-saving options are mutually exclusive. Dry-run is
 available with `--dry-run` and makes no changes. Local mode is currently CLI-only;

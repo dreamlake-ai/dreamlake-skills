@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.431 eaeef00a8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/activity.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Related resources and activity
 
@@ -97,7 +97,7 @@ is missing or invalid. Activity never grants access, changes content, or retries
 a saved edit. An unavailable activity panel does not disable the editor.
 
 Authorized API requests can attach `X-DreamLake-Session-Provider` (`codex`,
-`claude`, `browser`, or `agent`), `X-DreamLake-Session-Id` (the external session ID),
+`claude`, `agy`, `browser`, or `agent`), `X-DreamLake-Session-Id` (the external session ID),
 and optionally `X-DreamLake-Session-Name`. IDs are scoped to the authenticated
 owner. Existing `X-DreamLake-Agent-Id` and `X-DreamLake-Agent-Name` are accepted as
 legacy agent context. This attribution is self-reported, not execution proof.

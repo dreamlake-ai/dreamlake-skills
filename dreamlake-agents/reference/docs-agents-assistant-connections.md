@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.431 eaeef00a8; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.434 a7c7e8ad9; do not edit -->
 
 # Assistant connections for agents
 
@@ -84,7 +84,7 @@ lists these tools under `assistant_connections`.
 
 Some DreamBot calls wait for your approval of that exact call in every
 permission mode, **Auto** and **Bypass** included: saving, updating or deleting
-one of your memories, and typing text into a Codex or Claude Code session
+one of your [DreamLake memories](https://docs.dreamlake.ai/agents/memory), and typing text into a Codex or Claude Code session
 (`dreamlake_session_send`, `dreamlake_sessions_broadcast`, a session start or
 resume with a first prompt, and DreamBot's tmux send). A memory body with a
 credential is refused before anything is recorded. Nothing written in a
