@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.437 19f1e804a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.438 f4381d265; do not edit -->
 
 # Python API
 
@@ -39,6 +39,7 @@ works without parentheses too. `config` is a `RunConfig` or a dictionary with th
 | `resources` | `{}` | `cpu`, `memory`, `disk` and `gpu` |
 | `timeout_s` | `600` | Seconds the function may run |
 | `env` | `{}` | Environment variables. Not for secrets. |
+| `secrets` | `{}` | Environment variables from your Vault, `{"NAME": "path"}`. See [Secrets](docs-lakeshore-secrets.md). |
 | `run_setup` | `[]` | Shell commands that run before the function |
 | `priority` | `0` | A higher number goes first |
 | `compute` | `None` | `"<namespace>/<connection>"`, if not the one you chose with `dl` |
