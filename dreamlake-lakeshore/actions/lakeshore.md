@@ -71,7 +71,9 @@ before clearing the pin. Changing a pin needs ownership of the worker's host.
 
 A connected Host gets no function runs until an owner switches it on as a compute node.
 For every new machine this is off. A compute node also needs Docker, and a worker with
-function runs turned on in its configuration.
+[function runs turned on](../reference/docs-lakeshore-hosts-enroll.md#turn-on-function-runs-in-the-worker)
+in its configuration. All the steps for a new team, in order, are in
+[Set up Lakeshore](../reference/docs-lakeshore-setup.md).
 
 ```bash
 dl queues workers CONNECTION --namespace NAMESPACE

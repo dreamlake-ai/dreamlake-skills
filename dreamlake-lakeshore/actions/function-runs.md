@@ -6,7 +6,8 @@ comes back. No host enrollment, queue setup, image or data copy is needed. If ea
 depends on the output of the last one, use a [sandbox](sandboxes.md) instead. Facts,
 limits and error lists are in
 [Function runs](../reference/docs-lakeshore-function-runs.md); read that page
-first, and do not guess a parameter that it does not list.
+first. The parameters are in the [Python API](../reference/docs-lakeshore-python-api.md);
+do not guess one that is in neither page.
 
 1. Check the setup. The second command prints the version of the SDK. If it fails or
    prints less than 0.6.4, run `pip install -U dreamlake-lakeshore` in the user's

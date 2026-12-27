@@ -1050,11 +1050,25 @@
         "sha256": "b9e0f4e9ddf63c5e796acfeaf4c24b7ca18533844c893f134d2ebb0d03317e02"
       },
       {
+        "url": "https://docs.dreamlake.ai/lakeshore/setup",
+        "file": "reference/docs-lakeshore-setup.md",
+        "version": "0.1.434 a7c7e8ad9",
+        "source_sha256": "dffa5cfaadfb9890b7c4f069878e1440655dc0ffc0fcfb0c1477c304cee69320",
+        "sha256": "3253de584f6aaf3ced129e219fbab19b23119a64eabb020960c7514c5f212c73"
+      },
+      {
         "url": "https://docs.dreamlake.ai/lakeshore/function-runs",
         "file": "reference/docs-lakeshore-function-runs.md",
         "version": "0.1.434 a7c7e8ad9",
         "source_sha256": "04907f69d79cb8e517a66349087a47b8b6511cf1da56c2a5fb97b174dd0d4ca7",
-        "sha256": "20eee19be58cb5c12dded296e7e4f421949eab8aa046417fae546cbfb75402b0"
+        "sha256": "f1f80c0ea8174081079bd3eb7a59ff10b1a922c0649dcd66d6c3eeaa34a4b76b"
+      },
+      {
+        "url": "https://docs.dreamlake.ai/lakeshore/python-api",
+        "file": "reference/docs-lakeshore-python-api.md",
+        "version": "0.1.434 a7c7e8ad9",
+        "source_sha256": "838d36f588897e18e20c556a5f560f7e02bb3f1d24884cf38867bed889c0acb5",
+        "sha256": "8335e6898f0a84f9ed707c76568a19a6f07af2cd1ef15f5270a5ba25f01d8746"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/sandboxes",
