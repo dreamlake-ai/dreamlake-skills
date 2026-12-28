@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.440 0cbdd9b58; do not edit -->
 
 # Sandboxes
 
@@ -27,8 +27,8 @@ with dls.Sandbox.create(config=cfg) as sb:
 
 You need `dreamlake-lakeshore` 0.7.0 or newer, 0.8.0 or newer for [`asyncio`](#use-it-with-asyncio),
 0.9.0 or newer for [groups](#groups), 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md), and 0.11.0 or
-newer for [an image that you choose](docs-lakeshore-own-images.md). Log in and choose the compute connection
-[as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
+newer for [an image that you choose](docs-lakeshore-own-images.md) or for [root](docs-lakeshore-root.md). Log in and
+choose the compute connection [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
 
 The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
 
@@ -46,7 +46,8 @@ sandbox when the next step depends on the last one, as for an agent that writes 
 The rest is the same: [resources and their defaults](docs-lakeshore-function-runs.md#say-what-the-function-needs),
 [installed packages](docs-lakeshore-function-runs.md#your-code-and-packages), internet access,
 the queue, and who may start one. Without `image`, the sandbox has the Python version of the program that
-opens it. For other software, choose [another image](docs-lakeshore-own-images.md#use-it-in-a-sandbox).
+opens it. For other software, choose [another image](docs-lakeshore-own-images.md#use-it-in-a-sandbox),
+or install it [as root](docs-lakeshore-root.md#use-it-in-a-sandbox).
 
 ## Open a sandbox
 
@@ -61,8 +62,9 @@ says why. Ctrl-C cancels it.
 | `idle_timeout_s` | End it when nobody has used it for this many seconds. `None` turns this off. | `600`                                                   |
 
 In `config` you can set `resources`, `timeout_s`, `env`, `secrets`, `run_setup`,
-[`image`](docs-lakeshore-own-images.md), `priority`, `compute` and `keep_files`. `timeout_s` is how long the
-sandbox may stay open, for all commands together. `run_setup` runs once, before you get the sandbox.
+[`image`](docs-lakeshore-own-images.md), [`root`](docs-lakeshore-root.md), `priority`, `compute` and `keep_files`.
+`timeout_s` is how long the sandbox may stay open, for all commands together. `run_setup` runs once,
+before you get the sandbox.
 
 > **Warning:** Do not put a token or a password into `env`, a command or a file. In an organization, all members
 >   can read the start of each command and its output. Store the token in your Vault and use
@@ -290,10 +292,10 @@ with dls.SandboxGroup.create(members, config={"timeout_s": 1800}) as g:
 `g["server"]` is a sandbox with everything on this page. The end of `with` ends the whole group.
 If the server never answers, `print(dls.logs(g.id))` shows why.
 
-`resources`, `env`, [`secrets`](docs-lakeshore-secrets.md#use-it-in-a-sandbox), `run_setup` and
-[`image`](docs-lakeshore-own-images.md#use-it-in-a-group) are for each sandbox. Everything else is for the
-whole group: `timeout_s`, `priority`, `compute` and `keep_files` in `config`, and `queue`, `output` and
-`idle_timeout_s` as [for one sandbox](#open-a-sandbox).
+`resources`, `env`, [`secrets`](docs-lakeshore-secrets.md#use-it-in-a-sandbox), `run_setup`,
+[`image`](docs-lakeshore-own-images.md#use-it-in-a-group) and [`root`](docs-lakeshore-root.md#use-it-in-a-group) are
+for each sandbox. Everything else is for the whole group: `timeout_s`, `priority`, `compute` and
+`keep_files` in `config`, and `queue`, `output` and `idle_timeout_s` as [for one sandbox](#open-a-sandbox).
 
 - **Name all sandboxes at the start.** You cannot add one later. A name has up to 32 lowercase
   letters, digits and `-`, and begins with a letter.
@@ -352,7 +354,7 @@ async with dls.AsyncSandboxGroup.create(members) as g:
 | Output while your program is not connected | The last 8 MiB of each                                                                             |
 | The log of a sandbox or a group            | About 2,500 commands and 8 MiB of output. In a group, each sandbox has an equal part.              |
 | Upload from a `dls.Source`                 | 1,000 files at a time                                                                              |
-| Not supported                              | Keyboard input, private images, root, ports that are open to the outside                           |
+| Not supported                              | Keyboard input, private images, ports that are open to the outside                                 |
 
 ## Errors
 
@@ -372,7 +374,7 @@ async with dls.AsyncSandboxGroup.create(members) as g:
 | `ImageError`                             | The `image` cannot be used. The message says why. See [Own images](docs-lakeshore-own-images.md#errors).                |
 | `SetupFailed`                            | A command in `run_setup` failed.                                                                                 |
 | `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                               |
-| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, groups, secrets or images. Ask its operator to update it.         |
+| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, groups, secrets, images or root. Ask its operator to update it.   |
 | `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                     |
 
 Errors about the login, the compute connection and Sources are
