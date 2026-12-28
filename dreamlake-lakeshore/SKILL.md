@@ -29,7 +29,7 @@ Every member may add hosts, launch machines, and change and run CI/CD: do not se
 | Run a Python function or script on a remote GPU with DreamLake data; replace `dl launch` or `runner=` | [function runs](actions/function-runs.md) |
 | Run commands one after the other in a remote container that stays open (`dls.Sandbox`), or in several that talk to each other (`dls.SandboxGroup`) | [sandboxes](actions/sandboxes.md) |
 | Give a function or a sandbox a token or a password from the Vault (`RunConfig(secrets=…)`) | [secrets](actions/secrets.md) |
-| Run a function or a sandbox in a public container image, for a system package, a database or another PyTorch (`RunConfig(image=…)`) | [own images](actions/own-images.md) |
+| Run a function or a sandbox in a container image, public or private, for a system package, a database or another PyTorch (`RunConfig(image=…, image_secret=…)`) | [own images](actions/own-images.md) |
 | Install a system package with `apt-get` in a function or a sandbox, or run a program there that needs root (`RunConfig(root=True)`) | [root](actions/root.md) |
 | Connect Lakeshore: Add Host, Runtime workers, queue mounts, connection upkeep; share a compute connection with another namespace | [lakeshore](actions/lakeshore.md) |
 | Reopen a saved browser Thread or save the current panels | [threads](actions/threads.md) |
