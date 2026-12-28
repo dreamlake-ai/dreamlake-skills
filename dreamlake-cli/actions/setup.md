@@ -13,6 +13,7 @@ commands on the user's computer, run:
 ```bash
 command -v dl || ls "$HOME/.local/bin/dl"
 dl auth status
+env | grep '^CODEX_SANDBOX'
 ```
 
 | You see | Do |
@@ -21,9 +22,14 @@ dl auth status
 | You run in claude.ai, the Claude app or ChatGPT, not on the user's computer | Use the MCP tools, or [connect them](#connect-the-mcp-tools). Do not install the CLI in this chat: it cannot reach the user's account. For a task only the CLI can do, give the user the commands for their own terminal, or suggest Claude Code or Codex. |
 | No `dl` and no `~/.local/bin/dl` | [Install the CLI](#install-the-cli). |
 | `~/.local/bin/dl` exists but `dl` is not found | Call it by that full path; a new terminal finds `dl` ([PATH setup](../reference/cli-installation.md#ssh-commands-and-other-noninteractive-shells)). |
-| `dl auth status` fails without a network error, or a command returns 401 | Run `dl login` yourself in the background and give the user the printed link to approve; nothing changes until they approve. |
-| `CODEX_SANDBOX` is set and you see `Could not resolve host`, `ENOTFOUND` or `Operation not permitted` | Codex's sandbox blocks it: see [In Codex](#in-codex). |
+| `dl auth status` says `Not signed in`, or a command returns 401 | Run `dl login` yourself in the background and give the user the printed link to approve; nothing changes until they approve. |
+| `CODEX_SANDBOX_NETWORK_DISABLED=1`, or `CODEX_SANDBOX` is set and you see `DreamLake is unreachable`, `ENOTFOUND` or `Operation not permitted` | Codex's sandbox blocks it, not DreamLake: see [In Codex](#in-codex). |
 | MCP tools are missing, or `whoami` asks for sign-in | [Connect them](#connect-the-mcp-tools). |
+
+When something is missing, answer in this shape: one sentence on what is
+missing; the fix as copy-paste commands or exact clicks for the user's app;
+one sentence offering what you can do yourself, such as installing the CLI or
+starting the sign-in.
 
 ### Install the CLI
 
@@ -58,10 +64,11 @@ workspace, so they fail even when network is allowed.
 
 ### Connect the MCP tools
 
-Give the user the sign-in step for their app from the
-[plugin guide](../reference/docs-plugin.md): Claude Code, Codex, Claude or
-ChatGPT. After signing in, the user starts a new Claude Code or Codex session
-so the tools load. For other clients, see [MCP](https://docs.dreamlake.ai/mcp).
+Open the [plugin guide](../reference/docs-plugin.md), find the section for the
+app you run in (Claude Code, Codex, Claude or ChatGPT), and give the user its
+sign-in command or steps exactly as written. After signing in, the user starts
+a new Claude Code or Codex session so the tools load. For other clients, see
+[MCP](https://docs.dreamlake.ai/mcp).
 
 ## Commands, deployments and accounts
 
