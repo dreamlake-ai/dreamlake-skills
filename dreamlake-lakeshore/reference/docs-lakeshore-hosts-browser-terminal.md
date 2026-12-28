@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.440 0cbdd9b58; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.443 b62382a89; do not edit -->
 
 # Browser terminal
 
@@ -28,6 +28,25 @@ cursor, or navigate a terminal app. For a shortcut, tap **Ctrl** or **Alt**,
 then tap a letter in the on-screen grid or one of the four arrows. For example,
 tap **Ctrl**, then **R** to search Bash history. The modifier clears after one
 shortcut. Tap the selected modifier again to cancel it.
+
+### Native iOS app (TestFlight 1.0 build 7)
+
+In **Resources**, choose a workspace and open **Computers**. The count includes
+unarchived computers you own or have access to, including offline machines.
+On iPhone, use the search field above the bottom tabs to find a computer or
+Unix account. Pull down to refresh. Tap **Terminal** beside an online account
+to check SSH access and connect.
+
+Tap the screen to type. Use the down chevron to minimize and **Resume** to
+return. The app retains up to three terminals and releases a minimized
+connection after five minutes. Before opening a fourth, the app asks whether
+to disconnect the least recently used one. To disconnect immediately, tap
+the power button and confirm.
+
+iOS requests a separate tmux session from the browser default. If the network
+drops, the app can reattach while that session still exists. Disconnecting
+doesn’t stop work inside tmux. A plain login shell on a computer without tmux
+can end when the connection closes.
 
 ## Host status and refresh
 

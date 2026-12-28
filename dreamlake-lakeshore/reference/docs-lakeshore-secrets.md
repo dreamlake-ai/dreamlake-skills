@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/secrets.md at 0.1.440 0cbdd9b58; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/secrets.md at 0.1.443 b62382a89; do not edit -->
 
 # Secrets
 
@@ -12,6 +12,7 @@ You need `dreamlake-lakeshore` 0.10.0 or newer. First
 as for every function run. The Vault accepts only a login, no API token. A job in GitHub Actions that
 uses `dl login --github` has an API token, so it cannot use secrets.
 
+For the login of a private container image, see [Use a private image](docs-lakeshore-own-images.md#use-a-private-image).
 For a command on one particular host, see [Run with Vault credentials](https://docs.dreamlake.ai/lakeshore/private-runs).
 
 ## Store a secret
