@@ -46,8 +46,9 @@ container. What root can and cannot do, limits and errors are in
 
 - `Read-only file system` or `Permission denied` from `apt-get`: the run has no root. Set `root=True`.
 - `SetupFailed`: read the log for the message of `apt-get`.
-- `Operation not permitted`: root does not help with mounts, devices, kernel settings, the network
-  configuration, `systemd` or Docker in the container. Do not look for a way around it. Tell the user.
+- `Operation not permitted`, or `Read-only file system` for a kernel setting: root does not help with
+  mounts, devices, kernel settings, the network configuration, `systemd` or Docker in the container. Do
+  not look for a way around it. Tell the user.
 - `Address family not supported by protocol` from nginx: remove the lines with `[::]` from its
   configuration.
 - `unexpected keyword argument 'root'`: the SDK is older than 0.11.0.
