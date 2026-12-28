@@ -74,7 +74,10 @@ does not get the login.
    ask the user which one to use. Never run `dl vault get`.
 
    If none fits, ask the user to make a token that can only read, and to store it. They run this in their
-   own terminal and type the token there. Never ask for it in the conversation.
+   own terminal and type the token there. Never ask for it in the conversation. Never take a login from
+   another place either: not from `gh auth token`, `~/.docker/config.json`, a variable or a file. If the
+   user pastes a token into the conversation, do not use or repeat it. Ask them to revoke it and to make a
+   new one. Replace `USER` with their user name at the registry.
 
    ```bash
    python3 -c '
@@ -123,10 +126,13 @@ does not get the login.
   expired, or a field is missing. Tell the user which entry to repair. The fields are `username` and
   `password`.
 - `ImageError` with `refuses the login`: the user name or the token is wrong or has expired. The user makes
-  a new token and replaces the entry.
+  a new token and runs the command of step 2 again in their own terminal, with `--if-match REVISION` at its
+  end. `dl vault show --name NAMESPACE/ghcr` prints the revision and no value. Without `--stdin-json`, one
+  text replaces both fields.
 - `ImageError` with `or the login in … may not read it`: many registries do not say which it is. Check the
   name and the tag. Then ask the user whether this account may read the image. On GitHub, an organization
-  with single sign-on must authorize the token.
+  with single sign-on must authorize the token. After the same token got more rights, wait a minute before
+  you submit again.
 - `ImageError` with `or it is private`: there is no `image_secret`. Name it, or correct the name.
 - `ImageError` with a run ID and `for the login of image_secret`: the token was withdrawn or the image
   deleted meanwhile. With `starts only after the registry has confirmed the login`: the registry did not
@@ -146,7 +152,9 @@ does not get the login.
 
 ## Stop and ask
 
-- Before you push an image or make one public. Everybody can download a public one. It must hold no
-  password, no token and no private code.
+- Before the first run with a private image on compute that other people use. The image stays on the
+  machine for some time, and everybody who administers the machine or can run commands on it can read it.
+- Before you push an image or make one public. The user runs `docker login` in their own terminal.
+  Everybody can download a public one, so it must hold no password, no token and no private code.
 - Before you give `secrets` to an image that is neither the user's nor an official one. Its programs can
   read them.
