@@ -3,7 +3,8 @@
 A function or a sandbox needs a token, for example for a private model. The user stores it in the
 DreamLake Vault, the code names its path, and the run gets it as an environment variable. Limits,
 errors and who can read a secret are in
-[Secrets](https://docs.dreamlake.ai/lakeshore/secrets.md). Read that page first.
+[Secrets](https://docs.dreamlake.ai/lakeshore/secrets.md). Read that page first. For the login of a private
+container image, see [own images](own-images.md#a-private-image).
 
 1. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.10.0 or
    newer: `pip install -U dreamlake-lakeshore`. It needs a `dl login`; the Vault takes no API token.

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.216.2 bdf9aa5d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.217.0 5c8bbd59; do not edit -->
 
 # Mount a queue server
 
@@ -270,6 +270,43 @@ Pin a worker while its claims are disabled, read the pin back, then enable
 claims. To undo, reverse the order: disable claims and confirm `claimJobs:
 false` **before** clearing the pin or moving to a control plane without the pin.
 Otherwise the worker would claim from its poll queue again.
+
+## Queues that start their own workers (unreleased)
+
+> **Not released.** These options and commands are off unless you set
+> `DREAMLAKE_ELASTIC_QUEUES=1`. They also need a DreamLake server and a Lakeshore
+> control plane that let a queue start workers in Kubernetes, with elasticity
+> switched on there. Without that, the queue is saved and starts nothing.
+
+Such a queue starts a worker in a Kubernetes cluster when a run waits, and stops
+all its workers when none does. You need:
+
+- the right to [launch machines](https://docs.dreamlake.ai/workspaces/access-rules)
+  (`machines.launch`) in the organization. You need not be an owner, if an owner lets
+  members start function runs on the connection.
+- the name of a Kubernetes provider on the control plane. An owner adds it and can
+  tell you its name; `dl provider list` shows other providers, those of DreamLake.
+
+```bash
+export DREAMLAKE_ELASTIC_QUEUES=1
+dl queues create lab gpu --provider cluster --max-workers 4 \
+  --cpus 4 --memory-mib 16384 --disk-mib 51200 --gpus 1 --python 3.12 --namespace acme
+dl queues list lab --namespace acme
+dl queues inspect lab gpu --namespace acme
+dl queues pause lab gpu --namespace acme
+dl queues resume lab gpu --namespace acme
+```
+
+`--max-workers` is the most that run at a time for this queue. The other sizes are
+for each worker, and a run must fit into one. The control plane has its own upper limits.
+`create` stops if the provider does not exist or is not a Kubernetes one. It needs a
+connection with management access: one made with `dl queues mount` cannot read providers.
+The list and
+`inspect` show who created the queue and through which token, if the control plane records it.
+
+`pause` stops the queue from starting workers. Runs that have begun go on, and
+waiting runs wait until `resume`. With `--json` you get the queue as the control
+plane stores it.
 
 ## Maintaining the setup guide
 

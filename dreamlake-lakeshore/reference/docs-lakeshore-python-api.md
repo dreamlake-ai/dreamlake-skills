@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.440 0cbdd9b58; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.443 b62382a89; do not edit -->
 
 # Python API
 
@@ -13,7 +13,7 @@ pip install -U dreamlake-lakeshore
 import dreamlake.lakeshore as dls
 ```
 
-This page describes version 0.11.0. In your editor or in Python, `help(dls.result)` shows the full text.
+This page describes version 0.12.0. In your editor or in Python, `help(dls.result)` shows the full text.
 
 ## Define and call a function
 
@@ -41,7 +41,8 @@ works without parentheses too. `config` is a `RunConfig` or a dictionary with th
 | `env` | `{}` | Environment variables. Not for secrets. |
 | `secrets` | `{}` | Environment variables from your Vault, `{"NAME": "path"}`. See [Secrets](docs-lakeshore-secrets.md). |
 | `run_setup` | `[]` | Shell commands that run before the function |
-| `image` | `None` | A public container image, such as `"python:3.12-slim"`, instead of the platform’s. See [Own images](docs-lakeshore-own-images.md). |
+| `image` | `None` | A container image, such as `"python:3.12-slim"`, instead of the platform’s. See [Own images](docs-lakeshore-own-images.md). |
+| `image_secret` | `None` | The entry of your Vault with the login for a private `image`, `"my-team/ghcr"`. See [Use a private image](docs-lakeshore-own-images.md#use-a-private-image). |
 | `root` | `False` | Root in the container, for `apt-get install`. See [Root and system packages](docs-lakeshore-root.md). |
 | `priority` | `0` | A higher number goes first |
 | `compute` | `None` | `"<namespace>/<connection>"`, if not the one you chose with `dl` |

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.440 0cbdd9b58; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/sandboxes.md at 0.1.443 b62382a89; do not edit -->
 
 # Sandboxes
 
@@ -26,9 +26,10 @@ with dls.Sandbox.create(config=cfg) as sb:
 ```
 
 You need `dreamlake-lakeshore` 0.7.0 or newer, 0.8.0 or newer for [`asyncio`](#use-it-with-asyncio),
-0.9.0 or newer for [groups](#groups), 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md), and 0.11.0 or
-newer for [an image that you choose](docs-lakeshore-own-images.md) or for [root](docs-lakeshore-root.md). Log in and
-choose the compute connection [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
+0.9.0 or newer for [groups](#groups), 0.10.0 or newer for [secrets](docs-lakeshore-secrets.md), 0.11.0 or
+newer for [an image that you choose](docs-lakeshore-own-images.md) or for [root](docs-lakeshore-root.md), and 0.12.0 or
+newer for [a private image](docs-lakeshore-own-images.md#use-a-private-image). Log in and choose the compute
+connection [as for a function run](docs-lakeshore-function-runs.md#1-install-and-log-in).
 
 The [sandbox API for agents](https://docs.dreamlake.ai/agents/sandboxes) is something else: processes directly on a host.
 
@@ -62,7 +63,8 @@ says why. Ctrl-C cancels it.
 | `idle_timeout_s` | End it when nobody has used it for this many seconds. `None` turns this off. | `600`                                                   |
 
 In `config` you can set `resources`, `timeout_s`, `env`, `secrets`, `run_setup`,
-[`image`](docs-lakeshore-own-images.md), [`root`](docs-lakeshore-root.md), `priority`, `compute` and `keep_files`.
+[`image`](docs-lakeshore-own-images.md), [`image_secret`](docs-lakeshore-own-images.md#use-a-private-image),
+[`root`](docs-lakeshore-root.md), `priority`, `compute` and `keep_files`.
 `timeout_s` is how long the sandbox may stay open, for all commands together. `run_setup` runs once,
 before you get the sandbox.
 
@@ -293,9 +295,11 @@ with dls.SandboxGroup.create(members, config={"timeout_s": 1800}) as g:
 If the server never answers, `print(dls.logs(g.id))` shows why.
 
 `resources`, `env`, [`secrets`](docs-lakeshore-secrets.md#use-it-in-a-sandbox), `run_setup`,
-[`image`](docs-lakeshore-own-images.md#use-it-in-a-group) and [`root`](docs-lakeshore-root.md#use-it-in-a-group) are
-for each sandbox. Everything else is for the whole group: `timeout_s`, `priority`, `compute` and
-`keep_files` in `config`, and `queue`, `output` and `idle_timeout_s` as [for one sandbox](#open-a-sandbox).
+[`image`](docs-lakeshore-own-images.md#use-it-in-a-group),
+[`image_secret`](docs-lakeshore-own-images.md#in-a-sandbox-and-in-a-group) and
+[`root`](docs-lakeshore-root.md#use-it-in-a-group) are for each sandbox. Everything else is for the whole group:
+`timeout_s`, `priority`, `compute` and `keep_files` in `config`, and `queue`, `output` and
+`idle_timeout_s` as [for one sandbox](#open-a-sandbox).
 
 - **Name all sandboxes at the start.** You cannot add one later. A name has up to 32 lowercase
   letters, digits and `-`, and begins with a letter.
@@ -354,28 +358,28 @@ async with dls.AsyncSandboxGroup.create(members) as g:
 | Output while your program is not connected | The last 8 MiB of each                                                                             |
 | The log of a sandbox or a group            | About 2,500 commands and 8 MiB of output. In a group, each sandbox has an equal part.              |
 | Upload from a `dls.Source`                 | 1,000 files at a time                                                                              |
-| Not supported                              | Keyboard input, private images, ports that are open to the outside                                 |
+| Not supported                              | Keyboard input, ports that are open to the outside                                                 |
 
 ## Errors
 
-| Error                                    | What it means                                                                                                    |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `CommandFailed`                          | The command failed and you asked for `check=True`. The error has `returncode`, `stdout` and `stderr`.            |
-| `CommandTimeout`                         | The command ran longer than its own `timeout_s`.                                                                 |
-| `TimeoutError` from `wait(timeout)`      | The command has not ended yet. It goes on.                                                                       |
-| `FileNotFoundError`                      | The file, the `cwd` or the program in a list does not exist. In a string, a missing program is `returncode` 127. |
-| `PermissionError`                        | A copy names a path outside `/workspace` and `/tmp`.                                                             |
-| `RunCancelled`                           | The sandbox was ended or cancelled.                                                                              |
-| `RunTimeout`                             | The sandbox was open for `timeout_s`, or nobody used it for `idle_timeout_s`.                                    |
-| `DiskLimitExceeded`, `OutOfMemory`       | The sandbox needed more than its `disk` or `memory`, and has ended. Ask for more.                                |
-| `WorkerLost`, `PlatformError`            | The machine stopped responding, or the sandbox failed there. Create a new one.                                   |
-| `Unsatisfiable`                          | No machine is large enough, or none can run sandboxes. The message says what is missing.                         |
-| `SecretError`                            | A path in `secrets` is wrong, or the secret was removed. See [Secrets](docs-lakeshore-secrets.md#errors).               |
-| `ImageError`                             | The `image` cannot be used. The message says why. See [Own images](docs-lakeshore-own-images.md#errors).                |
-| `SetupFailed`                            | A command in `run_setup` failed.                                                                                 |
-| `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                               |
-| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, groups, secrets, images or root. Ask its operator to update it.   |
-| `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                     |
+| Error                                    | What it means                                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CommandFailed`                          | The command failed and you asked for `check=True`. The error has `returncode`, `stdout` and `stderr`.                                                                                 |
+| `CommandTimeout`                         | The command ran longer than its own `timeout_s`.                                                                                                                                      |
+| `TimeoutError` from `wait(timeout)`      | The command has not ended yet. It goes on.                                                                                                                                            |
+| `FileNotFoundError`                      | The file, the `cwd` or the program in a list does not exist. In a string, a missing program is `returncode` 127.                                                                      |
+| `PermissionError`                        | A copy names a path outside `/workspace` and `/tmp`.                                                                                                                                  |
+| `RunCancelled`                           | The sandbox was ended or cancelled.                                                                                                                                                   |
+| `RunTimeout`                             | The sandbox was open for `timeout_s`, or nobody used it for `idle_timeout_s`.                                                                                                         |
+| `DiskLimitExceeded`, `OutOfMemory`       | The sandbox needed more than its `disk` or `memory`, and has ended. Ask for more.                                                                                                     |
+| `WorkerLost`, `PlatformError`            | The machine stopped responding, or the sandbox failed there. Create a new one.                                                                                                        |
+| `Unsatisfiable`                          | No machine is large enough, or none can run sandboxes. The message says what is missing.                                                                                              |
+| `SecretError`                            | A path in `secrets` or `image_secret` is wrong, or was removed. See [Secrets](docs-lakeshore-secrets.md#errors) and [Use a private image](docs-lakeshore-own-images.md#if-the-login-does-not-work). |
+| `ImageError`                             | The `image` cannot be used. The message says why. See [Own images](docs-lakeshore-own-images.md#errors).                                                                                     |
+| `SetupFailed`                            | A command in `run_setup` failed.                                                                                                                                                      |
+| `RuntimeError` from `dls.outputs`        | The sandbox is [still open](#files-that-are-kept) in this program.                                                                                                                    |
+| `ControlPlaneError` with `NOT_SUPPORTED` | The Lakeshore service does not know sandboxes, groups, secrets, images or root. Ask its operator to update it.                                                                        |
+| `ControlPlaneError` with `NO_STORAGE`    | The file is too large without [`code-staging`](#copy-files).                                                                                                                          |
 
 Errors about the login, the compute connection and Sources are
 [those of a function run](docs-lakeshore-function-runs.md#when-something-goes-wrong).
