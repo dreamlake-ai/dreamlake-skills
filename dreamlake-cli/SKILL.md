@@ -1,6 +1,6 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI or connect its MCP tools, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 ---
 
 # DreamLake CLI
@@ -11,7 +11,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 
 | Request | Action |
 | --- | --- |
-| Install, log in, switch saved profiles, choose an environment or repository/global default namespace; machine identity, telemetry, Nymph | [setup](actions/setup.md) |
+| Check whether the CLI or MCP tools work and guide the user to fix it (`dl` missing, signed out or blocked by a sandbox; MCP not connected); install, log in, switch saved profiles, choose an environment or repository/global default namespace; machine identity, telemetry, Nymph | [setup](actions/setup.md) |
 | Create, list or revoke a DreamLake API token; log in from CI, a server or a script | [api-tokens](actions/api-tokens.md) |
 | Add, upgrade, restore, or install a bundle dependency | [bundle-project](actions/bundle-project.md) |
 | Author and publish a bundle or prepare entry thumbnails | [bundle-publish](actions/bundle-publish.md) |
@@ -57,7 +57,7 @@ provider execution from the hosted backend; the rule, its evidence standard and 
 
 ## Conventions
 
-- Prefer `dl` for commands. If it is missing or belongs to another program, use `dreamlake` and follow [setup](actions/setup.md); never overwrite a conflicting command.
+- Prefer `dl` for commands. If DreamLake does not work here (`dl` missing, signed out or blocked; MCP tools not connected), follow [setup](actions/setup.md) and guide the user instead of stopping. If `dl` belongs to another program, use `dreamlake`; never overwrite a conflicting command.
 - Run `dl <command> --help` for syntax; actions do not restate flags.
 - Memo authoring uses the `dreamlake-memos` edit action: preserve native resource
   references and human wording, publish concrete intent, and verify meaningful
