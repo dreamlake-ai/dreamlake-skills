@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/own-images.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/own-images.md at 0.1.440 0cbdd9b58; do not edit -->
 
 # Own images
 
@@ -129,17 +129,17 @@ GPU. Choose an image with a newer one.
 - **For a function**, it also needs Python 3.11 to 3.14 and glibc. The Python must be the same minor
   version as yours, such as 3.12. Images of Debian and Ubuntu have glibc, images of Alpine Linux do not.
   `dreamlake-lakeshore` need not be in it.
-- **The Python that counts** is `python3` or `python` in the `PATH` that the image sets with `ENV`. Nothing
-  below `/root` can be used, because you are not root there. This is where uv puts a Python that it
-  installs as root.
+- **The Python that counts** is `python3` or `python` in the `PATH` that the image sets with `ENV`. It
+  must not be below `/root`, also if you set `root=True`: most images close this folder to other users. This
+  is where uv puts a Python that it installs as root.
 - **For a sandbox**, it needs nothing more. Alpine Linux works too.
 
 **The name** is the one that `docker pull` takes. A short one, such as `postgres:17`, is an image on
 Docker Hub. For another registry, begin with its name: `ghcr.io/my-team/tools:1.0`. The registry must be
 on the public internet and use HTTPS. Your computer must reach it too.
 
-**If no public image has what you need**, build one. For this you need Docker and an account at a
-registry. This `Dockerfile` adds a system package:
+**If no public image has what you need**, install it [as root](docs-lakeshore-root.md) in every run, or build an
+image. To build one, you need Docker and an account at a registry. This `Dockerfile` adds a system package:
 
 ```dockerfile file="Dockerfile"
 FROM python:3.12-slim-bookworm
@@ -161,22 +161,23 @@ download a public image, so put no password, token or private code into it.
   database or a server in the image does not start by itself: start it with a command. What an entrypoint
   or a `.bashrc` sets up is missing too, such as an active conda environment. In a ROS image, begin the
   command with `source /opt/ros/jazzy/setup.bash &&`.
-- **You are an ordinary user, not root.** `apt-get install` fails, so install system packages when you
-  build the image. You can write in `/workspace` and `/tmp`, and a function also in your project. Tell a
+- **You are an ordinary user**, unless you set [`root=True`](docs-lakeshore-root.md). Without it, `apt-get install`
+  fails, and you can write only in `/workspace` and `/tmp`, and a function also in your project. Tell a
   server to keep its files there.
 - **Variables:** `env` and [`secrets`](docs-lakeshore-secrets.md) replace those of the image. `HOME`, `TMPDIR` and
   some others come from the platform.
 - **Packages:** only those of the image are there, not
   [those of the platform's image](docs-lakeshore-function-runs.md#your-code-and-packages).
 
-Resources, time limits, the network, the log and the files that are kept are the same as without `image`.
+Resources, time limits, the log and the files that are kept are the same as without `image`. The network is
+the same too, up to [its limits](#limits).
 The image does not count toward `disk`.
 
 ## With other settings
 
 - **`run_setup` runs in the image.** `pip install` needs an image with pip. `python:…` has it, plain
-  Ubuntu and ROS images do not. It also fails if the image keeps its Python in a virtual environment that
-  only root can write.
+  Ubuntu and ROS images do not. Without [root](docs-lakeshore-root.md), it also fails if the image keeps its
+  Python in a virtual environment that only root can write.
 - **Secrets:** every program of the image that runs can read the `secrets` of the function or sandbox. Give
   them only to an image that you trust.
 - **NumPy:** pass an array as an argument, not as a global variable. A global array from NumPy 2 cannot be
@@ -252,8 +253,9 @@ submit again.
 
 ## Limits
 
-| Limit                 | Value                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------- |
-| Size of an image      | 40 GiB unpacked                                                                             |
-| Time for one download | 30 minutes, and one second more for each 2 MB to download. That is about 2 hours for 10 GB. |
-| Not supported         | Private images, and root in the container                                                   |
+| Limit                 | Value                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Size of an image      | 40 GiB unpacked                                                                                                                |
+| Time for one download | 30 minutes, and one second more for each 2 MB to download. That is about 2 hours for 10 GB.                                    |
+| Internet              | For your own code: 4,096 open connections, and downloads with up to about 1 Gbit/s. See [all numbers](docs-lakeshore-root.md#limits). |
+| Not supported         | Private images                                                                                                                 |

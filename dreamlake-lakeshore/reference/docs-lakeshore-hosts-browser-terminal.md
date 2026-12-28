@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.440 0cbdd9b58; do not edit -->
 
 # Browser terminal
 
@@ -1524,16 +1524,33 @@ wrapping were verified in the authenticated website. Existing upload limits and
 reader authority are unchanged; Nymph and the backup collector are unchanged.
 
 In Sessions, choose **Claude**, then search by a keyword in the session title,
-metadata, or uploaded user/assistant messages in conversations you own. Shared
+metadata, or user/assistant messages in conversations you own. Shared
 conversations remain searchable by metadata and readable under their existing
 permissions; their body text never influences another viewer’s search pagination. Matching happens in the database
 before the existing bounded pagination and keeps the selected provider and machine
-filters. A session with no uploaded conversation can match metadata only. Tool and
+filters. A session with neither an uploaded conversation nor an automatic backup can match metadata only. Tool and
 system payloads are excluded from the body-search text. Search text is refreshed
 atomically with each explicit conversation upload and cleared when it is deleted;
 older uploads must be re-uploaded once to populate it. A verified empty snapshot
 contains zero messages and is displayed as empty, not as a missing upload. Catalog responses never
 include conversation text. No new search service or index is required.
+
+### Search automatically backed-up sessions
+
+Your own Codex and Claude sessions that are backed up automatically, and were
+never uploaded, are searched by their user and assistant messages too, by keyword
+and [by meaning](https://docs.dreamlake.ai/api#session-semantic-search). New messages are usually found
+by keyword within a minute of being backed up, and by meaning a little later.
+Only you can search them: people you share the history with still find the
+session by title. Subagents are not searched. When the backup is deleted or
+revoked, the session stops matching at once and its search text is deleted soon
+after. If a session also has an uploaded conversation, only the upload is
+searched.
+
+A keyword search (`q` without `searchIn=title`) adds two counts to its response,
+each only when it is not zero: `pending`, your sessions with backed-up text not
+read yet, and `unreadable`, those whose text could not be read, or only up to
+the size limit (8 MiB or 20,000 messages).
 
 In the standalone Sessions page, clicking a saved Claude Code session that is
 bound to Compute (or selecting it and pressing Enter) opens its **Terminal**,

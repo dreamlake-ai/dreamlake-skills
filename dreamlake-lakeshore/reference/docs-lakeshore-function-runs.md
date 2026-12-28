@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.440 0cbdd9b58; do not edit -->
 
 # Function runs
 
@@ -393,11 +393,14 @@ cfg = dls.RunConfig(resources={"gpu": 1}, run_setup=["pip install -q einops"])
 The commands run before every invocation, in the directory where your
 function starts. You can also use `pip install -r requirements.txt` or
 `pip install -e .`. The commands run without root privileges, so
-`apt-get install` fails.
+`apt-get install` fails unless I set `root=True`.
 
-**What if I need a system package or another PyTorch?** I choose a public container image
-that has it, with `RunConfig(image="…")`. It must have the Python version I submit from.
-See [Own images](docs-lakeshore-own-images.md).
+**What if I need a system package?** I set `RunConfig(root=True)` and install it in
+`run_setup`. See [Root and system packages](docs-lakeshore-root.md).
+
+**What if every run needs that package, or another PyTorch?** I choose a public container
+image that has it, with `RunConfig(image="…")`. It must have the Python version I submit
+from. See [Own images](docs-lakeshore-own-images.md).
 
 ### Projects with uv
 
@@ -629,7 +632,7 @@ you the run ID and attempt number. You can catch the errors below through
 | `NotLoggedIn` | Run `dl login`. |
 | `NoLakeshore` | The message tells you whether the namespace has no usable compute connection or several, or whether the one you named can’t be used. [Choose one](#choose-where-your-functions-run) with `dl lakeshore use <namespace>/<connection>`. |
 | `ControlPlaneError` with `NOT_ALLOWED` | You can view runs on this connection, but you can’t start, wait for or stop them. Ask an owner to [let members start runs](https://docs.dreamlake.ai/lakeshore/connect-to-dreamlake#let-members-start-function-runs) or [choose another connection](#choose-where-your-functions-run). |
-| `ControlPlaneError` with `NOT_SUPPORTED` | Ask the operator to update the Lakeshore service. This version predates function runs, or something that you use, such as `image`. |
+| `ControlPlaneError` with `NOT_SUPPORTED` | Ask the operator to update the Lakeshore service. This version predates function runs, or something that you use, such as `image` or `root`. |
 | `TypeError` saying a class `came out of the result of a function` | You’re passing along a result from another program. [Name the class in the function](#go-on-with-a-result-in-a-new-program). |
 | `SecretError` | A path in `secrets` is wrong. The message lists all of them. See [Secrets](docs-lakeshore-secrets.md#errors). |
 | `ImageError` | The `image` does not exist, is private or is not for `linux/amd64`, or its registry doesn’t answer. See [Own images](docs-lakeshore-own-images.md#errors). |
@@ -644,7 +647,7 @@ you the run ID and attempt number. You can catch the errors below through
 
 | Error | What to check |
 | --- | --- |
-| `Unsatisfiable` | Compare your request with the machines listed in the message. If no machine has enough memory or disk, ask for less. Both have [a default](#say-what-the-function-needs). If there’s no compute node yet, or none that accepts function runs, ask an owner to [set one up](docs-lakeshore-hosts-enroll.md#compute-nodes). |
+| `Unsatisfiable` | Compare your request with the machines listed in the message. If no machine has enough memory or disk, ask for less. Both have [a default](#say-what-the-function-needs). If there’s no compute node yet, or none that accepts function runs, ask an owner to [set one up](docs-lakeshore-hosts-enroll.md#compute-nodes). If none can give [`root`](docs-lakeshore-root.md#errors) or run your [`image`](docs-lakeshore-own-images.md#errors), the message says that too. |
 | `ModuleNotFoundError` | Install the missing package with `run_setup`. |
 | `SetupFailed` | Check the failed `run_setup` command shown in the message. |
 | `SecretError` | A secret was removed or has expired, or you lost access to it. See [Secrets](docs-lakeshore-secrets.md#errors). |
@@ -722,7 +725,7 @@ where to run the function, the error names the removed field.
 | --- | --- |
 | `RunConfig(runner=…, docker=…, kube=…)` | Remove these settings. Use `resources` to specify what the function needs. |
 | `RunConfig(image=…)` | Keep it if the image [has what a function needs](docs-lakeshore-own-images.md#what-the-image-needs). Otherwise remove it, and add missing packages with `run_setup`. |
-| `RunConfig(host_setup=…)` | Replace it with `run_setup`. Setup runs inside the container before your function starts. |
+| `RunConfig(host_setup=…)` | Replace it with `run_setup`. Setup runs inside the container before your function starts. For `apt-get install`, set [`root=True`](docs-lakeshore-root.md) too. |
 | The same fields, or `image`, in `.dreamrc` | Remove them there too. Name an image in the code. Submission fails if the file still contains them. |
 | `dl launch train.py` | [Start the script from a function](#start-a-script-that-you-already-have). |
 | `dl runnable bind` and `dl runnable execute` | Import the function in a script, decorate it with `@dls.udf` and call `.remote()`. |

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.440 0cbdd9b58; do not edit -->
 
 # Python API
 
@@ -42,6 +42,7 @@ works without parentheses too. `config` is a `RunConfig` or a dictionary with th
 | `secrets` | `{}` | Environment variables from your Vault, `{"NAME": "path"}`. See [Secrets](docs-lakeshore-secrets.md). |
 | `run_setup` | `[]` | Shell commands that run before the function |
 | `image` | `None` | A public container image, such as `"python:3.12-slim"`, instead of the platform’s. See [Own images](docs-lakeshore-own-images.md). |
+| `root` | `False` | Root in the container, for `apt-get install`. See [Root and system packages](docs-lakeshore-root.md). |
 | `priority` | `0` | A higher number goes first |
 | `compute` | `None` | `"<namespace>/<connection>"`, if not the one you chose with `dl` |
 | `keep_files` | `True` | Save the files that the function writes |
