@@ -126,8 +126,8 @@ does not get the login.
   expired, or a field is missing. Tell the user which entry to repair. The fields are `username` and
   `password`.
 - `ImageError` with `refuses the login`: the user name or the token is wrong or has expired. The user makes
-  a new token and runs the command of step 2 again in their own terminal, with `--if-match REVISION` at its
-  end. `dl vault show --name NAMESPACE/ghcr` prints the revision and no value. Without `--stdin-json`, one
+  a new token and runs the command of step 2 of [a private image](#a-private-image) again in their own
+  terminal, with `--if-match REVISION` at its end. `dl vault show --name NAMESPACE/ghcr` prints the revision and no value. Without `--stdin-json`, one
   text replaces both fields.
 - `ImageError` with `or the login in … may not read it`: many registries do not say which it is. Check the
   name and the tag. Then ask the user whether this account may read the image. On GitHub, an organization
