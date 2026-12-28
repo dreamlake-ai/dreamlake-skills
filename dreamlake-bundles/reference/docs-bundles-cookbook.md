@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.437 19f1e804a; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.439 a84e48379; do not edit -->
 
 # Asset reuse and composition
 
@@ -199,6 +199,79 @@ reset can then load the layers it needs without pulling the whole history.
 A solver may also need velocities, contact state or other data. Verify
 the rest mesh, vertex order, coordinate frame and units. Restore the pile
 and step the target simulator to check contacts.
+
+### Store each state once
+
+A simulator often works in float64, while USD viewers read `points` as float32.
+If you save both, each state costs twice as much or more. Choose one stored
+precision and measure what the rounding changes.
+
+| Value | Store it as | Rounding |
+| --- | --- | --- |
+| Positions in meters | `points`, which is `point3f[]` | At most 0.00003 mm for coordinates up to 1 m |
+| Velocities of a settled state | A custom `half3[]` attribute | At most 0.25 mm/s for speeds up to 1 m/s |
+| Faces, texture coordinates and rest shape | Once, in the shared mesh layer | None |
+
+USD compresses integer arrays such as face indices. It stores `point3f[]`
+data uncompressed, so precision and sharing decide the size of a state layer.
+Packing the rounded layers with zstd saved only 8% more in our test, and a
+viewer can no longer open them.
+
+This script saves one state in both forms and prints the size and the error.
+It uses the environment from [Reuse a towel mesh](#reuse-a-towel-mesh) and NumPy.
+
+```python file="state-precision.py"
+import os
+import numpy as np
+from pxr import Sdf, Usd, UsdGeom, Vt
+
+x = np.random.default_rng(0).uniform(-1, 1, (8000, 3))      # meters, float64
+v = np.random.default_rng(1).normal(0, 0.01, (8000, 3))     # meters per second
+
+
+def save(path, attributes):
+    stage = Usd.Stage.CreateNew(path)
+    mesh = UsdGeom.Mesh.Define(stage, "/Towel")
+    stage.SetDefaultPrim(mesh.GetPrim())
+    mesh.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(x.astype(np.float32)))
+    for name, kind, value in attributes:
+        mesh.GetPrim().CreateAttribute(name, kind, custom=True).Set(value)
+    stage.GetRootLayer().Save()
+    return os.path.getsize(path)
+
+
+types = Sdf.ValueTypeNames
+twice = save("twice.usdc", [
+    ("sim:points", types.Double3Array, Vt.Vec3dArray.FromNumpy(x)),
+    ("sim:velocities", types.Double3Array, Vt.Vec3dArray.FromNumpy(v))])
+once = save("once.usdc", [
+    ("sim:velocities", types.Half3Array, Vt.Vec3hArray.FromNumpy(v.astype(np.float16)))])
+
+stage = Usd.Stage.Open("once.usdc")
+towel = stage.GetDefaultPrim()
+x2 = np.array(towel.GetAttribute("points").Get(), float)
+v2 = np.array(towel.GetAttribute("sim:velocities").Get(), float)
+print(f"{twice} bytes, then {once} bytes")
+print(f"position {abs(x2 - x).max() * 1000:.6f} mm, velocity {abs(v2 - v).max() * 1000:.4f} mm/s")
+```
+
+In a set of 1,200 saved towel piles, this change cut the download from
+3.68 GB to 1.16 GB.
+
+**What we tested.** These were towels at rest, in one simulator and in the
+first stages of one robot task. We saw no sign of a difference there, but a
+small one is possible. Your savings depend on what your files store twice.
+Fast motion loses more velocity precision, and other solvers or stiffer
+materials may need float64. Test your own case.
+
+**Test the rounded state in the simulator.** Check every state for
+intersections before and after rounding, because thin cloth layers sit close
+together. Restore a few states and let them rest. If the solver gives different
+results on repeated runs, repeat the exact state too and compare against that
+spread. Then compare full runs of your task.
+
+Give the smaller layout a new format name and publish it as a new snapshot.
+Readers of the old layout keep their pin until they can read the new one.
 
 ## Share license files
 
