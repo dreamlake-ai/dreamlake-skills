@@ -33,8 +33,8 @@ Read that page first, and do not guess a parameter that it does not list. The sa
      raises nothing by itself.
    - `cd` and `export` do not last until the next command. Use `cwd` and `env`.
    - A command needs a token: [secrets](secrets.md).
-   - A command needs a program that is not there, or the user names a container image:
-     [own images](own-images.md).
+   - A command needs a program that is not there: install it as [root](root.md), or use an
+     [image](own-images.md) that has it. The user names a container image: [own images](own-images.md).
    - For live output, or a server that runs meanwhile: `sb.start(…)`.
    - For a program that uses `asyncio`, or for many sandboxes at the same time:
      `dls.AsyncSandbox`. It has the same names, with `await` and `async with`. Other calls block,

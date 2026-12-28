@@ -6,7 +6,8 @@ What an image needs, limits and errors are in
 [Own images](https://docs.dreamlake.ai/lakeshore/own-images.md). Read that page first.
 
 1. Look whether `run_setup=["pip install -q NAME"]` is enough. If it is, use no other image: the
-   platform's has PyTorch, NumPy and more, and starts without a download.
+   platform's has PyTorch, NumPy and more, and starts without a download. If only a system package is
+   missing, and few runs need it, [root](root.md) is enough.
 2. Check the setup as in step 1 of [function runs](function-runs.md). The SDK must be 0.11.0 or
    newer: `pip install -U dreamlake-lakeshore`. An older one says that `image` was removed.
 3. Choose the image. Use the one that the user names, or an official one of the program. Take a tag
@@ -41,8 +42,8 @@ What an image needs, limits and errors are in
      one, not to the whole group.
    - The packages of the platform's image are not there. Install what the image lacks with
      `run_setup`. That needs pip in the image; plain Ubuntu and ROS images have none.
-   - There is no root, so `apt-get install` fails. Only `/workspace`, `/tmp` and the function's
-     project can be written.
+   - Without [`root=True`](root.md), `apt-get install` fails, and only `/workspace`, `/tmp` and the
+     function's project can be written.
    - `ENTRYPOINT`, `CMD`, `USER` and `WORKDIR` do not count. Start a server with a command, let it
      listen on `0.0.0.0`, and give it a folder in `/tmp` or `/workspace` for its files. What an
      entrypoint sets up is missing: in a ROS image, run `source /opt/ros/jazzy/setup.bash` first, in the
