@@ -49,7 +49,8 @@ What an image needs, limits and errors are in
      entrypoint sets up is missing: in a ROS image, run `source /opt/ros/jazzy/setup.bash` first, in the
      same command.
    - Bring large data with a `dls.Source`: what the code downloads itself comes with about
-     1 Gbit/s at most.
+     1 Gbit/s at most. Runs with an own image or root on one machine
+     share the speed of downloads, so one can be slower while others download.
    - For results that must be repeatable, add the digest: `NAME:TAG@sha256:…`.
 5. Expect a wait. The first run on each machine downloads the image, which takes minutes for several
    GB. A line on stderr says how far it is. The time does not count toward `timeout_s`. Do not cancel

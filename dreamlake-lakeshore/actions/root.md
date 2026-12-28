@@ -36,10 +36,12 @@ container. What root can and cannot do, limits and errors are in
    - In a [group](sandboxes.md#several-containers-for-one-task), give `root` only to the sandboxes that
      need it, not to the whole group.
    - It works with an `image` too. The Python of a function must still not be below `/root`.
+   - For a GPU, add `resources={"gpu": 1}` as always. Nothing but `root=True` changes.
    - Write results to `/workspace` or the function's project. Everything else is gone at the end, also
      what was installed. Packages count toward `disk`.
    - Bring large data with a `dls.Source`: what the code downloads itself comes with about
-     1 Gbit/s at most.
+     1 Gbit/s at most. Runs with root or an own image on one machine
+     share the speed of downloads, so one can be slower while others download.
    - Start a service with its own command, not with `systemctl`. Run a program that refuses root with
      `su USER -c '…'`, and give that user a folder: `install -d -o USER /workspace/NAME`.
 4. Report that the run had root, and why.
