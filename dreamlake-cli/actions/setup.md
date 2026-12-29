@@ -52,15 +52,15 @@ dl login
 ### In Codex
 
 Codex runs commands in a sandbox. `CODEX_SANDBOX_NETWORK_DISABLED=1` means the
-sandbox has no network. Installing and signing in also write outside the
-workspace, so they fail even when network is allowed.
+sandbox has no network; it also blocks the writes outside the workspace that
+installing and signing in need.
 
 - If you can request escalated permissions, rerun the same command with them and
   say why in one sentence.
-- Otherwise offer the user two ways: run the install commands in their own
-  terminal, or type `/permissions`, choose **Full Access**, and ask again.
-- So that `dl` keeps working without Full Access, point the user to
-  [Let Codex reach DreamLake](../reference/docs-plugin.md#let-codex-reach-dreamlake).
+- Otherwise give the user two ways: type `/permissions`, choose **Full Access**,
+  confirm, and ask again; or quit and start Codex without the sandbox:
+  `codex --dangerously-bypass-approvals-and-sandbox`.
+- Don't ask the user to edit `~/.codex/config.toml`.
 
 ### Connect the MCP tools
 
