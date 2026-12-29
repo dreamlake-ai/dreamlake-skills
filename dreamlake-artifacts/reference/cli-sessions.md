@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.216.2 bdf9aa5d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Terminal sessions
 
@@ -814,6 +814,12 @@ health of the local collector. Watch backlog and retry diagnostics remain Nymph
 log events.
 
 ## Search by meaning (0.203.0+)
+
+To find what you asked, use `dl sessions search "swap the solver" --semantic --user-only --archived include`.
+This requires a server with user-turn search enabled. It ranks individual messages
+recorded with the user role, so later assistant summaries cannot displace them.
+A user turn can still contain pasted material. Access and archive filters still apply.
+Omit `--user-only` to include assistant replies and surrounding context.
 
 `dl sessions search "QUESTION" --semantic` finds sessions by what was discussed,
 also when the words differ, and prints each session's best passage with a link

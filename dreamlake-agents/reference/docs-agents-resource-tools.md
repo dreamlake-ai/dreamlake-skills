@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.439 a84e48379; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.444 321083fea; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -269,6 +269,14 @@ are separate capabilities: the exact per-Memo `dreamlake_notes_transfer_preview`
 determines whether its access and filings can be preserved. Preflight never
 authorizes a transfer or relaxes that policy. Unknown or inaccessible capability
 responses are inspection failures, not proof that a feature is disabled.
+
+For an eligible private Artifact, use `dreamlake_artifacts_transfer_preview`
+with the stable catalog ID and explicit source and destination namespaces.
+Submit a ready review unchanged with `dreamlake_artifacts_transfer_execute`.
+The authorized recipient can use `dreamlake_artifacts_transfer_accept`.
+Check `dreamlake_artifacts_transfer_status` with the Artifact and operation
+IDs. These tools move ownership in place. A request for an independent copy
+does not authorize a transfer.
 
 Transfer previews carry the ownership and sharing consequences for review.
 Submission retains that exact review and idempotency key. Recipient acceptance
