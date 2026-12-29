@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.216.2 bdf9aa5d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Command reference
 

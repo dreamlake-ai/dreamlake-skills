@@ -1,6 +1,21 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.216.2 bdf9aa5d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Release notes
+
+## 0.218.0 — Copy Memos across workspaces
+
+- `dl memos copy MEMO_ID --namespace alice --to acme` creates a private, unfiled copy of the saved text, attachments and cover. The original keeps its own ID, history and shares.
+- On supported servers, `dl memos transfer` preserves visibility, links and project access. The review tells you when a destination Owner must accept the project grants. See [Memo transfers](cli-notes-transfers.md).
+
+## 0.217.0 — Find what you asked in a session
+
+- Use `dl sessions search "swap the solver" --semantic --user-only --archived include` to search your questions without matching assistant replies. The filter uses the recorded speaker, so it can include pasted text. Older servers that cannot confirm the filter return an error.
+
+## 0.216.3 — Complete output through a pipe, and the right bundle size
+
+- A large result that `dl` sends to another program, as in `dl bundle info REF --json | jq`, now arrives complete. Before, the end could be missing, and the exit code was still 0.
+- For this, `dl` waits at exit until the other program has read everything or closed the pipe. A script that waits for `dl` to end before it reads the output can hang on a result over about 64 KB. Read while `dl` runs; in Python, use `communicate()`, not `wait()`. Windows does not change.
+- `dl bundle info REF@N` shows the size, file count and entries of version N. Before, it showed those of the latest version.
 
 ## 0.216.2 — Antigravity (AGY): a refused message no longer locks the runner
 

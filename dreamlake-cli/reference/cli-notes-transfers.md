@@ -1,8 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/notes/transfers.md at 0.216.2 bdf9aa5d; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/transfers.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Ownership transfers
 
-## Transfer a standalone Memo
+## Copy a Memo
+
+```bash cli-help="memos copy"
+dl memos copy MEMO_ID --namespace alice --to acme --name "Review copy"
+```
+
+The server copies the saved text, attached files and cover to a new private,
+unfiled Memo. Its history starts with the copy. Embedded media URLs are kept.
+The original keeps its own history, shares, filings and attachments. You need
+membership in both workspaces and read access to the original. If the response
+is lost, check the destination before retrying.
+
+## Transfer a Memo
 
 `memos transfer` uses a recipient-accepted metadata transfer. It requires a
 matching server that advertises a metadata-only Memo transfer plan; updating the
@@ -21,9 +33,14 @@ dl memos transfer MEMO_ID --namespace alice --to acme \
   --confirm --request-file note-transfer.json --accept-if-authorized --wait
 ```
 
-Only eligible private Memos and provable preserved access are admitted in this
-stage. Existing access and external Project filings are required to be preserved;
-unsupported audiences or placements return blockers, without a legacy fallback.
+On servers advertising visibility preservation with a Memo access inventory,
+private, unlisted and public Memos retain their visibility, links, attachments
+and project filings. Existing project access follows each project member’s
+role, capped at WRITE for a newly retained filing. An existing external grant
+keeps its terms. Review the destination and these grants before submission.
+A destination Owner must accept requests that issue project grants. If you are
+a member, submit those without `--accept-if-authorized` or `--wait`.
+A public URL collision or an unsupported audience blocks the transfer.
 This does not add support for every other resource type. For whole Projects use
 [`project move`](cli-projects.md#move-a-whole-project-and-its-supported-resources).
 
@@ -43,8 +60,8 @@ their organization, according to the current server capabilities. A bounded
 `NOTE_TRANSFER_UNAVAILABLE` from a cross-workspace move does not establish that
 metadata ownership transfers are disabled. Preview `memos transfer` separately.
 A `NOTE_METADATA_PRINCIPAL_UNSUPPORTED` refusal means the server cannot prove
-preservation of an existing project grant, including team or service-account
-grants. A built-in agent's WRITE grant is one such grant. Do not remove access
+preservation of an existing project grant, such as a team grant or an invalid
+service account. Supported built-in agent grants stay on the original project. Do not remove access
 or copy/delete the Memo to work around this boundary.
 
 Starting with CLI 0.104.5, metadata-transfer commands with `--json` emit

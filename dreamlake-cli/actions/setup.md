@@ -1,13 +1,82 @@
 # Install and authenticate
 
-Install the standalone CLI, then authenticate and select the deployment:
+## Check what works first
+
+First make sure DreamLake can do what the user asks: search the skills and their
+`reference/` pages for it (for example `rg -n -i '<word from the request>'`).
+Setup only makes documented commands work; it never adds one. If nothing
+documents the request, tell the user DreamLake can't do it here, name the page
+that does if a reference names one, and offer no install or sign-in.
+
+Check before the first DreamLake step in a session, and again when a step fails
+with a missing command, a sign-in error or a network error. Never stop at
+"DreamLake is not available": match what you see below, help the user fix it,
+then continue the task.
+
+If DreamLake MCP tools are in your tool list, call `whoami`. If you can run
+commands on the user's computer, run:
+
+```bash
+command -v dl || ls "$HOME/.local/bin/dl"
+dl auth status
+env | grep '^CODEX_SANDBOX'
+```
+
+| You see | Do |
+| --- | --- |
+| `whoami` answers and the task has an MCP tool | Use the MCP tools; install nothing. |
+| You run in claude.ai, the Claude app or ChatGPT, not on the user's computer | Use the MCP tools, or [connect them](#connect-the-mcp-tools). Do not install the CLI in this chat: it cannot reach the user's account. For a task only the CLI can do, give the user the commands for their own terminal, or suggest Claude Code or Codex. |
+| No `dl` and no `~/.local/bin/dl` | [Install the CLI](#install-the-cli). |
+| `~/.local/bin/dl` exists but `dl` is not found | Call it by that full path; a new terminal finds `dl` ([PATH setup](../reference/cli-installation.md#ssh-commands-and-other-noninteractive-shells)). |
+| `dl auth status` says `Not signed in`, or a command returns 401 | Run `dl login` yourself in the background and give the user the printed link to approve; nothing changes until they approve. |
+| `CODEX_SANDBOX_NETWORK_DISABLED=1`, or `CODEX_SANDBOX` is set and you see `DreamLake is unreachable`, `ENOTFOUND` or `Operation not permitted` | Codex's sandbox blocks it, not DreamLake. Give the user both fixes from [In Codex](#in-codex): `/permissions` > **Full Access**, or restart with `codex --dangerously-bypass-approvals-and-sandbox`. |
+| MCP tools are missing, or `whoami` asks for sign-in | [Connect them](#connect-the-mcp-tools). |
+
+When something is missing, answer in this shape: one sentence on what is
+missing; the fix as copy-paste commands or exact clicks for the user's app;
+one sentence offering what you can do yourself, such as installing the CLI or
+starting the sign-in.
+
+### Install the CLI
 
 ```bash
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl init  # choose agents, scope and automatic update preference
 dl login
-dl auth env list
 ```
+
+- Offer this in one sentence and wait for a yes, unless the user already asked
+  you to install or set up DreamLake.
+- `dl login` prints a sign-in link, opens it in the browser and waits until
+  the user approves. When you run it, run it in the background, give the user
+  the link, and check `dl auth status` once they approve. Without a browser,
+  such as over SSH, add `--no-browser`.
+- `dl init` chooses agents, scope and automatic updates, and installs skills for
+  those agents. Skip it when the skills came with a plugin: the agent would get
+  a second copy. `dl auth env list` shows the deployments.
+- On Windows, use the PowerShell command in [installation](../reference/cli-installation.md).
+
+### In Codex
+
+Codex runs commands in a sandbox. `CODEX_SANDBOX_NETWORK_DISABLED=1` means the
+sandbox has no network; it also blocks the writes outside the workspace that
+installing and signing in need.
+
+- If you can request escalated permissions, rerun the same command with them and
+  say why in one sentence.
+- Otherwise give the user two ways: type `/permissions`, choose **Full Access**,
+  confirm, and ask again; or quit and start Codex without the sandbox:
+  `codex --dangerously-bypass-approvals-and-sandbox`.
+- Don't ask the user to edit `~/.codex/config.toml`.
+
+### Connect the MCP tools
+
+Open the [plugin guide](../reference/docs-plugin.md), find the section for the
+app you run in (Claude Code, Codex, Claude or ChatGPT), and give the user its
+sign-in command or steps exactly as written. After signing in, the user starts
+a new Claude Code or Codex session so the tools load. For other clients, see
+[MCP](https://docs.dreamlake.ai/mcp).
+
+## Commands, deployments and accounts
 
 Use `dl` for new commands. If the command is missing or conflicts with another
 program, follow the [installation guide](../reference/cli-installation.md#the-dl-and-dlb-commands)
