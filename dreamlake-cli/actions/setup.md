@@ -2,6 +2,12 @@
 
 ## Check what works first
 
+First make sure DreamLake can do what the user asks: search the skills and their
+`reference/` pages for it (for example `rg -n -i '<word from the request>'`).
+Setup only makes documented commands work; it never adds one. If nothing
+documents the request, tell the user DreamLake can't do it here, name the page
+that does if a reference names one, and offer no install or sign-in.
+
 Check before the first DreamLake step in a session, and again when a step fails
 with a missing command, a sign-in error or a network error. Never stop at
 "DreamLake is not available": match what you see below, help the user fix it,
@@ -23,7 +29,7 @@ env | grep '^CODEX_SANDBOX'
 | No `dl` and no `~/.local/bin/dl` | [Install the CLI](#install-the-cli). |
 | `~/.local/bin/dl` exists but `dl` is not found | Call it by that full path; a new terminal finds `dl` ([PATH setup](../reference/cli-installation.md#ssh-commands-and-other-noninteractive-shells)). |
 | `dl auth status` says `Not signed in`, or a command returns 401 | Run `dl login` yourself in the background and give the user the printed link to approve; nothing changes until they approve. |
-| `CODEX_SANDBOX_NETWORK_DISABLED=1`, or `CODEX_SANDBOX` is set and you see `DreamLake is unreachable`, `ENOTFOUND` or `Operation not permitted` | Codex's sandbox blocks it, not DreamLake: see [In Codex](#in-codex). |
+| `CODEX_SANDBOX_NETWORK_DISABLED=1`, or `CODEX_SANDBOX` is set and you see `DreamLake is unreachable`, `ENOTFOUND` or `Operation not permitted` | Codex's sandbox blocks it, not DreamLake. Give the user both fixes from [In Codex](#in-codex): `/permissions` > **Full Access**, or restart with `codex --dangerously-bypass-approvals-and-sandbox`. |
 | MCP tools are missing, or `whoami` asks for sign-in | [Connect them](#connect-the-mcp-tools). |
 
 When something is missing, answer in this shape: one sentence on what is

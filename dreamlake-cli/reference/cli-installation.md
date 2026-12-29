@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/installation.md at 0.217.0 5c8bbd59; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/installation.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Installation
 

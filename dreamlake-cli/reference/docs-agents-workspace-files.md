@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.442 fd8ddbabb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/workspace-files.md at 0.1.444 321083fea; do not edit -->
 
 # Agent workspace files
 

@@ -1,6 +1,6 @@
-<!-- generated from https://docs.dreamlake.ai/plugin.md at 0.1.442 fd8ddbabb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/plugin.md at 0.1.444 321083fea; do not edit -->
 
-# Claude and ChatGPT plugin
+# Agent plugin
 
 Install the DreamLake plugin once, sign in, and your agent can read and edit your memos, find past sessions and work with your projects. Then just ask.
 
@@ -33,9 +33,9 @@ The last command opens a DreamLake sign-in page. Then start Codex and ask for yo
 
 ## Claude (web and desktop app)
 
-1. Open **Plugins** in the sidebar (on some accounts: **Customize**, then **Plugins**).
-2. Click **Add**, then **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
-3. Add **DreamLake** from that marketplace.
+1. Click **Plugins** in the sidebar.
+2. Click **Add**, choose **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
+3. Under **From your marketplaces**, click **+** next to **DreamLake**.
 4. Connect its **DreamLake** connector and sign in.
 
 On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a connector.
@@ -59,11 +59,10 @@ On Windows, see [Installation](https://cli.dreamlake.ai/installation).
 
 ### Let Codex reach DreamLake
 
-Codex runs commands in a sandbox without network. To let `dl` reach DreamLake, add this to `~/.codex/config.toml` and start a new Codex session:
+Codex runs commands in a sandbox without network, so `dl` can't reach DreamLake. Start Codex without the sandbox:
 
-```toml
-[sandbox_workspace_write]
-network_access = true
+```bash
+codex --dangerously-bypass-approvals-and-sandbox
 ```
 
 ## If something doesn't work

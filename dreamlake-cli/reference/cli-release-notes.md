@@ -1,6 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.217.0 5c8bbd59; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.218.0 0c23ee7f; do not edit -->
 
 # Release notes
+
+## 0.218.0 — Copy Memos across workspaces
+
+- `dl memos copy MEMO_ID --namespace alice --to acme` creates a private, unfiled copy of the saved text, attachments and cover. The original keeps its own ID, history and shares.
+- On supported servers, `dl memos transfer` preserves visibility, links and project access. The review tells you when a destination Owner must accept the project grants. See [Memo transfers](cli-notes-transfers.md).
 
 ## 0.217.0 — Find what you asked in a session
 
