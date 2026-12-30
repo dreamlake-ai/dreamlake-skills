@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.448 42f906d3b; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.450 642606279; do not edit -->
 
 # Live Workflows
 
@@ -12,6 +12,27 @@ Use [Workflow Builder](docs-workflows.md) for versioned graph specs.
 
 [Follow one run through eight views](https://docs.dreamlake.ai/workflows/live/views), see
 [what the colors mean](#colors) or [trace an agent swarm](https://docs.dreamlake.ai/workflows/live/swarms).
+
+## Types of work
+
+Use a live workflow when work has more than one step and a person wants to follow it.
+These are the types of work in our examples.
+
+| Type of work | One agent for each | What you see |
+| --- | --- | --- |
+| Rebuild a scene from photos | object in the photo | outlines, renders, the error of the fit, the 3D scene |
+| Compare two visits to a room | object that moved | both visits in one 3D space, distances |
+| Fit a shape in many steps | shape | pictures that change, a curve with its target |
+| Agent swarm on a software release | repository or service | who gave work to whom, pull requests, test results |
+| Design study | alternative | stills of each alternative, the choice and its reason |
+| Review and acceptance | area to examine | a list of checks, defects, questions to a person |
+| Recover a past session | agent in the transcript | the order of the work, and approved pictures |
+
+For these tasks, a simpler tool may fit better.
+
+- The program has one short step. Print the result.
+- The graph must run again on a schedule. Use a [WorkflowSpec](docs-workflows.md).
+- You compare many training runs by their numbers. Use a Dash.
 
 ## Start a session
 
@@ -50,6 +71,47 @@ Save the URL printed by the example to reopen that exact session with
 
 The following examples use the same handles inside the session before
 calling `done()`. Replace sample functions such as `draw` with your own code.
+
+## Stages of one session
+
+A release manager reads the changes, checks the tests for the parts at risk,
+then weighs user feedback. Each step needs what the previous step learned.
+Give each objective its own agent node and use the same session name for all
+three. Your program keeps the context between calls.
+
+![Three streams enter the Release manager block. Read changes is done, Check tests needs a person, and Weigh feedback is waiting.](https://docs.dreamlake.ai/workflows/stages.png)
+
+Use `dreamlake` 0.75.0 or later for Python or `@dreamlake/dreamlake-cli`
+0.223.0 or later for TypeScript. In an open session named `run`, declare
+the stages in order before work starts so readers can see what comes next.
+
+```python
+changes = run.input("Merged changes")
+tests = run.input("Test runs")
+feedback = run.input("User feedback")
+read = run.agent("Read changes", stage_of="Release manager", input=changes)
+check = run.agent("Check tests", stage_of="Release manager", input=tests)
+answer = run.agent("Weigh feedback", stage_of="Release manager", input=feedback)
+```
+
+```ts
+const changes = run.input("Merged changes")
+const tests = run.input("Test runs")
+const feedback = run.input("User feedback")
+const stageOf = "Release manager"
+const read = run.agent("Read changes", { stageOf, input: changes })
+const check = run.agent("Check tests", { stageOf, input: tests })
+const answer = run.agent("Weigh feedback", { stageOf, input: feedback })
+```
+
+Python sends `stage_of` as `stageOf`. Use 1 to 80 characters after trimming.
+Set `stageOf` to `null` in a node update to clear it. The canvas draws the
+context between stages automatically. An optional `inherits` edge can label
+what passes between them.
+
+The block takes its status from the stages. An open question on **Check tests**
+makes the block show **needs a person**. Independent calls, such as translating
+the notes into several languages, get separate agents without `stageOf`.
 
 ## What you can show
 
@@ -99,6 +161,11 @@ def rebuild(session, request):                         # called for each request
 wf.serve("desk", rebuild, namespace="acme")
 ```
 
+In **Workflows**, set **Workflow** to `desk` to send a request to this example.
+The field starts at `my-workflow`. A suggested name means someone sent a request
+there before. A program may no longer be listening. If no agent answers within
+ten seconds, the canvas shows how to start one.
+
 Run one serving process per workflow to avoid picking up the same request twice. If the function raises, its session ends as
 failed and the program serves the next request.
 
@@ -113,6 +180,14 @@ log lines per node.
 mug.progress(0.3, "12 of 40 photos")                   # 0 to 1
 mug.log("loss 0.031", "loss 0.027")
 ```
+
+## Find an agent’s results
+
+Look below the agent for its pictures and for named chips such as **Measurements**.
+Select a picture to enlarge it or a chip to inspect its contents. When another
+agent uses a result, follow the wire to its separate output card to see who reads it.
+
+![The Fit the mug agent has a picture of the fitted shape and a Measurements chip below it.](https://docs.dreamlake.ai/workflows/agent-results.png)
 
 ## Outputs that change
 
@@ -186,6 +261,11 @@ edge.state("running")                                  # None gives the choice b
 
 Connections with the same `cable` run as one ribbon. `state` is `idle`, `queued`,
 `running`, `stalled`, `ok` or `error`. Without it, the canvas uses the state of both ends. See [Colors](#colors).
+
+On a wide ribbon, drag the staple along the wires to move the point where they
+come together. This browser remembers the position for this run. Moving the
+staple leaves the connections and everyone else’s view unchanged. You can also
+focus a clip and use the arrow keys. Press **Home** or double-click to reset it.
 
 ## 3D spaces
 

@@ -24,6 +24,9 @@ use [recover](recover.md).
    Give the prompt two levels. Summarize the goal in one line. Put the
    constraints and success test in the detail. Omit private instructions,
    credentials and raw transcripts.
+   One agent that takes several streams in turn, and needs what it learned
+   before: one agent node per objective, the same `stageOf`. Calls that share
+   nothing: separate agents, no `stageOf`.
 4. Update one progress bar per node. Use a fraction for a known total or
    action text while the total is unknown. Connect a named output to its
    producer. Show the result, such as **3 small images**, with a table or
