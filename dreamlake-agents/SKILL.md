@@ -1,6 +1,6 @@
 ---
 name: dreamlake-agents
-description: Create and maintain DreamLake agent definitions, link agents and saved sessions to project folders and Bindrs, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), read or act in a connected app such as Gmail or Slack with dl apps, and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p. Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
+description: Create and maintain DreamLake agent definitions, review which tools an agent needs or why one failed or is missing, link agents and saved sessions to project folders and Bindrs, use discovered resource APIs, arrange open Thread windows, run authorized remote commands or interactive shells through the built-in agent, read or reduce its Assistant connections (Slack DM routing, @mention history, DreamLake data, app access and tool policies), read or act in a connected app such as Gmail or Slack with dl apps, and delegate a task or lookup to the user's own DreamBot from a local coding agent with dreambot -p. Agent definitions are distinct from live sessions; runner and machine setup belongs to other skills.
 ---
 
 # DreamLake agents
@@ -21,6 +21,7 @@ not deploy the product.
 | Find, add or remove links between saved sessions or agent definitions and project folders or Bindrs | [Organize sessions and agents](actions/associations.md) |
 | Define, edit or link an agent, attach instructions and optional skills | [Author an agent](actions/author.md) |
 | Upload an agent directory (README, prompt entry, skills) or compare its versions | [Upload and review an agent directory](actions/package.md) |
+| Decide which tools an agent needs from its past chats, or why a tool failed or is missing | [Review an agent's tools](actions/review-tools.md) |
 | Publish a draft or activate an older agent release | [Agent releases](actions/releases.md) |
 | Run a command or interactive shell on an enrolled host from the built-in agent | [Remote execution](actions/remote-execution.md) |
 | Discover and execute an operation on a DreamLake resource | [Use resource APIs](actions/resource-api.md) |
