@@ -1,5 +1,8 @@
 # Push or list a workflow spec
 
+To stream a run or show a past session on the canvas, use the live or recover
+action of `dreamlake-workflows`.
+
 Writing or validating a WorkflowSpec, fixed templates and the review after
 publishing belong to `dreamlake-workflows`. This action covers only the CLI
 push and listing of an existing spec file.

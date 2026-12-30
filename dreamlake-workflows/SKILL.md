@@ -1,15 +1,17 @@
 ---
 name: dreamlake-workflows
-description: Turn a natural-language data-production, labeling, or training goal into a complete DreamLake WorkflowSpec v1 JSON file (stages, typed compute/uda/sampler/control nodes, typed data edges), validate it against the bundled schema, publish it to the intended namespace with `dl workflow push`, report the canvas URL, and recover from validation failures or version questions. Use for "create / generate / design a workflow", "turn this description into a workflow", "push / publish this spec", or "why did validation fail". Not for the fixed video subtask-labeling workflow (video-labeling-workflow), verifying source paths (the `check` action of dreamlake-datasets), or Python pipelines.
+description: Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, recover a past Claude Code or Codex session on the canvas, or design, validate and publish a WorkflowSpec v1. Use for agent progress, outputs, live controls, session recovery and spec validation errors. Use video-labeling-workflow for the fixed video template and dreamlake-datasets for source checks.
 ---
 
 # DreamLake workflows
 
 | User wants | Action |
 |---|---|
-| A new graph from a description | [design](actions/design.md) — mental model, authoring procedure, the rules generators get wrong, minimal example |
+| Show a program as it runs, watch agents or send a control | [live](actions/live.md) |
+| Show a past Claude Code or Codex session as a workflow | [recover](actions/recover.md) |
+| A new spec from a description | [design](actions/design.md) — mental model, authoring procedure, the rules generators get wrong, minimal example |
 | The designed spec handed over as a file | [deliver](actions/deliver.md) — write `<name>.workflow.json`, check it against `assets/schema.json`, summarize assumptions; do not push |
-| A finished spec pushed / published / live on the page | [publish](actions/publish.md) — settle the namespace first, push, report version + counts + canvas URL |
+| Publish a finished spec | [publish](actions/publish.md) — settle the namespace first, push, report version + counts + canvas URL |
 | A rejected spec, or a question about versions | [recover-validation](actions/recover-validation.md) — read the JSON-Pointer, common causes, re-push semantics |
 
 Designing and publishing are separate user requests: generate when asked to
@@ -36,7 +38,7 @@ namespace because `--namespace` was omitted.
 - Registering UDFs/agents, run traces, and other CLI operations:
   `dreamlake-cli`. Moving a whole Project (an owned Workflow mount blocks it): the
   `projects` action of `dreamlake-cli`.
-- A Python pipeline is a different system from a workflow:
+- Use **live** to report work from an existing Python program. For pipeline definitions, see
   [reference/docs-workflows-cjs-vs-python.md](reference/docs-workflows-cjs-vs-python.md).
 
 ## Canonical source
