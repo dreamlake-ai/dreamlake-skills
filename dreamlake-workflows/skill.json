@@ -6,6 +6,7 @@
   ],
   "docs": [
     "https://docs.dreamlake.ai/workflows",
+    "https://docs.dreamlake.ai/workflows/live",
     "https://docs.dreamlake.ai/workflows/node-types",
     "https://docs.dreamlake.ai/workflows/agent-permissions",
     "https://docs.dreamlake.ai/workflows/cjs-vs-python",
