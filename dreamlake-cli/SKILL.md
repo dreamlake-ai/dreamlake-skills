@@ -46,7 +46,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Curate, search and pull asset libraries | `dreamlake-libraries` |
 | Scenes and MJCF/URDF packaging | `dreamlake-scenes` |
 | Robot datasets, Source connection and path checks, `.dreamrc`, custom Source visualization | `dreamlake-datasets` |
-| Author, validate and publish WorkflowSpecs | `dreamlake-workflows` |
+| Stream or control live workflows, recover Claude Code or Codex runs on the canvas, or author, validate and publish WorkflowSpecs | `dreamlake-workflows` |
 | Python experiment logging, RL fixtures, recorded metrics and per-run Dash dashboards | `dreamlake-experiments` |
 | Annotation metadata; annotation content through the Python SDK | `dreamlake-annotations` |
 

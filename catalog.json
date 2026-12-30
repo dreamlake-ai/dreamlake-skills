@@ -152,12 +152,12 @@
       "files": 11
     },
     "dreamlake-workflows": {
-      "description": "Design a DreamLake WorkflowSpec v1 from a natural-language data-production, labeling or training goal, validate it against the bundled schema, publish it to the right namespace with the CLI, and recover from validation errors.",
+      "description": "Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, recover a past Claude Code or Codex session on the canvas, or design, validate and publish a WorkflowSpec v1.",
       "requires": [
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 11
+      "files": 13
     },
     "launch-claude-remote": {
       "description": "Create a new named Claude Remote Control session with maximum permissions in a detached tmux terminal on this host, so the user can continue in their Claude app; keeps existing sessions running.",
