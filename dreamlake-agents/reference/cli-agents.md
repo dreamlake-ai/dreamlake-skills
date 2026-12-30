@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.220.0 c53ba968; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.223.0 6f255798; do not edit -->
 
 # Agents
 
@@ -18,6 +18,8 @@ commands such as `create`, `list` and `edit` keep their existing behavior.
 dl agent chat
 # One request, with streamed answer and tool receipts.
 dl agent chat "Search my workspace for rope assets"
+# Chat with one of your team's agents instead of the built-in one.
+dl agent chat --namespace my-team --agent my-reviewer "Review this run"
 # Continue the conversation ID printed by a previous turn or the browser URL's s parameter.
 dl agent chat --conversation <id> "Read the first result"
 # One UTF-8 request from a file or pipe, with JSON events on stdout.
@@ -48,6 +50,15 @@ the flag. Browser-executed external actions still need a browser executor.
 agent namespace; `--page <pathname>` supplies page context (default `/`). Neither
 option grants access. Without `--namespace`, the server resolves conversation
 and page context as it does for existing `sessions chat` requests.
+
+`--agent <name>` chats with an agent from the namespace instead of the built-in
+one, like picking it with `/agent` in the browser. It is available in CLI
+0.222.0 and later. Give the exact name or ID that `dl agents list` prints. The
+command uses the published version, or the draft if the agent was never
+published. Without `--namespace` it looks in your selected CLI namespace. If the
+agent is missing or unavailable, the command fails and sends no message. A
+conversation remembers its agent, so later turns with `--conversation` do not
+need the option again. Typing `/agent` inside a message does not switch agents.
 
 Writes are opt-in: `--tools-write` enables the browser's tool-changes capability;
 `--notes-write` and `--control` retain the narrower memo and session capabilities.
@@ -271,6 +282,42 @@ first.
 `push` changes the draft only. Runs keep using the active release until you
 publish; the command prints the exact
 [`runnable definition publish`](cli-runnable-api.md) line for the saved draft.
+
+### Suggest tools from past chats
+
+```bash cli-help="agents suggest-tools"
+# Read your recent chats and print advice. Nothing is changed.
+dl agents suggest-tools reviewer --namespace fortyfive
+# Also learn from a chat where another agent did the same job.
+dl agents suggest-tools reviewer --from-chat "$CONVERSATION_ID"
+# Save the suggested list, plus one tool you chose, to the draft.
+dl agents suggest-tools reviewer --add dreamlake_note_files --apply
+```
+
+An agent in DreamLake Chat can use only the tools on its list. `suggest-tools`
+compares that list with your recent chats and with the agent's prompt and
+skills, then gives each tool one of these labels:
+
+- `keep`: listed, and it worked in a chat or the instructions name it.
+- `add`: not listed, only reads, and the instructions name it or it worked in a
+  `--from-chat` example. If the whole list is empty, tools that worked in
+  earlier chats are suggested too.
+- `decide`: the same evidence, but the tool can change things. It is added only
+  if you name it with `--add`.
+- `check`: listed but unused, never worked, unknown or deprecated; or used
+  before and no longer listed. The command never removes these for you. Use
+  `--remove` when you are sure.
+
+It reads only your own chats, so the counts are not team totals. The instructions
+may name a tool to forbid it, and a tool may fail only because of how it was
+tested, so read the reasons before you save. Tool calls that the server refused
+because the tool was not listed are not in the chat history; use `--from-chat`
+to find such missing tools. Files attached to a skill are not searched.
+
+`--apply` asks before saving and changes only the tool list of the draft. If
+someone else changed the agent meanwhile, the save is refused. Chats use the new
+list after you publish; the command prints the exact line. This command is
+available in releases after CLI 0.222.0.
 
 ### Read the files and compare versions
 

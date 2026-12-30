@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.450 642606279; do not edit -->
 
 {/* FigWf* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}
@@ -8,9 +8,16 @@
   A workflow is a typed graph of data production: ordered **stages** whose
   member nodes do the work — deterministic **compute** (UDFs), judgment-making
   **agents**, statistical **samplers**, and **control flow** — joined by typed
-  data edges. You push it from the terminal and it renders as a live canvas.
+  data edges. You push it from the terminal and open it in Workflow Builder.
 
-> **Note:** This page is about the **WorkflowSpec** — the typed stage/node graph you push
+Open **Workflow Builder** at `/{namespace}/workflow-builder` to edit a spec.
+Older spec links with `?version=` keep that version when they redirect.
+To follow running Python programs or inspect agent sessions, open
+**Workflows** and see [Live Workflows](https://docs.dreamlake.ai/workflows/live).
+
+> **Note:** To show a program as it runs, [stream a run](https://docs.dreamlake.ai/workflows/stream).
+>
+>   This page is about the **WorkflowSpec** — the typed stage/node graph you push
 >   as JSON and run on a canvas. Claude Code's JS orchestration scripts and Python
 >   pipelines are also called workflows, share the `Workflow` server model, and
 >   answer to the same CLI. If that is what you came for, start at
@@ -91,7 +98,7 @@ writes.
 ## Version it
 
 Pushes never overwrite. Each one appends an immutable version, and the
-**spec picker** on the workflow page pins the canvas to any of them —
+**spec picker** in Workflow Builder pins the canvas to any of them —
 pick the latest to resume following pushes.
 
 Editing a node's settings on the canvas and pressing **Apply** does the same

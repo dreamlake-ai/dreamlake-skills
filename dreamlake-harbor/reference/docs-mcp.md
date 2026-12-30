@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.450 642606279; do not edit -->
 
 # MCP
 
@@ -118,6 +118,7 @@ tool the server currently offers.
 - **Hosts** — `hosts_list` · `hosts_read` · `hosts_lifecycle` · `hosts_metrics` · `hosts_check`
 - **Jobs & runs** — `jobs_list` · `jobs_read` · `runs_list` · `runs_read` · `runs_logs`
 - **Workflows** — `workflows_list` · `workflows_read` · `workflows_runs_list` · `workflows_run_read` · `workflows_run_logs`
+- **Live workflows** — `list_live_workflows` · `get_live_workflow`
 - **Pipelines** — `pipelines_list` · `pipelines_read` · `pipelines_versions` · `pipelines_version` · `pipelines_version_nodes` · `pipelines_version_node`
 - **Artifacts** — `artifacts_list` · `artifacts_read` · `artifacts_history` · `artifacts_meta`
 - **Datasets & episodes** — `datasets_list` · `datasets_read` · `episodes_list`
@@ -144,19 +145,83 @@ or Slack messages, or that confirms an app action or reads its receipt. See
 
 ### Business writes
 
-These 29 operations are the complete set. Each one calls a single DreamLake
-route with your login, and that route's own permission checks apply. They're
-marked destructive, so your client may ask before it runs one.
+Each operation uses your login and checks your permissions. Your client
+may ask for approval before it sends a request.
 
 - **Memos** — `memos_create_with_visibility` · `memos_change_settings` · `memos_delete` · `memos_set_share_link` · `memos_rotate_share_link` · `memos_revoke_share_link` · `memos_revoke_share_access`
 - **Projects** — `projects_create_with_access` · `projects_change_settings` · `projects_set_access` · `projects_set_grant` · `projects_revoke_grant`
 - **Datasets & episodes** — `datasets_rename` · `datasets_delete` · `datasets_remove_bindrs` · `episodes_create_with_settings` · `episodes_change_settings`
 - **Bindrs** — `bindrs_change_visibility` · `bindrs_attach_member` · `bindrs_mount_with_grant`
 - **Workflows** — `workflows_create` · `workflows_update` · `workflows_delete` · `workflows_trigger` · `workflows_approve_run`
+- **Live workflows** — `start_live_workflow` · `append_live_workflow` · `control_live_workflow`
 - **Pipelines & runs** — `pipelines_create` · `pipelines_update` · `pipelines_delete` · `runs_cancel`
 
 DreamBot runs them only under your DreamBot permissions. See
 [DreamLake MCP business writes](https://docs.dreamlake.ai/agents/assistant-connections#dreamlake-mcp-business-writes).
+
+## Live workflows
+
+Use these tools to [show a program as it runs](https://docs.dreamlake.ai/workflows/stream). Use
+`workflows_create` for a WorkflowSpec and `workflows_trigger` to run one.
+
+Pass `namespace` to each tool. Include the workflow `name` for all calls
+except `list_live_workflows`. For writes, give the session ID in `session`. Choose
+`live_` followed by 8 to 40 lowercase letters or digits for a new session.
+
+### Find a run
+
+- `list_live_workflows` returns previews. Use `page` and `pageSize` to
+  browse them.
+- `get_live_workflow` lists sessions for one workflow. Add `session` for
+  a snapshot. Add `history: true` as well to read batches.
+
+### Report work
+
+- `start_live_workflow` opens a session. You can set a `title` and
+  `description`. Reuse the session ID on retry.
+- `append_live_workflow` takes a batch `ref` and an ordered `events`
+  array. End the run with a `session` event.
+- `control_live_workflow` takes `ref`, `at` in epoch milliseconds and a
+  `verb`. Use `message` with `text`, or use `pause`, `resume` or `stop`.
+  Set `node` to address one agent.
+
+For example, after you start a session, send these arguments to
+`append_live_workflow`. Substitute your namespace, name and session ID.
+Use the current time in milliseconds for `at`.
+
+```json
+{
+  "namespace": "acme",
+  "name": "tool-check-mcp",
+  "session": "live_widths01",
+  "ref": "d1db93aa-09b5-46a3-bd97-46aba0ff2fe8",
+  "events": [
+    {
+      "op": "node",
+      "at": 1700000000000,
+      "id": "check",
+      "set": {
+        "kind": "agent",
+        "title": "Check image widths",
+        "status": "working"
+      }
+    }
+  ]
+}
+```
+
+Read the snapshot and look for `nodes.check`. To read more history, pass
+`next` as `after` until `next` is null. If `complete` is false, some
+events are missing from storage.
+
+Choose a unique `ref` for each batch or control. Use 8 to 64 letters,
+digits, underscores or hyphens. If you lose the reply, send the same
+arguments again. The server recognizes the last 500 batch references
+in the session.
+
+DreamBot uses your business write permissions. After approval, read
+the session again. A successful control call records a request. Check
+`acts` for the program's [reply](https://docs.dreamlake.ai/workflows/stream#ask-for-a-change).
 
   Call a chat model with your DreamLake token instead of a provider key.
   Give DreamLake access to a bucket or service, then use it from a Source.

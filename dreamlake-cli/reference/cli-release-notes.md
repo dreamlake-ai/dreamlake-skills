@@ -1,6 +1,21 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.220.0 c53ba968; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.223.0 6f255798; do not edit -->
 
 # Release notes
+
+## 0.223.0 — Stages of one session
+
+- TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/live#stages-of-one-session).
+
+## 0.222.0 — Chat with one of your agents
+
+- `dl agents chat --agent <name>` chats with an agent from your namespace instead of the built-in one, like picking it with `/agent` in the browser. `dl sessions chat` has the same option. See [Chat with the built-in agent](cli-agents.md#chat-with-the-built-in-agent).
+- If the agent is missing or unavailable, the command says why and sends no message. Agents that require arguments are not supported yet.
+
+## 0.221.0 — Live workflows
+
+- [Live commands](cli-workflows.md#live-workflows) stream changes to a canvas. Watch a session in the terminal or export its history.
+- Preview a local Claude Code or Codex run with `dl workflow recover show --dry-run` before sending it.
+- TypeScript programs can use `@dreamlake/dreamlake-cli/workflow` or `client.workflow(namespace)` in the API.
 
 ## 0.220.0 — Preview and run a frozen Dash grid
 

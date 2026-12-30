@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/assistant-connections.md at 0.1.450 642606279; do not edit -->
 
 # Assistant connections for agents
 
@@ -97,7 +97,7 @@ The same rules apply to tasks that a local coding agent hands DreamBot with
 
 ### DreamLake MCP business writes
 
-DreamBot can also run the 29 named [business writes](https://docs.dreamlake.ai/mcp#business-writes) of
+DreamBot can also run the named [business writes](https://docs.dreamlake.ai/mcp#business-writes) of
 the hosted MCP server. Examples are memo and project settings, share links,
 project grants, and workflow, pipeline and run changes. They add to DreamBot's
 native tools and don't replace them. Memo content, memories, Slack and the other
