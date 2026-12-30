@@ -1,0 +1,340 @@
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.448 42f906d3b; do not edit -->
+
+# Live Workflows
+
+  A live workflow is a graph that your program builds while it runs. Python
+  adds agents, their plans and their outputs, and every open canvas shows them
+  at once.
+
+Open **Workflows** at `/{namespace}/workflows` to find live sessions.
+Your program runs on your machine and sends updates to DreamLake.
+Use [Workflow Builder](docs-workflows.md) for versioned graph specs.
+
+[Follow one run through eight views](https://docs.dreamlake.ai/workflows/live/views), see
+[what the colors mean](#colors) or [trace an agent swarm](https://docs.dreamlake.ai/workflows/live/swarms).
+
+## Start a session
+
+Install `dreamlake` 0.74.0 or later with Python 3.11 or later.
+Sign in with `dl login`. The [Python guide](https://py.dreamlake.ai/workflow)
+shows a complete example without images. To use TypeScript, the CLI
+or MCP, see [Stream a run](https://docs.dreamlake.ai/workflows/stream).
+
+```python
+import dreamlake.workflow as wf
+
+with wf.session("desk", namespace="acme") as s:
+    print(s.url)
+    photo = s.input("Photo", images=["desk.jpg"])
+    planner = s.agent("Planner", intent="Split the photo into objects", input=photo)
+    planner.plan(["Outline the objects", "Start the agents"])
+
+    with planner.doing("Outline the objects", focus=photo):
+        outline = wf.polygon([(0.2, 0.3), (0.4, 0.3), (0.3, 0.6)], "mug")
+        found = planner.segments("desk.jpg", [outline])
+
+    with planner.doing("Start the agents"):
+        mug = planner.spawn("Mug", intent="Rebuild the mug", input=found)
+    mug.residual(0.8, target=0.01)
+    mug.tell(planner, "The handle is hidden.")
+    mug.done()
+    planner.done()
+    s.flush()
+```
+
+The workflow is created if it does not exist. Each session is one run of it, and
+the page `/{namespace}/workflows/{name}` opens the newest one.
+Save the URL printed by the example to reopen that exact session with
+`?session=live_…`. Replace `acme` with a namespace you can write to and
+`desk.jpg` with a local image you can share.
+
+The following examples use the same handles inside the session before
+calling `done()`. Replace sample functions such as `draw` with your own code.
+
+## What you can show
+
+| To show | Call |
+| --- | --- |
+| Intent and input | `session.agent(name, intent=…, input=…)` |
+| Current action | `with agent.doing(text, skill=…, focus=node)` |
+| Future actions | `agent.plan([…])` |
+| Relations between agents | `agent.spawn(…, inherits=True)`, `session.connect(a, b, "depends")` |
+| Outputs | `agent.image`, `marks`, `segments`, `selection`, `compare`, `data` |
+| Residual error, on a log scale | `agent.residual(value, target=…)` |
+| Messages between agents | `agent.tell(other, text)` |
+| Search results | `session.search(query, images, selected)` |
+
+Images can be paths, bytes, PIL images or numpy arrays. They are private to
+people who can read the workflow. Node updates queue in the background. Call `s.flush()` to
+wait for delivery and surface errors. To test offline, pass
+`sink=wf.MemorySink()` to `wf.session`. For a local recording, use
+`sink=wf.FileSink(folder)` and protect that folder like the original inputs.
+
+## Prompts and requests
+
+Choose how much of a prompt to share. Omit sensitive text from all three fields. The canvas shows the summary, and
+the panel of the agent opens the other two.
+
+```python
+planner.prompt(
+    "Split the photo into objects. One agent for each.",
+    detail="- Outline every object\n- Skip the table",
+    raw=full_prompt,                                   # the exact text the model got
+)
+```
+
+A request is what a person asked for. Add one yourself, or let people ask on the
+canvas and answer each request with `wf.serve`. Start the server outside the example session.
+
+```python
+s.request("Rebuild this desk", images=["desk.jpg"])
+
+def rebuild(session, request):                         # called for each request, one at a time
+    agent = session.agent("Planner", input=request.node)
+    agent.prompt(request.text)
+    for photo in request.images:                       # PIL images; request.videos holds bytes
+        agent.image(photo)
+    agent.done()
+
+wf.serve("desk", rebuild, namespace="acme")
+```
+
+Run one serving process per workflow to avoid picking up the same request twice. If the function raises, its session ends as
+failed and the program serves the next request.
+
+## Progress and logs
+
+An agent card shows the name above a status icon and a word. Zoom out
+and the icon stays visible. Progress and recent log lines appear below
+the card. Select the card to read the plan and agent details. The session retains the latest 100
+log lines per node.
+
+```python
+mug.progress(0.3, "12 of 40 photos")                   # 0 to 1
+mug.log("loss 0.031", "loss 0.027")
+```
+
+## Outputs that change
+
+`agent.live` adds an output that you update while the agent works. One update holds
+a picture, named numbers, a short text, or all of them.
+
+```python
+render = mug.live("Render", show="film")
+for step in range(0, 3000, 300):
+    render.push(draw(step), step=step, psnr=score(step))
+```
+
+The card shows one row of up to four small pictures. For a longer run,
+the row includes the first and newest pictures and samples the steps in
+between. Click a picture to enlarge it. The counter shows its position,
+such as **4 of 10**. Use the arrows to see every picture still in the run.
+
+`show` sets the initial view in the detail panel. You can switch views there
+without changing the row on the card.
+
+| `show` | What you see |
+| --- | --- |
+| `latest` | The newest picture |
+| `film` | A strip of pictures over time |
+| `wipe` | The first picture against the newest |
+| `stack` | The pictures on top of each other |
+| `values` | Only the numbers |
+
+An output keeps at most 64 updates. Above that, older ones are thinned out.
+
+## Panels
+
+Select a card to open its panel. A wedge connects the panel to the card.
+Pan far enough to break the connection and a small drop bounces and fades.
+The panel stays open. At a panel width of 440 px or more, **Progress** and
+**Agent details** sit side by side when both are present.
+
+On a single curve, **now** marks the latest value. A dashed line labeled
+**target** shows the goal. Read the labels at the ends of the lines.
+
+`dash` sets what the panel of a node shows. Give it charts, or the YAML text of a
+`.dashrc`. The keys are the names that you push, or `residual`.
+
+```python
+render.dash(
+    {"ctype": "line", "title": "Quality", "yKeys": ["psnr"], "target": 30},
+    {"ctype": "image", "show": "wipe"},
+    {"ctype": "html", "html": "<h4>Setup</h4><p>Two cameras, <mark>one light</mark></p>"},
+)
+```
+
+| `ctype` | Shows | Fields |
+| --- | --- | --- |
+| `line` | Numbers over steps or time | `yKeys`, `xKey` (`step`, `time`), `scale` (`linear`, `log`), `yLabel`, `target` |
+| `image` | The pictures of this node, or of the node in `from` | `from`, `limit`, `show` (`grid`, `latest`, `film`, `wipe`, `stack`) |
+| `metrics` | The newest number of each key | `keys` |
+| `table` | Names and values | `rows` |
+| `log` | The log of the node | `limit` |
+| `html` | Text that you format | `html`, up to 8,000 characters |
+
+Every chart also takes `title`, `nCols` and `nRows`. HTML is limited to text,
+lists, tables, `details`, `progress`, `meter` and figures. Scripts, styles, links
+and forms are dropped.
+
+## Connections
+
+```python
+edge = s.connect(found, mug, "input", cable="objects")
+edge.state("running")                                  # None gives the choice back to the canvas
+```
+
+Connections with the same `cable` run as one ribbon. `state` is `idle`, `queued`,
+`running`, `stalled`, `ok` or `error`. Without it, the canvas uses the state of both ends. See [Colors](#colors).
+
+## 3D spaces
+
+`agent.space` shows measured points, cameras and objects in one scene. Units are
+metres, and Z points up.
+
+```python
+room = mug.space(
+    title="Room",
+    layers=[wf.layer("Scan", points, colors=colors)],  # N x 3 arrays, or the bytes of a GLB
+    cameras=[wf.camera((0, -2, 1.5), rotation, fov=60, image="desk.jpg")],
+    objects=[wf.item("mug", center=(0.1, 0.2, 0.8), size=(0.09, 0.09, 0.1), error=0.004)],
+)
+mug.space(into=room, layers=[wf.layer("Scan", more_points)])     # replaces what the space shows
+```
+
+`rotation` is the 3 x 3 camera-to-world matrix, or a quaternion `x y z w`. A layer
+holds at most 4 MB, which is about 250,000 points.
+
+Open the 3D result and search the tree on the left for a part. Click its
+eye to hide it, or drag down the eyes to hide several parts at once.
+Drag again from a hidden part to show them. Select an object to frame it
+in the scene. Other names appear as plain text. In a wide view, look
+under **From above** on the right for the map.
+
+## Colors
+
+Read the word and icon on an agent card to tell whether it is waiting, working,
+blocked, finished or failed. Blue marks active work. A small green check marks completion.
+An agent whose heartbeat goes quiet can also appear as **away**.
+
+| State | Card | Wire |
+| --- | --- | --- |
+| waiting | neutral | neutral, dashed |
+| working | blue | blue, moves |
+| needs a person | amber | amber, ends in a pause |
+| failed | red | red, ends in a cross |
+| done | neutral, with a green check | neutral, solid |
+
+Cards carry the state. A wire has a color only while something happens on it.
+
+**Animation (web):** a small run from start to end. Working cards and the wires that feed them are blue. When all is done, the graph is neutral with small green checks.
+
+### Match wires to their endpoints
+
+- A wire never has a color that neither of its ends has.
+- A finished run is neutral. Green is only the small check.
+
+### People and data series
+
+An avatar, a cursor and a message have the color of an agent or a person. Curves have colors for data. These
+colors are never a state color. Agents and people also have a name, and each curve has its own dash.
+
+**Picture (web):** the colors of agents and people, and four curves with four dash patterns.
+
+You do not set colors. Report what happens, and the canvas shows it. If you set the state of a connection,
+the wire shows a color only if one of its ends has that state.
+
+## People at the canvas
+
+Select an agent and use its message box to send it a question. The **Pause**,
+**Resume** and **Stop** buttons apply to the whole run. **Sent** means the
+server recorded the request. **Seen** means the program has acknowledged it.
+**Done** requires confirmation from the program. A handler can also refuse a request.
+
+Controls are cooperative. Each `with agent.doing(...)` checks for a pause or
+stop before the step. In a long operation, call `s.checkpoint()` between units
+of work. A pause blocks there until resume. Stop raises `wf.Stopped`. Let it
+leave the session context to record the run as `killed`. A running model call
+can finish before your program reaches the next checkpoint.
+
+```python
+for step in steps:
+    s.checkpoint()                     # waits while the session is paused, raises wf.Stopped after a stop
+    ...
+
+answer = planner.ask("Use the left gripper?")          # waits for approve, reject or a message
+if answer.approved: ...                                # answer.text, answer.by
+
+for message in planner.inbox(timeout=0):               # messages to this agent; without a timeout it waits
+    message.done("On it")
+
+@s.on("prompt")                                        # also "retry", "attach", "message", "stop", …
+def changed(act):
+    restart(act.node, act.fields["prompt"])            # returns: done; raises: refused, with the reason
+```
+
+## Sources
+
+```python
+scans = s.source("acme/room-scans", path="trial-1/")
+mapper = s.agent("Mapper", input=scans)
+scans.files()                                         # [SourceFile(path, size), …]
+with scans.open("poses.json") as f: ...
+scans.download("data/")
+```
+
+The files are read with the login of the program. In `wf.serve`, `request.sources` holds the Sources
+that the person attached.
+
+## Resource links
+
+Use `link` on a node or the session to point to something that already exists.
+A Source node already links to its Source. Use a file path for an inline
+preview, or end a folder path with `/` to open it in the browser.
+
+```python
+photo.link("source", "acme/trials#trial-1/desk.jpg", role="input")
+mug.link("artifact", "acme/fit-report", role="output")
+mug.link("dash", "acme/shape-fits", label="Training runs")
+s.link("repo", "https://github.com/acme/reconstruction")
+```
+
+In the detail panel, select **Preview** for a Source file, artifact or Dash.
+Select the link itself to open the full page. Each reader needs independent
+access. A restricted resource can appear as a label with **No access**.
+Use a safe label and keep credentials out of references.
+
+Other kinds are `memo`, `bundle`, `scene`, `thread` and `url`. Web and
+repository links require HTTPS. Each list holds up to 12 links.
+
+## History
+
+Use the playback bar to inspect earlier steps without pausing the running program.
+DreamLake records changes in order, omitting heartbeats. The live canvas uses
+a WebSocket and can fall back to an event stream. The history holds
+up to 64 MB of events, without images. After that, the session goes on and its history ends. Sessions from
+before this feature have no history.
+
+## File it in a Project
+
+Choose **Add to project** on the canvas and select a Project in the same
+namespace. A check marks each existing attachment. Selecting a checked
+Project removes that attachment. Check the audience first because Project
+readers can gain access to the workflow and its stored history.
+
+From Python pass `project="acme/my-project"` to `wf.session`. From the CLI
+use the workflow database ID, which differs from the session ID.
+
+```bash
+dl workflow show desk --namespace acme --json     # the id
+dl project attach my-project --namespace acme --type workflow --resource WORKFLOW_ID
+```
+
+The Project must allow you to add content and you need permission to share the workflow.
+
+## Limits
+
+One session holds 500 nodes, 2,000 connections, the last 200 messages and 8 MB
+without images. Images and GLB layers are limited to 4 MB each and MP4 files
+to 32 MB. A node retains at most 400 residual samples. Use the same step
+number to add metrics to an existing frame.
