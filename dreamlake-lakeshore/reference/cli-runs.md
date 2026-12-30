@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/runs.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/runs.md at 0.220.0 c53ba968; do not edit -->
 
 # Tracked host runs
 
@@ -26,6 +26,34 @@ dl runs cancel fortyfive/RUN_ID --json
 ```
 
 Log requests return one page. JSON pages contain `entries` with base64 bytes, `nextCursor`, and `done`; repeat using the cursor until done. Human output writes bytes directly to their original streams. Cancellation records an intent; `cancel_requested` does not mean the process has stopped. Inspect the terminal receipt. `--timeout-seconds` sets a remote deadline from 1 to 86400 seconds (default 3600). Use `--enrollment-id` before the selector when a host has multiple eligible enrollments.
+
+## When a submission is refused
+
+When many submissions arrive at the same moment, the server can refuse one with HTTP 409 `OPERATION_CONFLICT`. It has stored nothing then, so `dl run` sends the same submission again with the same request ID: at most five requests, the last one no later than 45 seconds after the first. After three seconds, a line on stderr says so. If the server is still busy at the end, the command fails, nothing was started, and the message names the `--request-id` for sending it again. `dl runnable run` does the same. No other refusal is repeated.
+
+For each refusal with HTTP 409, the message names the server's code, such as `host_not_online` or `request_id_conflict`, and says what to do. With `--json`, `error` keeps the text `Run API request failed (HTTP 409)`, `code` holds the code, and `hint` holds the advice, if there is any. The line about a busy server is not printed.
+
+## When a host sends no output
+
+A host sends the output and the error details of runs only if its owner has switched that on. By default it is off. Such a run reports its status and exit code as usual. Its output is not sent, and the host does not store it either.
+
+If that is why there is no output, `dl run` and `dl runs logs` say so on stderr. When output arrived and only the error details are missing, `dl run` says that. A program that printed nothing on a host that does send output gets no such note. With `--json` there is no note, but the `error` of a failed run begins with `error_withheld`.
+
+To switch it on, the owner adds this to the `nymph.toml` of the enrollment, under `~/.local/state/dreamlake/hosts/` on the host, and restarts Nymph:
+
+```toml
+[runtime]
+job_output_upload = true
+```
+
+A [managed enrollment](cli-host-enrollment.md#managed-enrollment) must allow uploads too. On the host:
+
+```shell
+dl nymph access grant upload --name my-team/lab/control
+dl nymph restart --name my-team/lab/control
+```
+
+This applies to runs that start after the restart. See [Nymph permissions](https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions) for what else a host sends.
 
 ## Integration verification
 

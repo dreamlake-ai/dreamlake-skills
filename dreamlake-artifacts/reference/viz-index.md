@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/index.md at 0.40.0 a95cf06e; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/index.md at 0.41.0 69905bc3; do not edit -->
 
 <span id="overview" />
 <span id="visualizing-an-episode" />
@@ -74,6 +74,7 @@ Use [timelines](viz-components-episode-timeline.md) for labeled intervals,
 [video](https://viz.dreamlake.ai/components/episode-video-stack) or [image frames](https://viz.dreamlake.ai/components/episode-frame-stack)
 for cameras, and [overlays](https://viz.dreamlake.ai/components/media-overlay) for boxes and keypoints.
 [Robot replay](https://viz.dreamlake.ai/components/robot-replay) connects the gripper path to the same clock.
+[Robot cameras](https://viz.dreamlake.ai/components/sensors) shows what each camera of a robot sees.
 [Parallel coordinates](viz-components-parallel-coordinates.md) compare records across
 several metrics instead of time.
 
@@ -111,7 +112,7 @@ These docs use the Waterfall player and scrubber in UI Kit 0.3.100.
 To match the examples, install this pair once both versions appear in the registry.
 
 ```bash
-npm install --save-exact @dreamlake/viz@0.40.0 @dreamlake/uikit@0.3.100
+npm install --save-exact @dreamlake/viz@0.41.0 @dreamlake/uikit@0.3.100
 ```
 
 The package includes ESM and TypeScript declarations. React, React DOM and

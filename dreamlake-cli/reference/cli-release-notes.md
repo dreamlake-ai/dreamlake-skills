@@ -1,6 +1,16 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.220.0 c53ba968; do not edit -->
 
 # Release notes
+
+## 0.220.0 — Preview and run a frozen Dash grid
+
+- Use `dl dash grid register --dry-run` to preview a grid from a trusted research-template checkout. Register the frozen rows and inspect them with `dl dash grid read`.
+- Select a row with `dl dash grid tui` or `dl dash grid run --slug`. With a saved submission receipt, use `dl dash grid reconnect` to verify the same attempt. This first version requires a direct CPU host and shared storage. See [Registered Dash grids](cli-experiments.md#registered-dash-grids).
+
+## 0.219.0 — A busy server is asked again, and missing output is explained
+
+- `dl run` and `dl runnable run` send a submission again when the server was busy, with the same request ID, for about a minute at most. Before, they failed with HTTP 409. The message for every other HTTP 409 now says what is wrong, such as a host that is not online.
+- When a host does not send the output of runs, `dl run` and `dl runs logs` say so and name the setting. Before, they printed nothing. See [Runs](https://cli.dreamlake.ai/runs#when-a-host-sends-no-output).
 
 ## 0.218.0 — Copy Memos across workspaces
 

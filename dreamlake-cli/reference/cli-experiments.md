@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/experiments.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/experiments.md at 0.220.0 c53ba968; do not edit -->
 
 # Experiments
 
@@ -125,11 +125,69 @@ the run key you created; file upload uses your DreamLake login.
 dl upload checkpoint.bin --episode research@fortyfive:trial_1 --to /models
 ```
 
+## Registered Dash grids
+
+Use a trusted research-template checkout with `scripts/grid.py`, a clean
+commit and an explicit root `launch.local.json`. This workflow supports the
+direct CPU regression launcher. The controller and enrolled worker need
+the same private directory at the same absolute path. Use a Python environment
+with the project's NumPy, params-proto and ml-dash dependencies. Activate it
+or set `--python /path/to/venv/bin/python`. The controller also uses `dl` on PATH.
+
+From that checkout, freeze a named grid such as `smoke`, an explicit JSONL
+file or a trusted Python file defining `make_grid()`. A Python generator runs
+once per preparation. Preview writes the local plan only. Register the exact
+reviewed JSONL from `results/plans/<pin>/sweep.jsonl` to avoid regenerating it.
+
+```bash cli-help="dash grid register"
+dl dash grid register smoke --dry-run
+dl dash grid register sweep.jsonl --namespace fortyfive --project research-template --json
+```
+
+Registration stores a data-returning UDF and verifies its immutable source
+against the prepared plan. The registry receives the resolved flags, commit,
+entry point and provider details, including host and Python path. Keep secrets
+out of those fields. Capture the full pin for future use.
+
+```bash cli-help="dash grid read"
+dl dash grid read "$PIN" --namespace fortyfive --json
+```
+
+Read also accepts the runnable ID or registration name. It needs a Python 3
+interpreter and registry access. It verifies the version, source and exact
+sweep bytes without executing project or downloaded code. For execution,
+return to the pinned checkout. Check the host, user, enrollment and project
+before submitting a single inexpensive row.
+
+```bash cli-help="dash grid run"
+dl dash grid run "$PIN" --slug "$SLUG" --namespace fortyfive --json
+```
+
+In a terminal, omit `--slug` or open the picker directly. Choose the row,
+review its flags and type `Run`. An empty answer cancels. The picker uses
+the same single-row controller command as `--slug`. Both create a new request.
+
+```bash cli-help="dash grid tui"
+dl dash grid tui "$PIN" --namespace fortyfive
+```
+
+The controller includes the frozen sweep and committed code in the tracked
+host request. The worker verifies the sweep digest and saves its result in
+the shared attempt directory. The controller checks the execution receipt,
+writes native Dash, then verifies metrics, parameters, status and file hashes.
+No worker-side login or job-output upload is required. Keep the printed
+request ID and local attempt directory. With a saved submission, reconnect
+to finish or verify that same attempt. If submission was never acknowledged,
+reconcile the original request before starting another.
+
+```bash cli-help="dash grid reconnect"
+dl dash grid reconnect "$PIN" "$REQUEST_ID" --namespace fortyfive --json
+```
+
 ## Planned experiment sweeps
 
-A planned sweep (configs × seeds, with fresh, resumed and reconnected attempts
-compared one curve per seed in Dash) is set up and launched from Python, so it
-has no `dl` command. The DreamLake Python SDK (`pip install dreamlake`) ships
+The SDK folder workflow groups fresh, resumed and reconnected attempts
+by configuration and seed. The DreamLake Python SDK (`pip install dreamlake`) ships
 the template and a small command line; Dash reads the result from any project
 whose `status` lists the `experiments` capability:
 
