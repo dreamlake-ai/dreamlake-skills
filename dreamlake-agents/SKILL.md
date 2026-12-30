@@ -21,6 +21,7 @@ not deploy the product.
 | Find, add or remove links between saved sessions or agent definitions and project folders or Bindrs | [Organize sessions and agents](actions/associations.md) |
 | Define, edit or link an agent, attach instructions and optional skills | [Author an agent](actions/author.md) |
 | Upload an agent directory (README, prompt entry, skills) or compare its versions | [Upload and review an agent directory](actions/package.md) |
+| Decide which tools an agent needs from its past chats, or why a tool failed or is missing | [Review an agent's tools](actions/review-tools.md) |
 | Publish a draft or activate an older agent release | [Agent releases](actions/releases.md) |
 | Run a command or interactive shell on an enrolled host from the built-in agent | [Remote execution](actions/remote-execution.md) |
 | Discover and execute an operation on a DreamLake resource | [Use resource APIs](actions/resource-api.md) |
