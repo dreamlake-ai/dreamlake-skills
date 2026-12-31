@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/writing.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Writing and formatting
 
@@ -36,8 +36,10 @@ right-aligned with tabular digits. Every kind of marker takes the same width,
 so content starts at the same position in every list, and each nested level
 indents by the same step whatever the kinds: a checkbox takes the marker's
 place, a numbered checklist keeps its number in the marker column with its
-checkbox at the content position, and numbers of three or more digits extend
-to the left. Every list uses one item spacing, even with blank lines between
+checkbox at the content position (or, written `- [ ] 1. item`, shows the
+checkbox first and its ordinal after it: a number, letter, Roman or
+Chinese numeral, or circled number), and numbers of three or more digits
+extend to the left. Every list uses one item spacing, even with blank lines between
 items.
 The source prefix of a list item (`-`, `1.`, `[ ]`) is hidden. A heading's `#`
 or a quote's `>` prefix shows in the left gutter while you edit that line.

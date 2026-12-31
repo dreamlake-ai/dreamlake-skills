@@ -1,10 +1,29 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.225.0 98d0e33f; do not edit -->
 
 # Release notes
+
+## 0.225.0 — Optional tools and local session sync
+
+- The installers and CLI updater handle the CLI alone. Add [official plugins](cli-plugins.md)
+  explicitly. Existing standalone DreamBot and Nymph installations keep their ownership.
+- Login no longer offers compute setup. New [Nymph](https://cli.dreamlake.ai/nymph) enrollments start with
+  Coding Agent history collection off.
+- [Session Sync](https://cli.dreamlake.ai/session-sync) supports local Codex and Claude Code directories,
+  separate grants, full or metadata-only sync, background collection and rollback.
+  Follow the [migration guide](https://docs.dreamlake.ai/session-sync/migration)
+  for an existing collector. Remote `dl sessions sync` still discovers metadata.
+- Memo and Artifact links send metadata only. An older
+  `DREAMLAKE_CONVERSATION_FILE` setting is ignored. For an approved file,
+  use [explicit upload](cli-sessions.md#optional-conversation-upload-0790).
+
+## 0.224.0 — Evidence for reviewing an agent's tools
+
+- `dl agents suggest-tools --evidence <file>` saves the instructions, chats and tool descriptions behind the advice in a private file, for a person or a coding agent to review. See [Suggest tools from past chats](cli-agents.md#suggest-tools-from-past-chats).
 
 ## 0.223.0 — Stages of one session
 
 - TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/live#stages-of-one-session).
+- `dl agents suggest-tools <agent>` compares an agent's tool list with your recent chats and the agent's instructions, and says what to add or check. It saves only with `--apply`. See [Suggest tools from past chats](cli-agents.md#suggest-tools-from-past-chats).
 
 ## 0.222.0 — Chat with one of your agents
 

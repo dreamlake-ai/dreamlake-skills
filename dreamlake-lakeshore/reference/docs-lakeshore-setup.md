@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/setup.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/setup.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Set up Lakeshore
 
@@ -24,10 +24,10 @@ Do this on your laptop and on the machine:
 
 ```bash file="terminal"
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl login --no-nymph
+dl login
 ```
 
-`--no-nymph` leaves out the setup of the worker. Step 3 does that with the right name.
+Login authenticates your user. Register the worker separately in step 3.
 
 ## 2. Connect the service
 
@@ -53,15 +53,17 @@ The token must be allowed to enroll machines. For this and for the rights of tea
 On the machine, as the user that will run the worker:
 
 ```bash file="terminal"
-mkdir -p ~/.local/bin
-curl -fsSL https://dreamlake.ai/dreamlake/nymph/install.sh | bash -s -- --version v0.1.98 --dest ~/.local/bin
+dl install --plugin nymph
 dl nymph setup --name my-team/lab/gpu-node-01 --allow upload
 dl hosts status my-team/lab/gpu-node-01
 ```
 
-The first two commands install the worker program, Nymph. Function runs need version 0.1.89 or newer.
-Name the version as shown: without it, you get an older one. If the machine already has Nymph, check
-`nymph --version` first.
+The first command installs [Nymph](https://cli.dreamlake.ai/nymph).
+Function runs need version 0.1.89 or newer. For an existing worker check
+`dl plugin info nymph` and its service definition before changing anything.
+An externally managed worker keeps its own installer. A new enrollment
+leaves coding history collection off. To save local conversations separately
+see [Session Sync](https://docs.dreamlake.ai/session-sync).
 
 The name is `<namespace>/<group>/<host>`; choose the last two parts yourself. Function runs need
 `--allow upload`. `dl nymph setup` starts the worker as a background service. `dl hosts status`

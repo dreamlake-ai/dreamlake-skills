@@ -1,11 +1,13 @@
-<!-- generated from https://cli.dreamlake.ai/installation.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/installation.md at 0.225.0 98d0e33f; do not edit -->
 
 # Installation
 
-The CLI is a single native binary. There is no runtime to install first,
-and it keeps itself up to date. The same command also installs DreamBot
-(`dreambot`), which signs in with your CLI login; see
-[DreamBot](#dreambot) below, or add `--cli-only` to install the CLI alone.
+The default installer installs the standalone CLI. It needs no Node or
+Python runtime. Use [official plugins](cli-plugins.md) to add Nymph, Session Sync
+or DreamBot independently. Login and CLI updates leave optional tools alone.
+The compatibility switches `--cli-only`, `-CliOnly` and
+`DREAMLAKE_INSTALL_CLI_ONLY=1` still work. Untargeted installer reruns
+preserve a managed CLI's channel and pin.
 
 **macOS, Linux, WSL:**
 
@@ -29,13 +31,15 @@ dl --version
 
 ## DreamBot
 
-> **Note:** The installers published with this CLI version install DreamBot by default.
-> Installers from earlier CLI releases install only the CLI and reject
-> `--cli-only`; `DREAMLAKE_INSTALL_CLI_ONLY=1` works with both.
+```bash cli-help="dreambot"
+dl install --plugin dreambot
+dl dreambot --version
+dreambot --help
+```
 
-By default the installer places the CLI (`dl`, `dreamlake`) and then DreamBot
-(`dreambot`) into `~/.local/bin`. DreamBot is a native binary too: it needs
-no Node or other runtime.
+An existing standalone executable keeps its configuration and update
+mechanism. Check `dl plugin info dreambot --json`. For a managed copy use
+`dl plugin update dreambot`.
 
 - **One login.** DreamBot uses your DreamLake CLI login and profiles; there is
   no separate DreamBot account. Run `dl login`, then `dreambot`. When you are
@@ -51,98 +55,27 @@ no Node or other runtime.
   accept a request answers `delegate_tasks_unsupported` or
   `report_unsupported`, and nothing is sent. See
   [Call DreamBot from Claude Code, Codex and agy](https://docs.dreamlake.ai/agents/dreambot-local-agents).
-- **CLI only.** Add `--cli-only` (PowerShell: `-CliOnly`, or set
-  `DREAMLAKE_INSTALL_CLI_ONLY=1`) to skip DreamBot. The installer remembers
-  the choice in `~/.dreamlake/cli-only`, so later updates do not add DreamBot
-  either; running the default install command again removes that file:
-
-  ```bash file="terminal"
-  curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s -- --cli-only
-  ```
-
-  ```powershell file="terminal"
-  & ([scriptblock]::Create((irm https://dl.dreamlake.ai/install.ps1))) -CliOnly
-  ```
-
-  Installers before CLI 0.212.0 did not record this choice, so an update adds
-  DreamBot to those installs as well. To prevent it, create the empty file
-  `~/.dreamlake/cli-only` before you update.
-
-- **Add DreamBot later.** Run the default install command again. An
-  installed CLI is kept exactly as it is — its version, channel, and pin do
-  not change. A target (`stable`, `latest`, or a version), `--cli-only`, or
-  `--with-nymph` reinstalls the CLI as before.
-- **Added by CLI updates when missing.** With CLI 0.212.0 or later, when
-  DreamBot is not installed at all, `dl self-update` installs it — also when
-  the CLI is already up to date or pinned — and so does the background
-  updater, from the first command run after any CLI update (including an
-  update made by an older CLI). It installs the newest DreamBot on the CLI's
-  saved channel (`latest` or `stable`), verified against the release's
-  SHA-256, and never changes the CLI's version, channel or pin. It is skipped
-  for CLI-only installs (above), when any `dreambot` already exists (in
-  `~/.local/bin`, anywhere on `PATH`, or a DreamBot install record), for npm
-  installs, and with `DREAMLAKE_DISABLE_UPDATES`; the background part also
-  respects `DREAMLAKE_DISABLE_AUTOUPDATER` and pins. A leftover that does not
-  run (a broken `~/.local/bin/dreambot`, or an install record without it) is
-  never overwritten: `dl self-update` and `dl self-update --status` say how to
-  repair it. If installing fails, the CLI update still succeeds; the
-  background tries again after 1, 4, 24 and 24 hours and then stops until
-  `dl self-update`. On Windows only `dl self-update` installs it; other
-  commands print `Add it with: dl self-update`.
-  If you remove DreamBot after an update added it, the background does not put
-  it back. To keep `dl self-update` from doing so as well, create the empty file
-  `~/.dreamlake/cli-only`.
-- **Separate updates.** Once installed, DreamBot has its own versions,
-  release channel, and updates: `dreambot --version`,
-  `dreambot self-update [latest|stable|VERSION]`,
-  `dreambot self-update --rollback`, and `dreambot self-update --status`.
-  `dl self-update` never upgrades, downgrades or removes an installed
-  DreamBot, and DreamBot never changes the CLI. A channel passed to the
-  installer (`stable`, `latest`) also applies to DreamBot; a CLI version
-  number does not.
-- **Existing `dreambot`.** If `~/.local/bin/dreambot` exists and was not
-  created by the installer (a development link or wrapper, for example), it
-  is left unchanged and the installer explains how to switch over.
-- **Failures keep the CLI.** If the CLI installs but DreamBot does not (no
-  build for the platform, a download or checksum failure, or an existing
-  `dreambot`), the CLI and your login are unaffected; the installer prints the
-  reason and the fix and exits with status 3. Rerun it to retry, or use
-  `--cli-only`.
-- Builds: macOS (Apple Silicon and Intel), Linux x86-64 and arm64 (glibc and
-  musl), and Windows x64. Windows on Arm installs the x64 build. On musl Linux
-  (such as Alpine), DreamBot needs `libstdc++` and `libgcc`
-  (`apk add libstdc++ libgcc`).
+- On musl Linux, install `libstdc++` and `libgcc` first. The native Windows
+  plugin is built for x64.
 
 ## Installing Nymph with the CLI
 
-> **Note:** `--with-nymph` requires CLI 0.134.0 or later. Earlier releases reject the flag.
+Run `dl install --plugin nymph`, then review [Nymph setup](https://cli.dreamlake.ai/nymph) when
+ready to register a computer. The compatibility flag `dl install --with-nymph`
+and the shell installer's `--with-nymph` perform a native CLI install and
+request the same plugin. They preserve an independent binary. If plugin
+installation fails after the CLI succeeds, retry the plugin on its own.
 
-By default the installer does not install Nymph. Add `--with-nymph` to also
-install the Nymph binary into `~/.local/bin` as the current user:
+## Installing Session Sync
 
 ```bash file="terminal"
-curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s -- --with-nymph
-curl -fsSL https://dl.dreamlake.ai/install.sh | bash -s -- 0.130.0 --with-nymph
+dl install --plugin ss
+dl ss scan
 ```
 
-An installed or downloaded binary accepts the same flag: `dl install --with-nymph`.
-
-- If a `nymph` executable is already on PATH or in `~/.local/bin`, it is reused
-  as-is and not upgraded.
-- Otherwise the CLI runs Nymph's official installer
-  (`https://dreamlake.ai/dreamlake/nymph/install.sh`) in a temporary directory
-  under `~/.local/bin`, then adds `nymph` without replacing a file another
-  process created in the meantime. It never uses `sudo`.
-- Nymph is not configured, started, or enrolled, and no login is required. To
-  enable the background service later, run `dl login`, then `dl nymph setup`.
-- The CLI version, channel, pin, and update behavior are the same as without
-  the flag. `dl self-update` never installs or upgrades Nymph.
-- Supported: macOS on Apple Silicon and glibc Linux x86-64 / arm64, including
-  WSL. Intel macOS, musl Linux (such as Alpine), and native Windows report an
-  error before anything is installed; install without the flag to get the CLI
-  only.
-- If the CLI installs but Nymph fails, the command exits non-zero with the
-  reason. Re-run the same command to retry.
+This installs the standalone tool and scans locally. Review [Session Sync](https://cli.dreamlake.ai/session-sync)
+before authorizing uploads. For an existing Nymph collector, start with
+the [migration guide](https://docs.dreamlake.ai/session-sync/migration).
 
 ## The `dl` and `dlb` commands
 
@@ -211,7 +144,8 @@ causes `EEXIST`; resolve that conflict instead of using `--force`. Commands
 elsewhere on PATH and shell aliases/functions still follow shell precedence.
 No npm install scripts or shell startup edits are needed for `dl`.
 
-The npm package never installs Nymph and has no install lifecycle scripts.
+The npm package has no install lifecycle scripts and adds no optional tools.
+Use `dl install --plugin NAME` to install a plugin without changing the CLI.
 `dl install --with-nymph` run from an npm copy creates a separate native CLI
 install under `~/.local` and installs Nymph there too. Run it only when you want
 that native install.
@@ -235,8 +169,8 @@ Everything lands under `$HOME` — no `sudo`, nothing system-wide:
 | `~/.local/bin/dl` | symlink to `dreamlake` (`dl.exe`, a managed copy, on Windows); omitted if a foreign command conflicts |
 | `~/.local/bin/dlb` | bundle shortcut (symlink on POSIX, managed `dlb.exe` copy on Windows); omitted if a foreign command conflicts |
 | `~/.dreamlake/settings.yml` | release channel, and a version pin if set |
-| `~/.dreamlake/cli-only` | only for a CLI-only install: updates do not add DreamBot |
-| `~/.local/state/dreamlake/update.json` | when the last update check ran, and the last attempt to add DreamBot |
+| `~/.dreamlake/plugins/` | optional managed releases and manifests after explicit installation |
+| `~/.local/state/dreamlake/update.json` | when the last CLI update check ran |
 
 (`~/.dreamlake` also holds your logins — `tokens.json`, `config.json`, and
 the per-environment cache `auth.yml`, all chmod 600 and shared with the
@@ -300,6 +234,8 @@ dl install
 dl install stable --no-modify-path
 # Also install the Nymph binary when missing; Nymph is not configured or started.
 dl install --with-nymph
+# Install only one optional tool.
+dl install --plugin ss
 ```
 
 The installer cannot change its parent shell's environment. Open a new terminal
@@ -340,15 +276,20 @@ shell configuration or SSH daemon settings are changed.
 
 ## Updates
 
+Older native releases can still add DreamBot during **their own** update.
+When moving from one of those releases, set `DREAMLAKE_INSTALL_CLI_ONLY=1`
+before invoking the old binary. Verify the active version and channel.
+Use `dl plugin update NAME` for an optional tool.
+
 At most once every four hours, a command may start a short detached
 background process that installs any newer release; it takes effect on your
 next command.
 
 ```bash file="terminal"
-dl self-update                  # update now; also installs DreamBot if missing
+dl self-update                  # update the CLI now
 dl self-update 0.3.0            # pin to an exact version
 dl self-update channel stable   # switch channel (also unpins)
-dl self-update --status         # version, channel, pin, last check, DreamBot
+dl self-update --status         # version, channel, pin and last check
 ```
 
 Installing an exact version **pins** it — auto-update stays paused until you
@@ -423,27 +364,28 @@ for name in dl dlb; do
     fi
 done
 rm -f  ~/.local/bin/dreamlake
-rm -rf ~/.local/share/dreamlake ~/.local/state/dreamlake ~/.dreamlake
+# Keep shared credentials, worker versions, enrollment state and plugins.
+# Remove only the verified CLI versions when no other process uses them.
 ```
 
 On Windows, close running CLI processes, then remove `dreamlake.exe` and the
 DreamLake-owned `dl.exe` and `dlb.exe` from `$HOME\.local\bin`, plus the
-DreamLake data and state directories listed above. Preserve any executable the
+unused CLI versions in the installation data directory. Preserve any executable the
 installer reported as a conflict. For npm installs use the npm uninstall command above;
 for a source link use `pnpm remove --global @dreamlake/dreamlake-cli`.
 
-(`~/.dreamlake` holds saved logins, settings, and resumable-upload state —
-note the Python SDK reads its credentials from there too.) On a machine
-that ran a ≤ 0.4.x CLI, add `rm -rf ~/.config/dreamlake` for its old
-location. For every version, remove the `# added by the dreamlake installer`
+Keep `~/.dreamlake` and `~/.local/state/dreamlake`. They can hold shared
+SDK logins, managed tool state, host identities, migration backups and
+upload progress. Keep the worker binaries for any existing deployments.
+For every version, remove the `# added by the dreamlake installer`
 blocks from the startup files listed above, or remove Fish's
 `conf.d/dreamlake-path.fish` if it contains only the installer block. Keep any
 user additions and other tools' PATH setup. On Windows remove the installer
 entry from your user PATH if no other program uses it.
 
-Removing the CLI leaves Nymph alone. A `~/.local/bin/nymph` placed by
-`--with-nymph` is a separate program. Remove it yourself only if no Nymph
-service you set up still uses it.
+Remove optional tools [individually](cli-plugins.md#remove-one-tool) before
+removing the CLI if you no longer need them. Uninstalling the CLI does
+not revoke source credentials or unregister a node.
 
 ## Next
 

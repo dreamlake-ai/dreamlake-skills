@@ -1,6 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions.md at 0.225.0 98d0e33f; do not edit -->
 
 # Terminal sessions
+
+## Choose how to collect a session
+
+| Goal | Command |
+| --- | --- |
+| Browse saved sessions | `dl sessions list`, `show` or `search` |
+| Register remote metadata | `dl sessions sync --target TARGET_ID` or `dl sessions sync --all` |
+| Upload a deliberately selected conversation file | `dl sessions upload-conversation` |
+| Scan local history without uploading | [`dl ss scan`](https://cli.dreamlake.ai/session-sync#scan-locally) |
+| Continuously sync approved local directories | [`dl ss setup` and `dl ss start`](https://cli.dreamlake.ai/session-sync) |
+
+Linking an existing session to a resource does not authorize collection.
+Remote discovery remains metadata-only. A local sync can include conversations
+only within an approved source's scope.
 
 Use [folder and Bindr links](https://cli.dreamlake.ai/projects#link-sessions-and-agents-to-folders-and-bindrs)
 to file a reference to a saved session without opening it or sharing history.
@@ -701,17 +715,18 @@ attachments and private reasoning blocks are not imported. No home-directory
 scan or credential/configuration upload occurs. Review the selected file: its
 text becomes readable to people who can already read that saved session.
 
-For an opted-in workflow, set `DREAMLAKE_CONVERSATION_FILE` to that exact export
-path. Successful memo and artifact writes then affiliate the session and upload
-its conversation snapshot. `DREAMLAKE_SESSION_AFFILIATION=0` disables both automatic
-operations. Without the file setting, uploads remain metadata-only. This does not
-extend auto-affiliation to resource kinds beyond memos and artifacts.
+**From CLI 0.225.0, linking a resource sends metadata only.** An inherited
+`DREAMLAKE_CONVERSATION_FILE` is ignored. Scripts that previously sent a
+snapshot after a Memo or Artifact write must use the explicit command above
+with the approved session and file. A file export grants no authority to
+collect other conversations. `DREAMLAKE_SESSION_AFFILIATION=0` still
+disables automatic affiliation.
 
-The automatic path retains its combined three-second deadline and no retry;
-archive or metadata failures warn while preserving successful content writes.
-Retry only `sessions upload-conversation` or `sessions link`, never the original
-content upload. Standalone archive uploads have normal bounded API deadlines and
-require owner access. Concurrent replacements fail with a revision conflict.
+If a link fails after a successful write, retry only `dl sessions link`.
+For an interrupted, separately authorized export check the current revision
+before retrying `dl sessions upload-conversation`. Preserve the successful
+content write. Archive replacement requires owner access and concurrent
+replacements fail with a revision conflict.
 
 Exports are limited to a 256 MiB file, 32 MiB for one record (or a whole DreamLake
 JSON file), and 8 MiB of extracted conversation with at most 20,000 messages.

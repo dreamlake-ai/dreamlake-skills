@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Live Workflows
 
@@ -420,3 +420,38 @@ One session holds 500 nodes, 2,000 connections, the last 200 messages and 8 MB
 without images. Images and GLB layers are limited to 4 MB each and MP4 files
 to 32 MB. A node retains at most 400 residual samples. Use the same step
 number to add metrics to an existing frame.
+
+### Calls and programs in live events
+
+A `tool` node records a call. Set `of` to the agent or stage that made it.
+Use `agent` for the agent a call spawned and `runs` for a `udf` node
+representing one program invocation. A UDF's `source` is a filename.
+On an output, `madeBy` identifies the successful call that wrote it.
+Send each target in the same batch as the reference or in an earlier batch.
+Removing an agent removes its calls. Removing a target clears optional links.
+
+Record call input and output only with consent. Redact both before sending
+and shorten each to 4,000 characters. A denied call has no output, exit
+code or program run. A stopped call can keep partial output. Anyone with
+read access to the workflow can read stored events, even after a node
+leaves the snapshot.
+
+A batch accepts up to 256 events and 1 MiB. The snapshot keeps up to 300
+calls within the 500 nodes. Other nodes take priority. When space runs
+out, the server removes finished calls first, then working calls, then
+calls with `error` status. Within each group the oldest call goes first,
+using `start` when present and creation time otherwise.
+
+The server remembers the most recently discarded call IDs, up to 2,000
+IDs or 64 KiB within the 8 MiB session limit. It ignores updates and
+resends for those IDs and clears links to them. An output keeps its
+content even when its `madeBy` link is cleared.
+
+Once older IDs fall off the list, the server also ignores updates without
+`kind` for missing nodes and clears unresolved `madeBy`, `runs` and `agent`
+links. A full resend of a forgotten call goes through the capacity check
+again. At that point an incoming call can displace an existing call
+only if it is at least as new. Use a fresh ID for each new call and
+preserve `start` on resends.
+Request Markdown can exceed 4,000 characters within the batch and session
+limits.

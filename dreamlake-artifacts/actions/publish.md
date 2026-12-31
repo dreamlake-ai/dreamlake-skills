@@ -12,6 +12,12 @@ Use the required `dreamlake-cli` skill for installation/authentication; check
 intended namespace, existing ID, metadata and access policy. Use a new ID only
 for a separate artifact. Apply [author](author.md) before publishing new content.
 
+After publishing, verify any contributing session against the exact
+artifact ID and version. Use the session-links action of `dreamlake-cli`
+to read back the association and repair only a missing link. Preserve
+visibility, prior links and the successful content write. Neither a
+publication nor an association grants permission to sync conversation text.
+
 ## Tag a guide or update existing tags
 
 Check `dl artifact push --help` and `dl artifact meta set --help` for tag support.

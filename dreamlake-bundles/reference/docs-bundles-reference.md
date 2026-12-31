@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Bundles Reference
 
@@ -107,7 +107,7 @@ Declare an entry in the `entries` map of the root manifest or as `entries/<name>
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | string, required | `robot`, `part`, `entity`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, or `solver`. |
+| `kind` | string, required | `robot`, `part`, `entity`, `scene`, `env`, `env-set`, `sensor`, `task`, `sim`, `backend`, `physics`, `render`, `solver`, or `policy`. Use `policy` for a component that chooses actions from observations. The kind alone grants no execution rights and does not protect files included in a public bundle. |
 | `title` | string | Display title. |
 | `derivedFrom` | string | Canonical source in this snapshot, such as `#arm`. Omit it on the source. It does not add files to a pull. [Group exports](docs-bundles-publish.md#group-exports-with-their-source) |
 | `description` | string | Description. Search reads it. |
@@ -132,6 +132,23 @@ Changing the pointer changes the export manifest. Editing the source alone
 leaves an independent export’s effective hash unchanged. Use `deps` when
 the export needs source files at runtime. Rebuild exports when you change
 their inputs.
+
+### Simulators and policies
+
+A bundle can contain several entry kinds. Use `robot` for the robot, including inverse kinematics and low-level control. Use `sim` for a simulator and `physics` for its dynamics and numerical solvers. Use `policy` for the component that selects actions and `task` for the scenario and goals. Give components separate bundles when they need independent versions or different access permissions.
+
+This towel-loading catalog describes a simulator and a policy that depends on it. Neither entry selects files.
+
+```json
+{
+  "entries": {
+    "workcell": { "kind": "sim", "uses": [] },
+    "expert": { "kind": "policy", "uses": [], "deps": { "#workcell": {} } }
+  }
+}
+```
+
+`uses` controls which files an entry pull includes. Anyone with access to the whole bundle can still pull all its files. Keep private weights, source code and service credentials outside public bundles. Listing a policy does not start a service or authorize a caller to run it.
 
 ### Physical properties
 

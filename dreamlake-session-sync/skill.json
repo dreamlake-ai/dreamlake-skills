@@ -1,0 +1,14 @@
+{
+  "name": "dreamlake-session-sync",
+  "description": "Inspect local Codex or Claude Code history, authorize and verify DreamLake Session Sync, manage sources and the watcher, recover transfers or migrate a Nymph collector.",
+  "requires": [
+    "dreamlake-cli"
+  ],
+  "docs": [
+    "https://cli.dreamlake.ai/plugins",
+    "https://cli.dreamlake.ai/session-sync",
+    "https://docs.dreamlake.ai/session-sync",
+    "https://docs.dreamlake.ai/session-sync/migration"
+  ],
+  "tools": null
+}

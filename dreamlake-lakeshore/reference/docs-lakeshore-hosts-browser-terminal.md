@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Browser terminal
 
@@ -1193,41 +1193,27 @@ discovering sessions after upgrading. Nymph does not rewrite configuration
 files, and an explicit `enabled = true` keeps discovery on. See
 [host testing](https://docs.dreamlake.ai/lakeshore/hosts/testing) for the related job output setting.
 
-**New enrollments (CLI 0.135.0 or later):** a fresh `dl hosts enroll`
-(`--local` or `--ssh`) and a fresh `dl nymph setup` write
-`[sessions] enabled = true` into the daemon configuration they create, when
-the installed Nymph is 0.1.32 or later. Older Nymph gets no default. Existing
-machines keep their settings: re-enrolling or re-running setup preserves an
-explicit `enabled = false`, a missing `[sessions]` table (discovery stays off)
-and any session options already configured. When a `[sessions]` table cannot be
-kept exactly, or the installed Nymph rejects it, enrollment stops before
-rewriting the service configuration. It also stops rather than replace a local
-access policy: `dl hosts enroll` does not re-enroll a machine set up with
-`dl nymph setup`, and `dl nymph setup` does not re-enroll one whose
-`access_file` points anywhere other than that enrollment's own `access.json`.
-See [Agent session metadata](https://cli.dreamlake.ai/host-enrollment#agent-session-metadata)
-in the CLI guide. To turn discovery on for an existing machine, add the setting
-yourself and restart the daemon.
+**New enrollments with CLI 0.225.0 or later.** Fresh `dl hosts enroll`
+(local or SSH) and `dl nymph setup` leave coding history collection off.
+New configurations write `[sessions] enabled = false` when supported.
+Re-enrollment keeps explicit choices, an absent table and existing
+options. Enrollment stops if it cannot preserve the settings or the
+local access policy. Use the original enrollment method for that machine.
+See [Agent session metadata](https://cli.dreamlake.ai/host-enrollment#agent-session-metadata).
 
-**New AWS machines with automatic registration:** an EC2 instance launched
-with `--host-name`, which registers itself through cloud-init (see
-[service accounts](https://docs.dreamlake.ai/lakeshore/service-accounts)), installs the Nymph release
-pinned by the DreamLake installation (v0.1.43 in production). With v0.1.43 or
-later it writes `[sessions] enabled = true`, with `api_origin` set to that
-installation's API, when it first creates its configuration. A bootstrap retry
-reuses the existing configuration instead of rewriting it, so owner changes to
-`[sessions]` or `access_file` survive, and a configuration bound to another
-server, namespace or machine stops the bootstrap. Instances that are already
-running, and machines installed any other way, are never changed automatically.
+**New AWS machines with automatic registration.** An instance registered by
+[cloud-init](https://docs.dreamlake.ai/lakeshore/service-accounts) uses the pinned Nymph release and
+leaves history collection off on first configuration. Retries reuse the
+existing configuration and refuse a different server, namespace or machine.
 
-The setting turns on automatic session discovery, which sends session metadata
-and never uploads transcripts automatically. No Nymph code change is involved.
-Without `api_origin`, only the production control plane has a default
-destination. Where a local [upload policy](docs-lakeshore-hosts-nymph-permissions.md)
-exists, it still wins: while its `upload` is `false`, which is how
-`dl nymph setup` creates it, no session metadata is sent. Sessions are
-registered only after the daemon confirms its enrollment through the signed
-handshake. Updating the CLI does not change machines that are already enrolled.
+**Earlier collectors.** Older installers could turn on metadata discovery.
+Existing deployments keep that choice. The local
+[upload policy](docs-lakeshore-hosts-nymph-permissions.md) still applies. Metadata
+reporting requires a confirmed signed enrollment. Without `api_origin`, only
+the production control plane has a default destination. Updating the CLI
+does not change an enrolled machine. Use the
+[migration guide](https://docs.dreamlake.ai/session-sync/migration) to move an existing collector,
+or [Session Sync](https://docs.dreamlake.ai/session-sync) to authorize new local sources.
 
 With **nymph 0.1.29 or later**, session discovery enabled and the matching
 product API on an enrolled machine, new local Codex
@@ -1592,9 +1578,11 @@ links; a link is not an independently verified authorship claim. Reading a memo
 or mentioning another memo does not invent a contributing session. Older memos
 can have no recorded session history.
 
-CLI 0.79.0+ `sessions upload-conversation` accepts an explicitly selected native
-Codex/Claude export; `DREAMLAKE_CONVERSATION_FILE` opts successful Memo and artifact
-writes into snapshots. Without that setting, uploads carry session metadata only.
+Use `dl sessions upload-conversation` for an explicitly selected Codex or
+Claude Code export. From CLI 0.225.0, Memo and Artifact links carry only
+metadata. Older scripts that set `DREAMLAKE_CONVERSATION_FILE` need a
+separate, authorized upload step. Use [Session Sync](https://docs.dreamlake.ai/session-sync) for
+independently approved collection.
 See [CLI session archives](https://cli.dreamlake.ai/sessions/#optional-conversation-upload-0790).
 
 An explicit conversation upload stores readable text separately from the saved

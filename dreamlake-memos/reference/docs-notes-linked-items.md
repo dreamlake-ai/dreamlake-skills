@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/linked-items.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Linked memo items
 
@@ -92,8 +92,8 @@ someone keeps the same composer and transcript.
 
 In the chat composer, type `@` to search people and common sources: Memos,
 Artifacts and Bindrs. Choose **Source types…** to narrow the search to one kind,
-including Assets, Bundles, 3D previews, Tasks, agent definitions, Benchmarks
-or Evaluations. Project-scoped Assets require a Project context. Memo files
+including Assets, Bundles, 3D previews, Tasks, agent definitions, Benchmarks,
+Evaluations or Sources. Project-scoped Assets require a Project context. Memo files
 and comments are relative to their owning Memo and are not offered in this
 picker.
 
@@ -115,6 +115,8 @@ addresses you can open.
 :agent[acme-robotics/507f1f77bcf86cd799439012]
 :benchmark[acme-robotics/checks@v1.2.0#sort]
 :eval[acme-robotics/10a00000-0000-4000-8000-000000000001]
+:workflow[acme-robotics/lift-review]
+:source[acme-robotics/lift-tests]
 ```
 
 - **Task** opens the [Task in its Project](#task-references).
@@ -127,6 +129,9 @@ addresses you can open.
   run on the Evaluations page, use the full installation and job ID pair,
   for example `:eval[acme-robotics/12345-987654321]`. The picker writes
   `:eval`. The app also reads `:evaluation` and preserves that spelling.
+- **Workflow** opens the [workflow](https://docs.dreamlake.ai/workflows) by its name.
+- **Source** opens the [Source](https://docs.dreamlake.ai/sources), or a
+  [file or folder in it](#source-references).
 
 The source contains the address. Each reader needs access before a title or
 link appears. Missing and inaccessible targets show **Unavailable**. Code
@@ -159,6 +164,28 @@ Mapped HTML from the Memo API carries the source range and Task address
 as an unresolved badge. The browser reads the title from the authorized Task API.
 
 You can also [copy a reference with the CLI](https://cli.dreamlake.ai/tasks/#copy-a-task-reference-for-a-memo).
+
+## Source references
+
+`:source[...]` refers to a [Source](https://docs.dreamlake.ai/sources), or to one file or folder in it.
+Write the path after `#`. A folder ends with a slash.
+
+```markdown
+:source[acme-robotics/lift-tests]
+:source[acme-robotics/lift-tests#trial-1/]
+:source[acme-robotics/lift-tests#trial-1/lift.mp4]
+```
+
+Write the path as it is, with its spaces and without percent codes. Put a
+backslash before `[`, `]` and `\`. A path that starts with a slash or contains
+`..` stays literal text, and so does a name with capital letters.
+
+The badge shows the name of the file, the folder or the Source after DreamLake
+checks your access to the Source. Otherwise it reads **Unavailable source** and
+shows no name. DreamLake does not check that the file is still there: open the
+badge to see it. The picker finds Sources; add the path yourself.
+
+To show a file attached to the memo, use [`:file[...]`](https://docs.dreamlake.ai/memos/files).
 
 ## Bundles
 

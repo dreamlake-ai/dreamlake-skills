@@ -18,6 +18,9 @@ Designing and publishing are separate user requests: generate when asked to
 design, push only when asked to publish. Never silently publish to the personal
 namespace because `--namespace` was omitted.
 
+For SDK-only integrations, verify the documented SDK surface before acting.
+Report unsupported operations without switching to the CLI or inventing methods.
+
 ## Assets
 
 - `assets/schema.json` — the WorkflowSpec v1 JSON Schema (the machine

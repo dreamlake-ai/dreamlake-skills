@@ -5,162 +5,162 @@
       {
         "url": "https://docs.dreamlake.ai/artifacts",
         "file": "reference/docs-artifacts.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "6e0830543f7049208423cd9442cdeca1b90a95cda65915db181aec36c86c57b8",
-        "sha256": "643d90ae63e86a0a8b8901ddd2dccb8fd38404ae2a2d29ddc510b5cb6c6b288c"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "53044a61272c5a302684d26f0e7e4912f6db4230c6aa7be86b67214fece09a95",
+        "sha256": "bd1028f9a5f7d1d88bfd22ddd5e87852ddf141eb3601760f43394b252e631d30"
       },
       {
         "url": "https://cli.dreamlake.ai/artifacts",
         "file": "reference/cli-artifacts.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "b77faa77877c685e4c579ce227279c98760463b36e705c0d8956568ad5906ca0",
-        "sha256": "c3b41f5b29e4bc9861b76363d25ac09a520a61d9949a48dab855c682437bc0b4"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "241a08fea62f9923ef45bbd6b03e74e5c7a4b57114f9b15722d1ab83bbddc2c4",
+        "sha256": "5a9c7093702dda6e0298426ba872530ee6f028e7f70fd5c1b928204260686ebd"
       },
       {
         "url": "https://cli.dreamlake.ai/projects",
         "file": "reference/cli-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f8231890af8cdab44302f3fa5f25346a5e53af501e998cf18f2ccae7024fc6a9",
-        "sha256": "71b498b66eb2aff16c1c7f2c77b9985f8247e89950befa603c58d6d1e185f765"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4562251e85fe594921f3698041f99c843ea383467a6cca5ddeb0961ad0eae99e",
+        "sha256": "c0acda6a21b53443af1d1e67feebc8e44ef8803a84c8aee0c8d8623ae4ada44a"
       }
     ],
     "dreamlake-agents": [
       {
         "url": "https://docs.dreamlake.ai/agents/authoring",
         "file": "reference/docs-agents-authoring.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "79dddfb2af06665581da314061fe118924c888e6a99ad5cc2d9946e74bf199ee",
-        "sha256": "d525811c65b1b7c1129055c16eb709ec4b5fa7970c8f897eae3289d345f672a1"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "cddc2ef4f125cae374b6569ff715e44a05b16f601123596678d4dc4008743593",
+        "sha256": "1491ffd1d9fef7d9f4bd410d35bd8c5bef4847992ce4883ddab2c8ef2a76881d"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/assistant-connections",
         "file": "reference/docs-agents-assistant-connections.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f38dfe392826517c91e650da642e59a3029fc554838cbaf22717017e446fc252",
-        "sha256": "2cff5e8beeb3741aded305d912f9fa06b27647263e76bd3949153a86f6b4290e"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4bc03581abde8381d7efd09f52698b69ac32cc6e0c5f7ec9b9a955808db4aba4",
+        "sha256": "a0d844108a3c762b26c30be1869d08e9887ad2d567af3dcbecf5066ba3835026"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/live-thread-layout",
         "file": "reference/docs-agents-live-thread-layout.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "15433e708b490f34c1b1026ab1c555a4e8e3860fafb86ec2f6989d3c6a3aee53",
-        "sha256": "b13fe2ebe63e08f4ab40e831a327bc2f6bd0ffdf80ad88435f50268dbb664e30"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "b0692533c846a96448b48a232e1a3689ce07f5b64ffbda0e6cd78be5244ecb77",
+        "sha256": "4668bd10af26696af0e54eda2b24cb188b54c7310c6df39d8274b988770e9d36"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/resource-tools",
         "file": "reference/docs-agents-resource-tools.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "fd2e0997ab291625423922842d06c837e59e2954347a00d57aa0e313a234e8eb",
-        "sha256": "decb1a4ddc121de068e5b731aa1a990fe3c3de82d6e71c41c1f0ec4cd4aa6a6b"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "bfb8d8d844561d3ff4a7118601aa976f75d925855576cfa15d5e4ef62aed73b3",
+        "sha256": "849c3fa0d450cf2b750a92eeeed981f53fe0701968811be0f3ca97839592c580"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/dreambot-local-agents",
         "file": "reference/docs-agents-dreambot-local-agents.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0a9f253de39c031da43a9f0472874367eca532810dbaa0193aaa360637c4f550",
-        "sha256": "3e546607eab239f598800c596b0db6ee0c58b6fbcd47a3f7c250db529b31d156"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "f9ee055610691c652fc870152ca68581cf714fff528441b7c02ab052b3da770b",
+        "sha256": "5dcaf0759eca056db92a1c85569ef3e2b256ddd5c6460f9fb8aa92d9bd4f3eb0"
       },
       {
         "url": "https://cli.dreamlake.ai/agents",
         "file": "reference/cli-agents.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8452f22725dd8c2febf0ec2e3ca033c7bfab62e125cc0e60dc463246a6c90415",
-        "sha256": "5e53b4e39cf3a14a3b2277f2245a1096df34b282681ab85abab848a9f047565d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "8d12db15c7e3cdcc3a27d46e48dda9211a072cc7d2d9d61176f5bb9c3df4dc58",
+        "sha256": "722c61e623351f44e19cc13563b7f6ab2acb8b6f5f1959dcd7e708e5d0af8dc8"
       },
       {
         "url": "https://cli.dreamlake.ai/apps",
         "file": "reference/cli-apps.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f547f3b070fa4f6bf5906af37f1be0a050d7556d121d894f0c857c940003d358",
-        "sha256": "c7f17197211eed59837f7374eeaf043e5f0a4bed7bd944351e6649c349903d4c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "cd56745d1554d42ff0cb728299d092a20787649fc7f7a49e956e3cd8ae80cbfc",
+        "sha256": "16a5fff4a6023d1a8712a860c7a5c56137ea55e0585479955b878f50c2715873"
       },
       {
         "url": "https://cli.dreamlake.ai/runnable-api",
         "file": "reference/cli-runnable-api.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "04c5400347a2145ffc4aa0c69ab88ecc00f49e879bbaacd4373b4e8f4c6b7729",
-        "sha256": "14c4f333de34a2494aebf2e12022d31ff8873f5d60e19cc8060f80e49ad15cc5"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "c1adb0bcdca0bcc2ec4961f6ea4087a5bf42cdc4a4ee99df03fa3daad468060d",
+        "sha256": "e3003abe0c4f9846e196a6ce0260b0117301e03453d6c13c1f1eccc3dbdbd1fd"
       }
     ],
     "dreamlake-annotations": [
       {
         "url": "https://docs.dreamlake.ai/annotations",
         "file": "reference/docs-annotations.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "af9d5b53ab035905c6129fdf1cb45e211ec0c5e3dd565b8424113b9a8dedf18a",
-        "sha256": "23e11cfe14335220e81f6908b9f90820fd1a360fa885510cfd8cf5dfa2a41991"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "e4260b85263458396e775f632fdd26413c3c3838c77ddffe03e96bf23adc5f15",
+        "sha256": "7b1ce94500090a2bb5f9def2a4eb37987c6b9d19d078d7733fdffeae4e2c4ddc"
       },
       {
         "url": "https://docs.dreamlake.ai/annotations/reference",
         "file": "reference/docs-annotations-reference.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "bcbaeb3c733c2dcbddbf97b03e5b7bee1d98936046468c10a7ac59ceba7c051d",
-        "sha256": "50fa3ddb3761b9832716708df87cdd76dfa4fc6d0d5106c6714f8bf67c53baeb"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "9eef1aef59d88b3ab341f7b8be52b6aca4f5dd4e84d2898dd5eb8b584a90b38d",
+        "sha256": "0e5bd19b8242ba6600af688049a115cd93447e81bb1cbcf067568b9fe3bb7779"
       },
       {
         "url": "https://docs.dreamlake.ai/workspaces",
         "file": "reference/docs-workspaces.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "346f70092d7fc799b4ce4e91130235ce41b6b43429f74678b683031306bbee39",
-        "sha256": "ce6417b50754274d924b50e0ffc76e7080a712e8b13caf6bd64432a10c12aefa"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4167926f1affef2247464f3d94304ad4f92ca5f205c72f78864388ceb4069304",
+        "sha256": "bb02c927bfc1043636372e6c2bd76f9d2de7630941f93c3e9a2648e1e26fbfb4"
       },
       {
         "url": "https://docs.dreamlake.ai/dev/notes/project-resource-sharing",
         "file": "reference/docs-dev-notes-project-resource-sharing.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "d4f60a5a8a025d9e413d649cc22c31db6bb2ad8dee0d4021a03764b1a90eafd0",
-        "sha256": "e35ffda833743585129c52a968aacdaacd8e0e801627becfec6134a000859e8a"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "8f8d914821d05fa156bfde807de0112255ce3252fbc6586d2eb325ea1ca62139",
+        "sha256": "e050056b7b26c6fed346c57a90f8fbe4f4c857267dfab0a254d8fc4ee65dca72"
       },
       {
         "url": "https://docs.dreamlake.ai/api/project-queries",
         "file": "reference/docs-api-project-queries.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "62ecae2bc00dc9e0a2bbd7a3dc078f8e2ec59bec9da286e915dffc5e40a0ffaf",
-        "sha256": "7eef9a1b92265f8e815d0af4e2425babadbb73639d3ff903bdf1852bec86deb2"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4889b7ea161972aef597520eb380919e4f882237a625fa8a2548aaa1e365dba9",
+        "sha256": "60d4fdc7fc71dfb18a3b23e801791f74775cfa087d33e64ed1e7858563933eab"
       },
       {
         "url": "https://cli.dreamlake.ai/annotations",
         "file": "reference/cli-annotations.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "4de025db37115d287732bc98ff1180956e2dbcc97c4c4e74feda80353b0caedc",
-        "sha256": "e0af3d3313dfb2c86f9cbb2ced1c911ca480d39d9e552c10225cf7ea82a1f09a"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "6d26339e7715c259953c86dcf1800373ba18e7a262d215fb6f3459c8e326d40d",
+        "sha256": "a4508768b634f2c0fa673532723d6fc39bd63905f8c436507500bdcf867bc3da"
       }
     ],
     "dreamlake-artifacts": [
       {
         "url": "https://docs.dreamlake.ai/artifacts",
         "file": "reference/docs-artifacts.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "6e0830543f7049208423cd9442cdeca1b90a95cda65915db181aec36c86c57b8",
-        "sha256": "87c49025aa3a9b19b2539822668456fd78c1ab4b126f9824cb14191553dc8f09"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "53044a61272c5a302684d26f0e7e4912f6db4230c6aa7be86b67214fece09a95",
+        "sha256": "a073aebf9bd7681d0ba9cdf10ec7d36ba12166208968b41eac069c825d3d344a"
       },
       {
         "url": "https://docs.dreamlake.ai/workspaces",
         "file": "reference/docs-workspaces.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "346f70092d7fc799b4ce4e91130235ce41b6b43429f74678b683031306bbee39",
-        "sha256": "ce6417b50754274d924b50e0ffc76e7080a712e8b13caf6bd64432a10c12aefa"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4167926f1affef2247464f3d94304ad4f92ca5f205c72f78864388ceb4069304",
+        "sha256": "bb02c927bfc1043636372e6c2bd76f9d2de7630941f93c3e9a2648e1e26fbfb4"
       },
       {
         "url": "https://cli.dreamlake.ai/artifacts",
         "file": "reference/cli-artifacts.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "b77faa77877c685e4c579ce227279c98760463b36e705c0d8956568ad5906ca0",
-        "sha256": "a45ed363223badb1a913d1bcc1e97fe308e8882aa331cbc0fad0e57ad184707b"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "241a08fea62f9923ef45bbd6b03e74e5c7a4b57114f9b15722d1ab83bbddc2c4",
+        "sha256": "79948186df7f72083bf8c5d9304c7e7c763aefbd165c9edb33086acebfa25d40"
       },
       {
         "url": "https://cli.dreamlake.ai/projects",
         "file": "reference/cli-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f8231890af8cdab44302f3fa5f25346a5e53af501e998cf18f2ccae7024fc6a9",
-        "sha256": "71b498b66eb2aff16c1c7f2c77b9985f8247e89950befa603c58d6d1e185f765"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4562251e85fe594921f3698041f99c843ea383467a6cca5ddeb0961ad0eae99e",
+        "sha256": "c0acda6a21b53443af1d1e67feebc8e44ef8803a84c8aee0c8d8623ae4ada44a"
       },
       {
         "url": "https://cli.dreamlake.ai/sessions",
         "file": "reference/cli-sessions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5147619bb4f77ed1416c18c29733a92517063854435e03baa4905fcf1c138375",
-        "sha256": "7822f4ad7cb85689f752c16b2bad5731ba4900c13c7f02694a5f1067d056d6d2"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f3f7a348f57e9f3b42280c5ca17e5f49d0fd0c5322ba9b4398456f553e263dc",
+        "sha256": "5bcfd86193801ffd0a0f9512053465544f615a90ce2440abaaf115023d78dd9a"
       },
       {
         "url": "https://viz.dreamlake.ai/",
@@ -202,580 +202,587 @@
       {
         "url": "https://docs.dreamlake.ai/bundles",
         "file": "reference/docs-bundles.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "621b37ce9aafa5377020f3990c3d55db6ad8df7b29f6228a98c71d7e9010a8a9",
-        "sha256": "b6f7254bd254d112e84beaf64f138b67152a99d16065b7ca8b12d3d94f3a7ec7"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "0085fea5f840bb2b54fb2b3bd8ab963170125dce627ec8a19a80749b9631ce18",
+        "sha256": "86cacc4b5603c3b720b6cf21ef61d50caebb0b611eb8cb8fc36076315af66dee"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/use",
         "file": "reference/docs-bundles-use.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "572b4e8f9ebfd160345369ee676e7aa3b8caa56068c899ab60bd40545ac03969",
-        "sha256": "f8dd9e13aa1b38ec73269c959bf099cf7c7eb597d055af594a5ba09e85031b98"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4995378825a18c07565f610c6540f7e2b2dbf77a0243b5ca030faebb1f5b7350",
+        "sha256": "417a6070491f12794c52f9922cd8290adbbde2f6efea600c9167037f0c03654d"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/publish",
         "file": "reference/docs-bundles-publish.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "612ee4f220a2cddd5bb0595ffc836bf47663705ca4f3e59d9f92430cb5d22852",
-        "sha256": "f45b84bb0a7a9cc1943f4338c1eae9c98c206abf9060496f765b36dd774bbe35"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "ed247be543cc70e91472b0840e4e8ea0e9489d16d3a530bd29b833cc4de790d4",
+        "sha256": "63be5dd16611eb61619c3dd41e34de65d7e09ea4358c74381cd794a44bdf85fa"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/cookbook",
         "file": "reference/docs-bundles-cookbook.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "eab0fe9d37fc342d3af4f44d246565bfef1007e7266587168604e7f66ec76a34",
-        "sha256": "283098c60b05347ea96c6675b848ccbda5a20ea9e76c98f3adef44e8c58a0304"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "a7febef39b3eb60e4f727d8c7e2c41b912127f8529febee1922cb5c49c38663b",
+        "sha256": "9eacd2951d2aaf36e2adf85ba49fe7172663e85d862142327dbb9cf13ea9d76a"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/develop",
         "file": "reference/docs-bundles-develop.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "ae3f6114886eab6b0256a9b42032f0fb686911ffcce266b73f153e6d2c8626f3",
-        "sha256": "670c23961ae7dd03a0d8e1f3eecf760d9539c4bf50485224fd35a6db23260c6e"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "d60bf06c1f225841ad7a9641557bfadeb68742a6a323b9c42c353f0dd0f902f3",
+        "sha256": "ac895d67234ea258a7c8dedee5bb8843f4d46df937793dae3202c963563558fd"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/security",
         "file": "reference/docs-bundles-security.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "eb3ee49b85ba625ae1b099d0598017e741210b00c7c14ef3f6a9b9b44de1366f",
-        "sha256": "176a8ebd7d3443ce2628baffd71901f2739989e926192863ee4bce31a60705e3"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "a243f9edfda9cef370ff4e0b6905bd869f3c8db82027b63251bdac126686224a",
+        "sha256": "7af9c8aae0cb80b18313a3b3479378223dbc7da70db73770f9e72776b13584e4"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/migration",
         "file": "reference/docs-bundles-migration.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "058111413b4aa91ada0c1895b5db34da313dcda819f5fc6f3f4c0efd6f645292",
-        "sha256": "77fab8c445f1742799b8705628ea260f64488ab3d307236339adc1b8a4a6e654"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "73fed6ae85ae4125179bef6ff1536f28ee2b09075329066a3ad833899766d08b",
+        "sha256": "b9a97b90488a4f35be4a6564f3c751cbb479c7eb8c15dea2f48d04bd0cc5760c"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/find-assets",
         "file": "reference/docs-bundles-find-assets.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "4cb96a54d688cb2455a4ccebfd867a61be96f3b71f62f4a72c7c4e2c1b6ff8cd",
-        "sha256": "8108ded85bbfcdfd42d6dd06de907e3b33d14a29a6037027d7f76d4dc900707b"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "d891e1058030888eeca8d5096143f96a5b69ad504957f674165899cfc36e103a",
+        "sha256": "7f0d94a9edaea60048198917645f27a187a86bfb69f874e082ebb6b585209e5c"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles/reference",
         "file": "reference/docs-bundles-reference.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "64f88e1a22ee09658507e128312c529e81e18ad29f161e17369749061c5fbe85",
-        "sha256": "47acb4dfc7feaaf2e6c5911b2feaf78eb8600ec850b8696338200d55567c0730"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "7f8678e6dc02f9458ba739591cf40e801a3a633490da8a3f6cb9365b3a87acfd",
+        "sha256": "cd086588783558ec5f2ff80763947c5a22f9c594c0435ae30b0dc6481272bea0"
       },
       {
         "url": "https://cli.dreamlake.ai/bundles/lifecycle",
         "file": "reference/cli-bundles-lifecycle.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "4a4639bd23a55ab4a3f1c2a39df686db31acb372aeb0e9d0000008f080613bbf",
-        "sha256": "958d2f17db08222d1c4dbf3570e4d2e686ab21c56d4cf850a70f58155e7a5753"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "08ef1840f442a86075f325064c41a7bab2a9e65750f9bedead11e082a01969ca",
+        "sha256": "cd4c197974f9ba50c2aae4067916c1031d86ba3b56c54d35bc48d6eb982b9d6e"
       },
       {
         "url": "https://cli.dreamlake.ai/bundles/reference",
         "file": "reference/cli-bundles-reference.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "01459431af0cffdbce6cdba3576843bc061768d842a3cadf783be0b2c0c2a554",
-        "sha256": "4ec4372e81d5d9f49de64155815cfc8ee9ce21d25977e33dd522ee14e4aaf280"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4cc298f93d1ca22aa7e9ebbc431d57ed62becbba6cda1e02a17be6e312e172ff",
+        "sha256": "4ecec67ba5a4e92b197a4c4b8fd90921b6db03194fa4b253c3e0cd3f3055b8cf"
       }
     ],
     "dreamlake-cli": [
       {
         "url": "https://cli.dreamlake.ai/",
         "file": "reference/cli-index.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "b3309ad484a624cda07177c1bfe102d99a80de880b1121de22ab2e48f3329332",
-        "sha256": "f03bd02d4359f83d460e919c75fa78e8678063d8332fe2bc1edd575bfe8e612d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "65440d16a315b30bdb4d0e3db9f5f7ab57a336b5eae1546fc8c26fe8abee3ba5",
+        "sha256": "8a7348caa449239a7103c61fccdf63aed364f3d62967af91054aefd64002a475"
       },
       {
         "url": "https://cli.dreamlake.ai/agents",
         "file": "reference/cli-agents.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8452f22725dd8c2febf0ec2e3ca033c7bfab62e125cc0e60dc463246a6c90415",
-        "sha256": "9dcdaa2eb03a047a6bc74f5963f420f3d2707d3c3b8b90c78359022cc554a447"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "8d12db15c7e3cdcc3a27d46e48dda9211a072cc7d2d9d61176f5bb9c3df4dc58",
+        "sha256": "8ccac43a9aff6c5fac05bd478fbe994eef53047f74acb50fd2c1c4a67b1edf00"
       },
       {
         "url": "https://cli.dreamlake.ai/analytics",
         "file": "reference/cli-analytics.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "cf9118f3362f6f67d6fcf9d6cb37a5719dae1ae249f929e3d03acd4a88c5a1ac",
-        "sha256": "1158a7edaeec715d08879fd552644866cee10654ecd7c2a636c9f67db6188a54"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "31278396d68f462028fa0c0f25de2f2d13fbaed35caad080ab411b8ac5860559",
+        "sha256": "fb79b114d237ad2eae057264cc4fbd4e54860de4ee947878ed22725a8d3151be"
       },
       {
         "url": "https://cli.dreamlake.ai/artifacts",
         "file": "reference/cli-artifacts.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "b77faa77877c685e4c579ce227279c98760463b36e705c0d8956568ad5906ca0",
-        "sha256": "a45ed363223badb1a913d1bcc1e97fe308e8882aa331cbc0fad0e57ad184707b"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "241a08fea62f9923ef45bbd6b03e74e5c7a4b57114f9b15722d1ab83bbddc2c4",
+        "sha256": "79948186df7f72083bf8c5d9304c7e7c763aefbd165c9edb33086acebfa25d40"
       },
       {
         "url": "https://cli.dreamlake.ai/auth",
         "file": "reference/cli-auth.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6a79e12996f4d1e2330632f469639bfdf60614dc099d75a4714babb40d0893c9",
-        "sha256": "8bfe6d77e94371d81dac9cc468af62d65a1dd5f1df3388c5527fc99bbc4b446e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "cf3b096179ffa067153d7b32069a3b60718b158fc7a0b18523ddda43e2e7cb3d",
+        "sha256": "1f9b9673743e3adb365a809c71f116ffe0ae80d26d8c30a1119a468fcfb4b8e1"
       },
       {
         "url": "https://cli.dreamlake.ai/bound-execution",
         "file": "reference/cli-bound-execution.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "2357bc9cfd565f2ccf1d4af49525918518b9fef254e58986964fad0279d9cf8b",
-        "sha256": "344e569a4797b6723d3355e0d8c9afec4045dd2a6b307dac29aff52847ac25fa"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "542153c0e998a2a2f7d5dcafc8d6a7a329fa099023a3e2d6a5b0533a17c2de4b",
+        "sha256": "5998e7ea580e42910252c49cef9777dba45edfa4a63ba78abd513909a5c37e06"
       },
       {
         "url": "https://cli.dreamlake.ai/bundles",
         "file": "reference/cli-bundles.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d6c8befdc58c79354d460429d3ed2f8edb2f10be63769fdea5af46e498c92ef1",
-        "sha256": "9e31188a692103fdf015fba20d9b2c9799d9da9bec4c85d897d29248682aa537"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "c50d3ca76d2ffd20ae93e6bb8fc9c2ec501eb2655b3c5ad44b2df184f7162b61",
+        "sha256": "512d1d2dc11464bb5d20dd2d2f023ece4da60b5352611ff2f6b6f02ef027f235"
       },
       {
         "url": "https://cli.dreamlake.ai/collections",
         "file": "reference/cli-collections.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f07ba1766186a2ce3877d3014ca40eb0b1d08809c98f9b854236b7c2bf8dab53",
-        "sha256": "2999ee4adae351ff231eae3a204d2ac9e347a58ca17f515ab0a0785694106212"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "f0e0d91da793f2dc990b8afb533a8d26a0ba46ae52dae08b878b9cb7b46625cf",
+        "sha256": "8944fbf7f922215ed5ae89a3e7642c937a52400d100377c2cf9fea5a977f2c5e"
       },
       {
         "url": "https://cli.dreamlake.ai/command-reference",
         "file": "reference/cli-command-reference.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "bf6b66c90643de47f39eefa20f15f7f14c55f94a3bcedba9b8c5f8384b99ba1d",
-        "sha256": "8bfb9f76580286f87b826c96e2d44e34af6203fd2ce8c034cb60ab53d69ac1f1"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "426c4e2b29c3f84cacf18a47440c6697622e1712cc58fb43c47c2ff2ce381fe6",
+        "sha256": "29f035f4e66d2af27740b93356bef4ea2eec701548331151779d58ce739cc139"
       },
       {
         "url": "https://cli.dreamlake.ai/downloading",
         "file": "reference/cli-downloading.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a85dd3f2941ab8b229fa823cf6fc193bd1d6d152aa7ddd95c40502dd31f63d00",
-        "sha256": "189fa449f689bec77929ba8df95746fd1cfca94ee29db917e2a15d11b537da61"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "48d789b28a5c4d411eb3cf24393fa52c3aad5cc75d83deb1886baca835fa000a",
+        "sha256": "dd23aac9cdb635a9e8f151546f20b06ce8b1f5db74f41a62bf1e7110ca889822"
       },
       {
         "url": "https://cli.dreamlake.ai/dreamrc",
         "file": "reference/cli-dreamrc.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "77d8c00ca9101f12223c726680562aa448f4f44920e39525d7dee662248996ea",
-        "sha256": "17ef833c724168296b578c9f5b2339d83cf6f7831a916229341dfceb4541b3cf"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "bee3019a3053a3a58023c5a3dcd05597c6720eb021fe91536cccc54459ea892b",
+        "sha256": "d4f2da9d3dab61173919ca45bbadd85264e447b57aef5e5940883cd05d3512ec"
       },
       {
         "url": "https://cli.dreamlake.ai/dreamrc/visualization",
         "file": "reference/cli-dreamrc-visualization.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5ad0f4255a21ad011b13603c55901fdef255b34060d348327a9ba0b007b5fcc4",
-        "sha256": "d4934c54ec2d8560e282a0dc8aef930e436447c9514c206a1664e72b8cc030c4"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "9a22c894a80e940136803dee801ca84d7f59a365b8c04dc1f14d765213cda584",
+        "sha256": "7c7cc9417c375841cea59c1c56805ecca354051c444423b5c3a5d4d2af2a8df2"
       },
       {
         "url": "https://cli.dreamlake.ai/environments",
         "file": "reference/cli-environments.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "1e7104a7be9c07917a2d95d82afad5394c0225a8d15257fce3abb2d303d1673c",
-        "sha256": "b1d7ecd19ca70427d3b5119f2c3287e674282d0db732649470d80b266ca6c1df"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a94f6a658ec02f8df23c7796350eddee55577a39e3ef906cb2cb48c3baca9a2e",
+        "sha256": "422005ecc05ac564c591bca5d03a1e732ab6395c774167bd839825518c14db00"
       },
       {
         "url": "https://cli.dreamlake.ai/experiments",
         "file": "reference/cli-experiments.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "3ee4cbf9019ac9facd9ec78e34f8af6c469b00918e02ca0cfebe17639b52d34c",
-        "sha256": "59edf7367a74a8e1d1b95bcf40bf4a3762a5ef4c336694b020cbba803d285613"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f579f7a58dbd064176a984837ce1bc27fe46497b8bdacc161d259723980b78e",
+        "sha256": "59497d8ec6cbff2d52b9396d0cd27dfe869363e63a7e6ced15afa63f7b87db08"
       },
       {
         "url": "https://cli.dreamlake.ai/installation",
         "file": "reference/cli-installation.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "985a93c231b155381ce1b0db7060113e577bf234e96a4825656b56d4b83be746",
-        "sha256": "80e1e966097c900ea0d9dc6876d947f7e671c6b2d325c64b70f49a577d7bfd15"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "35b28eee59835435b0bb0c72c61ee9a153db75b25d69da6270893987be250687",
+        "sha256": "7ad427163348eb20cc3cbb16c9885e7ad4d96bc30e1553be5693d4509ac5cf19"
       },
       {
         "url": "https://cli.dreamlake.ai/layout",
         "file": "reference/cli-layout.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7a92860086ceedfe908dc00d4848d2af74a87e90e22f504a3c278a6905cb8f8e",
-        "sha256": "c5fc7ebfa79dad941f5c3f7e56d3229074aad40f5d1468233a11d8b083a49df9"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5726899be8bc7203ee7a35b22c1e4fe2072bf5b7a9399a196fe907947e937b41",
+        "sha256": "7f439f453fa9b77ba431983553b406f84df244a14beb6b73f4a592452136609a"
       },
       {
         "url": "https://cli.dreamlake.ai/machine-auth",
         "file": "reference/cli-machine-auth.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f3041e1b1a9a7e39d1202f1925f7ba9bf7351fd714118479d3f0c15b4ca46e06",
-        "sha256": "c876d0b5068635f72d831dd82210401255dbce4321f3490c5020024441282c80"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f874ee7a4ccd3a97c6ac562c97f552096801a5b8ce4eb87f97c2350b337cfcd",
+        "sha256": "b4fc531ba94e20532ab0163b4614c5bfd671d3a33fa673cc6f1488b7276f26c2"
       },
       {
         "url": "https://cli.dreamlake.ai/notes",
         "file": "reference/cli-notes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "0f0d8778b6032e27969415be7ef74f8d6572bf382b8f4bbede37da4ebab17635",
-        "sha256": "a0d561ea943330fd18050255cbc104e6f1c1a6831b5dcd8b10b780baca670e95"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "b4f8871422a0ba854ffcc43f998e0d32e9d8989d66202bd2be6996431228827d",
+        "sha256": "42ca8850f36d9b88a1df6270264dcbaa74af94707945dc7887ae56786fe277a3"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/attachments",
         "file": "reference/cli-notes-attachments.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7d77c0f56313a6ba409aa09fb8c93c24630ed0d0f4b753b03fc2d3c956b7b83a",
-        "sha256": "3d465ebee50fc7aff08e973cea3270b07dde5db08690365a94b1be5042a619a6"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "438038f3219de314f111fc19e3c828a711b63c43c996232013ef1b5f0e26738e",
+        "sha256": "3285859298f998e694a1b754786d6887349ba4ef2dabddb9acabd6e97e9627d0"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/collaboration",
         "file": "reference/cli-notes-collaboration.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5e5b36d323d672d506f1b935cc79438a2caf9bea47c9a073818816da40958761",
-        "sha256": "efc182064fabd473b12f210cf29438c0cfd523e86be1de656738b25c9a68e782"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "02b742d0dee3eba4c9e1a387675cf5314559e9f244c34eb6ddf78ae135e8c23f",
+        "sha256": "a30f4d923165eca4c8a459e561f5fe9bee13e9e685c1b26cc02ebf544174f1f4"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/columns",
         "file": "reference/cli-notes-columns.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "9d113eb3bef556844fef1569bd53e260128afc23694de21ebc3d1bc2868f6fb1",
-        "sha256": "324b351af85e0a2d6ba2dbc3f846820b3506aa01b4eacaf79ab0b95bded0093f"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "177e77b903f13acd8c0a96ee2958a7e3b660b6dfc8643cb62665419bfbb4615f",
+        "sha256": "076cf04d9bca8ba77a8c959abdb61fc69cb3a86910ea3b1b091dc400fa380365"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/deletion",
         "file": "reference/cli-notes-deletion.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ec004a6dcd15b6c3c9a75851b3683e3d1971879b731927098ff5cf2f5dfb1d75",
-        "sha256": "3c43095acd23124de5057940a3a6752c69d73c78b299a330fe0d7ace9b6bc712"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "aacc595d81a9c3b1f7312ed7dee71674298b4192988ba177f29390d4c087c85d",
+        "sha256": "ef3fcd89536527bdc07e61284f91a23876b74fb1f0abe2228997b7cf8db24afb"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/editing",
         "file": "reference/cli-notes-editing.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "95a85318e5907809cd2e75bb99c393c4dd299a458060620345d9f19654fe3ffc",
-        "sha256": "122d7011810d0569d4a8bad8a6dc89d8167645676e8aa6ad751b96e1d17d817a"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "fff07490df7bbdd749b0cc38ea3adfbfda05485a5815028f40bbac5c5b72bcf0",
+        "sha256": "5c85cf3c5af4999986878dd084ce773b9f39aa777d5f1d3a7610e8697e2c41e7"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/getting-started",
         "file": "reference/cli-notes-getting-started.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "e95bc414ad953db7e4c621fe0f99d65de6b3e7817f2f1ae37fdd312d6b1f1317",
-        "sha256": "415d61aa5729ba9ed74db7b08ac372a250cbab748eec65e4e75a1f6c3af4362c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a8aababdd1e9ea55b38d6280e479ca3543539a6d5927a5d782754bacd0418c52",
+        "sha256": "69950b287d0f94d6fa4a8f4e786eda5ae77b0edf73f3085382171c7d3af1e452"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/legacy",
         "file": "reference/cli-notes-legacy.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "095e7648bf4fd828846cadecbe636c68b5b0701885014405ec49c32a19a022d2",
-        "sha256": "20cc31541d9c5194da7fac5df48e8836d9a94cb77a47dcb80ab850455d9e188e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "660901159d399476d7e3c985f49409c5692827570018774353a0688508b61458",
+        "sha256": "08b2c414acbfa3c12b2fc23a8a1aa13670e9eca65bd1339f35c3fefeed1eae95"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/projects",
         "file": "reference/cli-notes-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "93123d9117d9fa06c8bd549fe804b9773b50fef7fbfe1f6221eddcff5a857972",
-        "sha256": "da0b000d2f3fcbad6024cc4755c9a623140a8fe7b920372694f6f4ceff7bee20"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "151c3009f1aed05daf2adb8f41c87865136194e4185a3602d4fe5d389aab0ba0",
+        "sha256": "90a1cf670f60c95eb9593cb665e2b41168f55063ec1cb436f10925db75424a79"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/reading",
         "file": "reference/cli-notes-reading.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8dab0dd9bfa650cf4f6fda1f98b7440df604cbd1a9e95c9703020093682db521",
-        "sha256": "8a3e5a64d36f4048c743d37044ee4a09f0fdc2292709781995d7b06871af0585"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "76486147a82a091bca4bce859e3bf82e5992628166b87daf93dbfc0eaca200c3",
+        "sha256": "b7c7767d141c15875ad09713d180bf19388142a505c84c76f7b2eba325322ba1"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/rich-content",
         "file": "reference/cli-notes-rich-content.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7d1d36f3b6265d9299f2a1b969cde238151db4ebb6706cbd8864d1e9f8b2b26d",
-        "sha256": "222000d7b386f62260697a7dd23649143e1e2a06189219132f326808d40e6839"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "576824a21697128e1e930405ae88261d5d5f8aa290d6fc7a3764a276cf442f14",
+        "sha256": "acc7b1becf25783f1ee10fe77f663694755a525cab33b84218d362f782231195"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/sharing",
         "file": "reference/cli-notes-sharing.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "0995bcd581d8d41d51d04f6a3be97016881d6713d00df578439cb3ffcead7e2d",
-        "sha256": "f070d050011dd7757e5a99ba23d8c53a6948f44eefc4eac3ceee5cfe4fae6d7e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "47c32b2446514fda6ecc318902fbfbef3b32cbadb9a21ed750c941862db39b8f",
+        "sha256": "b391081a0667e9660212a32e2acd66fa79652e27402a210c039ccd398b6888d1"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/suggest-diff",
         "file": "reference/cli-notes-suggest-diff.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "4395e6c53fec9f3e136d2d8a5b6f72c7cc21bac87158dbbabe76bdfc618e7ba1",
-        "sha256": "d215cce1cc1476140a92cbd8c5b31ec85b5d62cdc1c552079aeb5fc264718628"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "86979bb8d552e495fa12bbcc5d141cdb303f5ecd2f522815a33e03dd4676c7ff",
+        "sha256": "481ddfa6b046b4602d61f97003acd3b068c55fb513cce868faec4d015b0bfdf6"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/transfers",
         "file": "reference/cli-notes-transfers.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6596b0ae696e634a4c6aa8c3bc16e012b2a293204b8b9a1bb94cadf9d6355919",
-        "sha256": "0a5fb47889fb0de5621c66a60035d4b13e203ea10c35e71adcaafd1cf395e15e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "fbeeebeb5e9375122468f6d8f62858d2359040a4f0ac2b4397e63fca0703d69c",
+        "sha256": "0c8a76261f3b3cefd71dd2e6eaa33edcdbfecd7cb7502be5c4d9a53bde332345"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/versions",
         "file": "reference/cli-notes-versions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a1d2193dab6b0e126449783f2da9980633441b9f99fd7743f48578f2d8620a2d",
-        "sha256": "55eebbfb5edb0a6dc69af08ac6fcfd02490f66322cce5fdb295525d1579abdd7"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "7d23ab29c7d264db122942c93341b11b957bceadcf6c7e952682cef13f320eb6",
+        "sha256": "588d203f7085174ca937e36538c5908fda55d5cab06ce0c046b9993e1ddb422c"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/videos",
         "file": "reference/cli-notes-videos.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ac8447d6758fc3f3e3fd0c96d87189ee108e0eee8df3e8b43deeeb2c0fb0f34f",
-        "sha256": "5e415791b4fb0c2cd2539abe2d747b95a1739449d3c23577aa36afbd09fb27ee"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "972aabb5970f314ae4645814ec26f14b481647fefc34b49d43a609354aa128f4",
+        "sha256": "17d41adad329d2245463c349ee297c1e5d38328066b67a49897766ffa395918b"
       },
       {
         "url": "https://cli.dreamlake.ai/organizations",
         "file": "reference/cli-organizations.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "90913352ec1bf24b91e693a9eae4b245c013d920ad981283f04f686198dc1d35",
-        "sha256": "1e1b6f926d7e9d9f423d4c87260522db427fa54895e23b8b8afdfeb88ff2fa82"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "f1accda7cea7fba5e5789da280acd82801243b68546e2415510aa343e8fba6d0",
+        "sha256": "0035df118f1dc1c80fcff67f830cbeb6813cd13fde32bba1034f59b95b49a6f5"
       },
       {
         "url": "https://cli.dreamlake.ai/ownership",
         "file": "reference/cli-ownership.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "de11b29d74957626db8ec5d465a0e7aa65c100908852bef2bb463fe84979e7f1",
-        "sha256": "754d077a51a35011de14d1e2b04179ec59d3272b63b18a2c43ee8427a8996db5"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a1a15d2aac7cb410536395ac75cdb003ad5ec640670f924aa1cce6e2b1ceb26c",
+        "sha256": "69a8c0f9e126ce06bcde647be25b297d2e1d4426e8d2faca6958254ece63818b"
       },
       {
         "url": "https://cli.dreamlake.ai/pipelines",
         "file": "reference/cli-pipelines.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "34d8dd9d1b663024a056e923440512890228fb5e14af7b91aeec0b43948ed656",
-        "sha256": "040890b2f0b527de4c81cbf3bcdd57b4c37307e3bbf66b8c05a9914e8d541e28"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "894bc605c73637746c0323372a30d04d3b610f36a5292c93d59258db1c6328f7",
+        "sha256": "babbb545ac41d3f177f3081a538aadc227f66cfef3fde53c088c1a3a95238d84"
       },
       {
         "url": "https://cli.dreamlake.ai/projects",
         "file": "reference/cli-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f8231890af8cdab44302f3fa5f25346a5e53af501e998cf18f2ccae7024fc6a9",
-        "sha256": "71b498b66eb2aff16c1c7f2c77b9985f8247e89950befa603c58d6d1e185f765"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4562251e85fe594921f3698041f99c843ea383467a6cca5ddeb0961ad0eae99e",
+        "sha256": "c0acda6a21b53443af1d1e67feebc8e44ef8803a84c8aee0c8d8623ae4ada44a"
       },
       {
         "url": "https://cli.dreamlake.ai/provider-lifecycle",
         "file": "reference/cli-provider-lifecycle.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "2fbdc0c5059f720fdbab5c408205fe21dd7eb951c494905f910526ca15df9675",
-        "sha256": "59d032478bce2e8a3c2eb277e6c22a4770508ae6708387f4ecda35a3fdbb8a77"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "75e182844277261a83e627c2e7673171891171c10c805bdd5a80698d1a74d7fd",
+        "sha256": "fa3df27860117487c16e71be786c07238a58c6779694aa7f5cabbcb4e46718d8"
       },
       {
         "url": "https://cli.dreamlake.ai/quick-start",
         "file": "reference/cli-quick-start.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "11c2054295f94897c947c1cd1e639f3a33db9ca9c7ad46242b6f12ea856230fe",
-        "sha256": "13db95f50a7ecc8d3435fcef3ac8c48626f4c85b7cea1f5973f9f0a4e8531be3"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "36fc7a5c75b98a9ae62bcedf054bd67dfbdbc281f975ec6e490803d7f2bf9988",
+        "sha256": "add5749f15e198b68590f67417ef42fc58c5cde0ad2f33dcf04a7f4ce42b58a4"
       },
       {
         "url": "https://cli.dreamlake.ai/registered-udf",
         "file": "reference/cli-registered-udf.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "c15aac00c7a0bee2baf9a444b8299f69046370b270410794ae2a5db81246772a",
-        "sha256": "bc535875cb1bd37ac94bc66f199fadd2b12cbd1ddb33d8f23d7cba9c08b29754"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "040a0b16b35b66c31dfe783ebd078bb3ec5477e93e5a1cd933348a0ee879353e",
+        "sha256": "b8988e52bf59b49c94cc1f53000b2abf31143951abfda7c994650d4f183f963d"
       },
       {
         "url": "https://cli.dreamlake.ai/release-notes",
         "file": "reference/cli-release-notes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "b5b2afc728044bbbc7816459e4aa7f521d69762ab3c50fc1baed20d71d984baa",
-        "sha256": "2bb74f10045951b87dfb8b1638a5f76ea9dadb065357196c236337899cd21848"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a4a3e5e7c48b24945bbe32c2f615abce42e3e40fc30257bed64a7d6189d8d0ee",
+        "sha256": "bf3cbc6df8afad782d879a042d27272a541b2fb00a46f40f981d4444f752344b"
       },
       {
         "url": "https://cli.dreamlake.ai/runnable-api",
         "file": "reference/cli-runnable-api.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "04c5400347a2145ffc4aa0c69ab88ecc00f49e879bbaacd4373b4e8f4c6b7729",
-        "sha256": "07bc2ea4dab86137f3738984fddf7bbf4b3576295623ef45c8f4a742b67db520"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "c1adb0bcdca0bcc2ec4961f6ea4087a5bf42cdc4a4ee99df03fa3daad468060d",
+        "sha256": "b40b1fcc248b7776a360669b2d461a8d88186333cbad08d9eac7b529d7e5c860"
       },
       {
         "url": "https://cli.dreamlake.ai/runnable-upload",
         "file": "reference/cli-runnable-upload.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "9ccd70ce54ebfe72f57f9cd773543f3f2fa978da77955888acd004d1042fe580",
-        "sha256": "d88d1bd1b7cf5ffdf9832a26f7cc0ddc2114999e212ce357a0e3d32734bd3397"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "d0b6edd0b3d244899013e4cad8cc6b04f4f8fb3143fcbd23e91ae545c3c5ea82",
+        "sha256": "40b4887fa10ad7b02fd3cb1ab5fafbed4b90808ff3921af232c04e79bb9a9345"
       },
       {
         "url": "https://cli.dreamlake.ai/scenes",
         "file": "reference/cli-scenes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f792c4f87bdd9e51c33955659c612a28f27fc4faf51e313fefffa6d570e95709",
-        "sha256": "d548c68ce53d28ea0f17e2256c1276505f6d5873161c90f9344699662d0a9a0e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "2933db915a41ce03bb0e5e84770a82dd8cd942598345d05e3f256881ad116037",
+        "sha256": "ed21721a579ddde4ee16e428fad84695d4402a0a147c0f2afb476b58b9052c2f"
       },
       {
         "url": "https://cli.dreamlake.ai/sessions",
         "file": "reference/cli-sessions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5147619bb4f77ed1416c18c29733a92517063854435e03baa4905fcf1c138375",
-        "sha256": "fb688ede84c80fe1a80a07d7f749ac5792860fe43110bd305079d5c6b8c043ac"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f3f7a348f57e9f3b42280c5ca17e5f49d0fd0c5322ba9b4398456f553e263dc",
+        "sha256": "1dc7b565a82f0a72910b79dc2d68937615577f606410eb4de9b4ea3fac8d5f74"
       },
       {
         "url": "https://cli.dreamlake.ai/sessions/control",
         "file": "reference/cli-sessions-control.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a67217822223311042069d3cd9036adf925d1018a0b5693c88bd0811c723b3b1",
-        "sha256": "e52875d478877c703923d0da67da77aa129d1f0f194c27f3496cf96707bae699"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "05ea1121999bdfc5e026c34e7b4f807b7279c50192551c2a16592cc8b228fd31",
+        "sha256": "930289e9f238834493d02a32504cdc336d37734e58febd99fe83f6483877500d"
       },
       {
         "url": "https://cli.dreamlake.ai/skills",
         "file": "reference/cli-skills.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "05af65313136caaac1b13dc7004d8ea8660776d2be92d8765f9a2e0b6b914da8",
-        "sha256": "d01a41cb1baf0342a45e04c59764fec515b063901500eb7daea6d243047af29c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "08768eb89484ea8697138ad62b076b60c7c645da6fc2162559b90a4232eef37b",
+        "sha256": "717242bd7a654c04a1df93abb2fce0203df6de3cc0b77ff6d3e9fa1e6b5717a6"
       },
       {
         "url": "https://cli.dreamlake.ai/snapshot-launch",
         "file": "reference/cli-snapshot-launch.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7d65eb647191f341a091698bd0347df80d26e442a8cb3ac50ba64728891a8ea3",
-        "sha256": "9fe98612a2e56dc33cf81196e3b2b6dff1c18e6c1ba8ca8b95d5cc7830e77218"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "2f0d040cf4842e550b3fa69996e38a78865185ff3de8830d4bfd2d3d0a699559",
+        "sha256": "9a5cb8c47e84b5d39bb4212123c8927af0647d5e0c14fb13548733333813af37"
       },
       {
         "url": "https://cli.dreamlake.ai/sources",
         "file": "reference/cli-sources.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8ff16eaa8f8ef155e9383506199cea464957f5d9ae1e320b5b4d6259d5fb6ef3",
-        "sha256": "eb75bf585a145656d60263c35ac3e09e0c402bc38b31e2c181b854e9f2000e36"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "466102c8d2508f8dde434344a833ed6a8416d1fe4fd8de0e807f9432304d40a9",
+        "sha256": "76c1829b87ab7c7c84d6333882f22bebc458f64d5871ee9594f4884fb5fb1ca2"
       },
       {
         "url": "https://cli.dreamlake.ai/ssh-sync",
         "file": "reference/cli-ssh-sync.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "caed42d85674876ac2b9de44781e3c1ea002b6d59d61659d33b51d9d0e2b781a",
-        "sha256": "991b52ba4784953975a37831560d3e7c5e8dc247dc50b170a4e48d1d91aa5b3b"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "da5a6d12b33aa2f777a77bd4b473793ff339610bfc8d79980d39332de64422a0",
+        "sha256": "326450851a1c69ece18cd1fcfa14613eaaf140bc645b9c6a7fad424ad824d28c"
       },
       {
         "url": "https://cli.dreamlake.ai/tasks",
         "file": "reference/cli-tasks.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a51c4fa6aa8d2b38bb63b11805fc1aa9ddb5078a7d509374a435640685d8da5e",
-        "sha256": "d40b758448e4bc5ae1c2329ff87c9bb7f5a6c40a8b129195074224a152df8547"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "d8a1a47488273d0546c3531b108bb7faf64f3cfc3fac0008d774110fb732aa86",
+        "sha256": "055bcb4531695919c3944cf13838f00713f6c3671e3f111c7037c7a99184f592"
       },
       {
         "url": "https://cli.dreamlake.ai/teams",
         "file": "reference/cli-teams.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "281c9ce85c26680848e0cc16a52b0feed9100e7bf3061256a14deefd50f7be01",
-        "sha256": "2edbffbe9da351a3049bb20707e7008ea85072c24e955786870dbbb67270587c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "0eabbb236582364d0b32c9a30b41788d253485537eae99e82ba4cc72c480f764",
+        "sha256": "db8d97260a7a5ff258b2636947d9d66feb54f58f4a07691dc0a893e988eb975b"
       },
       {
         "url": "https://cli.dreamlake.ai/uploading",
         "file": "reference/cli-uploading.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d5b2ee3b56f6d1042940951dba36019227b89ee2adac5537826f4663c50638ae",
-        "sha256": "daed5bf1c05c941ee7fe0c71a7c3891334beda1a24e84331624d6e2dbe882d92"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "b4c49a919f4273c2ffb5248a5be4f4fc90cabdbd0a8003364cd1e30f44e0131b",
+        "sha256": "d957c7838300036d69fb0ea80be045b040d714844275ca33489606cd36c203b2"
       },
       {
         "url": "https://cli.dreamlake.ai/usage",
         "file": "reference/cli-usage.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "489c04437cd8d8a81b80da2e40d83f840ad05e98a67e2d23ad04338e6f6bd7a2",
-        "sha256": "4981e7c2e2dd5d9c7c5ad7bd62c5468472d0ca7474f1d46d8f3b782e6c1ac06d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "7fc53e3b4030305ac5ef2ba4b592e31f04534643d5c45a0920b6e2efe251bdba",
+        "sha256": "a9d4b449fa21c8f3e0eea7585e932365f8c593cea5361c2c332efd5d7b8ba203"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-api-keys",
         "file": "reference/cli-vault-api-keys.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6c206a321e4d472d3b29af7fa02c192c684bb6e7186e4aec9ddbef200dc5aa75",
-        "sha256": "3d556481ee39ec3b87b7f8d7bb763425f796650fe9e84a24eca309698b2aaac6"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "61f5fb6eaa8e4318b080b787ad10524242acaa12521f0e6301fe5c2906cdb493",
+        "sha256": "f0fec3d3aec1cd915589979f8f4a92a05711da862b4ee1bc43cf01cc0f913286"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-cloud",
         "file": "reference/cli-vault-cloud.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6569f955c8af95a1c4e9371e6f56a4168ec2f96d652da98e914e3be584da8008",
-        "sha256": "e56ee36022208c97d5bf9b1ae4c0815c01d93cfeea9d8eb2a736cdf388e19413"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "de4159565e8505448db52b0305a93ec1e12d31a56449fb0bf10ed08fc9023e7c",
+        "sha256": "00f44d148a176c600809faa5b9fd6dd7b32967f10af1a93dd8ba8c8fffecbd78"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-kms",
         "file": "reference/cli-vault-kms.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "bf5681c9ed7ef021ba0bed65fdbf677772e1c6bc3d3caae562fa58601b1f1c27",
-        "sha256": "b67c53940be105b8bc29e3c4ba68cb4a110ef8060ca38463928f794c90b390bf"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5bff4c9b5317a1f446a6c8fdae47367655c3ba85791b79d111604ab49909be03",
+        "sha256": "360677e69b211865e45ae7fa2895a57785ce2b6e64d9da8dd8743c1b0bc868fe"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-operations",
         "file": "reference/cli-vault-operations.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ca9fe4288c359cca39d11d44acb97dedd6602659e69585d269b99de1a270e96a",
-        "sha256": "b0b2c17af5f9ef94bf9663235aa5e69b1c077a656963e84fcea7284ce4e6f210"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "86d0278390911e21d82907af994fb83edc48382caef76b1902888bfdb24c41e3",
+        "sha256": "fa83aa8fcfe7a1addcfa72b0faec45a35620cbe5fe0cb6a8457688d267b5cc5c"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-passwords",
         "file": "reference/cli-vault-passwords.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6cb4b8fed91b410bd06aeff518cc18f344714af2cee9ef10da6b6d94160d7680",
-        "sha256": "3d90c33c0c0c1fe3fcba4982f7f798e09dda067d4e8a04878e15af3546d154ab"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "0aea8ca324808496fa2e43d7b9f5f376e4644f41017ed67a38f77cf8ab4570e6",
+        "sha256": "262a5e22f26d0bde0e642d6546c317ac177734a8fdcc19676ae8d6ad763f8707"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-terraform-state",
         "file": "reference/cli-vault-terraform-state.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "fe4217d5acc6e95ab45aa5f54d6bdff86cec22a4b4651d2c2b666580df1290f7",
-        "sha256": "b2456e401bf3ac3c2cb2673d403ee12301cb53024040e26ef68dd3c7638da984"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "47bd7fa1c922ff2944007f66fa6d51e49d12a510f3e12310c4385fac1a96d952",
+        "sha256": "de8a959b0e19428c5c39c369e2c8c853da4957ea98049bf035f026312feaa372"
       },
       {
         "url": "https://cli.dreamlake.ai/vault-write-recovery",
         "file": "reference/cli-vault-write-recovery.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "94b1b218bbcbd649171e93dd150cb81564c9ba68259d299e19e650214e388ca3",
-        "sha256": "88bdbb169d3db1de5d771a8b4087697797c4aa2a74676834b7a456b943389964"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "b691a9059080ee87990357ee6ad300faa9730c4144e2b1d1502bb07c88e5e3d9",
+        "sha256": "ce9334a68b479f6820172d1002929583aa08d0fca16f2ae8d1101aa7c8d962be"
       },
       {
         "url": "https://cli.dreamlake.ai/workflows",
         "file": "reference/cli-workflows.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d97cbf7a408ed6d49dde4d5b961cc038957c009f312437411c9eaabe0adef209",
-        "sha256": "aec276c1b2ceec8b179537b6e9464ca3e435c08d0cd9e846db7eb07ebbe992d5"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "53d8356254ad3494bb207f78051de696125a7b432603c6d3832285cc48cff604",
+        "sha256": "33a7a346c7d3a86d8cca17e5f289060251f7a96dbac1b79ccd2bb597bb5e46e8"
       },
       {
         "url": "https://docs.dreamlake.ai/agents/workspace-files",
         "file": "reference/docs-agents-workspace-files.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "34eac4933bb68c4f4d849ad8e0ed442441937bc6f1e0565c24ac020495a79500",
-        "sha256": "f99bb107b1ad82c1cde0b71c6dac04b43056c175632fedb5328d52826974b04c"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "c36c2a2f2f83b0c30e2d4983ec2d2fe20d8a7aad66183e07001ecf71a912edf0",
+        "sha256": "7c0d0cdc20e19fe811002d4c68e836408cf644cf50b827e2b73586d9669b477c"
       },
       {
         "url": "https://docs.dreamlake.ai/api-tokens",
         "file": "reference/docs-api-tokens.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "15a64c2fa25c76c8dc1ead23bc3364dfbf4f25c1dc273c4fb7a05e2ea2ded440",
-        "sha256": "6f1e77fb311e12e06a8782a084240b7af0a1d3cf52305dffb8e9f3328953578d"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "5223e8a1efbc93df3b5bbb45dca61c46edbe1e56d9cb41516ca8996ab7c076bd",
+        "sha256": "10ed538710204cc78f5f4aff18c43c9ead27a7dff80f2d8d185c6a9c4e1281a7"
       },
       {
         "url": "https://docs.dreamlake.ai/bundles",
         "file": "reference/docs-bundles.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "621b37ce9aafa5377020f3990c3d55db6ad8df7b29f6228a98c71d7e9010a8a9",
-        "sha256": "4a1d010ef774acd3975d82f40e48179fe5660dfe40485e365da9362e8945f152"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "0085fea5f840bb2b54fb2b3bd8ab963170125dce627ec8a19a80749b9631ce18",
+        "sha256": "9a5494be5a43070b33dddbdc20ee401905a973c95ff7230eef821446912a5628"
       },
       {
         "url": "https://docs.dreamlake.ai/plugin",
         "file": "reference/docs-plugin.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "90e58322acd1150240955d10568a5cee864e7360938f0f815aa20519ac849fc5",
-        "sha256": "97675beedfe34e9003c4aafe9438afc8cd3dca3bbabb320f74f5e60b646e2e2f"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "75c43c3233a216bd093d4273e10a671d5530427de8afc1eaee6942ddcda43e28",
+        "sha256": "e8719d4def8a033aa6d25861c0205d0bded586bbdda432a73e0d43c17b627d09"
       },
       {
         "url": "https://docs.dreamlake.ai/workspaces/project-access",
         "file": "reference/docs-workspaces-project-access.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "149ec720e8b5c00a1bb648ce6fab1a1a27f7c6285c714d49fa404d0f37f7b1f1",
-        "sha256": "c6889ad384302c29e2c24a121fdd0d4cd8ed97bc68e70a3b23cd66e710447cf0"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "bf14cd54480475931b3d8ec1965c25fa36855b908d00fb48944838287d2f97dc",
+        "sha256": "4197dabbdf3022baebdb031d937211c7da2e8e79917a49bbdc957ac1d78395e7"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage",
         "file": "reference/docs-lakeshore-hosts-native-session-lineage.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "89b3354caf2751ba1233c747f8622c9a2a077ca61b35ef263e091dbca6294d5e",
-        "sha256": "3600e36ac6cb02dc9bc7065c62a60d58f189f7171ef04257e0707d058d5c3d33"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "5ff7aa6f6372b790eea9d994d5e276931301ec0ac093eaa50e422f873168cf52",
+        "sha256": "25e75c903838aa7f0e7126509ab1a286faf4eacd55915342a9dd3d85399de0d3"
+      },
+      {
+        "url": "https://cli.dreamlake.ai/plugins",
+        "file": "reference/cli-plugins.md",
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "9222c62c5a34d08815d779444d993f0c6d99436006c3a2c4a88e187f1e5bb31f",
+        "sha256": "2d1e26af2fe5c64883c03a747bdc168da8b394e7e992e860302c4d6882681d91"
       }
     ],
     "dreamlake-datasets": [
       {
         "url": "https://docs.dreamlake.ai/sources",
         "file": "reference/docs-sources.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f6a9cfffaff908851fa42fa008692615fd6c6fe7470d94b97afcda37d280ac67",
-        "sha256": "b260e79b9e38e434bc3e7dc17c1dbb0f23ff355547b8c594a72db8bcee671009"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "8dec526811a8cb409668682b22ddebdf6e20fe52b60f252ca53995b5984e8c0f",
+        "sha256": "eaa9e6cd005b0aafcdb7a7640ecdcd536cc56f6ca16efbab7f49c4ae9ce905a5"
       },
       {
         "url": "https://docs.dreamlake.ai/sources/custom-visualization",
         "file": "reference/docs-sources-custom-visualization.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "2dc2dd028030dfb1a577757ea09c1a785d95dce590ef12743120fd98fd1ef3af",
-        "sha256": "30c0672502119837fda55123e3e741b9a781b42164db1accade6ea2f82be82c3"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "ffbd6e7ebef20e062a3cb8189e827a8fc58d6d755316cba023d24d06a3e8c47c",
+        "sha256": "b6078495a826bdf752f7a7437da54929e7519d59ce87e7675b3bc8826e58b26e"
       },
       {
         "url": "https://cli.dreamlake.ai/sources",
         "file": "reference/cli-sources.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8ff16eaa8f8ef155e9383506199cea464957f5d9ae1e320b5b4d6259d5fb6ef3",
-        "sha256": "6b0407be88a9bd9a96b785cf7cb9783a4ce66f7d728d394f88a090249b07b55c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "466102c8d2508f8dde434344a833ed6a8416d1fe4fd8de0e807f9432304d40a9",
+        "sha256": "635e0287240bdde596447d4fb517854984f4d5dd382a55dd9d97158649af900c"
       },
       {
         "url": "https://viz.dreamlake.ai/",
@@ -859,267 +866,274 @@
       {
         "url": "https://docs.dreamlake.ai/ml-dash/guides/experiment-workflow",
         "file": "reference/docs-ml-dash-guides-experiment-workflow.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "75066578447c0aff8d64013ae6698a4b259ec8b0213c7d6d927165b185de57bc",
-        "sha256": "93f967252045c2c3c4f972a9e99970e48130e54f449882ed3242658e0be164aa"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "bfaa9d11a7cfd42c5084ecd54bed46dc177a16a8061eec12447c1a31b43fc91a",
+        "sha256": "7fa1e3bff6c099faaad76669110d7970189f0645ccc8c0bbf79f30b0fd049459"
       },
       {
         "url": "https://docs.dreamlake.ai/ml-dash/examples/rl-logging",
         "file": "reference/docs-ml-dash-examples-rl-logging.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "457c0bd8c32cd38be7a32d9121a77adf4574be7f8b75ba72d8fd502aef0e1956",
-        "sha256": "8f0b05d3bd2190c04935008bdc8ef6e523e72deaf23a5a8871a2b1df2f15d727"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "c9e56f0109ea7a101d18f6f1b1c31f075656605992abf5fd6769c59d2adc8359",
+        "sha256": "fa3fe6cde5c6ef540b7d7fb3155f76cfc96c5a9df2c0390c08424c80e3d85011"
       },
       {
         "url": "https://docs.dreamlake.ai/ml-dash/reference/native-charts",
         "file": "reference/docs-ml-dash-reference-native-charts.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "93b058c60e555d6b6bc39e9c9977682e7b5061753a87961266d30081da6b1a8d",
-        "sha256": "7c19cf6019100e40a896d5838bd816070a3810ddf18f33dc9833b7ef4f6ab379"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "41af276a18f234c458e475fb784b678ce81fa5996b075031faf497c09d02bb45",
+        "sha256": "0b03f9c497254c7d2e388429ae3de98e8ad4f9b4d35c30ce864b6ecc9179b23f"
       },
       {
         "url": "https://docs.dreamlake.ai/ml-dash/reference/native-workload-credentials",
         "file": "reference/docs-ml-dash-reference-native-workload-credentials.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "2a8e317224963a8868c74bc0c39469e2ae526caebcb3241b4f905446faf04af5",
-        "sha256": "05bcd4a4df418f6eb000d0ef3937d942a617a8292b6d55e39a53991855e0667c"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "d25e58281d2455f3dcf6050184c0324b1e3ca61f5a4dfcc916e07c8973e1542b",
+        "sha256": "a1227ef11dfbb125a626578658be2739fc658e8b523e807153dd98ec72db7f67"
       },
       {
         "url": "https://cli.dreamlake.ai/experiments",
         "file": "reference/cli-experiments.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "3ee4cbf9019ac9facd9ec78e34f8af6c469b00918e02ca0cfebe17639b52d34c",
-        "sha256": "59edf7367a74a8e1d1b95bcf40bf4a3762a5ef4c336694b020cbba803d285613"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f579f7a58dbd064176a984837ce1bc27fe46497b8bdacc161d259723980b78e",
+        "sha256": "59497d8ec6cbff2d52b9396d0cd27dfe869363e63a7e6ced15afa63f7b87db08"
       }
     ],
     "dreamlake-harbor": [
       {
         "url": "https://docs.dreamlake.ai/harbor",
         "file": "reference/docs-harbor.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "4975cdc72a58e6d2bf6ff9df688f27d3449e08ded296e742347eac4a5a268a68",
-        "sha256": "869230edc48ed0a2800cba54dd19f01ac462481aed8847a07a7aac8dd3a8794f"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "97502783d00659901a67ad8469dba1fd00e7235d5b1969f370baf5d25be9f56a",
+        "sha256": "92729e753064f1c90901133063e8b636991fe2899d27417e9c88f153100159aa"
       },
       {
         "url": "https://cli.dreamlake.ai/benchmarks",
         "file": "reference/cli-benchmarks.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "91e98fa5f3be00c1dc5fad408ac44cf95f586433979464ab7ade98e7dc8f853c",
-        "sha256": "d8b593496d486e2b59d797aa3067a3d4f4405808908bf97e533513a7d6fc7f48"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "e31a42df2c90a120392a7e6b0275d3f1455132e7c842588efba04281d044fec4",
+        "sha256": "4622f823410a18db68a2b04f9012336e988556a474beb08e5e7988dd3e43d0e2"
       },
       {
         "url": "https://cli.dreamlake.ai/bundles",
         "file": "reference/cli-bundles.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d6c8befdc58c79354d460429d3ed2f8edb2f10be63769fdea5af46e498c92ef1",
-        "sha256": "9e31188a692103fdf015fba20d9b2c9799d9da9bec4c85d897d29248682aa537"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "c50d3ca76d2ffd20ae93e6bb8fc9c2ec501eb2655b3c5ad44b2df184f7162b61",
+        "sha256": "512d1d2dc11464bb5d20dd2d2f023ece4da60b5352611ff2f6b6f02ef027f235"
       },
       {
         "url": "https://docs.dreamlake.ai/api/evaluation-trials",
         "file": "reference/docs-api-evaluation-trials.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f5f2d1c6c8aed29149888fa737cd34cdd266499261e9d6c68807edc817ce1c89",
-        "sha256": "28043c984475e265373ec932feb83b38e86362d8e2e7fe684bde66fe1e4a97fa"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "0c5490c0dbc39ec8099fbb85ab0d2a3d5719377a99c7da72c0f23c6fbe63701c",
+        "sha256": "79c8c256b8f8b1661d7e94bb5d51ac27c966c1ed2309a355faef190f3674e94f"
       },
       {
         "url": "https://docs.dreamlake.ai/mcp",
         "file": "reference/docs-mcp.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "6d2d5b6fe38e4585f9b746e385d66aa9e9ba2cb821f31f6b7d9aecf68373de1e",
-        "sha256": "dc9e6107f4028f7fdfb72562a1d25786d0e547ccf7dcacb073b8aeb940eba0c8"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "51c485c816facceb860563db73290a80ad4e3ecf858add4a444c9dd6b9ace2f8",
+        "sha256": "c724bed766b20915ef3040a507aef3aa3da55d24434e3d2ac3297b6b4ae512df"
       }
     ],
     "dreamlake-lakeshore": [
       {
         "url": "https://cli.dreamlake.ai/lakeshore",
         "file": "reference/cli-lakeshore.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "cbf588fd9b37afe4d7da464f58bd5065f83a530b1a64f8959c5a90275b572f53",
-        "sha256": "4525dafc472c2a3aaf3c0f5f54594875649cabb08b430a1ec0e1ba4c0e45fade"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "48f6a9bb8ae6d152ed8ce202c188ad1e464b839c6252689f23a0a5f7c860ad7e",
+        "sha256": "adfdd76f0e8ef8f2c8fd972e4dec9b7da5e120d5601ee0ba9bcde198312f346b"
       },
       {
         "url": "https://cli.dreamlake.ai/host-enrollment",
         "file": "reference/cli-host-enrollment.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a452426750385f5ed7759d49d6c9244e1aa55898c1c4a4e123e60421a4e78037",
-        "sha256": "130828099d7a70e09a530396c71cc2079ade449507e25a3260063710e006db42"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "05dd8116c78400363ad338ef2a9907f7bf533c43d85d07d63a299c4e32f1875a",
+        "sha256": "551c8504cd26d0c415b3f6b59c7f8dc02d679c0ba3577dbb3a5c33a71dc6acb0"
       },
       {
         "url": "https://cli.dreamlake.ai/sessions",
         "file": "reference/cli-sessions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5147619bb4f77ed1416c18c29733a92517063854435e03baa4905fcf1c138375",
-        "sha256": "ae02d114406b2eb9a0f4a03b3729e153236dbdcb4a0f515c800f0992951b815d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f3f7a348f57e9f3b42280c5ca17e5f49d0fd0c5322ba9b4398456f553e263dc",
+        "sha256": "16d8faa12a4b129ac42c36600be8195f2b19662d6a8d0dd8f32620e6feffefa2"
       },
       {
         "url": "https://cli.dreamlake.ai/runs",
         "file": "reference/cli-runs.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "89a64832cc1e9b945c93fe902427c08ab26e0f1831db1ca7cc2e63ebef42c583",
-        "sha256": "4df5cfcc20fadd1e3bc6efe6ece0ed5fd851ccda1401ec4f8eea53b9f65a41d6"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "908db710533fb835f3b1d741387bc29879606519ee869ae1db68ca58eae739dd",
+        "sha256": "8cb9bdc9da9b818338daec094dbf899aa01ed06c456268c2d15ec8de9c8d561a"
       },
       {
         "url": "https://cli.dreamlake.ai/jobs",
         "file": "reference/cli-jobs.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ff13cc1459ebc2ec8d6077f3fcd41975755f91524844e806c862295368943beb",
-        "sha256": "9ca38833818064eb9366f6c7ed6773724d3e6e8edce748573902976490c228c1"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4ed7d25a5ee60ba7d6a9646094d2e8b451c9e5ca9c44392d1d80c6811c0abea4",
+        "sha256": "b52d633501ba286205874607e39a5ccb83ad81d07d9b73a5a9ce41a628f8cb55"
       },
       {
         "url": "https://cli.dreamlake.ai/queues",
         "file": "reference/cli-queues.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "e43690031911a60c8f47f420e2dc0d1fbda923c1f5d02aceeff09c9e5c540fb1",
-        "sha256": "b8ac128b475a2fc432f233b7be3bea07076f2c7bdffbcfd3e9f401acb9e808d6"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "c757d06bc28345e852bb2e09f84f3e012115d4875d0ab3aec2456aa610a38f2f",
+        "sha256": "0942556ddc9aa65839f2c08b2f259f672f8dca00726dc44fa3e6783fdda4f21b"
       },
       {
         "url": "https://cli.dreamlake.ai/providers",
         "file": "reference/cli-providers.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "0dc251cf5f5bd911fec10d799ef544cc314226167b3ccf6e7bb061330a3ef482",
-        "sha256": "6eab43e6272cb5587c06db0f3e7e75b6204f2953b64686a376ef99e953d995a4"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "2ca14a8f60483e637b095df6cc14a772ee5de276403698b411cfd0e572f68094",
+        "sha256": "78e58379d4a9a2d1fd8115217c43660e98bdbfe75cad79a622e56f743c77eb5a"
       },
       {
         "url": "https://cli.dreamlake.ai/providers/kubernetes",
         "file": "reference/cli-providers-kubernetes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7b159653c14f7c6e763e6dc1087139873ca0d001928118654e771feaf762cbd6",
-        "sha256": "d33366315f9969ad92b5ebd46f6af31b96f379ff6262318d65a69996fb5dfd21"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "ff48506e78dd467662b4600ca05f402b62822b260c81b7a934dd472e3ca5187d",
+        "sha256": "2a841613b2162b43be192cc2e97ca963d74c04cf1c79884e076bf3853c3756e1"
       },
       {
         "url": "https://cli.dreamlake.ai/cicd",
         "file": "reference/cli-cicd.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "4149381dc018bea7df2b662edac4654e2467f37259ad652818d97a8f62c671a0",
-        "sha256": "1d472a2619e7bd2fd5915089456457b428e0f555486fd321cb92a448408623ef"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "6bb4511cfeb30ebee0386a4d626b16c2199e7d6fad48a63f29a4ffb648734e65",
+        "sha256": "bf6c8fa6ec62c3c06ff77d14b5fbed64e1d0b17f5ce5ef4d96cb66d1ef33ff97"
       },
       {
         "url": "https://cli.dreamlake.ai/service-accounts",
         "file": "reference/cli-service-accounts.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "80dc99ba81b090787e481796d1c344255e21cfafd710803a4c45c797ce04d300",
-        "sha256": "22f13343cab5ff77a77071634c96fbcd2bff439a5aeff53e7ffba2d035600fb5"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a15b90620a495a5d4c2eaef864c3528a3930968a5ffedbd1d4bd371d5b110ea1",
+        "sha256": "8af9298b5f61b2fbfbcfbf8d382381d20a831bf190acc08f790763572f61087e"
       },
       {
         "url": "https://cli.dreamlake.ai/infrastructure",
         "file": "reference/cli-infrastructure.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ac5c0af336284b2614564f9b502358295a8bac7e99201ec8b54da59884a49887",
-        "sha256": "581feae79579bad40f3ff38c6b56c74650f9f5bc5910fb1aff4de53289d76b87"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "f5d4123b6ca97273293e9e7990aa22f0894b944c5541cfb09b7bee0b90ac768d",
+        "sha256": "9998410edd35e327997bc7e64d4ab8f1cc0ce5e2dfe308b1932e99375564340c"
       },
       {
         "url": "https://cli.dreamlake.ai/connect-aws",
         "file": "reference/cli-connect-aws.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "c618d07b065617b56b645cedcea7173f8a372267ef0ecd2b22e6bf66ef479352",
-        "sha256": "84188d63146b6d853df25ce050b4e3bbd0f55fcea5ee5ef76eac6e38da9ca720"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "f80d6af26826159c0f816097608ca2f1ee1823114c4a6cbfc59b21cda2da7d6e",
+        "sha256": "0e27bb3b89bc58882c2aa92b5a901df3cccd96aa47c184c3fea52708c54c85fc"
       },
       {
         "url": "https://cli.dreamlake.ai/skills",
         "file": "reference/cli-skills.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "05af65313136caaac1b13dc7004d8ea8660776d2be92d8765f9a2e0b6b914da8",
-        "sha256": "d01a41cb1baf0342a45e04c59764fec515b063901500eb7daea6d243047af29c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "08768eb89484ea8697138ad62b076b60c7c645da6fc2162559b90a4232eef37b",
+        "sha256": "717242bd7a654c04a1df93abb2fce0203df6de3cc0b77ff6d3e9fa1e6b5717a6"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/enroll",
         "file": "reference/docs-lakeshore-hosts-enroll.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "a57e4df9c46c5464a44a661e3b954cb0b335173f32b9e53361da1f41b8f11f02",
-        "sha256": "a27043489c8e86054e9ef6c003843880e36662465b1017d1cacbaabacff9f4ab"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "91a98159764f13be0b8299a1e2e94de59764ec68b5380e0d5a12e215589a7736",
+        "sha256": "0589317ad131aa9ebd71a8f50ef4b7cf6cdd30240f9c94d01304510056b4db85"
       },
       {
         "url": "https://docs.dreamlake.ai/infrastructure-stacks",
         "file": "reference/docs-infrastructure-stacks.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "036488a2c43f845ad92f24d2c960e6cd6d0a873f136eef2d92a91bc074d53460",
-        "sha256": "54800637b7050495ffd8c43ad3d3ef6d6fe2b2c7c2a91c0e03e06a1d12884d71"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "c633f8562400face906785cb7ebc15cf0f45cc4e537f1c76e8962f99e7671cb8",
+        "sha256": "518ef590316e45371b43244ea5d9cd445ec426c526db51f75aea762004d3bb05"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal",
         "file": "reference/docs-lakeshore-hosts-browser-terminal.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "b4777e24a58c9d48bc67dd9f2d45e45255c5f779b9e3f1e7ed14e872f6097dcb",
-        "sha256": "c6061d7521acdc766f7f3a77f80af9a9abcd443512f9333b6bac9f8340bf97db"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "ceb1d01175908c4e6e1c214bd479c3b90301e4fc8f9aec829b8cd46d7b85847d",
+        "sha256": "71479573fd085beeb60e5f0404bc3ddfff10252c5faa4dc002e71b027c6e3529"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions",
         "file": "reference/docs-lakeshore-hosts-nymph-permissions.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "60b4710788d1e38ba63554e54f94d787a4b6cf3820021b665a3c3644b742c73e",
-        "sha256": "891169d8f547d14701abaf4516b5c8ad09763ba1e715d32dec6a9ac5657c9e23"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "2f3db6ffe85823580c01069f71d122a795326134dfeb264646fbcf7a4d8244f0",
+        "sha256": "64500b4ca11bab63612d8d7f8ffd813f32ddfc7310e01f0123a9e5703bc1efe8"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/cicd",
         "file": "reference/docs-lakeshore-cicd.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "4ed8308f18593d0ffb7219ef4d27e1e0d3ec3649bf32d6a2ca69da4873a45678",
-        "sha256": "d5e9382fb32b9ee18df5238fce90012384d42b19c8f30d778ced3cb0c23cf87b"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "037a438f2c97134a929baf8cc7a61de1f0268cb0cbdc1fe822c06fa8177224e0",
+        "sha256": "8ac934c9d3ab4534e631cf30d2c0c81522ffa42ccb898a232af0ff64d9c3bffc"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/setup",
         "file": "reference/docs-lakeshore-setup.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "d66b41390e28edb65eda9592c4722b1dbcc1bf2b46a1f60f552e301a6e3c6e2e",
-        "sha256": "113fd02fea6f01dd1304bc249eca150bf23b88729d1433afdaf31a9fe137e510"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "7d80d47b9fa36a50f6f10559ce05198eb125c70f5324169ecf1a600b4b763940",
+        "sha256": "dfc22a8fb94741e062f12a919a9e2275ada180a183adfabf07d37f9eb5392d71"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/function-runs",
         "file": "reference/docs-lakeshore-function-runs.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "be9f20e02c41a474e000f2d6412def3580583202c95b2741ec3f3f7ee25344ed",
-        "sha256": "332816f0adaecbf1578d497c0ae4bb2948df281ec6b433abed635c97c5d063ab"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "f21292c632e6d78160c17fe4a18d64771d291a18d9bc8021ff422013f24bd142",
+        "sha256": "dd42c921bcce310cc142a9d83737641fdc7ec2eb0b9ecbb850cc6000d9da8361"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/python-api",
         "file": "reference/docs-lakeshore-python-api.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "dd501476edb00c8546152cca523c0eb0e386dbed0c7cee70bcf6dff1272de5d4",
-        "sha256": "790212d8e8b993275e6f57ef1974f03d2296172a01118e0cfac56c1bf6c5fe83"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "b31dce14a950e5df838a62e8d3079667a76b96204caac00b399566cc8cca0698",
+        "sha256": "4c77e4b5ce9da1de4910749086fe54d8cf4ecdb6b8be8aec86edc8c97c251d75"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/sandboxes",
         "file": "reference/docs-lakeshore-sandboxes.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "cbdcec8ef95e283b1c39aaa87ea9f7302ae8d2dedd785e1c76240e6d9ff4ee81",
-        "sha256": "2aaac0e87b1994b9c1be06b3bd36ea9a2e3e8df9d5c5b0d89c46a3fac6b97fc7"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "dcae704f591015a046e6c0fb4b35a6717d344cdec666b87e0b1390c43f853e62",
+        "sha256": "d4647c8081d4223e622ea659eb9bbd5cd76eb6274c9126c1a77d623a5188ddbe"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/own-images",
         "file": "reference/docs-lakeshore-own-images.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "c46daaad7ee263cf773c91f2301145d77d2e0cf83d3fef2822f7968202423354",
-        "sha256": "284c400cb393f83a0043165edb4e3bc70ba0557159f17a9d6235f6f9fe2a5ef3"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "2cf35b31edf30f5712802e28e69323676b03c5eeafb3a56e7e68f0a1f7ac0698",
+        "sha256": "da7832353dbbf910589e5bbc0d760dfeefd33d5364245299f89bfbc2edc3fc31"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/root",
         "file": "reference/docs-lakeshore-root.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "565f7a19dc9e778ab8eb0e3717de253d0ea612a4b5c0ac73247cb2669a8cd1f6",
-        "sha256": "61f3c9aecd2e31fafc9c7d86e157cf256a9e25bce5cf65bcd6c261c37b696ed7"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "c5dc5f3ea959fa0ae28c2b48cbf159b6f12e9d1e1a6ebbf488b66361796bfe13",
+        "sha256": "9671f6798c05e08e0fe2a958c9e5a66424f1334241b2ab52703964708e8995f2"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/secrets",
         "file": "reference/docs-lakeshore-secrets.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "6ca6a91973ac267e3188ef9edfab1e7d6486a480ec22e2ef70ed0b6b0660f81a",
-        "sha256": "8dc55ef349b912a16dc9ea27bf8b18ec32846f8e0970b27789af33d1e7567678"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "3ead27c04bf81acd11cbc9b0944da849bb8ff543ef73339cbcbc2a1049e8a3e7",
+        "sha256": "e062873e02737e722744893dc2218ca17a38a2d4a63a0a533d697ca6434dd2c1"
+      },
+      {
+        "url": "https://cli.dreamlake.ai/nymph",
+        "file": "reference/cli-nymph.md",
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "776a773044529404251dea439b03a32c6958ddf866e6557ce071a4418cb324ac",
+        "sha256": "6ae39199f526e19655fb3a56887323192e871c665fba0c7241bfd699b46a3a9c"
       }
     ],
     "dreamlake-libraries": [
       {
         "url": "https://docs.dreamlake.ai/libraries",
         "file": "reference/docs-libraries.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "c52328b057e895765a9bb390967ac94a4806f2bc85736c5cb4a091f05970f1fb",
-        "sha256": "9ee019d5aeb363e7781b54ef64913f29f7b04b22902c7d4dd9e46943a4cde118"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "3a6673a7f7cae3067940bdfce5180ae46f0ea4f3842c37c13d4a58c611a73465",
+        "sha256": "41b596c3044daecc5d98fbb4350ace2e26e276f06cc47ba28a15c3c707b7ff40"
       },
       {
         "url": "https://docs.dreamlake.ai/libraries/reference",
         "file": "reference/docs-libraries-reference.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "3ad96ba4cffe4db8981211734ffcd7f9b54a39648cca04bb0b8648a8151cbf03",
-        "sha256": "56a95fe44b22466febfb5c4c5d4d0128c82e094303354ccb04451db37ee29cea"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "220c4882afffa19e3e22b67d043f6841743d1c1e659adc8f37308e02464ddf81",
+        "sha256": "45cb0568ce6056ab54c4811302349a34abd67feece1d1a2d1ef392b2ebc8cb4f"
       },
       {
         "url": "https://viz.dreamlake.ai/components/staging",
@@ -1133,265 +1147,265 @@
       {
         "url": "https://docs.dreamlake.ai/links",
         "file": "reference/docs-links.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "9d5fcb54af06b58ce835109812ab7846495bc8158d464fa1bee06407b0a7cee4",
-        "sha256": "cdcddb70ed171081182ed722261dd4c6de67640b5bc3bc861598f02027b2df4f"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "c5242ec5682f34faf21842d9a0520f822d65b2fa8f75ad325b05e4c5afcce3fa",
+        "sha256": "b61c275b5bc987d418026cac6c084c1b7d2da96494f1fed9f2f730099525ead5"
       },
       {
         "url": "https://cli.dreamlake.ai/links",
         "file": "reference/cli-links.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "184ffe05e8602b44c2886b873f42a1f78ddf8c00e6d9039f2035370c081efb34",
-        "sha256": "39db2b8b25c57765a75e81ca058a36c3c572055b527b123e4e44e1f48c64cfae"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4a2a4b1bc9c48a31630f34a70d08e7cae76914a8e566a6ff269262852dcbdbf3",
+        "sha256": "bf8a36a766302a65422d99f2c939b8113090b9016e5def5ca8eabf20d6249f38"
       }
     ],
     "dreamlake-memos": [
       {
         "url": "https://docs.dreamlake.ai/notes",
         "file": "reference/docs-notes.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "3dad7d89c88104a17559c764ee388dee5dcb27d2b6ef2e4ff6ff470b3bff855f",
-        "sha256": "66d037f47a12ebdce7217875d99b5ece63da43316d851c7762d58921f9384b04"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "11773e061c19a8fef4e79571579fa259ad0f58af25bfe2eed9ae3648e5f03dd9",
+        "sha256": "08c0d5958f4dc475f2a1faa524a2a7b4924feb1c3eb96f1bb5a833d81263821d"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/writing",
         "file": "reference/docs-notes-writing.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "061a3d5708742dcd3eba3cc90754514e535069dbb4f9f04be5e0de67fa09e781",
-        "sha256": "10e07cbb7f2ec872b0c189420defaf8e2a66174fc962e25f8e5d2d508751ad90"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "f3ae7b89f93e708b4d5ed32b491ea92a8e9b0522ab075c98a2e6b5e5a9b2fbd1",
+        "sha256": "77f36c39be22266b5fdfb73cf2f8f4281e2dd857b115c08af9a2d8a10e48af84"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/rows",
         "file": "reference/docs-notes-rows.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "1b0eef5ca5c3831b147d2ec44b8172fef0c60b89b0c45a8a632732a04355efa8",
-        "sha256": "b6f3460f426bfa3e0995452208756885c1e377bd96be0935db90a8ebd8232563"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "decb45d06f59f8c085b0decf2ac017006a4c4a4b5d11726f5018c46114c71b86",
+        "sha256": "ea72d787eb34ad2286eb7c7ab89dc70814165d78cd2063a9997bc97714488e97"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/browsing",
         "file": "reference/docs-notes-browsing.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "772982df477f2fd30eaad642c2ec5a966ed181e1537cb35ee085c782fb6ae246",
-        "sha256": "9dcc1b949b8a83a4f4e29724f9127594c5fa2998789f58582a8c65d2590d5d4d"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "cdb5dc8d88b16f26d56db58e9183765fe101d6dbb0b4e5d4052daa6aa8eb2050",
+        "sha256": "c4aed1ffbf009516ec2ff2bbf85d958579299ac15fbb7b1995862f2e3f55bf94"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/collaboration",
         "file": "reference/docs-notes-collaboration.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "e7176df2202ba57c620c4a18580557aed87873cfa398f93cb46d43f5b33de98c",
-        "sha256": "111af36b025f554b3f1c48aed49ef094a065d03fc3e183c34104a2a5c8e3229e"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "87edeb553c243542eb6ac55f0987fd1c3fddb8de11e2ca24ee43f58fdabf5c34",
+        "sha256": "7b1fbef0fb431773daf8b848d0a925877ea82c0ae683e25ab7f17737ec5bf15d"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/history",
         "file": "reference/docs-notes-history.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0a60841de707d392c5be68771db696c9b9c627117da1aafc0a5e41de323e8da0",
-        "sha256": "0b6fa0e0ccd8f6c58b088ffea80c0cbadacab8b04c9e2b902f42e108cdf4c6bb"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "68b69bcbfad234a37d5ef2518594ab3db147e636324e858db1c0eb00ef831941",
+        "sha256": "c6d072212940a8c92025eca956edd046ab495d7f1c7965af3d99724856f5a2b8"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/sharing",
         "file": "reference/docs-notes-sharing.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "e13cb1ae9b92910964f952c6984fbaa634e279c879a98c2d705af6316a7e833f",
-        "sha256": "08918fd2b54f8daffce8bbcf36c666a34d26fb3826ede75cf7dbf80fa6f2f3fb"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "062f0fedab49ca1f68d4acb2dd0f72f2017be3a1d96f91ed849456a5660cca7c",
+        "sha256": "06364ad7a0509d9313eb6d648807333fae31b573f1d50844659e6206918806df"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/files",
         "file": "reference/docs-notes-files.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "87ede5c62262dec7fc578e1fe44e30bd9e20841f0e9e49a32d6f0ef506abdc2d",
-        "sha256": "1d93be7651cab3e1772a22e9d9fe4a6b74c569bc311f496e4240b1fc6bb17f3f"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4a65505704571fb80fcf38d5aa282a0d493b1940215901ba7fc6d32a096185e6",
+        "sha256": "ef741d8ea47f80fcfcf34266ccee2e1daf1006579d5ea6ace4a39b66cbecbce5"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/cli-editing",
         "file": "reference/docs-notes-cli-editing.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "792375daba8c1cb917ec48e7efae1de61311fd989c6d8477341bba165f7c95eb",
-        "sha256": "c9a083654679377cc3adf314d82a086824d2896b6d72cc41ed8c2229bfcd3d43"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "f255a16dd23c62e022750b2338b46a904435a5872453f5d2a1b2ed288e65c791",
+        "sha256": "b11d3eddc9483aab388c98f0449b9614142a433fdac24140ef02561e5415cfcd"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/v2",
         "file": "reference/docs-notes-v2.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "07ee5731bbb36600fb99920a532e8e6dbb770b4ca0bff93ffbc091c7e5c5a0d2",
-        "sha256": "3609d12f5b76d52b6f0ded03ee140e34e21223c2906b91fea1ae257da7564cfe"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "e4d3404f098db4449a5baa02873de3739260252ebde24d813c7eb50947c2c9f3",
+        "sha256": "b21f62711ab55407155bd7ed4d48c556f5cce4312811bdc041f6ca0ee518b1a5"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/agent-presence",
         "file": "reference/docs-notes-agent-presence.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "daf9bfc3c6ceab7ef2a616964b6669776eb370ffe83f3ae241ebc71c86771775",
-        "sha256": "cc1d664d8d41af834170bf82b36f964bfc87cf1c0f64804dcc08e959c301a5d9"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "9eea1554d9b8a99fe094f53fe86f0bdd67453188061a1ac3fdebca2ef85adb0f",
+        "sha256": "83be58ef00a18fc24151875519bc406fe29f7aceebc45fc5f78162731073f752"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/html-reads",
         "file": "reference/docs-notes-html-reads.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "d8b2676473aa4a0d7d233a01299b04e5018bfb21ca1d4f50000ec217d342f7c9",
-        "sha256": "26a5e8df98052a067493afb571533ce828635ff61dbe1f1171e54094c8e8800e"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "b5ff59c3ee615ee759bfe2ba8831fcd0386e47aa19145d295d68a6172680eaef",
+        "sha256": "fc3427f298713b1ff7da630c6be39b814b30ee5a07d5899c144aef1cb7d0ca99"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/activity",
         "file": "reference/docs-notes-activity.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "dd36398bf15b6ab73fa0fc47f1c60bc6fbfc95e03e799adab8b704f969cbf4f0",
-        "sha256": "477c695b238cec05f6aa13cd4db33ebae6bdd29e01887c54cf51c7682a80d479"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "80686c0120da3fd6618cf1a011a72951f56a590e6c93f39c87cb34c9e90b82c2",
+        "sha256": "497f56b06a8d1b5cec5470a286dc16fdb5d38fe0f931a1ab8c1e53d57bdc2c22"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/embeds",
         "file": "reference/docs-notes-embeds.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "e487d840c898bd763611390c29ed7592caf5464c02337b5c24373677d8694c78",
-        "sha256": "7c36530031951ee8a7e332597ec364b0c47c0580d8da83cf04f26449bf58e1ba"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4929d8b604e0c8e443b4a2f6ba3ae2f222eda4419ecd8242cdc3730733917451",
+        "sha256": "ae5f02eaeb4461367f17e7f8049bf86dd2bd134e6dd3ba2b33a54cf125b4df43"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/linked-items",
         "file": "reference/docs-notes-linked-items.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f1c2b9d828990880e67d8e46c4b2968eebddf61cdc5034aef8ca309a56400686",
-        "sha256": "1cacf60379e83bb437b720efe9556cf92a74625969f14519c6831c4aff76273b"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "5da67fa5cf8f2835424ddd3a6582e70d698b3b5e106295b0c56fa9717c1efe20",
+        "sha256": "58378c91bef6e66df5cf883bb0eeb9a01c40614508cbb1fbc5d9218734186446"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/markdown",
         "file": "reference/docs-notes-markdown.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0c4fb08d5fd8b0d6644614723b3153123e4018a09ef092a005294e35076a13a4",
-        "sha256": "314136246c7cda22b657fff9ec0eee6c690c511298ecc0fc192190d3aea7782e"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "792b33d85e636e1443ef58068f065e9a118b11ed178b19615825526841b96354",
+        "sha256": "11626c43401c97a29cefa52434331c2d14f3f2712ca6f7ebb4d94bb1632a1fe5"
       },
       {
         "url": "https://docs.dreamlake.ai/notes/panels",
         "file": "reference/docs-notes-panels.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "43e9490ec442874bbd1151435ab0b735d0996e8d4d54c57c45e03a6176f081bb",
-        "sha256": "7a673c27d80eaadc66e0545e80cd4a2e4823c650ce3e38179a12f4a8e003c304"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "af4a2f9267ae6027af28243d6bf3bb79f57a570dcc7e238a3f32ac8c15aa12db",
+        "sha256": "b71e4d5b467f385cb05e8d27b1a6f7e8cd17ddf94a76d2bfd51fe9b10a9fba60"
       },
       {
         "url": "https://cli.dreamlake.ai/notes",
         "file": "reference/cli-notes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "0f0d8778b6032e27969415be7ef74f8d6572bf382b8f4bbede37da4ebab17635",
-        "sha256": "4b1eebdc65f8538a67453ea482efc6c37ab43139b4a89e3039b9344894f34918"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "b4f8871422a0ba854ffcc43f998e0d32e9d8989d66202bd2be6996431228827d",
+        "sha256": "67d07bdcd4e08d68e7af557e23b614c83941ce8eebbb1973e0e8e56521d7d783"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/getting-started",
         "file": "reference/cli-notes-getting-started.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "e95bc414ad953db7e4c621fe0f99d65de6b3e7817f2f1ae37fdd312d6b1f1317",
-        "sha256": "415d61aa5729ba9ed74db7b08ac372a250cbab748eec65e4e75a1f6c3af4362c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "a8aababdd1e9ea55b38d6280e479ca3543539a6d5927a5d782754bacd0418c52",
+        "sha256": "69950b287d0f94d6fa4a8f4e786eda5ae77b0edf73f3085382171c7d3af1e452"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/reading",
         "file": "reference/cli-notes-reading.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "8dab0dd9bfa650cf4f6fda1f98b7440df604cbd1a9e95c9703020093682db521",
-        "sha256": "8a3e5a64d36f4048c743d37044ee4a09f0fdc2292709781995d7b06871af0585"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "76486147a82a091bca4bce859e3bf82e5992628166b87daf93dbfc0eaca200c3",
+        "sha256": "b7c7767d141c15875ad09713d180bf19388142a505c84c76f7b2eba325322ba1"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/editing",
         "file": "reference/cli-notes-editing.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "95a85318e5907809cd2e75bb99c393c4dd299a458060620345d9f19654fe3ffc",
-        "sha256": "122d7011810d0569d4a8bad8a6dc89d8167645676e8aa6ad751b96e1d17d817a"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "fff07490df7bbdd749b0cc38ea3adfbfda05485a5815028f40bbac5c5b72bcf0",
+        "sha256": "5c85cf3c5af4999986878dd084ce773b9f39aa777d5f1d3a7610e8697e2c41e7"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/collaboration",
         "file": "reference/cli-notes-collaboration.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5e5b36d323d672d506f1b935cc79438a2caf9bea47c9a073818816da40958761",
-        "sha256": "efc182064fabd473b12f210cf29438c0cfd523e86be1de656738b25c9a68e782"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "02b742d0dee3eba4c9e1a387675cf5314559e9f244c34eb6ddf78ae135e8c23f",
+        "sha256": "a30f4d923165eca4c8a459e561f5fe9bee13e9e685c1b26cc02ebf544174f1f4"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/versions",
         "file": "reference/cli-notes-versions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a1d2193dab6b0e126449783f2da9980633441b9f99fd7743f48578f2d8620a2d",
-        "sha256": "55eebbfb5edb0a6dc69af08ac6fcfd02490f66322cce5fdb295525d1579abdd7"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "7d23ab29c7d264db122942c93341b11b957bceadcf6c7e952682cef13f320eb6",
+        "sha256": "588d203f7085174ca937e36538c5908fda55d5cab06ce0c046b9993e1ddb422c"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/legacy",
         "file": "reference/cli-notes-legacy.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "095e7648bf4fd828846cadecbe636c68b5b0701885014405ec49c32a19a022d2",
-        "sha256": "20cc31541d9c5194da7fac5df48e8836d9a94cb77a47dcb80ab850455d9e188e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "660901159d399476d7e3c985f49409c5692827570018774353a0688508b61458",
+        "sha256": "08b2c414acbfa3c12b2fc23a8a1aa13670e9eca65bd1339f35c3fefeed1eae95"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/rich-content",
         "file": "reference/cli-notes-rich-content.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7d1d36f3b6265d9299f2a1b969cde238151db4ebb6706cbd8864d1e9f8b2b26d",
-        "sha256": "033b825ceb20d36a84ac5815ff2893f0c263576c0829c7bdcb6f779818982d9c"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "576824a21697128e1e930405ae88261d5d5f8aa290d6fc7a3764a276cf442f14",
+        "sha256": "29f15e73e30d3f217f290519c43365ae0e999ce7d2e87b57bfdc2943c20c1f8d"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/videos",
         "file": "reference/cli-notes-videos.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ac8447d6758fc3f3e3fd0c96d87189ee108e0eee8df3e8b43deeeb2c0fb0f34f",
-        "sha256": "5e415791b4fb0c2cd2539abe2d747b95a1739449d3c23577aa36afbd09fb27ee"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "972aabb5970f314ae4645814ec26f14b481647fefc34b49d43a609354aa128f4",
+        "sha256": "17d41adad329d2245463c349ee297c1e5d38328066b67a49897766ffa395918b"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/attachments",
         "file": "reference/cli-notes-attachments.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "7d77c0f56313a6ba409aa09fb8c93c24630ed0d0f4b753b03fc2d3c956b7b83a",
-        "sha256": "3d465ebee50fc7aff08e973cea3270b07dde5db08690365a94b1be5042a619a6"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "438038f3219de314f111fc19e3c828a711b63c43c996232013ef1b5f0e26738e",
+        "sha256": "3285859298f998e694a1b754786d6887349ba4ef2dabddb9acabd6e97e9627d0"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/columns",
         "file": "reference/cli-notes-columns.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "9d113eb3bef556844fef1569bd53e260128afc23694de21ebc3d1bc2868f6fb1",
-        "sha256": "324b351af85e0a2d6ba2dbc3f846820b3506aa01b4eacaf79ab0b95bded0093f"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "177e77b903f13acd8c0a96ee2958a7e3b660b6dfc8643cb62665419bfbb4615f",
+        "sha256": "076cf04d9bca8ba77a8c959abdb61fc69cb3a86910ea3b1b091dc400fa380365"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/deletion",
         "file": "reference/cli-notes-deletion.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "ec004a6dcd15b6c3c9a75851b3683e3d1971879b731927098ff5cf2f5dfb1d75",
-        "sha256": "3c43095acd23124de5057940a3a6752c69d73c78b299a330fe0d7ace9b6bc712"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "aacc595d81a9c3b1f7312ed7dee71674298b4192988ba177f29390d4c087c85d",
+        "sha256": "ef3fcd89536527bdc07e61284f91a23876b74fb1f0abe2228997b7cf8db24afb"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/projects",
         "file": "reference/cli-notes-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "93123d9117d9fa06c8bd549fe804b9773b50fef7fbfe1f6221eddcff5a857972",
-        "sha256": "6bd5ea6eb8af630e561eb4b0e0df6a5aa471581df6bfdc207562359e56d5f98d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "151c3009f1aed05daf2adb8f41c87865136194e4185a3602d4fe5d389aab0ba0",
+        "sha256": "88c723dbb37145a5030bf6685d97769c0168cd12ca74da8033e715efbc7868b1"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/sharing",
         "file": "reference/cli-notes-sharing.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "0995bcd581d8d41d51d04f6a3be97016881d6713d00df578439cb3ffcead7e2d",
-        "sha256": "f070d050011dd7757e5a99ba23d8c53a6948f44eefc4eac3ceee5cfe4fae6d7e"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "47c32b2446514fda6ecc318902fbfbef3b32cbadb9a21ed750c941862db39b8f",
+        "sha256": "b391081a0667e9660212a32e2acd66fa79652e27402a210c039ccd398b6888d1"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/suggest-diff",
         "file": "reference/cli-notes-suggest-diff.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "4395e6c53fec9f3e136d2d8a5b6f72c7cc21bac87158dbbabe76bdfc618e7ba1",
-        "sha256": "d215cce1cc1476140a92cbd8c5b31ec85b5d62cdc1c552079aeb5fc264718628"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "86979bb8d552e495fa12bbcc5d141cdb303f5ecd2f522815a33e03dd4676c7ff",
+        "sha256": "481ddfa6b046b4602d61f97003acd3b068c55fb513cce868faec4d015b0bfdf6"
       },
       {
         "url": "https://cli.dreamlake.ai/notes/transfers",
         "file": "reference/cli-notes-transfers.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "6596b0ae696e634a4c6aa8c3bc16e012b2a293204b8b9a1bb94cadf9d6355919",
-        "sha256": "2286c9629f07083b5ff4f1cfdcd915cbc1d4f5f9269b97c7026075853f29d2cd"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "fbeeebeb5e9375122468f6d8f62858d2359040a4f0ac2b4397e63fca0703d69c",
+        "sha256": "6b31e916d334498fe2de73aec986aae9105e1ea755c89a831f53bdbd888888f7"
       }
     ],
     "dreamlake-ripple": [
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/metrics",
         "file": "reference/docs-lakeshore-hosts-metrics.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "47b3dc35239523512fde3075eff97b814bbc6fe13f243465eaa6d5530102991d",
-        "sha256": "389c7c4c2c47446e8e4a841c70e05fb623c8d51bb9716a6a74e4e5b776603920"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "26e9b3d95bf33f9e03b7d2c5fa49a6a090cdb0f31a4ac6cfe5c822f1f7006ccd",
+        "sha256": "093b48473b8d7568040174893e74c8744b54f4f4acc557ab5ae2af8700a7ef44"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/enroll",
         "file": "reference/docs-lakeshore-hosts-enroll.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "a57e4df9c46c5464a44a661e3b954cb0b335173f32b9e53361da1f41b8f11f02",
-        "sha256": "a4f002afd54496f16f06643e032dc6b2c8d4dcf423fecbdd93e46d4cf7e4f3f2"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "91a98159764f13be0b8299a1e2e94de59764ec68b5380e0d5a12e215589a7736",
+        "sha256": "3a9bc21116dcc0918165af86e15af45439190da9fb44d4c5e1f41e11497c53c1"
       }
     ],
     "dreamlake-runbooks": [],
@@ -1399,44 +1413,44 @@
       {
         "url": "https://docs.dreamlake.ai/scene-generation",
         "file": "reference/docs-scene-generation.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "9ec7e765c9ef09161b14d1d102d89491e1ebffee7b9a0f8c4be73709db102c64",
-        "sha256": "04508079dfe766503f70814cd53010f97136925a6018270e6860ac431de72edf"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "09260f8061288ba2addd2ebe49b03df77f2f232d0e10290f22e64af17825d3e2",
+        "sha256": "18c7e15f31f391f309baa9fa56e1236c0e7948fa29c9e57a6fb0e95f3032a64e"
       },
       {
         "url": "https://docs.dreamlake.ai/scene-generation/quickstart",
         "file": "reference/docs-scene-generation-quickstart.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "e658d90e4767f22debc361d76f446415eb32dbbbbb24b5ffc02a9589ff4a1ca7",
-        "sha256": "e2a2c5de493af03cfb207f5efab5b19d18701d48ec23715894e107faec129c42"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "36c4a93294e33f217c6012e5a5603c33bc5210d859e24c48e875d756ed15ea82",
+        "sha256": "a4cc337839c47cdf7ccb15e3872c55f21c8c695930abfffa3ff71c8d0865272f"
       },
       {
         "url": "https://docs.dreamlake.ai/scenes",
         "file": "reference/docs-scenes.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "e7d0fc4df915441df86194c9be5befc94e53f2c4281e715f737898f028d60021",
-        "sha256": "9adf85e56c578f60bf20f5830160d4f17766a11b6bba5d2bea184852caab278a"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "bfd7f6895ee718e81a2d0e17b74b91055177d31d700ab44a1b7417f222ec5013",
+        "sha256": "8c6e6fefa231aedae5345d26f3416fc588cf2ad21c8c16948d17da4f8ebf8f4a"
       },
       {
         "url": "https://docs.dreamlake.ai/scenes/layers",
         "file": "reference/docs-scenes-layers.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "4be373c28ec1e9a973a7c86bf7b9b25f7a906ec2156a1f143ac15a23a922a3c0",
-        "sha256": "28f6f07ab09c9ac5802466387594aad03f9690f27b5320debfe70b62db375996"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "cc10dee3d2d54b8437e1b98adc5879837fad3c164bcb542d37b91153c18dd101",
+        "sha256": "599d59e3b5a350f7b5129f08797ea9d7015a1ade837b1c56481740b28e509bd7"
       },
       {
         "url": "https://cli.dreamlake.ai/scenes",
         "file": "reference/cli-scenes.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f792c4f87bdd9e51c33955659c612a28f27fc4faf51e313fefffa6d570e95709",
-        "sha256": "16226d84593acd754aa6f7e5cf1a495dafe7a68de24485c2638c63ae1d39abb4"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "2933db915a41ce03bb0e5e84770a82dd8cd942598345d05e3f256881ad116037",
+        "sha256": "72e4b830774f41a65670acc958ad5e110a43641d3d0e473e6dd9722ff4af9c5f"
       },
       {
         "url": "https://cli.dreamlake.ai/projects",
         "file": "reference/cli-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f8231890af8cdab44302f3fa5f25346a5e53af501e998cf18f2ccae7024fc6a9",
-        "sha256": "71b498b66eb2aff16c1c7f2c77b9985f8247e89950befa603c58d6d1e185f765"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4562251e85fe594921f3698041f99c843ea383467a6cca5ddeb0961ad0eae99e",
+        "sha256": "c0acda6a21b53443af1d1e67feebc8e44ef8803a84c8aee0c8d8623ae4ada44a"
       },
       {
         "url": "https://viz.dreamlake.ai/components/staging",
@@ -1450,90 +1464,120 @@
       {
         "url": "https://docs.dreamlake.ai/sources",
         "file": "reference/docs-sources.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f6a9cfffaff908851fa42fa008692615fd6c6fe7470d94b97afcda37d280ac67",
-        "sha256": "fb795ae740d680db1471691d73616f21241807dc8b90a9b1b7414429ee55eea5"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "8dec526811a8cb409668682b22ddebdf6e20fe52b60f252ca53995b5984e8c0f",
+        "sha256": "1fc89a77b5b43c22779e2c1125cf683f29b4ce202b1567af65677a8300ce45cd"
       },
       {
         "url": "https://cli.dreamlake.ai/sessions",
         "file": "reference/cli-sessions.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "5147619bb4f77ed1416c18c29733a92517063854435e03baa4905fcf1c138375",
-        "sha256": "ae02d114406b2eb9a0f4a03b3729e153236dbdcb4a0f515c800f0992951b815d"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "5f3f7a348f57e9f3b42280c5ca17e5f49d0fd0c5322ba9b4398456f553e263dc",
+        "sha256": "16d8faa12a4b129ac42c36600be8195f2b19662d6a8d0dd8f32620e6feffefa2"
       },
       {
         "url": "https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage",
         "file": "reference/docs-lakeshore-hosts-native-session-lineage.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "89b3354caf2751ba1233c747f8622c9a2a077ca61b35ef263e091dbca6294d5e",
-        "sha256": "3600e36ac6cb02dc9bc7065c62a60d58f189f7171ef04257e0707d058d5c3d33"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "5ff7aa6f6372b790eea9d994d5e276931301ec0ac093eaa50e422f873168cf52",
+        "sha256": "25e75c903838aa7f0e7126509ab1a286faf4eacd55915342a9dd3d85399de0d3"
+      }
+    ],
+    "dreamlake-session-sync": [
+      {
+        "url": "https://cli.dreamlake.ai/plugins",
+        "file": "reference/cli-plugins.md",
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "9222c62c5a34d08815d779444d993f0c6d99436006c3a2c4a88e187f1e5bb31f",
+        "sha256": "b1820375d9a94a2ffbe66d3d4f2f68cd8b9c925239eca6f9546104736de76ec6"
+      },
+      {
+        "url": "https://cli.dreamlake.ai/session-sync",
+        "file": "reference/cli-session-sync.md",
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "fd315f5f14cd1de3493028ec0a6de909cced50c77557483ad07ec0ac7d352bb1",
+        "sha256": "ba7584d60afe732e7f170f9109979c18275dc72300078c7dfc57b30bc27f811e"
+      },
+      {
+        "url": "https://docs.dreamlake.ai/session-sync",
+        "file": "reference/docs-session-sync.md",
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "a28d61ad95c03cedc64e5a3112b624091626ff80015a73f3dd39e1c2299ca015",
+        "sha256": "5a0e0131221e4fe45ddcea745d2c59102ad5f32ea2a07867e3a619a541fc3dd3"
+      },
+      {
+        "url": "https://docs.dreamlake.ai/session-sync/migration",
+        "file": "reference/docs-session-sync-migration.md",
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "1cd5371c7ba8d9f48ce78db12522721b7fe25c920dcf6a218c22d44cc3d99f94",
+        "sha256": "20e5f34104bd1827276b47c4bc43125bfd9413881681953c1e2c23d95952926b"
       }
     ],
     "dreamlake-tasks": [
       {
         "url": "https://cli.dreamlake.ai/tasks",
         "file": "reference/cli-tasks.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "a51c4fa6aa8d2b38bb63b11805fc1aa9ddb5078a7d509374a435640685d8da5e",
-        "sha256": "25f40732d35f088ff1ee318e5fd7a4a3069698f623e8154a4d7bc0e15c494378"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "d8a1a47488273d0546c3531b108bb7faf64f3cfc3fac0008d774110fb732aa86",
+        "sha256": "d56084c8b2fec1b8ae11300df9cef3c1ba7010859811122b6e79a970d66ccd15"
       },
       {
         "url": "https://cli.dreamlake.ai/projects",
         "file": "reference/cli-projects.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "f8231890af8cdab44302f3fa5f25346a5e53af501e998cf18f2ccae7024fc6a9",
-        "sha256": "71b498b66eb2aff16c1c7f2c77b9985f8247e89950befa603c58d6d1e185f765"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "4562251e85fe594921f3698041f99c843ea383467a6cca5ddeb0961ad0eae99e",
+        "sha256": "c0acda6a21b53443af1d1e67feebc8e44ef8803a84c8aee0c8d8623ae4ada44a"
       }
     ],
     "dreamlake-workflows": [
       {
         "url": "https://docs.dreamlake.ai/workflows",
         "file": "reference/docs-workflows.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0583c985424c58bd0e09af1f8a3ac3666209b5bf4293526378a31b01a01d89c9",
-        "sha256": "dd0b4bdb4d98f0722c16face934b41164980db69e28797791c5cc9b7f500f304"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "832d87ffd125f2c6fc768f547bc3fdd600c5ae8d4f41c1acf04214bc2de86493",
+        "sha256": "94d92570768c8f2809a63b38f2cad86f859dc477155bf8ba0f25adc790a896b9"
       },
       {
         "url": "https://docs.dreamlake.ai/workflows/live",
         "file": "reference/docs-workflows-live.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "c61fc48b861d5e2f5163d7490323e5f5e46f9aee9a6150a191991c9caf71073e",
-        "sha256": "99334be610a1898e579120de58bd95bc8cbc1a97591ab0d47ad2307511660975"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "6ec29fbdb45e2b7a57e8e328e9e0f28650cedd7ce6e02fb11f7826aa19ce5f88",
+        "sha256": "34598503f3cf9aecabe3229d643d4305b3d74d28b0781a1af9cb540bb33ff58b"
       },
       {
         "url": "https://docs.dreamlake.ai/workflows/node-types",
         "file": "reference/docs-workflows-node-types.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "62e4734d15389b1f45333e8d7773c6ff97ec24fe820d24dfd209aa8245fe8fbe",
-        "sha256": "1e8504b296115565aa76c0eab2ab69237a39379d9579ecd91ef7a1f9450f18c7"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "8482f92f09e2dc6932bdc35c4707aec60fbbe2d09affc5cf92230e350e34db6f",
+        "sha256": "b491ec2570622b53975351ea4206ada88e42c47ec1b0acca8d3842d17d2c2919"
       },
       {
         "url": "https://docs.dreamlake.ai/workflows/agent-permissions",
         "file": "reference/docs-workflows-agent-permissions.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0ab0992e20768c9132e238f3cd5d3c84dc8fa783c13d2df1b7f43f3b3d9e15e0",
-        "sha256": "27205c6f6f5b94dfbf8f99735742b95570a2d18cbd0df87257e8310eabf16391"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "5865f7fd9d49f53a55fe2227d0581de5ea04f07b9b54d0c7532e7d6223bc35cd",
+        "sha256": "91824dece5ac69dc31de0f41d1a58ab04536541fe060c97519bd040e2a3f4fe1"
       },
       {
         "url": "https://docs.dreamlake.ai/workflows/cjs-vs-python",
         "file": "reference/docs-workflows-cjs-vs-python.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0c96aed6b7589bbbae7cb92d69161118e9ad8bb766d31164c96512cedf806f39",
-        "sha256": "878c6b24ae1f5155196b4682e8fd4044142f9bc4996e9bfa368d84dd7a0ec159"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "afaacba8885bcaac039276f9a34fce1cd851b4f3d3f177acd019439a4a7997e6",
+        "sha256": "8d8183853181ed6d175bfd04388df807ca4fa8acce61f639edda638a9c3fb770"
       },
       {
         "url": "https://docs.dreamlake.ai/api/project-queries",
         "file": "reference/docs-api-project-queries.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "62ecae2bc00dc9e0a2bbd7a3dc078f8e2ec59bec9da286e915dffc5e40a0ffaf",
-        "sha256": "440bb8a8e01df545d486594e69662ed0ecc2beed558db103c05bb63fb94371db"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "4889b7ea161972aef597520eb380919e4f882237a625fa8a2548aaa1e365dba9",
+        "sha256": "1dceb53e2ab88b3089fe7c43ecd1c81990fad33ee14a80c30dae5bfec1761609"
       },
       {
         "url": "https://cli.dreamlake.ai/workflows",
         "file": "reference/cli-workflows.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d97cbf7a408ed6d49dde4d5b961cc038957c009f312437411c9eaabe0adef209",
-        "sha256": "1258f0dcfde5f2dd5da5b1eb20dbe6418193a1d14fa77b7529b7a1c96787a24f"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "53d8356254ad3494bb207f78051de696125a7b432603c6d3832285cc48cff604",
+        "sha256": "216391fd07315636634936cf24d1c58e6efdd926c286abca28c35e98d61fe504"
       }
     ],
     "launch-claude-remote": [],
@@ -1542,16 +1586,16 @@
       {
         "url": "https://docs.dreamlake.ai/sim-rollouts",
         "file": "reference/docs-sim-rollouts.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "31ed39480fdff447f5e65a7e9ec27d0cbb5ddd81eb4b72735ba22e976a9e2ae2",
-        "sha256": "fbc86ad348059c4988be243ac75ac69f09b78e6181b02e4840d67c67331362a6"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "b0df5a53e385778673fef9284311c1d2d51791ce909a3e19a306c0eacff90b44",
+        "sha256": "0b6629101478f700c217bc4fd88e84c9d1350f4068d69c384686926c08a505d3"
       },
       {
         "url": "https://docs.dreamlake.ai/sources",
         "file": "reference/docs-sources.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "f6a9cfffaff908851fa42fa008692615fd6c6fe7470d94b97afcda37d280ac67",
-        "sha256": "b5884b93eb9f68880c331c04ead246c6b9b1cf8da7151290f225103c80deff86"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "8dec526811a8cb409668682b22ddebdf6e20fe52b60f252ca53995b5984e8c0f",
+        "sha256": "bbe4f5c7281a2e7e00d47044259cdbdd4a017f3925a02b97b0ad317198944d0b"
       },
       {
         "url": "https://viz.dreamlake.ai/dataset-viz/reference",
@@ -1586,16 +1630,16 @@
       {
         "url": "https://docs.dreamlake.ai/workflows",
         "file": "reference/docs-workflows.md",
-        "version": "0.1.455 b69f71c7d",
-        "source_sha256": "0583c985424c58bd0e09af1f8a3ac3666209b5bf4293526378a31b01a01d89c9",
-        "sha256": "2086fba8c0def455729599f6fa8b27bf8091387273169bc35001001f48257961"
+        "version": "0.1.461 c5da7f6bc",
+        "source_sha256": "832d87ffd125f2c6fc768f547bc3fdd600c5ae8d4f41c1acf04214bc2de86493",
+        "sha256": "bd3aa6de5a40458d0ae58294b4181ff056e2b775f2595fc9fdcd0e3fd04f65a2"
       },
       {
         "url": "https://cli.dreamlake.ai/workflows",
         "file": "reference/cli-workflows.md",
-        "version": "0.223.0 6f255798",
-        "source_sha256": "d97cbf7a408ed6d49dde4d5b961cc038957c009f312437411c9eaabe0adef209",
-        "sha256": "1258f0dcfde5f2dd5da5b1eb20dbe6418193a1d14fa77b7529b7a1c96787a24f"
+        "version": "0.225.0 98d0e33f",
+        "source_sha256": "53d8356254ad3494bb207f78051de696125a7b432603c6d3832285cc48cff604",
+        "sha256": "216391fd07315636634936cf24d1c58e6efdd926c286abca28c35e98d61fe504"
       }
     ]
   }

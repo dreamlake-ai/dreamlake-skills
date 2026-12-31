@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/environments.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/environments.md at 0.225.0 98d0e33f; do not edit -->
 
 # Environments
 
@@ -246,24 +246,13 @@ dl logout --env staging
 
 ## Optional Nymph setup after login
 
-The login consent and local overview require CLI **0.86.0 or newer** and the
-companion Nymph **0.1.32 or newer**. These are source requirements; do not treat
-an older installed release as supporting this flow.
-
-After successful interactive device login, the CLI offers an optional background
-service with a default **No** response:
-
-```text
-Enable Nymph background service?
-Supports uploads, command execution and other tools; access permissions are managed separately. [y/N]
-```
-
-Enter, No and cancellation leave service and access settings unchanged. Token
-login, noninteractive stdin/stdout and CI do not prompt. Use `login --no-nymph`
-to skip the offer. Existing local instances are shown for review; login does not
-register a second daemon or automatically migrate a legacy installation. To
-convert one yourself, see [Convert a standard enrollment](#convert-a-standard-enrollment). Setup
-failure does not undo successful authentication.
+Login ends after authentication. `dl login --no-nymph` remains accepted
+for older scripts. To offer compute, install the [Nymph plugin](https://cli.dreamlake.ai/nymph)
+or use a compatible external Nymph, then request `dl nymph setup`.
+A fresh enrollment leaves Coding Agent history collection off.
+To convert an existing standard node, see
+[Convert a standard enrollment](#convert-a-standard-enrollment).
+Use [Session Sync](https://cli.dreamlake.ai/session-sync) for local history with its own authorization.
 
 ```bash cli-help="nymph"
 dl nymph
@@ -543,8 +532,9 @@ dl nymph restart --name alice/computers/laptop
 ```
 
 The daemon fails closed on missing, malformed, foreign-scope or non-private managed
-policies. Upload access controls Nymph's automatic session metadata, compute metrics
-and experiment reporting; it does not enable a transcript archive by itself.
+policies. For Nymph, upload access gates an explicitly enabled legacy
+collector, compute metrics and experiment reporting. Session Sync uses a
+separate source grant. Granting Nymph access cannot authorize it.
 Command access covers remote jobs, exec, setup scripts, SSH and remote updates,
 including their requested outputs. Server-side authorization is additionally
 required: local consent cannot grant access to another account or bypass an API

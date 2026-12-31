@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.461 c5da7f6bc; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -210,6 +210,41 @@ archives use the consent-gated service described below, rather than generic
 Source upload permissions.
 
 ## Session archive sources
+
+### Local Session Sync sources
+
+[Session Sync](https://docs.dreamlake.ai/session-sync) works without machine enrollment. A person
+uses `dl ss setup` to review each provider directory, time range, namespace
+and content mode. The authenticated setup request goes to
+`POST /namespaces/:namespace/session-archive-sources/session-sync`. A
+machine token, API token or agent request cannot authorize collection.
+The service rechecks current membership and the private storage binding.
+Only the source owner and authorized namespace administrators can read
+new archives.
+
+The client stores a credential for each approved source. It can report
+status, submit eligible records, request uploads, commit and revoke its own
+authorization through `/session-sync/sources/:sourceId` and its subroutes.
+The server checks authority when issuing an upload and again at commit.
+A completed object transfer alone makes no session readable. Metadata-only
+grants exclude bodies. Repeated sync keeps the same source and native ID
+together. Identical native IDs under unrelated accounts or roots remain
+separate.
+
+Session Sync decodes supported JSONL, gzip and zstd input locally. For a
+full grant it uploads a redacted JSONL projection of supported messages
+and tool activity. Unknown records, private reasoning and copied Codex
+parent history stay out of the child archive. The original files stay on
+the computer. The encoded snapshot policy below applies to enrolled
+machine archives.
+
+Use the source settings in Sessions or `dl ss sources disable SOURCE_ID`
+to revoke collection. Existing history and resource links remain. To
+preserve earlier IDs when moving an enrolled collector, follow the
+[migration guide](https://docs.dreamlake.ai/session-sync/migration). Never use a new source as a
+substitute for a failed handoff.
+
+### Enrolled machine sources
 
 Source setup requires an `Idempotency-Key` that pins the exact candidate and
 storage choice. Reusing it with a different request returns a conflict. An
