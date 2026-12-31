@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.225.0 98d0e33f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.225.1 8dcdc2ad; do not edit -->
 
 # Release notes
+
+## 0.225.1 — Agent guidance for optional tools
+
+- The [bundled CLI skill](cli-skills.md) now guides agents through plugin ownership
+  checks and links to saved sessions without uploading local conversations.
+- The catalog includes `dreamlake-session-sync`. Install it with
+  `dl skill install dreamlake-session-sync` for setup, source management,
+  sync checks and [migration](https://docs.dreamlake.ai/session-sync/migration).
+  Installing the skill leaves plugin installation and upload consent separate.
 
 ## 0.225.0 — Optional tools and local session sync
 

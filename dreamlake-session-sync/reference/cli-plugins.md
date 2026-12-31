@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/plugins.md at 0.225.0 98d0e33f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/plugins.md at 0.225.1 8dcdc2ad; do not edit -->
 
 # Official plugins
 
@@ -94,6 +94,10 @@ tool and verify its state before restarting it.
 - **External tool.** Use its own updater or package manager. The CLI will
   not move, replace, pin or remove it. Check `command -v` or `Get-Command`
   and `dl plugin info NAME --json` if different shells disagree.
+- **Directory access.** An upgrade can preserve group-writable directories
+  from an older Linux install. Verify the path and owner before changing
+  permissions. Follow the [directory checks in the migration guide](https://docs.dreamlake.ai/session-sync/migration#if-a-directory-permission-check-fails)
+  and keep shared directories unchanged.
 - **Unsupported build.** Check OS, architecture and libc. Run `dl --version`.
   Update the CLI if the signed release requires a newer version.
 - **Verification or lock error.** Keep the active version. Finish any other

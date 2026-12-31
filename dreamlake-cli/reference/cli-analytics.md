@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.225.0 98d0e33f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/analytics.md at 0.225.1 8dcdc2ad; do not edit -->
 
 # Product analytics
 
