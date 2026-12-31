@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/agents.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/agents.md at 0.225.0 98d0e33f; do not edit -->
 
 # Agents
 
@@ -292,6 +292,8 @@ dl agents suggest-tools reviewer --namespace fortyfive
 dl agents suggest-tools reviewer --from-chat "$CONVERSATION_ID"
 # Save the suggested list, plus one tool you chose, to the draft.
 dl agents suggest-tools reviewer --add dreamlake_note_files --apply
+# Save the evidence for a person or a coding agent to review.
+dl agents suggest-tools reviewer --evidence reviewer-tools.json
 ```
 
 An agent in DreamLake Chat can use only the tools on its list. `suggest-tools`
@@ -314,10 +316,19 @@ tested, so read the reasons before you save. Tool calls that the server refused
 because the tool was not listed are not in the chat history; use `--from-chat`
 to find such missing tools. Files attached to a skill are not searched.
 
+The labels count calls and match names; they do not read what was said. For that,
+`--evidence <file>` saves the labels, the agent's prompt and skills, the full
+messages and tool calls of the chats with their dates and agent versions, and
+what every tool does. A person or a
+coding agent can then judge why a tool failed or what the agent could not do.
+The file holds your private chats: only your user account can read it, the
+command never overwrites an existing file, and nothing is uploaded. Messages
+over 8,000 characters are cut and marked `cut`.
+
 `--apply` asks before saving and changes only the tool list of the draft. If
 someone else changed the agent meanwhile, the save is refused. Chats use the new
 list after you publish; the command prints the exact line. This command is
-available in releases after CLI 0.222.0.
+available in CLI 0.223.0 and later; `--evidence` needs CLI 0.224.0 or later.
 
 ### Read the files and compare versions
 

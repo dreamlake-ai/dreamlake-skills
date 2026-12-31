@@ -1,8 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/quick-start.md at 0.225.0 98d0e33f; do not edit -->
 
 # Quick start
 
-From login to a verified round-trip in a few commands.
+The [default installation](cli-installation.md) is enough for these steps.
+Login does not enroll a computer or start history collection. For local
+agent conversations use [Session Sync](https://cli.dreamlake.ai/session-sync). To provide compute
+use [Nymph](https://cli.dreamlake.ai/nymph). Both are [optional](cli-plugins.md).
 
 ## Step 1 — Log in
 

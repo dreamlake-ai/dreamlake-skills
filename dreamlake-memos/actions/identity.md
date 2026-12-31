@@ -50,6 +50,11 @@ as evidence of what the user is doing.
 
 ## Contributing sessions
 
+Verify the contributing session against the confirmed edit and the
+Memo ID. Keep existing associations and permissions. Check both the Memo
+and the saved session where possible. Never upload a transcript, enable a
+watcher or repeat an edit to repair attribution.
+
 Presence IDs identify an editing task. The server records confirmed Memo changes
 using session headers. A saved terminal ID takes priority; native identifiers
 include `CODEX_THREAD_ID`, `CLAUDE_SESSION_ID` and Claude Code’s exported

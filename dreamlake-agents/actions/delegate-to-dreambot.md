@@ -20,12 +20,13 @@ around a refusal from another interface.
 command -v dreambot && dreambot -p --help
 ```
 
-If either fails, or the help has no `dreambot -p` usage, stop. Tell the user
-that delegating needs `dreambot` 0.1.0 or newer: the standard DreamLake
-installer installs it, and `dreambot self-update` updates it. Do not install or
-update it yourself unless the user asks, and do not call DreamBot's or
-DreamLake's HTTP routes yourself instead. When the help differs from the
-templates below, follow the help.
+If either fails, check `dl plugin info dreambot --json` and the
+[installation prerequisites](../reference/docs-agents-dreambot-local-agents.md#before-you-start).
+Check for a PATH conflict before adding a second copy. Preserve an
+external installation. Only when the user has requested installation or
+an update, use the setup action of `dreamlake-cli` and recheck the actual
+executable. For a missing capability report the gap. Never substitute
+an undocumented HTTP call, enroll a machine or enable history collection.
 
 Run `dreambot -p` as an ordinary shell command: Claude Code's Bash tool,
 Codex's shell, or agy's terminal. It needs network access and the user's

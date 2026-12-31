@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/publish.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Authoring and releases
 
@@ -343,7 +343,7 @@ Watch the camera orientation and initial pose before opening the model.
 
 An interactive example lets readers try a task before they download the
 models. Publish it as an [artifact](https://docs.dreamlake.ai/artifacts) and put its reference on
-a line of its own. The [Coffee Pick README](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/11#bundle-readme)
+a line of its own. The [Coffee Pick README](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/13#bundle-readme)
 lets you move the mug and run the task again. The example below follows
 the latest revision of the simulation.
 

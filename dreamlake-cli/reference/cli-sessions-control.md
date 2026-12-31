@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.225.0 98d0e33f; do not edit -->
 
 # Session control plane
 
@@ -134,6 +134,8 @@ dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-h
 dl sessions serve --agy --namespace my-team --state-dir /home/me/.dreamlake/runners/agy --allow-repo /home/me/project --max-agent-permission full-access
 # Source-only local Claude mode; requires a separately reviewed executable tuple.
 dl sessions serve --local-claude --namespace owner --state-dir /private/new-worker --allow-repo /workspace/repo
+# Source checkout only, off by default: web Chat with approvals through this user's signed-in Codex and Claude Code CLIs, on your own enrolled host. Restart after a sign-in:
+DL_NATIVE_CHAT_INTERACTIVE=1 dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --allow-repo /home/me/project
 ```
 
 The runner registers itself under your personal namespace with a stable key
@@ -329,7 +331,9 @@ server and login, and checks the server's complete guarded-registration
 protocol before inspecting the local signer. Only a successfully admitted
 signer advertises `sandboxBindingVersion: 1`. A server without that protocol
 is refused; there is no downgrade to ordinary registration. Provider readiness
-is checked with help commands only, without a model prompt.
+is checked without a model prompt: with help commands and, for
+[interactive native chat](#interactive-native-chat-preview), each CLI's own
+sign-in check.
 
 Registration, binding creation and proof each have a durable intent and are
 sent once within one 60-second setup window. Work and retained-command recovery
@@ -481,8 +485,9 @@ versioned `nativeChatContext` on `start` and `send` commands; ordinary control
 commands and environment launches alone do not create that chat binding.
 Bound commands require `headless` mode. Claude uses `-p --output-format
 stream-json --verbose --include-partial-messages`; Codex uses `exec --json`.
-Later sends resume the exact recorded native session ID. No provider SDK or
-Codex app-server is involved.
+Later sends resume the exact recorded native session ID. This adapter uses no
+provider SDK and no Codex app-server; the
+[interactive preview](#interactive-native-chat-preview) does use the app-server.
 
 With CLI 0.201.0 or newer and the matching backend:
 
@@ -584,6 +589,125 @@ because the parent finishes. The runner retains uncertainty instead of
 fabricating completion. Ordinary native-event acknowledgement and recovery
 rules above still apply; a displayed activity is not proof of a new canonical
 thread, remote placement or provider authentication.
+
+### Interactive native chat (preview)
+
+> Available only from a source checkout, together with a matching backend. No
+> released CLI has it, and it is off by default.
+
+An interactive chat turn can ask you, the owner of the conversation, to allow or
+deny one command or file change. Only a runner
+[bound to its enrolled host](#bind-this-runner-to-its-enrolled-host) offers it.
+
+An installed `dl` release ignores the setting below. You need the source checkout
+and a matching development backend on which your personal account is enabled for
+this pilot. Ask whoever runs that backend to confirm this before you start the
+runner. If the server answers `403` with `native_chat_interactive_disabled`, the
+service has not enabled interactive chat for your account. The runner may not
+show that code: it can report only that the outcome of its setup is unknown, and
+it then keeps the state directory for inspection. Team permissions and the
+selected namespace do not enable an account, so you do not need to change team
+access.
+
+On that machine, as the Unix user that will run the runner, sign in to the agent
+CLIs you want with their own login: `codex login`, `claude auth login`. One is
+enough. The runner uses the `codex` and `claude` on its `PATH` with that user's
+ordinary profile, and never asks for or stores their credentials. Then start it:
+
+```bash
+DL_NATIVE_CHAT_INTERACTIVE=1 dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --allow-repo /home/me/project
+```
+
+You must own the host, and it must be enrolled on this machine for your Unix
+user. The runner proves this with the host's enrollment key before it accepts
+work. It removes the DreamLake login that it started with from the environment
+of the agent CLI.
+
+One runner offers both CLIs. Up to four agent turns run at the same time, and a
+turn that waits for your answer counts as one; further turns queue. A stop or an
+answer reaches only its own turn. Each machine needs its own runner, with its own
+state directory.
+
+The runner then also registers `nativeChatInteractive` with the providers it can
+offer. A CLI that is missing, or lacks a feature this chat needs, is left out:
+the runner logs it as `unavailable with this installation` or does not name it.
+If neither CLI can be offered, the runner does not start and registers nothing
+(`native_interactive_unavailable`). It never becomes an ordinary runner, which
+could take your other commands. Install or update one of the CLIs, or start it
+without `DL_NATIVE_CHAT_INTERACTIVE`.
+
+Each offered provider has the sign-in state that its CLI reported at the start:
+
+- `ready`: the CLI says that it is signed in. No model request checks this.
+- `required`: the CLI says that a sign-in is needed. Until then its turns fail
+  with `native_auth_required`.
+- `unknown`: the CLI cannot tell, for example with another API provider. A turn
+  is still tried.
+
+After you sign in, restart the runner to update that state. A backend that does
+not know the field may refuse the registration.
+
+Each request for work then names the exact host binding that this runner proved
+at its start (`expectedActiveBindingId`), and never a later one. The backend gives
+interactive turns only to such a request. If the binding is no longer active, for
+example because the runner was set up again, the backend answers
+`native_chat_compute_access_changed`. The runner then takes no more work, does not
+retry or retire the newer registration, and ends with `sandbox_claim_superseded`.
+Its state directory is kept for inspection. Runners that do not offer interactive
+chat ask for work as before.
+
+Without `--sandbox-host`, or together with a target relay, native toolbox, pods,
+`--agy` or `--local-claude`, the runner does not offer interactive chat. It logs
+why, keeps its other functions, and refuses interactive turns. It never runs them
+another way.
+
+- Only conversations that chose interactive chat use it, in a headless `repo`
+  session at exactly `workspace-write`. Anything else is refused, never run as an
+  ordinary turn. Other conversations keep the adapter above.
+- Every turn, the first and each later one, must be in a repository that this
+  runner trusts. The default is the directory where you started the runner. To
+  name others, repeat `--allow-repo <absolute-path>`; the default then no longer
+  applies. Each must exist and match exactly: a subfolder does not count.
+  Otherwise the turn fails with `agent_repository_not_configured`.
+- `--max-agent-permission` (default `workspace-write`) and, if set,
+  `--max-human-permission` must both allow `workspace-write`. Otherwise the turn
+  fails with `agent_permission_ceiling`. A higher limit gives interactive chat no
+  more than `workspace-write`.
+- An answer covers one request. Silence, a lost lease, a stop or an unexpected
+  answer never allows anything.
+- The runner declines without asking when a request needs more access, reaches
+  outside the workspace, or cannot be shown in full (over 4096 bytes, hidden
+  characters, or a recognized secret). The tool shows the reason.
+- The chat backend receives tool inputs and outputs, up to 4096 bytes each, with
+  recognized secrets removed. Redaction can miss a secret.
+- A turn ends after 15 minutes, including the time it waits for you.
+
+**Codex** runs as `codex app-server` with approval policy `untrusted` in its
+workspace-write sandbox. The turn is refused if Codex reports network access or
+extra writable folders outside the workspace, for example from your
+`config.toml`. With Codex 0.180.0, a request to run a command outside the sandbox
+can look exactly like an ordinary one. The runner therefore reads the call of the
+current turn in the session file (JSONL) that Codex writes on this machine, and
+asks you only if that call requested no extra access. The file must be readable
+and must not be in the workspace or a temporary folder; if it is missing or
+unclear, the request is declined. The file is not uploaded.
+
+Some models make Codex wrap commands in a script. The runner then cannot tell from
+the record which permissions a command requests, so it declines the command. With
+stable Codex 0.180.x, the runner avoids this: it asks Codex to offer its own tools
+directly (`features.code_mode.direct_only_tool_namespaces`), for that conversation
+only. Your existing Codex settings stay in effect, and your `config.toml` is not
+changed. If you exclude `functions` there, wrapped commands are still declined.
+
+**Claude Code** runs in `acceptEdits` mode, so it edits workspace files without
+asking. Its command sandbox is required; on Linux that needs `bwrap` and `socat`,
+and without them the runner does not offer Claude Code.
+Checked with 2.1.358, that sandbox covers shell commands only. File tools, MCP
+servers and hooks run outside it, under Claude Code's own permission rules.
+
+For both providers, your own allow rules, MCP servers and hooks on this machine
+still apply, and what they allow is not asked in the chat. This is not isolation
+of the whole agent.
 
 ## Commands and receipts
 

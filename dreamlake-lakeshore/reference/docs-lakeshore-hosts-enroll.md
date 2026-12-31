@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/enroll.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Enroll a host
 
@@ -284,10 +284,9 @@ move unfiles the host from every Project, and its preview reports
 lock and **Private** badge. A namespace name or a badge by itself is not an
 access grant.
 
-A host move is different from switching the built-in agent's acting namespace.
-Use `/su NAMESPACE` to change the current agent conversation's scope, for
-example `/su alice` or `/su acme`. This does not move resources, change the
-signed-in user, or navigate the rest of the application. See
+To work in another namespace, select it before the first message in a new
+chat. In the browser you can use `/su alice` or `/su acme` in the new draft.
+This leaves the host and existing conversations where they are. See
 [the built-in agent harness](https://docs.dreamlake.ai/dev/builtin-agent-harness#acting-namespace).
 
 The move keeps the Host ID, personal owner, enrollment identities and machine
@@ -411,14 +410,13 @@ restore only required custom sections such as `private_tracked` and any reviewed
 service overrides. Reload the user manager and restart the same unit if you edit
 it, then wait for a fresh verified host status.
 
-From CLI **0.135.0**, the regenerated `nymph.toml` keeps the machine's
-existing `[sessions]` choice: an explicit `enabled = false`, an absent table
-and configured session options are preserved, and only a fresh enrollment
-turns session metadata discovery on. When it cannot keep a `[sessions]` table
-exactly, or would have to replace a local access policy, enrollment stops
-before rewriting the service configuration. New AWS machines with automatic
-registration follow their own first-configuration rule. See
-[Discovering machine sessions](docs-lakeshore-hosts-browser-terminal.md#discovering-machine-sessions-and-registry-paging).
+From CLI **0.225.0**, a fresh enrollment leaves coding history
+collection off. Re-enrolling preserves existing `[sessions]` settings,
+including an absent table. Enrollment stops if it cannot retain the
+existing options or would need to replace the local access policy. See
+[session discovery](docs-lakeshore-hosts-browser-terminal.md#discovering-machine-sessions-and-registry-paging)
+for existing collectors and automatic registration. For a new local
+history source use [Session Sync](https://docs.dreamlake.ai/session-sync).
 
 For an unresolved response, reuse the original request ID to reconcile it. A
 confirmed `request_expired` receipt requires a new explicit repair operation ID;

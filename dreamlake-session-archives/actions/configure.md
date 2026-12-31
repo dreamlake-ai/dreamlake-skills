@@ -5,6 +5,12 @@ dl --version
 dl sessions --help
 ```
 
+First determine the source type using [local Session Sync sources](../reference/docs-sources.md#local-session-sync-sources)
+and [enrolled machine sources](../reference/docs-sources.md#enrolled-machine-sources).
+For a local plugin source use `dreamlake-session-sync`. For an existing
+enrolled collector that the user wants to move, use its migrate action.
+Leave the original binding intact. Continue here for an enrolled archive.
+
 1. Read [namespace, audience and storage](../reference/docs-sources.md#namespace-audience-and-storage)
    and [session archive Sources](../reference/docs-sources.md#session-archive-sources).
    Resolve the requested archive namespace separately from the working directory,

@@ -1,8 +1,11 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage.md at 0.1.455 b69f71c7d; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/native-session-lineage.md at 0.1.461 c5da7f6bc; do not edit -->
 
 # Native session relationships
 
-**Availability:** use the source's explicitly negotiated `nativeLineageMetadata` capability. Installing a native client alone does not enable collection.
+[Session Sync](https://docs.dreamlake.ai/session-sync) reports supported Codex and Claude Code
+relationships as part of authorized metadata sync. For enrolled collectors,
+check the source's negotiated `nativeLineageMetadata` capability. Installing
+a native client alone does not enable collection.
 
 Native ancestry is metadata. It does not authorize transcript upload, indexing,
 content reads, sharing, terminal attachment, or resuming another agent. It does

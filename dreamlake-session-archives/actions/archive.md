@@ -1,5 +1,10 @@
 # Approve and verify archival
 
+For a [local Session Sync source](../reference/docs-sources.md#local-session-sync-sources),
+use the sync or troubleshoot action of `dreamlake-session-sync`. Check
+the source identity before deciding which credential and permission apply.
+Never add a second collector to bypass a block.
+
 Start with the selected Source's current metadata, policy, device configuration
 and upload capabilities. Read [session archive Sources](../reference/docs-sources.md#session-archive-sources)
 before issuing a write; inspect the current documented interface rather than
