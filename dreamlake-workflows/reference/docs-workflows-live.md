@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.455 b69f71c7d; do not edit -->
 
 # Live Workflows
 
@@ -160,6 +160,8 @@ def rebuild(session, request):                         # called for each request
 
 wf.serve("desk", rebuild, namespace="acme")
 ```
+
+Each example below the box fills in a request, **Run** sends it, and a program must listen with `wf.serve`.
 
 In **Workflows**, set **Workflow** to `desk` to send a request to this example.
 The field starts at `my-workflow`. A suggested name means someone sent a request

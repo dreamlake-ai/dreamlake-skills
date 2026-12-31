@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/use.md at 0.1.455 b69f71c7d; do not edit -->
 
 # Key concepts
 
@@ -20,6 +20,59 @@ Take `fortyfive/usd-laundry-examples@1#pile-a`.
 A **pin** records the version you chose. You can also use a published release
 tag. Quote refs
 in shell commands so the shell passes the full name to the CLI.
+
+## Inspect a 3D model
+
+Open a model entry in the browser. USD, URDF, MJCF, GLB, glTF, OBJ, STL
+and mesh PLY share the same camera and lighting controls. When an entry
+offers several representations, choose one from the menu next to the
+quality controls. Changing the representation opens a fresh preview.
+
+An MJCF, URDF or USD entry can offer a self-contained GLB in the same
+folder. For example, `hand.xml` can have `hand.glb` and `hand.compact.glb`
+alongside it. Add `?representation=glb` or `?representation=compact-glb` to
+the entry page URL to open that file directly. If the entry has no such
+file, the page opens its primary model.
+
+- Drag the background to orbit. Use **Views** to fit the visible geometry
+  or choose a standard direction. **Reset view** restores the opening camera.
+- **Joints** appears on articulated models. Search by name, enter an angle
+  in degrees or a distance in millimeters, or drag a movable link. Blue
+  sectors show rotational travel and rails show linear travel. **Reset pose**
+  restores the opening joint values. [MuJoCo simulation controls](https://docs.dreamlake.ai/scenes#drive-it)
+  also let you run physics and adjust actuators.
+- **Display** controls the grid, axes, wireframe and available geometry
+  groups. If you add a **Physical ground plane** in **Simulation**, turn on
+  **Added floor surface** in **Display** to see it. The surface starts hidden
+  so you can inspect parts below the plane.
+- **Lighting** lets you switch between the default and a custom setup,
+  copy settings as JSON or apply saved settings. **Reset lighting**
+  clears your edits. Preview edits leave the published files unchanged.
+- On supported devices, select **Path tracing** and hold the view still.
+  Camera movement, joint edits and running physics return the display to
+  real time. Once the model is still, sampling resumes automatically.
+  Wait for **Ready** to download the finished image. **Download render as PNG**
+  saves the displayed view without the controls, grid or joint handles.
+
+### Articulated GLB and glTF
+
+To describe a hinge, give its node a unique joint name, a nonzero local
+axis and an ordered angular range in radians containing zero. For example,
+
+```json
+{
+  "name": "index_middle",
+  "extras": {
+    "joint": "index_pip",
+    "axis": [1, 0, 0],
+    "range": [-1.047, 2.094]
+  }
+}
+```
+
+The node's authored quaternion is the rest orientation. The viewer
+post-multiplies it by the local axis rotation. Nodes with missing or
+ambiguous metadata keep their authored transforms.
 
 ## Add a published model
 

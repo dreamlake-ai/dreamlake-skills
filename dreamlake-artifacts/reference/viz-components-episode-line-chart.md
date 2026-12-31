@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/components/episode-line-chart.md at 0.41.0 69905bc3; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/components/episode-line-chart.md at 0.42.0 079b1544; do not edit -->
 
 # Line charts
 
@@ -587,6 +587,69 @@ inverted, or non-finite ranges are omitted. Ranges clip to the visible window.
 Crowded labels may disappear visually but remain in the accessible list.
 Annotations do not capture clicks or select intervals.
 
+## Reference levels and end labels
+
+`references` draws a dashed line across the plot for each fixed level, such as
+the best value of a method, a baseline or a target. `endLabels` names each
+series with its last value. Both stand at the right of the plot, at the height
+of their values, so the chart needs no legend.
+
+```tsx file="ReferencesSpec.tsx"
+
+const x = Array.from({ length: 41 }, (_, i) => i * 5);
+const curve = (top: number, rate: number) =>
+  x.map((step) => top * (1 - Math.exp(-step / rate)));
+const series = [
+  { id: "ours", label: "Ours", color: "blue", y: curve(91, 45) },
+  { id: "small", label: "Ours, small", color: "purple", y: curve(74, 60) },
+].map(({ id, label, color, y }) => ({
+  id,
+  label,
+  color:
+    EPISODE_LINE_CHART_PALETTE[
+      color as keyof typeof EPISODE_LINE_CHART_PALETTE
+    ],
+  data: { x, y },
+  formatValue: (v: number) => `${v.toFixed(1)}%`,
+}));
+const references: EpisodeLineChartReference[] = [
+  { id: "expert", value: 88, label: "Expert", strong: true },
+  { id: "diffusion", value: 72, label: "Diffusion policy" },
+  { id: "bc", value: 41, label: "Behavior cloning" },
+];
+
+export function ReferencesSpec() {
+  return (
+    <div className="h-[260px]">
+      <EpisodeLineChart
+        title="Success rate"
+        caption="Synthetic · best value of each earlier method"
+        series={series}
+        references={references}
+        endLabels
+        highlightOnHover
+        duration={200}
+        yRange={[0, 100]}
+        xAxis={{ kind: "numeric", label: "step" }}
+      />
+    </div>
+  );
+}
+```
+
+```tsx
+<EpisodeLineChart
+  series={series}
+  duration={200}
+  references={[{ id: 'expert', value: 88, label: 'Expert', strong: true }]}
+  endLabels
+/>
+```
+
+Names that are near each other move apart and keep the order of their values.
+A reference widens the automatic y range. With an explicit `yRange`, a value
+outside it is omitted. Set `strong` on the one level that matters most.
+
 ## Shared zoom and pan
 
 Zoom into an event below: both charts and the timeline keep the same window.
@@ -1140,6 +1203,8 @@ Set `disabled` for an unavailable channel. It retains its size, shows
 | `zoom` / `panPct`      | `number`                       | `1` / `0`              | Controlled visible window.                                                                                                                        |
 | `onViewportChange`     | `(v: ViewportState) => void`   | —                      | Receive requested zoom and pan.                                                                                                                   |
 | `minZoom` / `maxZoom`  | `number`                       | `1` / `Infinity`       | Viewport zoom limits.                                                                                                                             |
+| `references`           | `EpisodeLineChartReference[]`  | `[]`                   | Dashed levels with names and values at the right. Set `strong` to emphasize a level.                                                              |
+| `endLabels`            | `boolean`                      | `false`                | Show the name and last finite value of each labeled series unless its `readout` is false.                                                         |
 | `markers`              | `EpisodeLineChartMarker[]`     | `[]`                   | Named event times.                                                                                                                                |
 | `ranges`               | `EpisodeLineChartRange[]`      | `[]`                   | Labeled intervals.                                                                                                                                |
 | `highlightOnHover`     | `boolean`                      | `false`                | Identify the nearest visible trace.                                                                                                               |

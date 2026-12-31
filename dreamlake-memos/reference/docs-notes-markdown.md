@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.455 b69f71c7d; do not edit -->
 
 # Markdown authoring
 
@@ -279,8 +279,8 @@ remain literal. Invalid or incomplete directives do not activate resources.
 | `insert`, `delete` | Text; `user`, `reason`, `comment` | Display a suggested change only |
 | `replace` | Old text; `with`, `user`, `reason`, `comment` | Display old/new text only |
 | `comment` | Comment text; `user` | Display comment; no implicit Memo write |
-| `memo` / `note` | Memo ID; `fragment` | New authoring uses `:memo[id]`; `:note` remains compatible |
-| `session` | `namespace/24-character-session-id` | Open session; permissions checked by destination |
+| `memo` / `note` | Memo ID; `fragment` | New authoring uses `:memo[id]`; `:note` remains compatible. A search hit `fragment` (`lines=…&check=…&find=…`) opens the memo at the match |
+| `session` | `namespace/24-character-session-id`; `find` | Open session; permissions checked by destination. `find` opens it with those search words found |
 | `artifact` | `namespace/id`; `fragment`, `embed`, `inline`, `width`, `height`, `zoom`, `border` | Permission-checked metadata; open or inline frame |
 | `preview` | HTTPS URL; `title` and the same embed options | Safe external preview; does not carry application credentials |
 | `asset-reference` | Asset ID; `caption` | Permission-checked asset metadata and download |

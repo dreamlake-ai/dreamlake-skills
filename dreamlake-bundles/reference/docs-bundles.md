@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles.md at 0.1.455 b69f71c7d; do not edit -->
 
 # Bundles
 
@@ -11,7 +11,7 @@ your own scene.
 Open **Files** and select `entities/mug.glb`. You can copy the command
 to download the mug on its own and see how to load it in Python or
 three.js. Each part you can load by name is an **entry**.
-The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/9#bundle-readme)
+The [coffee Bundle](https://dreamlake.ai/fortyfive/bundles/coffee-pick/v/11#bundle-readme)
 includes the mug, the robot, the policy and the rest of the scene.
 
 Select **Pour milk** to run one action. Switch to **Curves** to compare
