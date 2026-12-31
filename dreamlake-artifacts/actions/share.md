@@ -83,12 +83,17 @@ dl artifact bundle-access revoke <id> <grant-id>             # end one grant
    to share the page is not a request to grant its bundles.
 3. Grant exactly the people or teams the user names. Prefer a team when the readers
    change, such as labelers. Use `--entry <alias>:<entry>` when they need only some.
+   If `list` marks an entry `whole bundle`, tell the user first: granting it opens
+   every file of that bundle.
 4. Run `list` again and report each grant. Then check as one of those readers.
 
 - Do not make a bundle public, or add someone to its namespace, to get around a
   missing grant. Offer that only if the user asks for wider access.
 - The user must administer the artifact and be a member of the bundle's namespace.
   If they are not a member, name the bundle and say who must grant it.
+- When the user shares one version, pass the same `--version <n>` to `list` and `grant`.
+- Removing a bundle from the page does not end its grants: old versions still use them.
+  Revoke grants that `list` shows as `active in other versions` if access should end.
 - After a page version adds entries, grant again: old grants do not include them.
 - Check `dl artifact bundle-access --help` first. An older CLI or server has no such
   command; report that instead of choosing another way to share the data.
