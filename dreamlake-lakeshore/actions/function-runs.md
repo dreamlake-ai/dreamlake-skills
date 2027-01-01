@@ -69,6 +69,11 @@ do not guess one that is in neither page.
      each file: `for value in stats.map(data.glob("*/x.npy"))`.
    - A script that exists already needs no change:
      [start it from a function](../reference/docs-lakeshore-function-runs.md#start-a-script-that-you-already-have).
+   - Work that must not run twice, for example when the program is started again or repeats a
+     submit: give it a key, `stats.submit(file, _key="PROJECT/WHAT-DIFFERS")`. A second submit
+     with the same key returns the first run, even with other arguments. This needs SDK 0.13.0;
+     an older one starts a new run every time. See
+     [one run for each key](../reference/docs-lakeshore-function-runs.md#one-run-for-each-key).
    - Start runs under `if __name__ == "__main__":` or in a function, never at the top level
      of a module that the program imports: the run imports it too and fails there.
    - The user's project is sent automatically. Leave files out with `code: exclude:` in
@@ -115,6 +120,9 @@ do not guess one that is in neither page.
   write are not kept`, the files of each run are lost until a line says `kept again`: solve
   the reason that it gives before a long run.
 - `SecretError`: see [secrets](secrets.md#when-it-fails).
+- The program stopped during a submit and nobody knows whether the run started: with a key,
+  `dls.find_run(KEY)` returns its ID, or `None`. A key stays used after a failed or cancelled
+  run; to try again, take a new one.
 - `WorkerLost`: the function may have run in part. If it changes something outside,
   check that before you submit again.
 - The run stays queued: a line on stderr says why. All machines are busy, or no node
