@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.463 d76c8b3d2; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.467 bf912a57c; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -146,6 +146,57 @@ ordinary/public Artifacts and unbound site sessions retain their behavior; no
 broad account cookie, account bearer token or server byte-proxy is added to site
 code. Data indexing and search can remain entirely in the browser, or use the
 server-side search below where a release has been pinned for it.
+
+#### Private bundles
+
+A site can also read chosen entries of private bundles. The server reports
+`features.privateBundleCapabilities: true` when it supports this. Approve them with the
+same `POST …/site-private-data-grants` route and this body:
+
+```json
+{
+  "manifest": "<site manifest hash>",
+  "bundles": [
+    { "alias": "piles", "bundle": "my-team/piles@7", "entries": ["pile-1", "pile-2"] },
+    { "alias": "cart", "bundle": "my-team/cart@2", "entries": ["cart"] }
+  ]
+}
+```
+
+`bundle` is `namespace/name@version`; `latest`, aliases and release names are refused.
+One request approves all the bundles or none: up to 16, each with its own alias and up
+to 1,000 entries. A site version has one Source prefix or a list of bundles, not both.
+
+| | Source prefix | Bundles |
+|---|---|---|
+| Who may approve | Artifact administrator who also administers the Source | Artifact administrator who is also a member of every bundle's namespace |
+| What the site can read | Files below the prefix | Files of the approved entries |
+| A path outside that | Not possible to name | 404 that names the path, whether or not the file exists |
+| Can the bytes change later | Yes, by a Source writer | No: a bundle version never changes |
+
+An entry gives the files that `dl bundle pull <bundle>#<entry>` selects in that bundle:
+`bundle.json`, the entry's manifest, its `uses`, and the same for entries of that
+version it references. An entry that declares no `uses` covers the whole bundle. Files
+of another bundle it references need their own item in the list.
+
+The site asks for files with `window.dreamlake.requestPrivateData({alias, paths})`,
+as for a Source. **Approval gives no reader access to the bundle.** The server checks
+each signed-in reader on every request, as described in
+[Private bundles in a shared page](#private-bundles-in-a-shared-page). A reader who
+came through a share link is checked the same way. Anonymous and worker sessions are
+refused.
+
+The `site-session` response lists the aliases this reader can use in `privateData`, and
+the others in `privateDataBlocked`. A blocked bundle never stops the page from opening;
+a request for its files answers 403 with the code `BUNDLE_ACCESS_REQUIRED`.
+
+Withdrawing the approval stops new URLs for all its bundles; a member of
+any of their namespaces can do it without administering the Artifact. If one bundle is
+deleted or transferred, the page stops opening until it is pushed again with bundles it
+can read.
+
+In `artifact.config.json`, put the same list under `privateBundles` instead of using
+`privateData`.
 
 #### Server-side private search
 
@@ -563,6 +614,82 @@ assert saved["shareLatestOnly"] is True
 The metadata endpoint accepts `shareLatestOnly: true` (or `false`) alongside
 `visibility` and `share`. Only namespace members may change this setting;
 omitting it on a subsequent push preserves the saved choice.
+
+### Private bundles in a shared page
+
+A page can [list entries of private bundles](#private-bundles). Sharing the page does not
+share those bundles. You choose who may read them.
+
+```bash
+# See the bundles the page lists and who may read them.
+dl artifact bundle-access list pile-viewer
+# Let one person or one team read them through this page.
+dl artifact bundle-access grant pile-viewer --user alice
+dl artifact bundle-access grant pile-viewer --team my-org/labelers --entry piles:pile-1
+# Or grant while you share.
+dl artifact share create pile-viewer --grant-user alice
+```
+
+In the app, open **Share** or the artifact's side panel and find **Private bundles**. It
+lists each bundle and the people and teams who can read it, and lets you add or remove
+them.
+
+This is what happens when a reader's page asks for bundle files:
+
+- **A grant is for one page.** It gives no access to the artifact itself, and none to the
+  bundle anywhere else.
+- **A grant is for named entries.** New versions of the page keep it, but entries you add
+  later are not included until you grant again.
+- **A grant also works in older versions** that list the same entries. If you drop a bundle
+  from the page, people with a grant can still read it in an old version they can open. The
+  list keeps showing these grants; remove them to end that access.
+- **An entry without `uses` opens the whole bundle**, not only its own files. The list says
+  which entries do.
+- **Public and unlisted entries need no grant.** If an entry of a private bundle is
+  [open itself](https://docs.dreamlake.ai/bundles/reference#bundle-and-entry-visibility), every signed-in reader of the
+  page gets the files it lists. That leaves out `bundle.json` and referenced entries that are
+  private. A grant for the entry opens those too.
+- **A team grant follows the team.** People who join get access and people who leave lose
+  it. Guests of the team are included.
+- **Who can grant:** someone who administers the artifact and is a member of the bundle's
+  namespace. Either side can remove a grant.
+- **Nothing is stored in the artifact.** Grants are kept on the server and checked for each
+  signed-in reader. After you remove one, links already given out work for up to 15 minutes.
+- **Moving** the artifact or the bundle to another owner ends the grants between them.
+- **When the granter leaves**, or is removed from, the organization that owns the bundle, the
+  grants they gave to its bundles end. Readers lose access until another member grants it again.
+- **When a reader is removed from that organization**, grants made directly to them stay, as for
+  Projects. The owner can choose to end them with the removal (`revokeDirectProjectGrants`).
+- **Closing an account** ends the grants that person had and the ones they gave. Recovering the
+  account does not bring them back.
+
+Memos: a page embedded in a Memo uses the same check for each reader. A Memo itself cannot
+read bundle files.
+
+| SDK | List | Grant | Remove |
+|---|---|---|---|
+| TypeScript, `api.artifacts(ns).bundleAccess(id)` | `list()` | `grant({ user })` | `revoke(grantId)` |
+| Python, `client.artifacts` | `bundle_access(ns, id)` | `grant_bundle_access(ns, id, user=…)` | `revoke_bundle_access(ns, id, grant_id)` |
+
+The HTTP routes are `GET` and `POST /namespaces/{ns}/artifacts/{id}/bundle-grants` and
+`DELETE …/bundle-grants/{grantId}`. The body names one `user` (a username) or one `team`
+(`organization/team`), and optionally `bundles: [{alias, entries}]`; without `bundles`, it
+covers every private bundle of the page. `version` (a query parameter on `GET`, a body field
+on `POST`) uses the bundles of that version instead of the latest. In the list, `wholeBundle`
+names the entries that open every file, and `openEntries` those that need no grant; a grant is `active` while any version gives access,
+and `inVersion` while the listed version does. An error has a sentence in `error` and a stable
+`code`:
+
+| Code | Status | Meaning |
+|---|---|---|
+| `BUNDLE_GRANT_FORBIDDEN` | 403 | You do not administer this artifact |
+| `BUNDLE_MEMBER_REQUIRED` | 403 | You are not a member of the bundle's namespace |
+| `USER_NOT_FOUND`, `TEAM_NOT_FOUND` | 404 | No such user, or no such team in an organization you belong to |
+| `BUNDLE_NOT_LISTED`, `ENTRY_NOT_LISTED` | 400 | The page does not list this bundle or entry |
+| `ARTIFACT_VERSION_NOT_FOUND` | 404 | The artifact has no such version |
+| `NO_PRIVATE_BUNDLES` | 409 | The page lists no private bundle |
+| `TOO_MANY_BUNDLE_GRANTS` | 409 | An artifact can have 1,000 grants; use a team |
+| `BUNDLE_GRANT_CONFLICT` | 409 | The artifact or bundle changed meanwhile; try again |
 
 ### Invite editors (development preview)
 
