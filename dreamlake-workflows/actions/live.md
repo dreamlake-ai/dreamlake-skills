@@ -27,11 +27,20 @@ use [recover](recover.md).
    One agent that takes several streams in turn, and needs what it learned
    before: one agent node per objective, the same `stageOf`. Calls that share
    nothing: separate agents, no `stageOf`.
+   For a function, record each invocation separately. Finish the same
+   node even if the call failed. Use a bundle method only when the caller
+   knows the bundle, exact version and method. Otherwise record a bare
+   function. Never guess a version. Appending a UDF records a call.
+   It cannot execute a method.
+   With client and server support, attach one reviewed result picture
+   from that workflow. Check pixels and caption for secrets first.
 4. Update one progress bar per node. Use a fraction for a known total or
    action text while the total is unknown. Connect a named output to its
    producer. Show the result, such as **3 small images**, with a table or
    a reviewed image. Link large results where readers have access.
 5. After an uncertain append, retry the same batch with its original
    `ref`. Read back the session. Check the outputs and final state.
-   Report the canvas link and any missing updates. For controls, check
-   the program's reply. If the request is still pending, say so.
+   Report the canvas link and any missing updates.
+   If an older server explicitly rejected the entire batch for unknown
+   UDF fields, omit the bundle details and picture and use a new batch ID.
+   For controls, check the program's reply. If the request is still pending, say so.
