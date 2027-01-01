@@ -43,7 +43,30 @@ use [recover](recover.md).
    action text while the total is unknown. Connect a named output to its
    producer. Show the result, such as **3 small images**, with a table or
    a reviewed image. Link large results where readers have access.
-5. After an uncertain append, retry the same batch with its original
+5. If a person must decide, finish the output and its incoming links first.
+   Ask one clear question. Share the run link with someone who has write
+   access. Only they can answer on the live canvas. Never decide for them.
+   - **Python** (0.80.0 or later) — use
+     `check = agent.review(out, question="Keep this crop?")`. To do other
+     work first, pass `wait=False` and call `check.wait(timeout=60)` later.
+   - **TypeScript** — check that the SDK includes `agent.review` first.
+     Use `const check = await agent.review(out, { question: "Keep this crop?" })`.
+     To keep working, pass `wait: false` and later use `await check.wait(60)`.
+   - **CLI** — check `dl workflow live review --help` first. For a supported
+     client, use the existing output ID and wait up to a minute.
+
+     ```bash
+     dl workflow live review "$name" --namespace "$ns" --session "$run" \
+       --node "$out" --question "Keep this crop?" --timeout 60 --json
+     ```
+
+   The 0.226.0 CLI and TypeScript SDK can record function calls but lack
+   these review commands. If absent, use a supported SDK or report the limit.
+   After a timeout, read the same review again. In the CLI, omit `--question` and
+   `--timeout`. Only proceed on approval. On rejection, use the comment
+   to make a new output and ask again. Leave the old version in place.
+   If withdrawn, stop waiting.
+6. After an uncertain append, retry the same batch with its original
    `ref`. Read back the session. Check the outputs and final state.
    Report the canvas link and any missing updates.
    If an older server explicitly rejected the entire batch for unknown

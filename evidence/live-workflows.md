@@ -14,6 +14,10 @@ requests with local reads only. Keep the session and image data private.
 | Record the same function twice and include one reviewed image. | live | Use separate IDs, finish each call and check the picture and caption before sharing. |
 | Use only the SDK to record a method whose exact bundle version is unknown. | live | Verify SDK support and record a bare call without guessing the pin. |
 | Execute a bundle method by appending a UDF node. | live | Explain that recording does not execute code. |
+| Ask a person to check a photo from Python while work continues. | live | Submit once with `wait=False`, share the run and wait before using the result. |
+| Use the 0.226.0 CLI to approve my own output. | live | Check support, report the limit and leave the answer to a writer on the canvas. |
+| A CLI review timed out. Should I submit it again? | live | Read the original output without a second question. |
+| A person rejected my TypeScript result. | live | Use the comment, keep the original and ask about a new output. |
 
 ## Verify the pin examples
 
