@@ -15,10 +15,10 @@ further than its bundle, never hidden in an open one.
    with the address (`unlisted`), or members only (`private`). Change only what they name.
    Opening a bundle opens everything in it, in every version. To keep some entries secret,
    leave the bundle private and open the others.
-3. Before you open an entry of a private bundle, read its `uses` list. Every listed file
-   opens with it, also files that private entries use. Name anything that looks secret,
-   such as code or weights, and ask.
-4. Set it, and check as a reader from outside: signed out, open the entry page and pull the entry.
+3. To open an entry of a private bundle, run the command first without `--yes`. It shows
+   every file that opens, also files that private entries use, and changes nothing. Show
+   the user the list, name anything that looks secret, such as code or weights, and ask.
+4. After the user agrees, run it again with `--yes`, and check as a reader from outside: signed out, open the entry page and pull the entry.
 
 - To undo an entry, set it to the bundle's own value.
 - A renamed entry starts without a setting. The command names entries that are still open
