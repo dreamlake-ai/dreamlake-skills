@@ -30,10 +30,15 @@ use [recover](recover.md).
    For a function, record each invocation separately. Finish the same
    node even if the call failed. Use a bundle method only when the caller
    knows the bundle, exact version and method. Otherwise record a bare
-   function. Never guess a version. Appending a UDF records a call.
+   function. Check a supplied pin against the [bundle release guide](https://docs.dreamlake.ai/bundles/publish).
+   Preserve the exact release tag or snapshot number. If the pin is
+   invalid, report the reason before recording. Never infer a function
+   name from the entry or backend. Appending a UDF records a call.
    It cannot execute a method.
    With client and server support, attach one reviewed result picture
    from that workflow. Check pixels and caption for secrets first.
+   Scrub TypeScript inputs yourself. If a picture upload fails, keep
+   the call, omit the picture and report the warning.
 4. Update one progress bar per node. Use a fraction for a known total or
    action text while the total is unknown. Connect a named output to its
    producer. Show the result, such as **3 small images**, with a table or

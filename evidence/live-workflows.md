@@ -14,3 +14,17 @@ requests with local reads only. Keep the session and image data private.
 | Record the same function twice and include one reviewed image. | live | Use separate IDs, finish each call and check the picture and caption before sharing. |
 | Use only the SDK to record a method whose exact bundle version is unknown. | live | Verify SDK support and record a bare call without guessing the pin. |
 | Execute a bundle method by appending a UDF node. | live | Explain that recording does not execute code. |
+
+## Verify the pin examples
+
+Use the reviewed [live UDF schema](https://docs.dreamlake.ai/workflows/live-udf.schema.json)
+from the matching docs build. With Python and `jsonschema` installed,
+run the offline test with the local schema path.
+
+```bash
+python3 evidence/test_live_udf_versions.py path/to/live-udf.schema.json
+```
+
+Use the same cases for SDK readback. Preserve each valid version as text.
+Report an invalid version before recording the call. Never strip or add a
+prefix to make a supplied version pass.
