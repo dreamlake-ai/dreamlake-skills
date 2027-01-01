@@ -5,6 +5,9 @@ dl bundle pull 'example-lab/tabletop@v1.0.0#arm' -o ./inspection/arm
 dl bundle pull 'example-lab/tabletop@v1.0.0' -o ./inspection/tabletop
 ```
 
+For one group of a large bundle, find its name with `dl bundle info`, then use
+`dl bundle pull <bundle> --collection <name>`.
+
 Choose the first form for an entry and its declared files and dependencies.
 Choose the second for the complete release. Read the destination and paths
 reported by the command. A lazy pull leaves files to materialize on demand,

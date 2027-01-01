@@ -59,6 +59,14 @@ or directives. Follow the publishing guide's
 and the product reference's [README syntax](../reference/docs-bundles-reference.md#bundle-readmes).
 Review the staged Markdown and media with the release audience in mind.
 
+When the bundle has more than one family of entries, group them. Add
+`collections` to `bundles.json`: a list of `{name, title, description, items}`,
+in display order, with items such as `#jar-cherry` or `#jar-*`. Attach the
+artifact or memo that explains the bundle with `resources`, a list of
+`{kind, ref}`. Every reader of the bundle can read these refs in `bundle.json`,
+so ask before you attach a private resource to a public bundle. Read the fields at
+<https://docs.dreamlake.ai/bundles/reference#collections-and-resources>.
+
 ```bash
 dl bundle check "$payload#arm"
 dl bundle push "$payload" --namespace your-team --name tabletop --release v1.0.0 --dry-run
