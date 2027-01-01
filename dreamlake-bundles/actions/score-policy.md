@@ -7,12 +7,12 @@ dl bundle run 'my-team/arm-tasks@3#cube-lift' policy.py --episodes 100   # then 
 
 This runs on the team's compute. The user's computer needs `dl` 0.226.0 or newer and
 [uv](https://docs.astral.sh/uv/getting-started/installation/), and no simulator.
-Read `dl bundle run --help` for the options and limits.
+Limits and options are in the [CLI reference](../reference/cli-bundles-evaluate.md).
 
-1. Ask which policy to score. `policy.py` holds `class Policy`, as in
-   [Write a task](write-task.md). Give its model file with `--input checkpoint=model.pt`.
-2. Choose the compute once with `dl lakeshore use my-team/production`, or give
-   `--config run.yaml` with `compute: my-team/production`. Ask before you use a team's GPUs.
+1. Ask which policy to score, and whether it needs a model file. See
+   [the policy](../reference/cli-bundles-evaluate.md#the-policy).
+2. Choose the compute: `dl lakeshore use my-team/production`, or a
+   [run config](../reference/cli-bundles-evaluate.md#which-machines). Ask before you use a team's GPUs.
 3. Run `oracle` first. If it does not pass, the task or the compute is the problem, not the policy.
 4. Report the score with its interval and its page, and say how many starts were drawn.
 
