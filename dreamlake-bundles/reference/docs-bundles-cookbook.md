@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.463 d76c8b3d2; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/cookbook.md at 0.1.467 bf912a57c; do not edit -->
 
 # Asset reuse and composition
 

@@ -82,6 +82,8 @@ vuer-lab --bundle . --task <task> verify runs/1         # judge again after a ne
 vuer-lab upload runs/1 <namespace>/<source>             # a heatmap of all starts
 ```
 
+After publishing, [score a policy on new starts](score-policy.md) with one command.
+
 `--dash` works only together with `--out`. Dash and the upload need the `dl` command and
 a login. Use `vuer-lab[eval,dash]` 0.2.4 or newer.
 On a DreamLake machine in GitHub Actions, leave out `--out`, `--dash` and the upload:

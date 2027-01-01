@@ -15,6 +15,7 @@
     "https://docs.dreamlake.ai/bundles/find-assets",
     "https://docs.dreamlake.ai/bundles/reference",
     "https://cli.dreamlake.ai/bundles/lifecycle",
+    "https://cli.dreamlake.ai/bundles/evaluate",
     "https://cli.dreamlake.ai/bundles/reference"
   ],
   "tools": null
