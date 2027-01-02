@@ -47,6 +47,8 @@ If the person wants no session of this computer in a namespace any more, run
 - `already_attached`: give the person the present `url`. Detach only if they
   want another target.
 - `python_missing`: show `command` and ask before you install.
+- `session_too_large`: a run holds about 500 requests, agents and results
+  together. Tell the person, and attach a new session for further work.
 - `busy`, `unavailable`: try once more, then report it.
 
 The code table is on the live workflow page of https://cli.dreamlake.ai.
