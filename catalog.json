@@ -37,7 +37,7 @@
         "dreamlake-cli"
       ],
       "tools": null,
-      "files": 16
+      "files": 17
     },
     "dreamlake-cli": {
       "description": "Manage the DreamLake CLI and official plugins, select a login or namespace, discover Project guidance, transfer data, manage Sources and access, link saved sessions, manage Vault, register UDFs and push workflows.",
