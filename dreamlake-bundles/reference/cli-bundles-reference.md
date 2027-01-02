@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.229.0 ca54989a; do not edit -->
 
 # Bundle CLI reference
 
@@ -702,12 +702,6 @@ dl bundle import-scene --batch 1 --map migration/map.yml
 
 `dl env` is a deprecated alias of `dl scene`; it still works and prints a
 warning.
-
-## Saved URLs
-
-Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
-covers list, add, read, update and remove commands, immutable resource IDs,
-creation recovery, version conflicts, and the TypeScript API.
 
 ## Pull an entry with independent visibility
 

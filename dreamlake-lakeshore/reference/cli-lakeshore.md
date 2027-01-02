@@ -1,21 +1,69 @@
-<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.229.0 ca54989a; do not edit -->
 
 # Lakeshore resources
 
-For connecting a service from the CLI or web, see [Lakeshore connections](https://cli.dreamlake.ai/lakeshore-connections) (CLI 0.107.0+).
+Use `dl provider list` to find the machines your team can provision. Use
+[the worker list](cli-queues.md#inspect-capacity-before-a-function-run) to see what
+can run a job now. Replace `my-team` and `lab` with your namespace and connection.
 
-To connect an existing queue server and inspect its live collections, see
-[Mount a queue server](cli-queues.md) (unreleased).
+```bash
+# providers.sh
+dl provider list --namespace my-team
+dl queues workers lab --namespace my-team
+```
 
-Three collections describe the machinery that runs your code. They share one
-registrar on the server and one implementation in the CLI, so they take the
-same five verbs and differ only in the noun.
+Registering a provider does not launch a worker. If you need to connect
+a service first, see [Lakeshore connections](https://cli.dreamlake.ai/lakeshore-connections).
 
 | Group | What a row describes |
 | --- | --- |
 | `dl provider` | **how a machine gets launched** — the launcher and its credentials |
 | `dl storage` | **where a worker reads and writes bulk data** |
-| `dl queue-def` | **a queue's policy** — not its live state |
+| `dl queue-def` | a saved policy declaration in DreamLake. Use `dl queues list` for live settings on Lakeshore |
+
+## Find a provider
+
+Use a searchable list in a terminal. Select with Enter, refresh with Ctrl-R
+or pass `--plain` to print the table. These controls also apply to
+`dl storage`, `dl queue-def`, `dl runnable` and `dl runconfig`. The agent
+example supplies input to `lakeshore_list`.
+
+```bash cli-help="provider list"
+# find_a_provider.sh
+dl provider list --namespace my-team
+dl provider list --namespace my-team --plain
+dl provider show '?slurm' --namespace my-team
+```
+
+```python
+# find_a_provider.py
+from dreamlake import DreamLakeClient
+
+dl = DreamLakeClient()
+for p in dl.providers.list("my-team")["providers"]:
+    print(p["name"], p["kind"], p["id"])
+```
+
+```ts
+// find_a_provider.ts
+import { createClient } from '@dreamlake/dreamlake-cli/api'
+
+const dl = createClient({
+  remote: 'https://api.dreamlake.ai',
+  token: process.env.DREAMLAKE_API_KEY!,
+})
+const page = await dl.providers('my-team').list()
+for (const p of page.providers) console.log(p.name, p.kind, p.id)
+```
+
+```json
+{
+  "namespace": "my-team",
+  "resource": "providers"
+}
+```
+
+## Manage a declaration
 
 ```bash file="terminal"
 dl provider create --file provider.json --if-exists ok
@@ -78,7 +126,7 @@ Three states, and the CLI maps them to flags exactly as the server defines them:
 Nothing in this CLI can print a credential back, and no output implies that it
 could.
 
-## `update` replaces `config`, it does not merge it
+## `update` replaces `config`
 
 > **Warning:** Passing `--config '{"region":"us-west-2"}'` against a stored
 > `{ region, bucket }` leaves you with `{ region }` and **no bucket**. There is

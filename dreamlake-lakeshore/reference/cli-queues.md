@@ -1,8 +1,286 @@
-<!-- generated from https://cli.dreamlake.ai/queues.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/queues.md at 0.229.0 ca54989a; do not edit -->
 
-# Mount a queue server
+# Inspect queues, workers and jobs
 
-For the unified CLI/web connection model, see [Lakeshore connections](https://cli.dreamlake.ai/lakeshore-connections) (CLI 0.107.0+). The `queues mount` flow below remains a compatibility entry point; existing mounts and Vault credentials are not migrated.
+Before you submit a function, check which connection has a worker that can run it.
+Use your namespace in place of `my-team` and your connection name in place of `lab`.
+
+```bash
+# check_queue.sh
+dl login
+dl lakeshore list --namespace my-team
+dl queues list lab --namespace my-team
+dl queues workers lab --namespace my-team
+```
+
+Look for `default` in the queue list and an active compute worker that claims
+jobs from it. If you have no connection, [connect a service](https://cli.dreamlake.ai/lakeshore-connections).
+For a complete Python example, [run a function](https://cli.dreamlake.ai/snapshot-launch#inspect-and-run-a-udf).
+
+## Compare queues across connections
+
+Omit the connection to list each registered connection in the namespace under
+its own heading. Include it to inspect one service. These reads leave the
+selected Python compute target unchanged. Use `--plain` to print a table or
+`--json` for scripts. In a terminal, type to filter, move with the arrow keys,
+press Enter for a row or Ctrl-R to refresh. Escape closes the browser.
+
+The grouped calls below require a CLI with an optional prefix in
+`dl queues list --help` and SDKs with the corresponding discovery methods.
+On older clients pass the connection explicitly. The TypeScript examples
+take a token from the calling environment. Each **Agent tool** tab gives the
+input to the read-only `lakeshore_list` MCP tool where available. Search on
+jobs applies to the requested page. Run-only shares are listed separately
+with `dl lakeshore list --shared`. They do not grant queue inspection.
+
+```bash cli-help="queues list"
+# compare_queues_across_connections.sh
+dl queues list --namespace my-team
+dl queues list lab --namespace my-team --plain
+dl queues list --namespace my-team --json
+```
+
+```python
+# list_queues.py
+from dreamlake import DreamLakeClient
+
+dl = DreamLakeClient()
+for group in dl.queues.list("my-team"):
+    if "error" in group:
+        print(group["connection"], group["error"])
+        continue
+    for queue in group["queues"]:
+        print(group["connection"], queue["name"], queue["kind"])
+```
+
+```ts
+// list_queues.ts
+import { createClient } from '@dreamlake/dreamlake-cli/api'
+
+const dl = createClient({
+  remote: 'https://api.dreamlake.ai',
+  token: process.env.DREAMLAKE_API_KEY!,
+})
+for (const group of await dl.queues('my-team').list()) {
+  if ('error' in group) console.warn(group.connection, group.error)
+  else for (const q of group.queues) console.log(group.connection, q.name, q.kind)
+}
+```
+
+```json
+{
+  "namespace": "my-team",
+  "resource": "queues"
+}
+```
+
+With no prefix the CLI returns a JSON array of groups. Each contains
+`connection` plus `queues`, `workers`, `jobs` or `error`. An unavailable
+connection leaves the other groups visible and sets a nonzero exit status.
+A named CLI request keeps its original response shape. The SDKs return a
+group array for either scope and raise on failure of a named connection.
+
+## Find the default queue in each namespace
+
+A DreamLake namespace owns connections. Each connection points at a namespace
+on a Lakeshore server. For example, `research/lab/default` and
+`robotics/training/default` are useful **display labels** for two routes.
+The queue name passed to `@dls.udf(queue="default")` is just `default`.
+Select the route separately, for example with
+`dls.RunConfig(compute="research/lab")`.
+
+Replace the example namespaces and connections with ones you can inspect.
+Compare the returned queue IDs. Two connections pointing at the same server
+and Lakeshore namespace can report the same queue ID. Count the shared
+capacity once. Different display labels do not guarantee isolated scheduling.
+
+```bash
+# compare_defaults.sh
+dl queues list lab --namespace research --json |
+  jq '.[] | select(.name == "default") | {route:"research/lab/default", id, kind}'
+dl queues list training --namespace robotics --json |
+  jq '.[] | select(.name == "default") | {route:"robotics/training/default", id, kind}'
+```
+
+```python
+# compare_defaults.py
+from dreamlake import DreamLakeClient
+
+dl = DreamLakeClient()
+for ns, conn in [("research", "lab"), ("robotics", "training")]:
+    for queue in dl.queues.list(ns, connection=conn)[0]["queues"]:
+        if queue["name"] == "default":
+            print(f"{ns}/{conn}/default", queue["id"], queue["kind"])
+```
+
+```ts
+// compare_defaults.ts
+import { createClient } from '@dreamlake/dreamlake-cli/api'
+
+const dl = createClient({
+  remote: 'https://api.dreamlake.ai',
+  token: process.env.DREAMLAKE_API_KEY!,
+})
+for (const [ns, conn] of [['research', 'lab'], ['robotics', 'training']]) {
+  const [group] = await dl.queues(ns).list(conn)
+  if ('error' in group) throw new Error(group.error)
+  for (const q of group.queues) {
+    if (q.name === 'default') console.log(ns + '/' + conn + '/default', q.id, q.kind)
+  }
+}
+```
+
+```json
+{
+  "namespace": "research",
+  "resource": "queues",
+  "connection": "lab",
+  "search": "default"
+}
+```
+
+For the agent comparison, repeat the call with `namespace` set to
+`robotics` and `connection` to `training`. Match the exact name `default`
+in each result. The [jobs view](#follow-jobs) shows your own submissions by
+default even when the queue is shared. Use `--team` to inspect accessible team jobs.
+
+## Inspect capacity before a function run
+
+The provider list shows DreamLake registrations. A live queue’s `providerRef`
+refers to a provider on the Lakeshore server. Ask the operator to confirm
+which machines serve the queue before relying on a name match.
+`memberCount` includes registrations that cannot claim a function run.
+Check active compute workers, their claim settings and the free resources
+reported for your queue. The examples read capacity without starting a job.
+
+```bash cli-help="queues workers"
+# inspect_capacity_before_a_function_run.sh
+dl provider list --namespace my-team
+dl queues workers --namespace my-team
+dl queues workers lab --namespace my-team --json |
+  jq '.[] | select(.state == "active" and .claimJobs and .compute_node
+                  and .sandbox.queue == "default") |
+      {hostname,lastSeenAt,free:.sandbox.free,gpu:.sandbox.gpu_type}'
+```
+
+```python
+# inspect_capacity.py
+from dreamlake import DreamLakeClient
+
+dl = DreamLakeClient()
+ns, conn = "my-team", "lab"
+for p in dl.providers.list(ns)["providers"]:
+    print(p["name"], p["kind"])
+for q in dl.queues.list(ns, conn)[0]["queues"]:
+    print(q["name"], q["kind"], q.get("providerRef"))
+for w in dl.queues.workers(ns, conn)[0]["workers"]:
+    capacity = w.get("sandbox") or {}
+    if (w["state"] == "active" and w.get("compute_node")
+            and w.get("claimJobs") and capacity.get("queue") == "default"):
+        print(w["hostname"], capacity["free"])
+```
+
+```ts
+// inspect_capacity.ts
+import { createClient } from '@dreamlake/dreamlake-cli/api'
+
+const dl = createClient({
+  remote: 'https://api.dreamlake.ai',
+  token: process.env.DREAMLAKE_API_KEY!,
+})
+const providers = await dl.providers('my-team').list()
+for (const p of providers.providers) console.log(p.name, p.kind)
+const queues = dl.queues('my-team')
+for (const group of await queues.list('lab')) {
+  if ('queues' in group) for (const q of group.queues) console.log(q.name, q.kind, q.providerRef)
+}
+for (const group of await queues.workers('lab')) {
+  if ('workers' in group) for (const w of group.workers) {
+    const capacity = w.sandbox as {queue: string, free: unknown} | undefined
+    if (w.state === 'active' && w.compute_node && w.claimJobs && capacity?.queue === 'default')
+      console.log(w.hostname, capacity.free)
+  }
+}
+```
+
+```json
+{
+  "namespace": "my-team",
+  "resource": "workers",
+  "connection": "lab",
+  "limit": 25
+}
+```
+
+For a function requesting 4 CPUs and 8 GiB, a worker with 28,000 free
+CPU millicores and 81,920 MiB free RAM fits at most seven such runs.
+Also check free disk, Python compatibility and any GPU requirement. The
+report is a snapshot. A worker with a single free GPU fits at most one
+whole-GPU run. See the [UDF example](https://cli.dreamlake.ai/snapshot-launch#inspect-and-run-a-udf).
+
+## Follow jobs
+
+The jobs view starts with **My jobs**. The server identifies your submissions
+before pagination. Press **Ctrl-T** in the jobs browser to switch between My jobs
+and Team jobs, or pass `--team` for a single command. The switch is temporary.
+Team jobs includes only work visible through your authorized connection.
+A change of view never changes submission routing or permissions.
+
+When an older server omits the personal scope marker, the client reports an
+error and hides the rows. Use a compatible server for personal results. Request
+the team view only when you want that broader listing. The same choice is
+available as `scope="team"` in Python and `scope: "team"` in TypeScript and MCP.
+
+Limits and offsets apply per connection. Compare submission and claim
+timestamps for queue delay. Use the job's `runConfig.sandbox` for the
+requested resources. Only print the fields needed for inspection.
+
+```bash cli-help="queues jobs"
+# follow_jobs.sh
+dl queues jobs --namespace my-team --limit 10
+dl queues jobs lab --namespace my-team --team --plain
+dl queues jobs lab --namespace my-team --limit 10 --json |
+  jq '.invocations[] | {id,state,queueName,resources:.runConfig.sandbox}'
+```
+
+```python
+# list_jobs.py
+from dreamlake import DreamLakeClient
+
+dl = DreamLakeClient()
+for group in dl.queues.jobs("my-team", limit=10):
+    if "error" in group:
+        print(group["connection"], group["error"])
+        continue
+    jobs = group["jobs"]
+    for row in jobs if isinstance(jobs, list) else jobs["invocations"]:
+        print(group["connection"], row["id"], row["state"])
+```
+
+```ts
+// list_jobs.ts
+import { createClient } from '@dreamlake/dreamlake-cli/api'
+
+const dl = createClient({
+  remote: 'https://api.dreamlake.ai',
+  token: process.env.DREAMLAKE_API_KEY!,
+})
+for (const group of await dl.queues('my-team').jobs(undefined, {limit: 10})) {
+  if ('error' in group) console.warn(group.connection, group.error)
+  else for (const job of Array.isArray(group.jobs) ? group.jobs : group.jobs.invocations)
+    console.log(group.connection, job.id, job.state)
+}
+```
+
+```json
+{
+  "namespace": "my-team",
+  "resource": "jobs",
+  "scope": "mine",
+  "connection": "lab",
+  "limit": 10
+}
+```
 
 ## Host, worker and queue access are separate layers
 
@@ -107,8 +385,7 @@ All commands support `--namespace <DreamLake namespace>` and `--json`.
 `mounts` supports `--page` and `--page-size`; `jobs` supports `--limit` and
 `--offset`.
 
-This first slice registers a server and reads its collections. Job submission
-and changes to queues or workers are separate work. To run a Python function on a
+Mounting a server does not submit jobs or change worker assignments. To run a Python function on a
 connected server, see [Function runs](https://docs.dreamlake.ai/lakeshore/function-runs).
 
 ## Ownership, execution, and namespace names

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/root.md at 0.1.472 bb8f1b056; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/root.md at 0.1.473 63f2a9bd2; do not edit -->
 
 # Root and system packages
 
