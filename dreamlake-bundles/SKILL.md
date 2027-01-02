@@ -37,6 +37,7 @@ libraries or scenes. Use `dreamlake-cli` for CLI setup and login.
 | Work on an editable Python checkout or test with a bundle link | [Develop](actions/develop.md) |
 | Add, restore, upgrade, or install a project dependency | [Use a bundle](actions/use.md) |
 | Find an entry, browse versions, or share an exact ref | [Find and inspect](actions/search.md) |
+| Make a bundle or some entries public, unlisted or private | [Set who can open it](actions/visibility.md) |
 | Download a release or an entry to a specific directory | [Pull](actions/pull.md) |
 | Diagnose an undeclared file or set up closure checks in CI | [Check declarations](actions/check-and-deps.md) |
 | Migrate an existing library or scene | [Migrate](actions/migrate.md) |
