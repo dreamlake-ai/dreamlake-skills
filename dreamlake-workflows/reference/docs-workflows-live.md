@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.467 bf912a57c; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.469 2409760e7; do not edit -->
 
 # Live Workflows
 
@@ -366,6 +366,63 @@ for message in planner.inbox(timeout=0):               # messages to this agent;
 def changed(act):
     restart(act.node, act.fields["prompt"])            # returns: done; raises: refused, with the reason
 ```
+
+## Request a decision on an output
+
+Finish the result, its logs and incoming connections before submission. Existing
+connections stay fixed. You can always add outgoing connections to use the result
+as an input or source, even after rejection or withdrawal. A writer signed in through the browser can
+approve it or reject it with a comment. A new version gets a new output ID,
+so the rejected version remains visible. On the canvas, choose the check mark
+to approve. Choose the cross, type a comment and send it to reject.
+See [Review by a person](https://docs.dreamlake.ai/workflows/nodes#review-by-a-person). A command-line
+login cannot decide.
+
+Only a browser writer on the canvas socket can answer or remove a submitted
+output, even at session end. If disconnected, keep the comment and retry after
+reconnecting. A browser writer can remove an agent with its reviewed outputs
+in one batch. Removed IDs stay retired and late answers are refused.
+
+A submission can include its incoming edges in the same batch in either order.
+New outgoing edges must carry work forward. The server refuses `reviews` from
+a submitted output and paths back to its maker, including through another stage
+of the same agent. You can remove a downstream agent that reads the result.
+
+Here `run` is the live session. Supply your own `revise_crop` and `publish_crop` functions.
+
+```python
+out = agent.image(picture)
+while True:
+    check = agent.review(out, question="Keep this crop?")
+    if check.status == "approved":
+        publisher = run.agent("Publish", input=out)
+        publisher.data({"published": publish_crop(picture)}, sources=[out], final=True)
+        publisher.done()
+        break
+    if check.status != "rejected":
+        break
+    picture = revise_crop(picture, check.comment)
+    out = agent.image(picture, sources=[out])
+```
+
+Use `wait=False` and then `check.wait(timeout=30)` to do other work first. A timeout leaves the review open. Read it later with `check.read()`, or
+withdraw a pending request with `check.withdraw()`. An ordinary agent question
+can be answered in words. A message never settles an output review.
+
+On the wire, append a separate node update to the output. An older server
+will reject this update without losing earlier batches.
+
+```json
+{"op":"node","id":"crop1","at":1780000000000,"set":{"question":"Keep this crop?","review":{"status":"waiting"}}}
+```
+
+Withdraw with `set: {review: null}`. The question remains. The first accepted
+approve or reject act wins. The server supplies `review.status`, any
+`review.comment` and a separate `reviewAnswer` with act ID, person and epoch
+milliseconds. Read the snapshot after reconnecting. History uses ordinary
+act, acknowledgement and output events. See the
+[output review schema](https://docs.dreamlake.ai/workflows/live-review.schema.json).
+Keep credentials, private text and sensitive images out of shared results.
 
 ## Sources
 

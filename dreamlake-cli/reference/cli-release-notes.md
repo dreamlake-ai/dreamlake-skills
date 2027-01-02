@@ -1,6 +1,15 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.226.0 b15fc661; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.227.0 ed45b83b; do not edit -->
 
 # Release notes
+
+## 0.227.0 — Ask a person to review a result
+
+- Use [`dl workflow live review`](https://cli.dreamlake.ai/workflows/live#request-an-output-review) or
+  `agent.review` in TypeScript to ask for a decision on an output. Wait for the
+  answer or read it later. A timeout leaves the request open.
+- A person with write access can approve the result on the canvas or reject it
+  with a comment. Pass the approved output to the next agent. If it needs work,
+  show the new version as a separate output.
 
 ## 0.226.0 — Score a policy on a robot task with one command
 
