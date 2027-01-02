@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.463 d76c8b3d2; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/bundles/reference.md at 0.1.469 2409760e7; do not edit -->
 
 # Bundles Reference
 
@@ -149,6 +149,92 @@ This towel-loading catalog describes a simulator and a policy that depends on it
 ```
 
 `uses` controls which files an entry pull includes. Anyone with access to the whole bundle can still pull all its files. Keep private weights, source code and service credentials outside public bundles. Listing a policy does not start a service or authorize a caller to run it.
+
+### Bundle and entry visibility
+
+| Setting | Who can read it |
+|---|---|
+| `public` | Anyone, and it appears in search |
+| `unlisted` | Anyone who has the address, or guesses it |
+| `private` | Members of the namespace |
+
+You can open single entries of a bundle further than the bundle itself. **The more open of the two settings applies:**
+
+| | Entry not set | Entry set to `unlisted` | Entry set to `public` |
+|---|---|---|---|
+| **Private bundle** | members only | by address | in search |
+| **Unlisted bundle** | by address | by address | in search |
+| **Public bundle** | in search | in search | in search |
+
+For example, keep a robot bundle private. Set the robot model to `public`, set a calibration entry to `unlisted` for a collaborator, and leave the policy alone: only members can read it.
+
+An entry cannot be less open than its bundle, because the bundle already gives out all of its files. Put anything secret in a private bundle. When you make a private bundle public or unlisted, everything in it opens, in every version.
+
+In the app, open the bundle's **Share** menu and choose an entry under **Entry access**. Before a private entry opens, the app and the command show the files that open with it, and ask. In a script, `--yes` answers the question; Python, TypeScript and direct requests do not ask.
+
+```bash
+dl bundle visibility 'example/taku#robot' public
+dl bundle visibility 'example/taku#robot' private
+```
+
+```python
+client.bundles.set_entry_visibility("example", "taku", {"robot": "public"})
+```
+
+```ts
+await api.bundles("example").setVisibility("taku", { entryVisibility: { robot: "public" } })
+```
+
+These clients use the same request, with at most 500 entries:
+
+```http
+PATCH /namespaces/example/bundles/taku
+Content-Type: application/json
+
+{
+  "entryVisibility": {
+    "robot": "public",
+    "calibration": "unlisted"
+  }
+}
+```
+
+To undo it, set the entry to the bundle's own value, or to `null`. Only members of the namespace can change these settings. Members also see them as `entryVisibility` in the bundle detail.
+
+**An open entry gives out every file that it lists in `uses`**, also files that other entries use. Older versions of the entry open too, with the files that they list. So check both lists before you open an entry. The Share menu and `dl bundle visibility` show them and ask first. In your own code, ask for them like this:
+
+```python
+opens = client.bundles.entry_files("example", "taku", ["robot"])
+print(opens.files, opens.older_files)
+```
+
+```ts
+await api.bundles("example").entryFiles("taku", { entries: ["robot"] })
+```
+
+```http
+POST /namespaces/example/bundles/taku/entry-files
+Content-Type: application/json
+
+{ "entries": ["robot"] }
+```
+
+The request changes nothing. `files` are in the latest version, and `olderFiles` are only in older versions. Without `entries`, it covers every entry that is still private and lists files. Each list stops at 20,000 files; then `truncated` is `true`.
+
+An open entry does not give out `bundle.json`, the manifests of other entries, or entries that it references: open those too if a reader needs them. Its own manifest and previews are visible, and so are the names of its bundle and references.
+
+A setting belongs to an entry name and applies to every version with that name. If you rename an open entry, the new name starts without a setting. The old name still opens the old versions until you set it back. If you remove an open entry and later push a new entry with the same name, the new one is open from the start. The push names such entries in `alreadyOpen`, and `dl bundle push` warns about them.
+
+Someone who may read only the entry names it in each request: `GET /namespaces/example/bundles/taku/entries/robot`, `GET /namespaces/example/bundles/taku/versions/1/tree?entry=robot` and `POST /namespaces/example/bundles/taku/versions/1/presign?entry=robot`. The first answer has `entryScoped: true` for such a reader. This is how DreamLake answers them:
+
+| Error | Meaning |
+|---|---|
+| `entry_less_open_than_bundle` | The bundle is already more open than the value you chose. Make the bundle private first, then open the entries that others may read. |
+| `entry_lists_no_files` | The entries that the message names have no `uses` list, so others would get none of their files. Nothing changed. Add `uses` and push a new version, or open the whole bundle. |
+| `unknown_entry` | The latest version has no entry with this name. |
+| `bundle_changed` | Someone changed the bundle at the same time. Read it and try again. |
+
+A guest link still opens the whole bundle to people who have the link. Existing signed URLs can work until expiry. Visibility controls future requests and cannot recall copies already downloaded.
 
 ### Physical properties
 

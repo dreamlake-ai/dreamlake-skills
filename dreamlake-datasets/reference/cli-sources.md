@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.225.1 8dcdc2ad; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.227.0 ed45b83b; do not edit -->
 
 # Sources
 
@@ -204,7 +204,7 @@ see [Uploading](https://cli.dreamlake.ai/uploading).
   total and 255 bytes per segment. Nothing is normalized — a non-canonical
   path is rejected. Paths under `.dreamfs` are reserved.
 - Bytes go straight from your machine to storage through short-lived
-  (60-minute) presigned URLs, one file after another. There is no finalize
+  (60-minute) presigned URLs, up to eight files at a time. There is no finalize
   step: a completed file is visible on the next `browse` or `stat`.
 
 > **Warning:** If the path already exists in the managed layer, the upload **replaces** it.

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.463 d76c8b3d2; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.469 2409760e7; do not edit -->
 
 # Live Workflows
 
@@ -10,6 +10,7 @@ Open **Workflows** at `/{namespace}/workflows` to find live sessions.
 Your program runs on your machine and sends updates to DreamLake.
 Use [Workflow Builder](docs-workflows.md) for versioned graph specs.
 
+See [code and previews for every node](https://docs.dreamlake.ai/workflows/nodes).
 [Follow one run through eight views](https://docs.dreamlake.ai/workflows/live/views), see
 [what the colors mean](#colors) or [trace an agent swarm](https://docs.dreamlake.ai/workflows/live/swarms).
 
@@ -79,7 +80,15 @@ then weighs user feedback. Each step needs what the previous step learned.
 Give each objective its own agent node and use the same session name for all
 three. Your program keeps the context between calls.
 
-![Three streams enter the Release manager block. Read changes is done, Check tests needs a person, and Weigh feedback is waiting.](https://docs.dreamlake.ai/workflows/stages.png)
+The stages share one dashed block. One stage shows as a card, and the others are
+small squares under it. The card is the stage that needs a person, or else the one
+that works, the one that failed, or the last result.
+
+![The Release manager block shows the Weigh feedback stage as a card, with two small squares for Read changes and Check tests under it.](https://docs.dreamlake.ai/workflows/stages.png)
+
+- Point at a square to see the name, state and newest picture of its stage.
+- Click a square to bring its stage to the place of the card.
+- Use the button on the dashed line to open the block sideways and see every stage.
 
 Use `dreamlake` 0.75.0 or later for Python or `@dreamlake/dreamlake-cli`
 0.223.0 or later for TypeScript. In an open session named `run`, declare
@@ -186,7 +195,8 @@ mug.log("loss 0.031", "loss 0.027")
 ## Find an agent’s results
 
 Look below the agent for its pictures and for named chips such as **Measurements**.
-Select a picture to enlarge it or a chip to inspect its contents. When another
+Select a picture to enlarge it or a chip to inspect its contents. A very wide or
+tall picture shows its middle part. Point at it to see more of it. When another
 agent uses a result, follow the wire to its separate output card to see who reads it.
 
 ![The Fit the mug agent has a picture of the fitted shape and a Measurements chip below it.](https://docs.dreamlake.ai/workflows/agent-results.png)
@@ -264,9 +274,11 @@ edge.state("running")                                  # None gives the choice b
 Connections with the same `cable` run as one ribbon. `state` is `idle`, `queued`,
 `running`, `stalled`, `ok` or `error`. Without it, the canvas uses the state of both ends. See [Colors](#colors).
 
-On a wide ribbon, drag the staple along the wires to move the point where they
-come together. This browser remembers the position for this run. Moving the
-staple leaves the connections and everyone else’s view unchanged. You can also
+A message between two agents travels as a short stroke along their connection.
+
+Between its two clips, a wide ribbon is drawn as one thin rope. Drag a clip along
+the wires to move the point where they come together. This browser remembers the
+position for this run. Moving a clip leaves the connections and everyone else’s view unchanged. You can also
 focus a clip and use the arrow keys. Press **Home** or double-click to reset it.
 
 ## 3D spaces
@@ -355,6 +367,63 @@ def changed(act):
     restart(act.node, act.fields["prompt"])            # returns: done; raises: refused, with the reason
 ```
 
+## Request a decision on an output
+
+Finish the result, its logs and incoming connections before submission. Existing
+connections stay fixed. You can always add outgoing connections to use the result
+as an input or source, even after rejection or withdrawal. A writer signed in through the browser can
+approve it or reject it with a comment. A new version gets a new output ID,
+so the rejected version remains visible. On the canvas, choose the check mark
+to approve. Choose the cross, type a comment and send it to reject.
+See [Review by a person](https://docs.dreamlake.ai/workflows/nodes#review-by-a-person). A command-line
+login cannot decide.
+
+Only a browser writer on the canvas socket can answer or remove a submitted
+output, even at session end. If disconnected, keep the comment and retry after
+reconnecting. A browser writer can remove an agent with its reviewed outputs
+in one batch. Removed IDs stay retired and late answers are refused.
+
+A submission can include its incoming edges in the same batch in either order.
+New outgoing edges must carry work forward. The server refuses `reviews` from
+a submitted output and paths back to its maker, including through another stage
+of the same agent. You can remove a downstream agent that reads the result.
+
+Here `run` is the live session. Supply your own `revise_crop` and `publish_crop` functions.
+
+```python
+out = agent.image(picture)
+while True:
+    check = agent.review(out, question="Keep this crop?")
+    if check.status == "approved":
+        publisher = run.agent("Publish", input=out)
+        publisher.data({"published": publish_crop(picture)}, sources=[out], final=True)
+        publisher.done()
+        break
+    if check.status != "rejected":
+        break
+    picture = revise_crop(picture, check.comment)
+    out = agent.image(picture, sources=[out])
+```
+
+Use `wait=False` and then `check.wait(timeout=30)` to do other work first. A timeout leaves the review open. Read it later with `check.read()`, or
+withdraw a pending request with `check.withdraw()`. An ordinary agent question
+can be answered in words. A message never settles an output review.
+
+On the wire, append a separate node update to the output. An older server
+will reject this update without losing earlier batches.
+
+```json
+{"op":"node","id":"crop1","at":1780000000000,"set":{"question":"Keep this crop?","review":{"status":"waiting"}}}
+```
+
+Withdraw with `set: {review: null}`. The question remains. The first accepted
+approve or reject act wins. The server supplies `review.status`, any
+`review.comment` and a separate `reviewAnswer` with act ID, person and epoch
+milliseconds. Read the snapshot after reconnecting. History uses ordinary
+act, acknowledgement and output events. See the
+[output review schema](https://docs.dreamlake.ai/workflows/live-review.schema.json).
+Keep credentials, private text and sensitive images out of shared results.
+
 ## Sources
 
 ```python
@@ -429,6 +498,28 @@ representing one program invocation. A UDF's `source` is a filename.
 On an output, `madeBy` identifies the successful call that wrote it.
 Send each target in the same batch as the reference or in an earlier batch.
 Removing an agent removes its calls. Removing a target clears optional links.
+
+#### Record a function
+
+Use a new ID for each invocation, even for repeated calls of one
+function. Update that ID to finish. A bare function needs only
+`kind: "udf"` and a status. A bundle method also carries all three
+fields `bundle` (for example `lab/vision`), `version` (a positive snapshot
+number as text, such as `"7"`, or an immutable [release tag](https://docs.dreamlake.ai/bundles/publish)
+such as `"v1.0.0"`) and `method` (such as `render`). The leading `v` is
+required for a tag. Moving aliases cannot identify a run. These fields describe
+a call that your program runs. They grant no access. You can update one
+field of an existing pin or clear all three together with `null`.
+
+Either form accepts scalar values in `data` and one picture in `result`.
+Use the same image object as one item of `output.images`. Its `src` must
+be `blob:` followed by 64 lowercase hex digits. Include `width` and
+`height` and optionally a `caption` of up to 4,000 characters. Check pixels
+and caption for secrets. Upload a PNG, JPEG or WebP of at most 4 MiB
+to this workflow first. Readers need access to this workflow to fetch it.
+Clearing a picture does not erase earlier events or the uploaded file.
+See the [UDF node JSON schema](https://docs.dreamlake.ai/workflows/live-udf.schema.json) for
+merged nodes and the [TypeScript example](https://docs.dreamlake.ai/workflows/typescript#record-a-function).
 
 Record call input and output only with consent. Redact both before sending
 and shorten each to 4,000 characters. A denied call has no output, exit

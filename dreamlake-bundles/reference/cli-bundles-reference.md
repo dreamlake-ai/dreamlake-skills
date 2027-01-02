@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.225.1 8dcdc2ad; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles/reference.md at 0.227.0 ed45b83b; do not edit -->
 
 # Bundle CLI reference
 
@@ -252,6 +252,55 @@ read alias, so pins such as `example/lab-tools@1#vise` still resolve. Use
 
 An occupied name, including a reserved name or an active or pending alias,
 returns HTTP 409 and leaves both bundles unchanged.
+
+## Set who can open a bundle or an entry
+
+```bash cli-help="bundle visibility"
+dl bundle visibility example/piles
+dl bundle visibility example/piles unlisted
+dl bundle visibility 'example/piles#pile-1' public
+dl bundle visibility example/piles unlisted --entry pile-2 pile-3
+dl bundle visibility example/piles private --all-entries
+```
+
+| Setting | Who can open it |
+|---|---|
+| `public` | Anyone, and it appears in search |
+| `unlisted` | Anyone who has the address |
+| `private` | Members of the namespace |
+
+Without a setting, the command shows the current ones. Settings apply to all
+versions, and any member of the namespace can change them.
+
+You can open single entries further than their bundle. The more open of the two settings
+applies. For example, set one of 100 piles in a private bundle to `public`: that one opens,
+and the other 99 stay private. To undo it, set the pile to the bundle's own value.
+
+An entry cannot be hidden in an open bundle, so the command refuses `private` for an entry
+of a public or unlisted one. Put secret entries in a private bundle. Opening a bundle opens
+everything in it.
+
+An open entry gives out every file in its `uses` list, also files that other entries use,
+such as a towel that 100 piles share. Before it opens a private entry, the command shows
+those files and asks. Older versions of the entry open too, so files that only they have are
+listed separately. In a script, check the files first, then add `--yes`. Opening a whole
+bundle does not ask.
+
+An entry without a `uses` list cannot be opened on its own. `--all-entries` skips such
+entries and names them.
+
+If you remove an open entry and later push a new one with the same name, it is open from the
+start. `dl bundle push` warns about that.
+
+The command names entries that are still open only in older versions. Undo them the same way.
+
+A limited API token does not get the settings of the entries. The command then shows `unknown`
+instead of guessing.
+
+In TypeScript, use `bundles(ns).setVisibility(name, { entryVisibility: { "pile-1": "public" } })`,
+with at most 500 entries per call. `null` also removes a setting. It does not ask first:
+`bundles(ns).entryFiles(name, { entries: ["pile-1"] })` returns the `files` that would open and
+the `olderFiles` that only older versions have.
 
 ## Release snapshots
 
@@ -659,3 +708,11 @@ warning.
 Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
 covers list, add, read, update and remove commands, immutable resource IDs,
 creation recovery, version conflicts, and the TypeScript API.
+
+## Pull an entry with independent visibility
+
+Use `dl bundle pull 'example/cell@1#robot'` to fetch a public or unlisted
+entry, even when the bundle is private. Public entries appear in search.
+Anyone who knows an unlisted address can open it. Each dependency needs
+its own permission. Outside the namespace you get the files that the entry
+lists in `uses` and its manifest, and you can't use `--full`.

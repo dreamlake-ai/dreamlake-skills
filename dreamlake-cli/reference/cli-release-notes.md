@@ -1,6 +1,37 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.225.1 8dcdc2ad; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.227.0 ed45b83b; do not edit -->
 
 # Release notes
+
+## 0.227.0 — Ask a person to review a result
+
+- Use [`dl workflow live review`](https://cli.dreamlake.ai/workflows/live#request-an-output-review) or
+  `agent.review` in TypeScript to ask for a decision on an output. Wait for the
+  answer or read it later. A timeout leaves the request open.
+- A person with write access can approve the result on the canvas or reject it
+  with a comment. Pass the approved output to the next agent. If it needs work,
+  show the new version as a separate output.
+
+## 0.226.0 — Score a policy on a robot task with one command
+
+- `dl bundle run` takes a robot task from a bundle and a policy from your computer, runs new starts on
+  your team's compute, and shows one score and a page with every start. It needs
+  [uv](https://docs.astral.sh/uv/getting-started/installation/), and no simulator on your computer.
+  `dl bundle result` waits for the score later or from another computer, and `dl bundle cancel` stops
+  the evaluation. See [Score a policy on a robot task](https://cli.dreamlake.ai/bundles/evaluate).
+- `dl source upload` sends and compares up to eight files at a time, which is much faster for many small
+  files.
+- `dl bundle visibility` shows and sets who can open a bundle or a single entry, also an entry of a
+  private bundle. See [Set who can open a bundle or an entry](https://cli.dreamlake.ai/bundles/reference#set-who-can-open-a-bundle-or-an-entry).
+- A static page can read [private bundles](cli-artifacts.md#let-readers-use-private-bundles) at one exact version,
+  and `dl artifact bundle-access` chooses which readers may open them.
+- Interactive chat can offer the provider's own terminal interface and new conversations at full access.
+  Both are off until you [turn them on](cli-sessions-control.md#full-access-and-the-native-console) for a runner.
+- A live workflow can record a [function call](https://cli.dreamlake.ai/workflows/live#record-a-function), with its bundle, its
+  method and one image as the result.
+- A new [interactive chat](cli-sessions-control.md) reserves its session before the first message is sent, and
+  Claude Code may hold itself to its stricter `default` mode. `dl sessions serve --sandbox-host` accepts
+  host enrollments that list `lanes`. An older CLI cannot open the state of a runner that this version has
+  used for interactive chat.
 
 ## 0.225.1 — Agent guidance for optional tools
 

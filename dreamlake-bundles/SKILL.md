@@ -33,6 +33,7 @@ libraries or scenes. Use `dreamlake-cli` for CLI setup and login.
 | Change and release someone else's bundle | [Remix](actions/remix.md) |
 | Stage a payload, validate and publish a release | [Build and publish](actions/publish.md) |
 | Write a robot task with its instruction, checks and pictures | [Write a task](actions/write-task.md) |
+| Score a policy on a published robot task, on the team's compute | [Score a policy](actions/score-policy.md) |
 | Work on an editable Python checkout or test with a bundle link | [Develop](actions/develop.md) |
 | Add, restore, upgrade, or install a project dependency | [Use a bundle](actions/use.md) |
 | Find an entry, browse versions, or share an exact ref | [Find and inspect](actions/search.md) |
