@@ -34,8 +34,8 @@ further than its bundle, never hidden in an open one.
 - To give one person or team access through a page, use `dreamlake-artifacts`. Do not
   make a bundle public for that.
 - Python: `client.bundles.entry_files(...)` names the files that would open, and
-  `client.bundles.set_entry_visibility(...)` opens them without asking. Check that the
-  installed SDK has both.
+  `client.bundles.set_entry_visibility(...)` opens them without asking. They need
+  `dreamlake` 0.79.0 or newer.
 - If `dl bundle visibility --help` is unknown, or the server says it does not support
   entry settings, report that.
 
