@@ -65,6 +65,7 @@
     "https://cli.dreamlake.ai/vault-terraform-state",
     "https://cli.dreamlake.ai/vault-write-recovery",
     "https://cli.dreamlake.ai/workflows",
+    "https://cli.dreamlake.ai/workflows/push",
     "https://docs.dreamlake.ai/agents/workspace-files",
     "https://docs.dreamlake.ai/api-tokens",
     "https://docs.dreamlake.ai/bundles",
