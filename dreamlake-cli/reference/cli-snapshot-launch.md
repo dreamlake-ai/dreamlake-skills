@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/snapshot-launch.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/snapshot-launch.md at 0.229.0 ca54989a; do not edit -->
 
 # Code snapshots
 
@@ -13,6 +13,47 @@ dl snapshot
 > `--mount`. To run Python on a remote machine, use a
 > [function run](https://docs.dreamlake.ai/lakeshore/function-runs). It sends your code by
 > itself, so you do not need a snapshot for it.
+
+## Inspect and run a UDF
+
+First [inspect providers, queues and free capacity](https://cli.dreamlake.ai/queues#inspect-capacity-before-a-function-run).
+The first tab is read-only. Save the Python tab as `submit.py`. Use the
+final tab only when the target and permissions are correct. The connection
+is scoped to one process. The UDF takes a bare queue name.
+
+```bash
+# inspect_and_run_a_udf.sh
+dl lakeshore list --namespace my-team
+dl provider list --namespace my-team
+dl queues list lab --namespace my-team
+dl queues workers lab --namespace my-team
+```
+
+```python
+# inspect_and_run_a_udf.py
+import dreamlake.lakeshore as dls
+
+cfg = dls.RunConfig(resources={"cpu": 4, "memory": "8GiB"}, timeout_s=120)
+
+@dls.udf(queue="default", config=cfg)
+def add(a: int, b: int) -> int:
+    return a + b
+
+if __name__ == "__main__":
+    run_id = add.submit(2, 3)
+    print(run_id, flush=True)
+    print(dls.result(run_id))
+```
+
+```bash
+# inspect_and_run_a_udf.sh
+DREAMLAKE_LAKESHORE=my-team/lab python submit.py
+dl queues jobs lab --namespace my-team --limit 10
+```
+
+The submitter prints the run ID, then waits for the result `5`. Reconnect with
+`dls.result(run_id)` on the same connection. To exercise only the Python
+body, call `add.local(2, 3)` instead of submitting.
 
 ## Change from `dl launch`
 
