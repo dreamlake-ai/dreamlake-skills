@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.227.0 ed45b83b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sessions/control.md at 0.228.0 f6bdc488; do not edit -->
 
 # Session control plane
 
@@ -733,6 +733,113 @@ For both providers, your own allow rules, MCP servers and hooks on this machine
 still apply, and what they allow is not asked in the chat. This is not isolation
 of the whole agent.
 
+#### Idle wait (pilot)
+
+The setting `DL_NATIVE_CHAT_IDLE_WAIT=1` is off by default and needs a server with
+the matching route. Without it, each long poll is itself a claim, so one lost
+answer ends the runner, and it cannot start again from that state directory. With
+it, the runner waits with a request that claims nothing. It sends one claim only
+after the server reports work.
+
+When there is no work, the runner just waits again. It also waits again after a
+lost connection, a timeout or an HTTP 408, 429 or 5xx answer, with pauses that
+grow from 1 to 30 seconds. This covers a network that is not back yet, for
+example right after a laptop wakes. Any other failure ends the runner without a
+claim. Examples are a refusal, a redirect, an invalid answer, a certificate error
+and a server without the route. A claim with a lost answer still ends the runner
+and is never repeated.
+
+The setting needs everything that interactive chat needs. Without that, the
+runner does not start.
+
+#### Slash commands in the chat (pilot)
+
+The setting `DL_NATIVE_CHAT_SLASH=codex,claude` is off by default. It names the
+providers whose slash commands you, the owner, can run in the chat itself. It
+needs everything that interactive chat needs and a server with the matching
+route. For `claude` it also needs `DL_NATIVE_CHAT_CLAUDE_EXECUTABLE`. It opens no
+terminal in the browser, and it does not turn on the native console below.
+
+```bash
+DL_NATIVE_CHAT_INTERACTIVE=1 DL_NATIVE_CHAT_SLASH=codex,claude DL_NATIVE_CHAT_CLAUDE_EXECUTABLE=/home/me/.local/bin/claude dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --allow-repo /home/me/project
+```
+
+The list comes from the CLI on the host, with your own commands and skills for
+Claude Code. For Codex, the runner reads the menu of a new, empty Codex session in
+a private tmux server, so Codex also needs tmux. It types only `/` and the down
+arrow there. Each command is one of these:
+
+- **It runs or shows something.** Examples are `/model`, `/status`, `/compact` and
+  `/review`. Choices appear as labeled options.
+- **The chat does it.** `/help` lists these too. `/new` and `/clear` start another chat, `/resume` opens the
+  history, `/copy` and `/export` use the visible messages, and `/exit` closes the
+  tab. Nothing is sent to the CLI. Your own command with one of these names runs
+  instead.
+- **It is not available**, and the list says why. Examples are commands that change
+  global settings, sign-in or permissions.
+
+While a command runs, no chat turn runs in that conversation. Approvals work as in
+a chat turn: each one is a question, and only your answer allows it. A command or
+skill that somebody wrote asks you before it starts, because its file can run
+shell commands and allow tools without asking. The runner checks it again right
+before it runs. If it changed in between, nothing is sent.
+
+While the agent writes, the chat shows whole lines, and finished sentences and
+clauses of plain prose. Anything else, such as a link or a possible secret, waits for the end of its
+line.
+
+If the agent used tools, the final text lists them below its answer, also when the
+command failed or was stopped. Each has a name and an outcome: `done`, `failed`,
+`denied` if you refused it, or `unconfirmed` if the CLI did not report how it ended.
+What a tool was given or returned is not shown there.
+
+- **Messages.** If the first word starts with `/` and has no other slash, the
+  message is never sent to the agent. A path such as `/usr/bin` is ordinary text.
+- **`/model`** applies to this conversation only and writes no configuration. Codex
+  keeps the choice with its session. For Claude Code, the runner keeps it in its
+  state directory and applies it before each message. If Claude Code no longer
+  accepts it, your message is not sent.
+- **`/goal`** for Codex shows, pauses or clears a goal. Codex goes on with an active
+  goal as soon as its session is opened. Commands that would open the session are
+  therefore refused until you pause or clear the goal. They are also refused if
+  Codex does not confirm that there is no active goal.
+- **`/plan`** for Codex turns Plan mode on or off, and Codex confirms the setting.
+  With a task, as in `/plan <task>`, the agent also works on a plan in that mode.
+  Plan mode then stays on until you turn it off.
+- **`/mention <file name>`** for Codex offers up to 20 tracked files of the folder
+  whose path contains that text. The one that you choose is added to your message by
+  name. Its content is not read, and nothing is sent. Files that Git does not track,
+  links, files with more than one hard link, and names that suggest secrets or hold
+  unusual characters are not offered.
+- **`/fast`** for Codex appears only if Codex lists it. It asks first, because Fast
+  can cost more. It applies to this conversation until you turn it off.
+- **`/warnings`** and **`/subagents`** for Codex show counts only. The warnings are
+  those that Codex reports when it opens the session.
+- **`/plan <task>`** for Claude Code asks first, and then gets one plan as text. That
+  one process runs in Plan mode with tools and MCP servers turned off. The task is sent
+  only after Claude Code confirms that mode and its sandbox settings, and the process
+  ends if a tool appears anyway. Your hooks and `@` file references still apply, and a
+  hook can have effects of its own. Later messages use the original permissions of the
+  chat. With full access, this also runs `DL_NATIVE_CHAT_CLAUDE_EXECUTABLE`. If that
+  program does not accept these options, or the sandbox cannot start, nothing is sent
+  and no other program is tried.
+- **`/config`** and **`/sandbox`** for Claude Code only show a few settings that it
+  reports, and change none. Paths, hooks, addresses and other values that could be
+  private are left out. They do not test whether the system enforces the sandbox.
+- **`/usage`** for Claude Code shows the context tokens of this session. It does not
+  show the cost or the limits of your account.
+- **`/diff`** for Codex compares tracked files in the folder with the last commit.
+  New files and submodules are not shown. Files whose names suggest secrets are left
+  out, and the answer says how many. Git runs in the read-only sandbox of Codex
+  without a network, and runs no hooks, filters or external diff programs. If that
+  sandbox cannot start, for example because the runner is in another macOS sandbox
+  itself, `/diff` and `/mention` fail. They never run Git without it.
+
+A command ends after ten minutes without an answer from you, when you stop it, or
+when the runner stops or loses contact with the server for 20 seconds. If the
+runner cannot prove that the process has ended, the conversation stays locked, as
+with the native console.
+
 #### Full access and the native console
 
 Both are off by default, and you choose each one per provider when you start the
@@ -742,7 +849,7 @@ runner. They need everything above, and are offered only to you, the owner.
 | --- | --- |
 | `DL_NATIVE_CHAT_CONSOLE=codex,claude` | Open the provider's own terminal interface for a conversation, for example for its slash commands. |
 | `DL_NATIVE_CHAT_FULL_ACCESS=codex,claude` | Start new conversations at `full-access`. Needs `--max-human-permission full-access`. |
-| `DL_NATIVE_CHAT_CLAUDE_EXECUTABLE=<absolute-path>` | The program that both of these run for Claude Code. Required if either names `claude`. Ordinary restricted turns still use `claude` from the `PATH`. |
+| `DL_NATIVE_CHAT_CLAUDE_EXECUTABLE=<absolute-path>` | The program that both of these run for Claude Code. Required if either of them, or `DL_NATIVE_CHAT_SLASH`, names `claude`. Ordinary restricted turns still use `claude` from the `PATH`. |
 
 ```bash
 DL_NATIVE_CHAT_INTERACTIVE=1 DL_NATIVE_CHAT_CONSOLE=codex,claude DL_NATIVE_CHAT_FULL_ACCESS=codex DL_NATIVE_CHAT_CLAUDE_EXECUTABLE=/home/me/.local/bin/claude dl sessions serve --state-dir /home/me/.dreamlake/runners/host-bound --sandbox-host my-team/my-user/my-host --allow-repo /home/me/project --max-human-permission full-access

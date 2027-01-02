@@ -1,6 +1,20 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.227.0 ed45b83b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.228.0 f6bdc488; do not edit -->
 
 # Release notes
+
+## 0.228.0 — Show an agent session while it works
+
+- [`dl workflow attach`](https://cli.dreamlake.ai/workflows/live#show-an-agent-session-while-it-works) shows a Claude Code or Codex
+  session on a canvas while it works. An agent can attach its own session with `attach current`. Use
+  `dl workflow find` to look for a session, `status` to see whether it still reports, and `detach` to stop.
+- Nothing is sent before a person agrees with `dl workflow allow`. `dl workflow disallow` takes this back and
+  stops all reporters of this computer for that namespace.
+- This needs `pip install -U dreamlake` with version 0.82.0 or newer. It is tested on Linux. macOS is not
+  tested, and Windows is not supported.
+- The owner of a runner can run [slash commands](cli-sessions-control.md#slash-commands-in-the-chat-pilot) of Codex
+  and Claude Code in interactive chat. This pilot is off by default.
+- A runner for interactive chat can [wait without a claim](cli-sessions-control.md#idle-wait-pilot) while there is no
+  work, so a lost answer does not end it. This pilot is off by default.
 
 ## 0.227.0 — Ask a person to review a result
 

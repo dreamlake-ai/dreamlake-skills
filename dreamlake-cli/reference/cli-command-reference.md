@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.227.0 ed45b83b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.228.0 f6bdc488; do not edit -->
 
 # Command reference
 
@@ -339,6 +339,8 @@ See [Agent skills](cli-skills.md).
 | Command | What it does |
 | --- | --- |
 | `workflow live list / show / watch / start / append / send / pause / resume / stop / export` | [Stream a live graph and follow changes](cli-workflows.md#live-workflows) |
+| `workflow find / attach / status / detach` | Show a local Claude Code or Codex session on a canvas while it works |
+| `workflow allow / disallow` | Allow sessions on this computer to be shown in a namespace, or take that back |
 | `workflow recover find / show` | Find, preview or send a redacted local Claude Code or Codex run |
 | `workflow push <file> [--name]` | Validate a WorkflowSpec v1 and push it as a new version |
 | `workflow list` / `workflow show <name>` | List workflows / show one |

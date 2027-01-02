@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/workflows/live.md at 0.227.0 ed45b83b; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/workflows/live.md at 0.228.0 f6bdc488; do not edit -->
 
 # Live workflows
 
@@ -137,6 +137,90 @@ dl workflow live append "$name" --namespace "$ns" \
 EOF_EVENTS
 dl workflow live export "$name" --namespace "$ns" --session "$run" --json
 ```
+
+## Show an agent session while it works
+
+`dl workflow attach` shows a Claude Code or Codex session on a canvas. You change
+nothing in the session. Run it on the computer where the agent works, with
+Python 3.11 or later and `dreamlake` 0.82.0 or later (`pip install -U dreamlake`).
+This feature is provisional. Its options can still change.
+
+First a person allows it, one time for each namespace:
+
+```bash file="terminal"
+dl workflow allow "$ns"
+```
+
+People with access to the workflow can then read the title of the session, your
+requests, the names of the agents, their steps, the messages between agents and
+the results of subagents.
+Secrets are hidden on your computer before anything is sent. The answers of the
+main agent and tool inputs and outputs are sent only with `--calls`, and that
+needs its own `dl workflow allow "$ns" --calls`.
+
+The reporter is tested on Linux. macOS is not tested yet, and Windows is not
+supported. It needs a direct connection: `HTTP_PROXY` and `HTTPS_PROXY` are not
+supported, because data that waits in a proxy could still go out after
+`disallow`.
+
+A run holds about 500 requests, agents and results together, and 8 MB. A longer
+session gives `session_too_large`. If a session reaches the limit while it is
+shown, `status` gives `failed` with this error. With `--calls` the canvas keeps
+the newest 300 tool calls at most. `status` gives the number of older
+calls that are not shown as `callsDropped`. The record of a session on disk can have up
+to 512 MiB.
+
+An agent can now attach its own session, and get the link:
+
+```bash file="terminal" cli-help="workflow attach"
+dl workflow attach --namespace "$ns"
+```
+
+For another session, find its ID by title words and attach it:
+
+```bash file="terminal" cli-help="workflow find"
+dl workflow find towel --provider claude
+dl workflow attach "$SESSION_ID" --namespace "$ns"
+```
+
+The canvas follows until you detach. A second `attach` of the same session gives
+the same link. To see what still reports, and to stop it:
+
+```bash file="terminal" cli-help="workflow status"
+dl workflow status
+dl workflow detach "$RUN_ID"
+```
+
+`detach` stops only the reporting. The agent goes on and the run stays on the
+canvas. `dl workflow disallow "$ns"` takes the permission back and stops all
+sessions of this computer that report to the namespace.
+
+With `--json` an error is `{"error": {"code", "message"}}` and the exit code is 1.
+
+| Code | What to do |
+| --- | --- |
+| `consent_required` | Show `text` to the person. After a yes, run `command`. |
+| `session_ambiguous` | Choose one of `sessions`. |
+| `session_not_found`, `run_not_found` | Use `find` or `status` to get the ID. |
+| `already_attached` | The session is at `url`. Detach it to change the target. |
+| `not_signed_in` | Run `dl login`. |
+| `no_write_access` | Choose a namespace where you can write. |
+| `record_unsupported` | This session cannot be shown. |
+| `session_too_large` | The session is over the limit. Attach a new, shorter session. |
+| `busy`, `unavailable` | Try again. |
+| `python_missing` | Run `command`. |
+
+`detach` and `disallow` also work without a network and after a logout. They stop
+new data. They cannot take back what the server already received.
+After that the canvas shows an agent that was working as `away`, because it may
+still work.
+
+Hiding secrets finds keys and passwords. It does not remove file paths, names of
+people or projects, or other private text that a person or an agent wrote. Do
+not attach a session with content that the readers must not see.
+
+Pictures, links, commits and the names of branches and repositories are not sent
+as such. They can still be part of a text.
 
 ## Recover a session
 

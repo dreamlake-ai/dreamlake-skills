@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.469 2409760e7; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.470 31d8346eb; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
