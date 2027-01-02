@@ -37,6 +37,13 @@ client, service or requested SDK lacks the operation, explain that gap.
 
 ## Link a contributing session
 
+Confirm which session contributed and verify the exact resource and version.
+Keep the original access scope. Read back the relationship from both ends
+where supported. Never enable a collector or upload a conversation to
+repair a link. Check [conversation export](../reference/cli-sessions.md#optional-conversation-upload-0790)
+before using an older CLI in a shell with `DREAMLAKE_CONVERSATION_FILE`.
+Keep that setting out of metadata-only commands.
+
 The CLI uses a saved terminal session ID and namespace when supplied. Otherwise
 it resolves a native UUID from `CODEX_THREAD_ID`, from `CLAUDE_SESSION_ID`
 (falling back to `CLAUDE_CODE_SESSION_ID`) or, from CLI 0.216.0, from the
@@ -92,14 +99,15 @@ default, and DreamLake cannot store its transcript or send to it. See
 
 ## Upload a conversation export (CLI 0.79.0+, opt-in)
 
-With explicit user opt-in, set `DREAMLAKE_CONVERSATION_FILE` to the exact native
-Codex or Claude export before the write, or upload afterwards:
+Only after the owner requests a specific export, verify the saved session,
+native identity, file and audience. Use a separate command.
 
 ```bash
 dl sessions upload-conversation SESSION_ID --namespace SESSION_NAMESPACE --file EXPORT --json
 ```
 
-No file setting means metadata only. A missing, mismatched or unavailable
+Leave the export out of future writes. Never turn this decision into
+a directory-wide grant. A missing, mismatched or unavailable
 archive never fails the content write; retry only the upload. The archive is
 readable history under the saved session's permissions, not a portable native
 resume state: the original host keeps its native conversation state and an

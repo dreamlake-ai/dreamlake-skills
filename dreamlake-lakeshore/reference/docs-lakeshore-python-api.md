@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/python-api.md at 0.1.469 2409760e7; do not edit -->
 
 # Python API
 
@@ -13,7 +13,7 @@ pip install -U dreamlake-lakeshore
 import dreamlake.lakeshore as dls
 ```
 
-This page describes version 0.12.0. In your editor or in Python, `help(dls.result)` shows the full text.
+This page describes version 0.13.0. In your editor or in Python, `help(dls.result)` shows the full text.
 
 ## Define and call a function
 
@@ -27,7 +27,8 @@ works without parentheses too. `config` is a `RunConfig` or a dictionary with th
 | `f.submit(*args)` | Submits it and returns the run ID, a string. |
 | `f.map(*iterables, kwargs=None, order_outputs=True, return_exceptions=False)` | One run for each input. See [Many inputs](docs-lakeshore-function-runs.md#many-inputs). |
 
-`remote` and `submit` accept `_config={…}` to change the settings for one call.
+`remote` and `submit` accept `_config={…}` to change the settings for one call, and `_key="…"` for
+[one run for each key](docs-lakeshore-function-runs.md#one-run-for-each-key).
 
 ## RunConfig
 
@@ -58,6 +59,7 @@ the chosen one, add `compute="<namespace>/<connection>"`.
 | `dls.result(run_id, timeout=None)` | Waits for the value. Raises the error of a failed run. |
 | `dls.logs(run_id, follow=False, stages=True)` | The log. `stages=False` leaves only what the function printed. |
 | `dls.outputs(run_id, timeout_s=None)` | Waits until the files are saved and returns them. |
+| `dls.find_run(key, queue="default")` | The ID of the run that was submitted with `_key=key`, or `None`. |
 | `dls.cancel(run_id)` | Stops a waiting or running function. `False` if it had already ended. |
 
 `TimeoutError` means that you stopped waiting; the run goes on. A run that reached its own limit raises

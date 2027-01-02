@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/scenes.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/scenes.md at 0.1.469 2409760e7; do not edit -->
 
 {/* FigEnv* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}
@@ -130,31 +130,36 @@ tells you exactly what moved:
 
 ## Drive it
 
-For a **mujoco** scene the viewer is a real simulation, not a screenshot: the
-engine runs on load, and the toolbar gives you **play / pause / reset /
-speed**.
+A **MuJoCo** scene runs physics in your browser. Use the bottom controls to
+play, pause, reset the simulation or change speed. The viewer can start
+paused for heavy scenes, free-floating models without a floor and scenes
+with a render profile.
 
-- **Sliders** — every actuator (`ctrl`, with its real range) and every
-  hinge/slide joint, straight from the model.
-- **t = 0 is your authored initial state** — when the model defines a
-  `<keyframe>`, the viewer opens at (and **reset** returns to) keyframe 0,
-  including its `ctrl`; without one it uses the compiled defaults (qpos0).
-  *Keyframe honoring is a source change awaiting the next viewer
-  deployment: the prior source baseline (and its wasm runtime) opens at
-  qpos0 regardless of keyframes, so until the deploy — verify in the app —
-  expect qpos0.*
-- **⌥ / Alt + drag** — pull any body with a mass-scaled spring force, like the
-  MuJoCo app's perturbation.
-- **files** — the version's full file listing, entry highlighted.
-- The first member visit renders the gallery **thumbnail** — see
-  [Thumbnails](#thumbnails) for how the angle is chosen and how to control it.
+- Open **Joints** to watch live hinge and slide values. Drag a link or a
+  blue handle, use the slider or enter a value to pose the robot. Editing
+  pauses physics until you press Play. **Reset pose** restores the opening
+  joint positions and keeps the actuator targets.
+- Open **Simulation** to set actuator targets or adjust the pull strength.
+  Hold **Option** or **Alt** and drag a body during playback to pull it
+  with a mass-scaled spring.
+- For a scene without a floor, select **Physical ground plane** under
+  **Simulation** to add a collision plane at `z = 0`. Adding or removing it
+  rebuilds the simulation and restores the initial pose. The plane can
+  support a falling object while its surface is hidden. Under **Display**,
+  **Added floor surface** and **Ground grid** affect only the view.
+- **Reset the simulation state** restores keyframe 0, including its `ctrl`,
+  when the model defines a keyframe. Otherwise it uses the compiled
+  defaults, including `qpos0`.
+- The first member visit renders the gallery [thumbnail](#thumbnails).
 
-A **urdf** scene opens as a poseable robot instead — no physics, pure
-kinematics: every non-mimic revolute / continuous / prismatic joint gets a
-slider with its real limits, **dragging a link in the scene rotates its
-joint directly** (orbit pauses while you hold it), and **reset** returns the
-pose to zero. Meshes referenced as relative paths or `package://` URIs
-resolve against the pushed directory.
+A **URDF** scene supports kinematic posing. Revolute, continuous and
+prismatic joints have controls. Mimic joints follow their drivers.
+**Reset pose** returns each adjustable joint to zero or the closest
+allowed value. Relative mesh paths and `package://` URIs resolve against
+the pushed directory.
+
+See [3D model controls](https://docs.dreamlake.ai/bundles/use#inspect-a-3d-model) for camera presets,
+lighting, display settings and PNG downloads.
 
 **USD preview.** A version whose entry
 ends in `.usd`, `.usda`, `.usdc`, or `.usdz` opens in the USD viewer, including
@@ -228,10 +233,11 @@ dl scene push ./taku-robot --namespace my-team --name taku-robot \
   Omit the camera to use the normal authored MJCF framing.
 - AO radius is 0.001–2 world units; intensity is 0–3. Shadow intensity is 0–8,
   azimuth −360–360°, elevation 1–89° and softness 0–10.
-- Scene pages use real-time raster rendering for still views and interaction;
-  they do not run path tracing. Use `"quality": "raster"`. Legacy profiles with
-  `"quality": "progressive"` still load, but Scene pages render them in raster
-  mode. The HDR, PBR materials, tone mapping, AO and shadows still apply.
+- Scene pages open in real time. Use `"quality": "raster"` for profiles.
+  Legacy profiles with `"quality": "progressive"` still load. On supported
+  devices, select **Path tracing** in the viewer and pause physics to
+  accumulate samples. The real-time preview uses the profile's ambient
+  occlusion settings.
 
 Viewer lighting controls may override the profile. Invalid profiles, missing
 HDR files or failed HDR loads show an error and fall back to default lighting.
@@ -292,9 +298,9 @@ The camera angle is chosen from the scene itself, in priority order:
 
 Two overrides beat all of the above:
 
-- **The camera button in the viewer toolbar** (members only, latest version):
-  orbit to any angle and click it — that exact view becomes the cover, and
-  the angle is remembered, so **future versions auto-capture from it** too.
+- **Save this view as the cover image** (members only, latest version)
+  captures the current angle and remembers it for future versions.
+  **Download render as PNG** saves a local file without changing the cover.
 - **`dl scene push --thumbnail cover.png`** stores your own image
   (≤ 512 KiB PNG) and marks it manual, so the viewer won't overwrite it for
   that version. Works on a no-change push (thumbnail-only update).

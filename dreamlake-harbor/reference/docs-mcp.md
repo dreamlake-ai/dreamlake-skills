@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/mcp.md at 0.1.469 2409760e7; do not edit -->
 
 # MCP
 
@@ -184,6 +184,12 @@ except `list_live_workflows`. For writes, give the session ID in `session`. Choo
 - `control_live_workflow` takes `ref`, `at` in epoch milliseconds and a
   `verb`. Use `message` with `text`, or use `pause`, `resume` or `stop`.
   Set `node` to address one agent.
+
+Send [function calls](https://docs.dreamlake.ai/workflows/live#record-a-function) as `node` events
+with `kind` set to `udf`. Each call gets a new ID. Include `bundle`,
+`version` and `method` together if known. Use `result` only for one
+reviewed image already stored in the workflow. The tool cannot upload
+a file or execute a method.
 
 For example, after you start a session, send these arguments to
 `append_live_workflow`. Substitute your namespace, name and session ID.

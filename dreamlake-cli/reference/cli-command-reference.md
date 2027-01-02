@@ -1,8 +1,17 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.227.0 ed45b83b; do not edit -->
 
 # Command reference
 
 Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/benchmarks).
+
+## Optional tools
+
+| Command | Guide |
+| --- | --- |
+| `dl plugin list`, `info`, `version`, `install`, `update`, `uninstall`, `doctor` | [Signed releases and independent updates](cli-plugins.md) |
+| `dl nymph` | [Compute, service lifecycle, policy and jobs](https://cli.dreamlake.ai/nymph) |
+| `dl session-sync` or `dl ss` | [Local scan, consent, incremental sync and migration](https://cli.dreamlake.ai/session-sync) |
+| `dl dreambot` or `dreambot` | [Assistant](cli-installation.md#dreambot) |
 
 ## Collection defaults and help
 
@@ -407,7 +416,7 @@ See [Installation](cli-installation.md).
 | Command | What it does |
 | --- | --- |
 | `install [target] [--no-modify-path]` | Install or re-install under `~/.local`; configure the selected shell unless opted out |
-| `self-update [target]` | Update to the newest release on your channel; also installs [DreamBot](cli-installation.md#dreambot) if it is missing |
+| `self-update [target]` | Update the CLI to a channel or exact version. Manage [plugins](cli-plugins.md) separately |
 | `doctor` | Print install and auto-update diagnostics |
 | `-v, --version` | Print the version and exit — **root only**; passing it to a subcommand exits 0 without running it |
 

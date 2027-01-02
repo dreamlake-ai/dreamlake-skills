@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/bundles.md at 0.227.0 ed45b83b; do not edit -->
 
 # Managing environment assets with bundles
 
@@ -28,6 +28,7 @@ To edit several bundles together, see [Bundle workspace](https://cli.dreamlake.a
 | Publish a release | `dl bundle push` | Save a bundle version in your namespace. |
 | Add a project dependency | `dl bundle add` | Save, lock, and download the selected entry. |
 | Restore project files | `dl bundle sync` | Restore the exact dependency pins. |
+| Score a policy on a robot task | [`dl bundle run`](https://cli.dreamlake.ai/bundles/evaluate) | Run new starts on your team's compute and get one score. |
 | Start an update | `dl bundle pull` with the bundle address | Get the full source tree for the next release. |
 
 <a id="bundle-and-entry"></a>

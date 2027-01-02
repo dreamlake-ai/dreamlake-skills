@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/artifacts.md at 0.227.0 ed45b83b; do not edit -->
 
 # Artifacts
 
@@ -171,8 +171,39 @@ is an exact relative managed path; URLs, traversal and encoded separators are
 rejected. No storage origin or credential belongs in this configuration. Public
 origins and a private binding may coexist.
 
+A page can read private bundles instead of a Source folder. List each bundle at one
+exact version, with the entries the page may read:
+
+```json
+{
+  "schema": "dreamlake-artifact-config/1",
+  "privateBundles": [
+    { "alias": "piles", "bundle": "my-team/piles@7", "entries": ["pile-1", "pile-2"] },
+    { "alias": "cart", "bundle": "my-team/cart@2", "entries": ["cart"] }
+  ]
+}
+```
+
+- **Bundle:** `latest` and release names are refused, because a published page must
+  keep reading the same files.
+- **Entries:** the page can read the files `dl bundle pull <bundle>#<entry>` would
+  download from that bundle, and no others. An entry that declares no `uses` covers
+  the whole bundle.
+- **Other bundles:** if an entry refers to another bundle, list that bundle too.
+- **Limits:** up to 16 bundles, each with up to 1,000 entries.
+
+The page asks for files by alias and by their path in the bundle. You must administer
+the artifact and be a member of every namespace that owns a listed bundle.
+
+Listing a bundle gives nobody access to it. A reader can read its files if the bundle
+is public, if they belong to its namespace, or if you
+[grant them access](#let-readers-use-private-bundles). For everyone else the page still
+opens, without those files. To move to a newer version, change the number,
+rebuild the page and push again. Use `privateData` or `privateBundles`, not both.
+
 Before uploading files, the CLI requires the server's
-`features.privateSourceCapabilities` capability. After uploading the immutable
+`features.privateSourceCapabilities` capability, or
+`features.privateBundleCapabilities` for bundles. After uploading the immutable
 site manifest, it obtains the private binding approval **before** writing the
 version or registering the Artifact. Approval requires Artifact Owner/Project ADMIN
 and Source administrator access. Failure leaves the current published version
@@ -553,6 +584,91 @@ Omitting either flag preserves the saved setting. `share get --json` reports
 membership. A failed or uncertain mutation is not automatically retried; inspect
 `share get` before retrying. Older servers that do not confirm a policy change
 cause `share latest-only` and `share create --latest-only` to fail.
+
+## Let readers use private bundles
+
+Sharing a page does not share the private bundles it
+[lists](#static-sites-with-on-demand-files). Choose who may read those with `artifact bundle-access`.
+
+```bash cli-help="artifact bundle-access"
+# See which bundles the page lists, and who may read them.
+dl artifact bundle-access list pile-viewer
+# Let one person, or everyone in a team, read them through this page.
+dl artifact bundle-access grant pile-viewer --user alice
+dl artifact bundle-access grant pile-viewer --team my-org/labelers
+```
+
+A grant works only through that artifact. It gives no access to the artifact itself, and
+none to the bundle anywhere else. The reader must be signed in.
+
+```bash cli-help="artifact bundle-access grant"
+# All private bundles the page lists.
+dl artifact bundle-access grant pile-viewer --user alice
+# One bundle, by the alias in artifact.config.json.
+dl artifact bundle-access grant pile-viewer --user alice --bundle piles
+# Two entries of a bundle, for a team.
+dl artifact bundle-access grant pile-viewer --team my-org/labelers --entry piles:pile-1 --entry piles:pile-2
+# The bundles that version 2 lists, not the latest version.
+dl artifact bundle-access grant pile-viewer --user alice --version 2
+```
+
+- **Who can grant:** you must administer the artifact and be a member of the namespace
+  that owns the bundle.
+- **Teams:** the grant follows the team. People who join get access and people who leave
+  lose it. Guests of the team are included.
+- **New versions:** a grant keeps working when you push a new page version. Entries you
+  add later are not included; grant again to add them.
+- **Old versions:** a grant also works in older versions that list the same entries.
+  After you drop a bundle from the page, `list` shows such grants as `active in other
+  versions`; revoke them to end that access.
+- **Entries without `uses`** open every file of the bundle, not only their own. `list`
+  marks them `whole bundle`.
+- **Granting again** replaces the entries of that bundle for that person or team.
+
+```bash cli-help="artifact bundle-access list"
+dl artifact bundle-access list pile-viewer
+dl artifact bundle-access list pile-viewer --version 2
+dl artifact bundle-access list pile-viewer --json
+```
+
+```bash cli-help="artifact bundle-access revoke"
+# Take the grant id from the list.
+dl artifact bundle-access list pile-viewer
+GRANT="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+dl artifact bundle-access revoke pile-viewer "$GRANT"
+```
+
+New file links stop at once. Links already given out work for up to 15 minutes. Moving the
+artifact or the bundle to another owner ends every grant between them.
+
+You can grant while you share. With `share create --version <n>`, the grant uses the
+bundles of that version. `share create`, `visibility` and `push` also name the
+private bundles that stay closed.
+
+```bash
+dl artifact share create pile-viewer --grant-user alice
+dl artifact visibility pile-viewer unlisted --grant-team my-org/labelers
+```
+
+| Message | What to do |
+|---|---|
+| `You need to administer this artifact to manage its bundle access` | Ask an owner of the artifact's namespace |
+| `Only a member of the namespace that owns bundle '…' can grant access to it` | Ask a member of that namespace |
+| `No DreamLake user '…'` | Use the person's username, not their email |
+| `No team '…' in an organization you belong to` | Write `organization/team`, and join that organization first |
+| `This artifact lists no bundle as '…'` | Use an alias from `bundle-access list` |
+| `This artifact does not list entry '…' of '…'` | Add the entry to `artifact.config.json` and push first |
+| `This artifact has no version …` | Use a version that exists; `artifact versions` lists them |
+| `this server does not support bundle access grants yet` | Update the DreamLake server |
+
+The TypeScript API has the same three operations:
+
+```ts
+const access = api.artifacts("my-team").bundleAccess("pile-viewer");
+await access.grant({ team: "my-org/labelers", bundles: [{ alias: "piles", entries: ["pile-1"] }] });
+const { bundles, grants } = await access.list();
+await access.revoke(grants[0].id);
+```
 
 ## Share one version
 

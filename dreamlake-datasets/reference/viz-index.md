@@ -1,4 +1,4 @@
-<!-- generated from https://viz.dreamlake.ai/index.md at 0.41.0 69905bc3; do not edit -->
+<!-- generated from https://viz.dreamlake.ai/index.md at 0.42.0 079b1544; do not edit -->
 
 <span id="overview" />
 <span id="visualizing-an-episode" />
@@ -112,7 +112,7 @@ These docs use the Waterfall player and scrubber in UI Kit 0.3.100.
 To match the examples, install this pair once both versions appear in the registry.
 
 ```bash
-npm install --save-exact @dreamlake/viz@0.41.0 @dreamlake/uikit@0.3.100
+npm install --save-exact @dreamlake/viz@0.42.0 @dreamlake/uikit@0.3.100
 ```
 
 The package includes ESM and TypeScript declarations. React, React DOM and

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/dreambot-local-agents.md at 0.1.469 2409760e7; do not edit -->
 
 # Call DreamBot from Claude Code, Codex and agy
 
@@ -14,10 +14,10 @@ DreamLake CLI login and never asks for a password or a key.
 
 ## Before you start
 
-- Install `dreambot`: the standard DreamLake installer installs it next to the
-  CLI (`curl -fsSL https://dl.dreamlake.ai/install.sh | bash`, or
-  `irm https://dl.dreamlake.ai/install.ps1 | iex` on Windows). It updates
-  separately with `dreambot self-update`.
+- Check `dl plugin info dreambot` with CLI 0.225.0 or later. For a fresh
+  installation use `dl install --plugin dreambot` and update it separately
+  with `dl plugin update dreambot`. You can run `dreambot` or `dl dreambot`.
+  Keep an existing external `dreambot` with its original updater.
 - Sign in with the DreamLake CLI, version 0.140.0 or newer: `dl login --env prod`.
   `dreambot -p` uses the CLI's active profile, or the profile named with
   `--profile NAME`. It never prompts: without a usable login it returns

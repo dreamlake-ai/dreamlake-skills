@@ -31,7 +31,8 @@
     "https://docs.dreamlake.ai/lakeshore/sandboxes",
     "https://docs.dreamlake.ai/lakeshore/own-images",
     "https://docs.dreamlake.ai/lakeshore/root",
-    "https://docs.dreamlake.ai/lakeshore/secrets"
+    "https://docs.dreamlake.ai/lakeshore/secrets",
+    "https://cli.dreamlake.ai/nymph"
   ],
   "tools": null
 }

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.469 2409760e7; do not edit -->
 
 # Function runs
 
@@ -48,7 +48,7 @@ instead of the first line.
 
 ```bash file="terminal"
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl login --no-nymph                  # --no-nymph: do not set up this computer as a worker
+dl login
 dl lakeshore list --namespace <namespace>             # the compute connections of a namespace
 dl lakeshore use --global <namespace>/<connection>    # the one that runs your functions
 pip install -U dreamlake-lakeshore                    # 0.6.4 or later
@@ -341,6 +341,29 @@ runs finish out of order. Up to 100 runs can be open at once.
 By default the first failure ends the batch. Pass `return_exceptions=True`
 to keep going. The exception takes the place of that file’s result.
 Pressing Ctrl-C or leaving the loop with `break` cancels the remaining runs.
+
+## One run for each key
+
+A program that is started again submits the same work again. Give each piece of work a key, and
+it runs once. This needs `dreamlake-lakeshore` 0.13.0 or newer.
+
+```python
+run_id = train.submit(1000, _key="ablation/lr=0.1")   # starts a run
+run_id = train.submit(1000, _key="ablation/lr=0.1")   # the same run, nothing new starts
+loss = train.remote(1000, _key="ablation/lr=0.1")     # waits for that run
+
+dls.find_run("ablation/lr=0.1")                       # its ID, or None
+```
+
+It works from any computer, and also when two submit at the same moment.
+
+- **Only the key counts.** The arguments and the code are not compared. Put what makes the
+  difference into the key.
+- A key counts for one queue and one compute connection. If somebody in your team has used it,
+  you get their run, or an error if you may not see it. Begin your keys with your project.
+- A key stays taken when its run failed or was cancelled. To try again, use a new one, such as
+  `"ablation/lr=0.1 #2"`.
+- Ctrl-C stops the run only if your program started it.
 
 ## Your code and packages
 

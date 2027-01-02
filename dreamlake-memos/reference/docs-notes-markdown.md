@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes/markdown.md at 0.1.469 2409760e7; do not edit -->
 
 # Markdown authoring
 
@@ -279,8 +279,8 @@ remain literal. Invalid or incomplete directives do not activate resources.
 | `insert`, `delete` | Text; `user`, `reason`, `comment` | Display a suggested change only |
 | `replace` | Old text; `with`, `user`, `reason`, `comment` | Display old/new text only |
 | `comment` | Comment text; `user` | Display comment; no implicit Memo write |
-| `memo` / `note` | Memo ID; `fragment` | New authoring uses `:memo[id]`; `:note` remains compatible |
-| `session` | `namespace/24-character-session-id` | Open session; permissions checked by destination |
+| `memo` / `note` | Memo ID; `fragment` | New authoring uses `:memo[id]`; `:note` remains compatible. A search hit `fragment` (`lines=…&check=…&find=…`) opens the memo at the match |
+| `session` | `namespace/24-character-session-id`; `find` | Open session; permissions checked by destination. `find` opens it with those search words found |
 | `artifact` | `namespace/id`; `fragment`, `embed`, `inline`, `width`, `height`, `zoom`, `border` | Permission-checked metadata; open or inline frame |
 | `preview` | HTTPS URL; `title` and the same embed options | Safe external preview; does not carry application credentials |
 | `asset-reference` | Asset ID; `caption` | Permission-checked asset metadata and download |
@@ -344,6 +344,40 @@ checks, and `1. [ ] item` for a numbered checklist. Use `[x]` for a completed
 check. **Numbered checklist** in the `/` menu inserts the combined form, and
 **Ordered checklist** in a block's **Turn into** menu converts existing items.
 The number stays visible when you check the item.
+
+To show the checkbox before the number, write the number after the checkbox:
+`- [ ] 1. item`. Type `[ ] ` on an empty line, then `1. `, or choose **Check
+list with numbers** in the `/` menu or in **Turn into**. The checkbox lines up
+with other checklists, and the number follows it, right-aligned in a column
+the list's items share. As in an ordered list, the shown number is the list's
+first number plus the item's position, so adding, removing or moving items
+never rewrites the others; **Enter** continues with the next number. Both forms
+can appear in one memo.
+
+The ordinal after the checkbox can be a number (`1.`, `1)` or `1、`), a letter
+(`a.`, `A)`), a Roman numeral (`i.`, `IV.`), a Chinese numeral (`一、`, `十二.`)
+or a circled number (`①`). Each list shows its first item's style and
+delimiter, and **Enter** writes the next ordinal in that style. A space must
+follow `.` or `)`; after `、` it is optional, and a circled number needs no
+delimiter. A single letter counts as a letter (`c.` is the third item), except
+`i`/`I`, which starts a Roman list.
+
+```markdown
+- [ ] 1. Freeze the evaluation set.
+- [x] 2. Review failures.
+
+* [ ] a) Collect logs.
+* [ ] b) Write the summary.
+
+- [ ] i. Baseline
+- [ ] ii. Candidate
+
+* [ ] 一、准备数据
+* [ ] 二、跑评测
+
+- [ ] ① Draft
+- [ ] ② Review
+```
 
 In CommonMark, two lists with the same marker separated only by a blank line
 merge into one list. When an edit would leave two adjacent lists that should

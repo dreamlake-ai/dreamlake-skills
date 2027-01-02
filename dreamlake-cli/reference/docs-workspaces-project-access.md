@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces/project-access.md at 0.1.469 2409760e7; do not edit -->
 
 # Project access
 
@@ -42,9 +42,10 @@ external-collaborator access survives offboarding. To revoke them as part of the
 removal, an organization owner passes the opt-in
 `revokeDirectProjectGrants: true` to the GraphQL `organizationMemberRemove`
 mutation: the person's direct grants on that organization's Projects are deleted
-in the same transaction as the membership. A Project in the middle of an ownership
+in the same transaction as the membership. So are the person's direct
+[grants on its private bundles](https://docs.dreamlake.ai/artifacts), given through an artifact page. A Project in the middle of an ownership
 transfer refuses the removal instead of interleaving; retry after it settles. Team
-grants, and grants on other organizations' or personal Projects, are never
+grants, and grants on other organizations' or personal Projects and bundles, are never
 touched. Leaving the organization voluntarily does not revoke direct grants to
 the person; remove them individually with [Revoke one grant](#revoke-one-grant).
 

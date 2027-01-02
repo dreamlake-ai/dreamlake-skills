@@ -174,17 +174,37 @@ CLI 0.56.0 and later support quiet product-analytics opt-out with
 `dl telemetry disable --quiet` or `DREAMLAKE_TELEMETRY=0`. See
 [product analytics](../reference/cli-analytics.md) for scope and limitations.
 
-For CLI 0.86.0+ with Nymph 0.1.32+, interactive device login can offer optional
-background-service setup, default No. See the Nymph section in
-[environments](../reference/cli-environments.md). `dl nymph` separates service
-configuration, local access policy and runtime observation. Fresh managed setup
-denies upload and command execution independently. Configuration edits do not
-change access. Grant one permission at a time; only explicit `--yes` bypasses
-that permission's default-No confirmation. Restart the exact managed enrollment
-to apply policy/config changes and verify runtime separately. Local consent does
-not replace server ACLs or manage independent transcript archive collectors.
-Do not enroll duplicate daemons, convert legacy access automatically, or assume
-a locally saved policy is already enforced by a running older binary.
+## Optional CLI tools
+
+```bash
+dl plugin list --json
+dl plugin info NAME --json
+dl plugin doctor --json
+```
+
+1. [Identify the installation](../reference/cli-plugins.md#check-what-you-have)
+   and check the requested command's `--help`. Keep external tools with
+   their existing installer and preserve pins. Use the user's original
+   CLI channel for a missing plugin command.
+2. For an explicit install, follow [version selection](../reference/cli-plugins.md#install-and-select-a-version).
+   Install only the named tool, then verify its path, version and status.
+   Stop there for installation alone. A login, skill update or resource link
+   never authorizes a background service, machine enrollment or upload.
+3. For an [update](../reference/cli-plugins.md#update-independently) check
+   active jobs and transfers first. Report selection and running version
+   separately. Never restart an occupied node for a version check.
+4. For [removal](../reference/cli-plugins.md#remove-one-tool) check service
+   state and preserve local progress. Require explicit approval to purge.
+   Recheck other plugins and leave independent installs intact.
+5. On a validation error retain the last working version. Follow
+   [troubleshooting](../reference/cli-plugins.md#troubleshooting) and report
+   the blocked step without suggesting an unverified download. If directory
+   access is the problem, verify ownership and ask before changing permissions.
+   Preserve shared paths and never apply a recursive change.
+
+Keep an existing compute identity when working with Nymph. Confirm the
+exact enrollment before editing access, and verify the running service
+separately. Never grant history collection to diagnose compute access.
 
 Use CLI 0.86.1+ for named Nymph enrollments. Version 0.86.0 could ignore a
 subcommand enrollment selector and mutate the default profile; upgrade before

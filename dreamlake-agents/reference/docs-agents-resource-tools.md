@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/agents/resource-tools.md at 0.1.469 2409760e7; do not edit -->
 
 # Resource APIs in the built-in agent
 
@@ -61,9 +61,15 @@ for the same actions in the browser.
 
 ## Accounts and namespaces
 
-An account is the authenticated identity. A namespace selects the default resource
-scope within that account's existing access. Switching namespace never signs in
-as another user, moves a saved session, or creates a Project delegation.
+Choose a workspace in the Web or iOS composer before sending your first
+message. Once the server accepts it, that namespace belongs to the conversation
+and sets the default scope for resource tools. A failed reply does not unlock it.
+Start a new chat to use another workspace. A draft rejected before admission
+can still change workspace. Older conversations keep their last saved namespace,
+or the owner's personal namespace if they have no saved selection.
+
+The signed-in account stays the caller. Choosing an organization does not
+share your private chat with its members or grant any additional access.
 
 | Operation | Built-in agent | Browser command | External agent with local CLI |
 | --- | --- | --- | --- |
@@ -72,7 +78,7 @@ as another user, moves a saved session, or creates a Project delegation.
 | Switch account | `dreamlake_auth_switch` returns a sign-in link | `/auth switch` opens the authenticated sign-out/sign-in flow | `dl auth switch <profile>` |
 | List namespaces | `dreamlake_namespace_list` | `/namespace list` | `dl namespace list` |
 | Inspect namespace | `dreamlake_namespace_status` | `/namespace status` | `dl namespace status` |
-| Select namespace | `dreamlake_namespace_use` with `namespace` | `/namespace use <namespace>` or `/su <namespace>` | `dl namespace use <namespace>` or `dl su <namespace>` |
+| Select namespace | Choose before sending the first message | In a new draft use `/namespace use <namespace>` or `/su <namespace>` | `dl namespace use <namespace>` or `dl su <namespace>` |
 
 The browser has one active login. Its account switch clears that login through
 the existing identity-provider flow and asks you to sign in again. Saved server
@@ -82,28 +88,20 @@ them. A handoff result has `status: "sign_in_required"` and
 Credentials and local CLI profile files never enter the server tool context.
 CLI profile selection changes the local CLI configuration, not the browser login.
 
-The namespace-use tool requires the turn's write capability. It checks current
-membership and the exact conversation owner and active turn before saving the
-selection. The current turn keeps its admitted identity and namespace; subsequent
-turns use the selected namespace and recheck access. Namespace status reports
-both `namespace` (this turn) and `nextTurnNamespace` (the saved selection).
-After an uncertain switch response, read status before retrying. An Agent
-definition remains bound to its own namespace; reselect the definition before
-changing that scope. Scoped delegated credentials cannot change identity
-or scope through these controls.
+The command palette has a separate namespace for finding resources. Changing
+that selection leaves existing chats in their original workspaces.
 
 The corresponding authenticated API surfaces are:
 
 - `GET /agent/identity`: credential-free caller ID, personal namespace,
   memberships, and browser sign-in handoff metadata. It never provisions an
   agent or lists local CLI profiles.
-- `POST /agent/sessions/:id/namespace` with `{ "namespace": "fortyfive",
-  "turnId": "the-active-turn-id" }`: saves the next-turn selection, returning
-  `apiVersion: 1`, `namespace`, `appliesTo: "next_turn"`, `sessionId`, and `turnId`.
-  A stale turn or foreign conversation cannot redirect ongoing work.
-- `GET /agent/sessions/:id`: reads the owner's saved `actingNamespace`; callers
-  starting an external agent turn may also supply `actingNamespace` directly
-  to the existing chat API. Every admission independently checks membership.
+- `POST /agent/sessions/:id/namespace` is a legacy endpoint. It can confirm
+  the current namespace for an active turn. Changing to another authorized
+  namespace returns HTTP 409 with `agent_namespace_locked`.
+- `GET /agent/sessions/:id` returns the conversation's saved `actingNamespace`.
+  When continuing the chat, omit this field or send the same value.
+  Every admission independently checks membership.
   The response also says where the conversation came from: `createdVia` for the
   entry that first created it, and `turnSource` and `caller` on each user
   message (for example `web` and `human`). They are informational, grant

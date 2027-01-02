@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.223.0 6f255798; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/host-enrollment.md at 0.227.0 ed45b83b; do not edit -->
 
 # Host enrollment
 
@@ -829,33 +829,17 @@ Check later samples with `dl hosts metrics`.
 
 ## Agent session metadata
 
-A new enrollment turns on Nymph's agent-session metadata channel by writing
-`[sessions] enabled = true` to its `nymph.toml`. This covers the standard
-`dl hosts enroll` (`--local` or `--ssh`, as shown in the web Compute guide) and
-`dl nymph setup`. Nymph then lists your local Codex and Claude sessions in
-DreamLake as private entries. It sends only metadata: provider, session ID,
-working directory, title, activity times, run state and repository root/status.
-The title is the one the agent app records (a name you set, or a title or summary
-the app generated), so it can describe the conversation. Nymph never sends
-transcripts, prompt or message text, tool output or Git remote URLs, and it never
-changes a session's visibility. Uploading a full transcript remains a separate
-action that you start yourself.
+Fresh `dl hosts enroll` and `dl nymph setup` enrollments leave automatic
+Coding Agent history collection off. The CLI writes `[sessions] enabled = false`
+for a compatible Nymph. Granting compute or upload permissions does not
+enable the collector. Use [Session Sync](https://cli.dreamlake.ai/session-sync) for new directories.
 
-The channel is still gated by Nymph at startup:
-
-- **Local consent:** `dl nymph setup` starts with uploads denied in its
-  `access.json`, so no session metadata is sent until
-  `dl nymph access grant upload` and a restart. A local policy with `upload = false` always wins.
-- **Destination:** only the production control plane
-  (`https://api.lakeshore.dreamlake.ai`) has a default destination. Other
-  control planes stay silent unless `api_origin` is set.
-- **Enrollment:** each request is signed by the enrolled identity. A daemon
-  without a confirmed enrollment binding sends nothing, and the API rejects
-  revoked enrollments.
-
-Nymph turns on no other automatic uploads (metrics, experiment reporting, job
-output). Host metrics come from the separate Ripple collector; see
-[Ripple metrics collector](#ripple-metrics-collector).
+A previously enabled Nymph metadata collector retains its local policy,
+signed enrollment and destination checks. Metadata such as titles, working
+directories and repository details can be sensitive. Full conversations
+require separate authorization. Follow the
+[migration guide](https://docs.dreamlake.ai/session-sync/migration) to move
+an active collector while preserving node identity and cloud history.
 
 Existing enrollments keep their settings. Repeating enrollment preserves the
 current `[sessions]` table exactly: absent stays off, `enabled = false` stays

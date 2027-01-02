@@ -1,5 +1,24 @@
 # Inspect hosts, enrollments and terminal sessions
 
+For work on a local Nymph service, inspect its installation and identity first.
+
+```bash
+dl plugin info nymph --json
+dl nymph list --json
+dl nymph status --help
+```
+
+- Match the original user, machine ID and service to the selected enrollment.
+  Use [status and diagnostics](../reference/cli-nymph.md#status-and-diagnostics).
+  For an external worker, keep its existing service manager.
+- For a new compute node follow [install and register](../reference/cli-nymph.md#install-and-register).
+  Review the dry run first. Verify the live gateway and only the requested
+  access. Preserve [existing history settings](../reference/cli-host-enrollment.md#agent-session-metadata).
+  Do not start conversation sync for a compute task.
+- For maintenance, check active work and [service lifecycle](../reference/cli-nymph.md#access-and-service-lifecycle).
+  Record an approved recovery path before a restart. Never unregister a
+  node as part of a binary update or a history migration.
+
 Add Host is the Fabric layer for machine identity, connectivity and management,
 including development, SSH, terminals and remote commands. No queue mount or
 queue consumer is required. Select an authorized execution connection with the
@@ -125,7 +144,8 @@ use `--claude-config-dir /absolute/path` only for its actual custom Claude confi
 root. `--codex-session` remains the Codex UUID option. The saved descriptor
 determines the provider on later `open`, `start` and `reconnect` actions. Claude resumes with its
 existing authentication and permissions; never add a permission-bypass flag.
-Automatic Claude discovery requires Nymph 0.1.31+ and the matching product API.
+When a legacy collector is already enabled, check its permission, version
+and the matching API before relying on automatic Claude discovery.
 Check installed and deployed support rather than treating a skill update as an
 upgrade. The reference distinguishes registered history, process observations,
 native working/waiting/idle/error states, and stale/unknown evidence; recent file

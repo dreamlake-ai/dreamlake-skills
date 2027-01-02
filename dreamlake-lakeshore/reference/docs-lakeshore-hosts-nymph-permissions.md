@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.450 642606279; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions.md at 0.1.469 2409760e7; do not edit -->
 
 # Nymph permissions and commands
 
@@ -12,7 +12,13 @@ For a managed daemon, `access_file` names a separate local policy with version 1
 
 Nymph **0.1.71+** also accepts optional `permissions.file_metadata`. Explicit `true` allows only directory metadata inside enabled [Files exports](https://docs.dreamlake.ai/lakeshore/hosts/files), including when `upload` is false; explicit `false` denies Files even when uploads are allowed. Omission inherits `upload` for compatibility. This permission does not authorize file contents, archive content, session metadata, experiment reporting or job-output uploads. Preserve the existing policy scope and other permissions. For a `dl nymph setup` enrollment, CLI **0.145.1+** exposes `dl nymph --name namespace/group/host access grant file-metadata` and `revoke file-metadata`; the configured overview shows the effective fallback. These local changes require restarting the existing daemon, and do not establish that a running PID has applied them.
 
-A fresh enrollment from CLI **0.135.0**, and a new AWS machine with automatic registration on Nymph v0.1.43 or later, enables the session-metadata upload channel; existing machines keep their settings, or enrollment stops before rewriting the service configuration (see [new enrollments](docs-lakeshore-hosts-browser-terminal.md#discovering-machine-sessions-and-registry-paging)). Enabling an upload channel never overrides local policy. Fresh managed setup creates `access.json` with `upload` set to `false`, so no upload channel, including session metadata, sends data until the owner allows uploads on that machine (`dl nymph access grant upload`) and restarts the daemon. Enrollment, heartbeats and control traffic continue meanwhile, as described below.
+New enrollments with CLI **0.225.0** and new machines with
+[automatic registration](docs-lakeshore-hosts-browser-terminal.md#discovering-machine-sessions-and-registry-paging)
+leave coding history collection off. Existing installations keep their
+settings. A new `dl nymph setup` policy also starts with `upload` set to
+`false`. Granting upload and restarting enables only the channels already
+configured on that node. It never grants [Session Sync](https://docs.dreamlake.ai/session-sync)
+access. Heartbeats and control traffic continue independently.
 
 Example structure for a managed host, using its actual existing scope:
 
