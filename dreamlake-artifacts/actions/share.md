@@ -66,6 +66,44 @@ Verify as for latest-only: a recipient opens the link and sees only the
 expected version. The behavior is described under
 [Share one version](../reference/docs-artifacts.md#share-one-version).
 
+## Private bundles stay closed until granted
+
+A page can list entries of private bundles. Sharing the page, by link or by making it
+public, does not let readers open those bundles. Before you share, and again after:
+
+```bash
+dl artifact bundle-access list <id>                          # what the page lists, and who may read it
+dl artifact bundle-access grant <id> --user <username>       # one person
+dl artifact bundle-access grant <id> --team <org/team>       # one team
+dl artifact bundle-access revoke <id> <grant-id>             # end one grant
+```
+
+1. Run `list`. If it shows no private bundle, there is nothing to do.
+2. Tell the user which bundles stay closed, and ask who should read them. A request
+   to share the page is not a request to grant its bundles.
+3. Grant exactly the people or teams the user names. Prefer a team when the readers
+   change, such as labelers. Use `--entry <alias>:<entry>` when they need only some.
+   If `list` marks an entry `whole bundle`, tell the user first: granting it opens
+   every file of that bundle.
+4. Run `list` again and report each grant. Then check as one of those readers.
+
+- Do not make a bundle public, or add someone to its namespace, to get around a
+  missing grant. Offer that only if the user asks for wider access.
+- The user must administer the artifact and be a member of the bundle's namespace.
+  If they are not a member, name the bundle and say who must grant it.
+- When the user shares one version, pass the same `--version <n>` to `list` and `grant`.
+- Removing a bundle from the page does not end its grants: old versions still use them.
+  Revoke grants that `list` shows as `active in other versions` if access should end.
+- After a page version adds entries, grant again: old grants do not include them.
+- Python (0.78.0 or newer): `client.artifacts.grant_bundle_access(namespace, id, team="org/team")`
+  or `user="username"`, then `bundle_access(namespace, id)` to list and
+  `revoke_bundle_access(namespace, id, grant_id)` to end a grant.
+- Check `dl artifact bundle-access --help` first. An older CLI or server has no such
+  command; report that instead of choosing another way to share the data.
+
+Rules and error codes:
+[Private bundles in a shared page](https://docs.dreamlake.ai/artifacts#private-bundles-in-a-shared-page).
+
 ## Visibility and sharing are independent
 
 Artifacts are **private by default**. Check the recipient’s namespace, Project

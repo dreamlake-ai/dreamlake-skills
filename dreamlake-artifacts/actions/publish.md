@@ -37,6 +37,14 @@ For tag-only edits, verify the saved labels and unchanged content version.
 Only clear tags on explicit request. If the server does not confirm the change,
 check the saved metadata before retrying and report any missing support.
 
+## A page that reads private bundles
+
+For a `--site` page, list the exact bundle versions and entries under `privateBundles`
+in `artifact.config.json`, and ask for files by alias in the page
+([format](https://cli.dreamlake.ai/artifacts#static-sites-with-on-demand-files)). List only
+the entries the page shows. Pushing approves the list; it gives readers nothing. Then
+follow [Private bundles stay closed until granted](share.md#private-bundles-stay-closed-until-granted).
+
 ## Optional source provenance
 
 GitHub source (repository URL, project-relative directory and commit) is

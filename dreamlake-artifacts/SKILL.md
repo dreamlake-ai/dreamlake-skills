@@ -19,7 +19,7 @@ Prefer skills and publishing conventions over artifact-specific runtime machiner
 | Publish or update a version, tags, metadata or cover; attach, fix or read optional GitHub source | [publish](actions/publish.md) |
 | Slow or stuck loading | [performance](actions/performance.md) |
 | List or find (search) artifacts | [list](actions/list.md) |
-| Visibility, share links, customer access to the latest or one version | [share](actions/share.md) |
+| Visibility, share links, customer access to the latest or one version, who may read a page's private bundles | [share](actions/share.md) |
 | Delete, restore or purge | [restore](actions/restore.md) |
 | Reference an artifact in a Memo; related resources and history | [notes-references](actions/notes-references.md) |
 
