@@ -1,6 +1,6 @@
 ---
 name: dreamlake-workflows
-description: Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, recover a past Claude Code or Codex session on the canvas, or design, validate and publish a WorkflowSpec v1. Use for agent progress, outputs, live controls, session recovery and spec validation errors. Use video-labeling-workflow for the fixed video template and dreamlake-datasets for source checks.
+description: Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, show this or another Claude Code or Codex session on the canvas while it works, recover a past one, or design, validate and publish a WorkflowSpec v1. Use for agent progress, outputs, live controls, session recovery and spec validation errors. Use video-labeling-workflow for the fixed video template and dreamlake-datasets for source checks.
 ---
 
 # DreamLake workflows
@@ -8,6 +8,7 @@ description: Stream a run to a DreamLake live workflow with Python, TypeScript, 
 | User wants | Action |
 |---|---|
 | Show a program as it runs, watch agents or send a control | [live](actions/live.md) |
+| Show this or another agent session while it works | [attach](actions/attach.md) |
 | Show a past Claude Code or Codex session as a workflow | [recover](actions/recover.md) |
 | A new spec from a description | [design](actions/design.md) — mental model, authoring procedure, the rules generators get wrong, minimal example |
 | The designed spec handed over as a file | [deliver](actions/deliver.md) — write `<name>.workflow.json`, check it against `assets/schema.json`, summarize assumptions; do not push |

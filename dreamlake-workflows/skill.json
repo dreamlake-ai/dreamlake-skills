@@ -1,6 +1,6 @@
 {
   "name": "dreamlake-workflows",
-  "description": "Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, recover a past Claude Code or Codex session on the canvas, or design, validate and publish a WorkflowSpec v1.",
+  "description": "Stream a run to a DreamLake live workflow with Python, TypeScript, CLI or MCP, show a running or past Claude Code or Codex session on the canvas, or design, validate and publish a WorkflowSpec v1.",
   "requires": [
     "dreamlake-cli"
   ],
@@ -11,7 +11,8 @@
     "https://docs.dreamlake.ai/workflows/agent-permissions",
     "https://docs.dreamlake.ai/workflows/cjs-vs-python",
     "https://docs.dreamlake.ai/api/project-queries",
-    "https://cli.dreamlake.ai/workflows"
+    "https://cli.dreamlake.ai/workflows",
+    "https://cli.dreamlake.ai/workflows/live"
   ],
   "tools": null
 }

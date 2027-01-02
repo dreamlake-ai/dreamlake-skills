@@ -1,0 +1,214 @@
+<!-- generated from https://cli.dreamlake.ai/workflows/live.md at 0.227.0 ed45b83b; do not edit -->
+
+# Live workflows
+
+Use `dl workflow live` when a program reports work as it runs. Use
+[workflow push](cli-workflows.md) to publish a WorkflowSpec for later use.
+
+## Start a session
+
+Sign in with `dl login`. Set `DREAMLAKE_NAMESPACE` to a namespace where
+you can write. Use one Bash shell with Node.js 20 or later. The session ID
+identifies one run of the workflow.
+
+```bash file="terminal"
+ns=${DREAMLAKE_NAMESPACE:?Set your namespace}
+name=tool-check-terminal
+run=live_$(node -p 'crypto.randomUUID().replaceAll("-", "")')
+dl workflow live start "$name" --namespace "$ns" \
+  --session "$run" --title "Width check"
+```
+
+## Send an update
+
+Send events in order. This batch adds one agent and shows the first
+two checks on one progress bar.
+
+```bash file="terminal"
+at=$(date +%s)000
+ref=$(node -p 'crypto.randomUUID()')
+dl workflow live append "$name" --namespace "$ns" \
+  --session "$run" --ref "$ref" --file - <<EOF_EVENTS
+[
+  {"op":"node","id":"check","at":$at,"set":{
+    "kind":"agent","title":"Check image widths","status":"working",
+    "progress":{"value":0.67,"text":"2 of 3"}
+  }}
+]
+EOF_EVENTS
+```
+
+Keep the batch and its `ref` until the server replies. If you lose the
+reply, repeat the append with the same events and reference. Use a new
+reference for each new batch. The server remembers the last 500.
+
+## Stages of one session
+
+When one agent uses what it learned from the previous input, create a node
+per objective. Send these events together with `dl workflow live append`.
+The canvas shows the stages in creation order.
+
+```json
+[
+  {"op":"node","id":"read","at":1780000000000,"set":{"kind":"agent","title":"Read changes","stageOf":"Release manager"}},
+  {"op":"node","id":"check","at":1780000000001,"set":{"kind":"agent","title":"Check tests","stageOf":"Release manager"}}
+]
+```
+
+`dl workflow live show` includes `stageOf` on each stage. Use a name of
+1 to 80 characters after trimming. Set it to `null` to remove it.
+Omit it for independent calls.
+
+## Record a function
+
+Pass an event array like this to `dl workflow live append`. Each invocation
+gets a new ID. Update that ID to finish the call. The first function is
+bare. The second records an exact bundle version and its method.
+
+```json
+[
+  {"op":"node","id":"u1","at":1780000000000,"set":{"kind":"udf","title":"score","status":"done","data":{"score":9}}},
+  {"op":"node","id":"u2","at":1780000000001,"set":{"kind":"udf","title":"Preview","status":"working","bundle":"lab/vision","version":"7","method":"render"}},
+  {"op":"node","id":"u2","at":1780000000002,"set":{"status":"done"}}
+]
+```
+
+Use a positive snapshot number as a string or an immutable release tag
+such as `"v1.0.0"`. For `your-team/tabletop@1#pick-block:mjlab`, send
+`"your-team/tabletop"` and `"1"` separately. The entry and backend stay
+with the caller. Record the actual function name in `method`.
+
+Either function can include one `result` in its final update. Use an
+[image already uploaded to this workflow](https://docs.dreamlake.ai/workflows/live#record-a-function)
+with `src` set to its blob reference, `width`, `height` and optional
+`caption`. Review the picture and caption for secrets. Append records
+events without executing code. Check `dl workflow live show` for the
+stored fields. If the server explicitly rejects these fields as unknown,
+remove all four and send the changed batch with a fresh `--ref`.
+
+## Follow a run
+
+```bash file="terminal"
+dl workflow live list --namespace "$ns"
+dl workflow live list "$name" --namespace "$ns"
+dl workflow live show "$name" --namespace "$ns" --session "$run" --json
+```
+
+To follow the next update, start a watcher in the background. It exits
+when the session ends.
+
+```bash file="terminal"
+dl workflow live watch "$name" --namespace "$ns" --session "$run" &
+```
+
+| Command | When to use it |
+| --- | --- |
+| `watch` | Follow changes in the terminal. |
+| `send` | Pass a message with `--text`. Use `--node` for one agent. |
+| `pause`, `resume`, `stop` | Request a change. Check the program's reply with `show`. |
+| `export` | Save the recorded run for review. |
+
+Each command takes the workflow name, `--namespace` and `--session`.
+The example has no program listening for controls. A request can stay
+at **sent** until a program responds.
+
+## Finish the run
+
+Connect a table to the agent, then mark the agent and session complete.
+
+```bash file="terminal"
+at=$(date +%s)000
+ref=$(node -p 'crypto.randomUUID()')
+dl workflow live append "$name" --namespace "$ns" \
+  --session "$run" --ref "$ref" --file - <<EOF_EVENTS
+[
+  {"op":"node","id":"result","at":$at,"set":{
+    "kind":"output","title":"Width check","view":"data",
+    "data":{"checked":3,"small":1}
+  }},
+  {"op":"edge","id":"report","at":$at,"set":{
+    "from":"check","to":"result","rel":"output"
+  }},
+  {"op":"node","id":"check","at":$at,"set":{
+    "status":"done","progress":{"value":1,"text":"3 of 3"}
+  }},
+  {"op":"session","at":$at,"status":"completed"}
+]
+EOF_EVENTS
+dl workflow live export "$name" --namespace "$ns" --session "$run" --json
+```
+
+## Recover a session
+
+On the machine that recorded the session, install `dreamlake` 0.74.0
+or later for Python. Find a local session by title words. Use
+`--kind claude` for Claude Code or `--kind codex` for Codex.
+If the CLI cannot find the package, set `DREAMLAKE_PYTHON` to its Python executable.
+
+```bash file="terminal"
+dl workflow recover find widths --kind codex
+```
+
+Set `SESSION_ID` to the full ID you selected. Preview the result locally.
+
+```bash file="terminal"
+dl workflow recover show "$SESSION_ID" --namespace "$ns" --dry-run
+```
+
+> **Warning:** Check the session, redaction counts, pictures and destination.
+>   Private text can survive redaction. Pictures can contain private data.
+>   The workflow keeps a history.
+
+Only after review and confirmation, repeat the command without
+`--dry-run`. Open the returned link to see the recorded work.
+Recovery does not execute the commands again.
+
+## Request an output review
+
+Use an existing output ID. The first command requests a decision and waits up to
+60 seconds. The second reads it later. Omit the timeout for an immediate read,
+or use `--wait` for an unlimited wait.
+
+```bash
+dl workflow live review "$name" --namespace "$ns" --session "$run" --node "$output" --question "Keep this crop?" --timeout 60 --json
+dl workflow live review "$name" --namespace "$ns" --session "$run" --node "$output" --json
+```
+
+In TypeScript, pass an output or an uploaded LiveImage. Here `reviseCrop` and
+`publishCrop` are your own functions.
+
+```ts
+let out = agent.image(image);
+for (;;) {
+  const check = await agent.review(out, { question: "Keep this crop?" });
+  if (check.status === "approved") {
+    const publisher = session.agent("Publish", { input: out });
+    publisher.data({ published: await publishCrop(image) });
+    publisher.done();
+    break;
+  }
+  if (check.status !== "rejected") break;
+  image = await reviseCrop(image, check.comment);
+  const revision = agent.image(image);
+  session.connect(out, revision, "depends");
+  out = revision;
+}
+```
+
+The SDK waits by default. Use `timeout` in seconds. A timeout leaves the review
+waiting. Use `check.read()` or `session.review(outputId).read()` for a later read.
+Only `approved` means yes. Use `check.withdraw()` or `--withdraw` while waiting.
+The answer contains the server time, person and act ID. Make each revision a new
+output. Older servers refuse the review separately from the buffered graph.
+A person needs a canvas with output review controls. The CLI and SDK cannot
+answer for them. Neither redacts question text or pictures.
+
+An unlimited wait prints the run URL once on stderr. Waiters on one SDK
+connection share the live event stream. Reconnection uses backoff and a
+snapshot fallback. A timeout leaves the decision open. Authentication failures,
+denied access and missing sessions end the wait. A person must sign in through
+the browser to decide. Only the canvas socket can answer or remove a submission.
+New outgoing connections are allowed in any state except `reviews` and loops
+back through the submitted output. This includes paths through other agents
+and stages of its maker. You can remove a downstream agent. Editing a protected
+connection or removing the maker fails locally without dropping other work.
