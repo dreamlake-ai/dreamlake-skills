@@ -20,6 +20,7 @@ use [recover](recover.md).
      `start_live_workflow` and `append_live_workflow` for your own work.
      For a requested message, pause, resume or stop, use
      `control_live_workflow`. Follow the client's approval rules.
+   For a long transcript, [check the request history](attach.md#check-a-long-conversation) before treating each turn as a job.
 3. Title each node with the work it does, such as **Check image sizes**.
    Give the prompt two levels. Summarize the goal in one line. Put the
    constraints and success test in the detail. Omit private instructions,
