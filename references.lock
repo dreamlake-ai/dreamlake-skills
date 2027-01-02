@@ -1585,6 +1585,13 @@
         "version": "0.227.0 ed45b83b",
         "source_sha256": "9601e4111a01105db96e4f51b5c0d67db741728f8345d76629552b617bcd3099",
         "sha256": "6cb73e5567f4fbf2e622a7e5c1755ad25f6cbb1018e19be3ee080350b27148fc"
+      },
+      {
+        "url": "https://cli.dreamlake.ai/workflows/live",
+        "file": "reference/cli-workflows-live.md",
+        "version": "0.227.0 ed45b83b",
+        "source_sha256": "5d704380fa1acd23f5c2b2cffc7fe86f37c4f5bdc1640d076ba0303a039146f7",
+        "sha256": "b7a2f64606455d62c62c827a7212f68f72873bb025bcd0d4b2aa8eadf446b595"
       }
     ],
     "launch-claude-remote": [],
