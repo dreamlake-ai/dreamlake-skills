@@ -38,7 +38,7 @@ workflow:  <name> v1 · 5 stages · 8 nodes · 9 edges
 the shape matches what was described), and the URL as a clickable link. Tell
 them the page has a **Run** button and that node states light up live on the
 canvas while it executes. Flags and management commands:
-[reference/cli-workflows.md](../reference/cli-workflows.md).
+[reference/cli-workflows-push.md](../reference/cli-workflows-push.md).
 
 ## Project-derived access
 

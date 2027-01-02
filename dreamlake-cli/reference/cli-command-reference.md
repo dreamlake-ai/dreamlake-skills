@@ -1,8 +1,36 @@
-<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/command-reference.md at 0.229.0 ca54989a; do not edit -->
 
 # Command reference
 
 Run `dl --help` to list installed command groups, then `dl <command> --help` for subcommands and options. For Harbor registry entries, worker jobs and trial queries, see [Run released Harbor tasks](https://cli.dreamlake.ai/benchmarks).
+
+## Search for an identifier
+
+In a terminal, check the command's help for **Terminal search**. On supported
+commands, omit the last required identifier or pass `'?'` to open a picker.
+Quote `'?text'` to start with a filter, especially in zsh. Supply an explicit
+identifier for automation. A new name, a request ID or a secret is never a search.
+
+```bash
+# search_for_an_identifier.sh
+dl connection show '?research'
+dl provider show '?slurm' --namespace my-team
+dl memos read '?release' --namespace my-team
+```
+
+```bash
+# search_for_an_identifier.sh
+dl connection show "$CONNECTION_ID" --json
+dl provider show "$PROVIDER_ID" --namespace my-team --json
+dl memos read "$MEMO_ID" --namespace my-team --json
+```
+
+Type to filter the current rows, use ↑ and ↓ to move, and Enter to select.
+Ctrl-U clears the filter. Escape cancels. A missed search retries once after
+you pause. Press Ctrl-R to reload in place if a matching row has changed.
+Every new picker starts with a fresh listing. Piped commands and JSON output
+skip the terminal UI. Use `--plain` on lists that offer it to keep a table in
+the terminal.
 
 ## Optional tools
 
@@ -338,7 +366,7 @@ See [Agent skills](cli-skills.md).
 
 | Command | What it does |
 | --- | --- |
-| `workflow live list / show / watch / start / append / send / pause / resume / stop / export` | [Stream a live graph and follow changes](cli-workflows.md#live-workflows) |
+| `workflow live list / show / watch / start / append / send / pause / resume / stop / export` | [Stream a live graph and follow changes](https://cli.dreamlake.ai/workflows/live) |
 | `workflow find / attach / status / detach` | Show a local Claude Code or Codex session on a canvas while it works |
 | `workflow allow / disallow` | Allow sessions on this computer to be shown in a namespace, or take that back |
 | `workflow recover find / show` | Find, preview or send a redacted local Claude Code or Codex run |

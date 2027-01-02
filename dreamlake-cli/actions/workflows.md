@@ -14,7 +14,7 @@ dl workflow list
 ```
 
 Inspect the spec schema and validate before pushing, and do not treat a
-successful push as a workflow run. See [workflows](../reference/cli-workflows.md)
+successful push as a workflow run. See [workflows](../reference/cli-workflows-push.md)
 for spec shape, namespace and run-trace commands.
 
 An owned Workflow mount is unsupported by both Project stream versions. Review

@@ -1,180 +1,151 @@
-<!-- generated from https://cli.dreamlake.ai/workflows.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/workflows.md at 0.229.0 ca54989a; do not edit -->
 
 # Workflows
 
-Use a live workflow for a changing graph. For a saved workflow, use these commands:
+A robot must lift a bowl. One agent tries to grip the rim. Another agent tries the
+base. Each one writes in its own terminal, so your team cannot see the whole task. A
+week later, it is hard to say which try gave the final grip.
 
-- **The spec** — a `WorkflowSpec v1` JSON document describing stages, nodes,
-  and edges. Managed with `workflow push`.
-- **The runs** — traces produced while a workflow executes. Sent with
-  `workflow push-run` and `workflow watch-run`.
+A workflow puts the whole task on one page. You can see what each agent does while it
+works, open its result, and follow the lines back to the step it came from. The page
+stays there after the work ends.
 
-## Live workflows
+## Key concepts
 
-A live session builds a graph while a program runs. Use `workflow live` for this
-graph. Use `workflow push` for a saved spec. All live commands accept
-`--namespace` and `--json`. Use a new session ID for each run, or omit it on
-`start` and copy the returned ID. Reusing an ID joins the same session.
+A **workflow** is one task, such as `grasp-bowl`. A **session** is one run of that task.
+If you run it on Monday and again on Tuesday, the workflow has two sessions. You can
+still open the Monday session after the Tuesday run.
 
-```bash cli-help="workflow live"
-dl workflow live list
-dl workflow live list demo
-dl workflow live start demo --title "Score" --session live_12345678
-dl workflow live show demo --session live_12345678 --json
-dl workflow live watch demo --session live_12345678
-```
+Several agents can work in one session. Each agent, request and result is a **node** on
+the page. An **edge** is a line that joins two nodes, for example an agent and the
+result it made.
 
-Use `list --page 1 --page-size 20` to page through workflows (maximum 50).
-`watch` shows the snapshot, then each change until the run ends or you press
-Ctrl+C. With `--json`, each line is a snapshot or an events object. After a
-disconnect, a fresh snapshot replaces the previous state.
+Claude Code and Codex also call a conversation a session. When you show that
+conversation here, it becomes one session of a workflow.
 
-```bash cli-help="workflow live append"
-echo '[{"op":"node","id":"a","at":1700000000000,"set":{"kind":"agent","title":"Planner"}}]' | dl workflow live append demo --session live_12345678 --file -
-```
+## How it works
 
-Give `--file` a JSON array of 1–256 events (at most 1 MiB), or use `-` for stdin.
-To retry after a lost response, supply the same unique `--ref` on both calls
-(8–64 letters, digits, underscores or hyphens). The server remembers 500 refs.
-The same rule applies to these control commands. Each sends a request. A
-listening program must acknowledge it. Omit `--node` to address the session.
+The work runs on your computer, and each step goes to DreamLake. Your team opens the
+workflow in a browser and sees the steps on a **canvas**. A person can also write a
+message or approve a result there. If your program waits for an answer, it gets one.
 
-```bash cli-help="workflow live send"
-dl workflow live send demo --session live_12345678 --node a --text "Check the score"
-dl workflow live pause demo --session live_12345678
-dl workflow live resume demo --session live_12345678
-dl workflow live stop demo --session live_12345678
-dl workflow live export demo --session live_12345678 --json
-```
+## Choose a use case
 
-`export` reads all stored pages. By default it prints one event per line.
-`--json` gives `events` and `complete`. Check `complete` before replay.
-History omits heartbeats and contains references to private blobs.
+| You want to | Page | Command |
+| --- | --- | --- |
+| Show what your agent does now | [Attach a running session](https://cli.dreamlake.ai/workflows/attach) | `dl workflow attach` |
+| Show work that is already done | [Recover a past session](https://cli.dreamlake.ai/workflows/recover) | `dl workflow recover` |
+| Show progress from your own program | [Report from a program](https://cli.dreamlake.ai/workflows/program) | Python or TypeScript |
+| Send progress from a script | [Stream from the command line](https://cli.dreamlake.ai/workflows/live) | `dl workflow live append` |
+| Follow, pause or stop a run | [Watch and control a run](https://cli.dreamlake.ai/workflows/follow) | `dl workflow live watch` |
+| Wait until a person approves | [Request a review](https://cli.dreamlake.ai/workflows/review) | `dl workflow live review` |
+| Run the same steps again and again | [Push a saved workflow](cli-workflows-push.md) | `dl workflow push` |
 
-### Recover a local run
+## Show a running agent session
 
-Install `dreamlake>=0.74.0` in Python 3.11 or later. Set `DREAMLAKE_PYTHON`
-to the interpreter path if needed. Both commands accept `--state DIR` for a
-private index and `--json`. Use `--kind claude` or `--kind codex` to filter.
-
-```bash cli-help="workflow recover"
-dl workflow recover find chair --since 2026-01-01 --json
-dl workflow recover show SESSION_ID --namespace acme --dry-run
-```
-
-Supply an ID, a unique prefix or a transcript path. Preview counts locally.
-Without `--dry-run`, the command sends the redacted run to a workflow derived
-from the session or named with `--workflow`. Use `--pictures FILE` for a list
-of approved SHA-256 hashes, one per line. Otherwise the reader uses its saved
-approval list. Redaction can miss prose. Images may show private text.
-Review the destination and images first. Canvas history persists.
-
-## Pushing a spec
+Use this when Claude Code or Codex is at work and you want others to follow. Replace
+`acme` with your namespace: your own name or your team on DreamLake.
 
 ```bash file="terminal"
-dl workflow push ./pipeline.workflow.json
+pip install -U dreamlake
+dl login
+dl workflow allow acme
+dl workflow attach --namespace acme
 ```
 
-The `.workflow.json` (or `.json`) suffix is optional, so
-`dl workflow push ./pipeline` finds the same file.
+`allow` shows what will be sent and asks you once. `attach` prints a link. Open it to
+see the agents on the canvas while they work.
 
-The workflow name comes from the spec's own `name` field. `--name` overrides
-it, which is how you push one spec under two names.
+## Show a past agent session
 
-Every push appends a new version. The command prints the version it wrote.
-
-## Validation
-
-The spec is validated locally, before anything is uploaded. An invalid spec
-costs you nothing but the error message.
-
-Two layers run:
-
-1. **The JSON Schema** — required fields, types, and the shape of each node
-   family. The standalone CLI and server include `presentation.clips` in their
-   v1 schema. The schema bundled with Python SDK 0.67.0 rejects that field
-   when its JSON Schema validator is installed. This also affects workflows
-   applied through that version of the Python writer.
-2. **Graph rules** a schema cannot express — type compatibility across edges,
-   fan-in legality, switch case coverage, and acyclicity.
-
-```text file="output"
-spec failed validation (3 problem(s)):
-  - nodes/0: Instance does not have required property "title".
-  - nodes/0: is not valid under any of the given schemas
-  - stages/0: Instance does not have required property "title".
-```
-
-A failed `oneOf` reports one line rather than listing what each alternative
-wanted. A compute node is not "missing `sampler`" — it simply is not a
-sampler.
-
-## Managing workflows
+Use this when the work is over. Find the session by a word of its title, and look at a
+preview on your computer first.
 
 ```bash file="terminal"
-dl workflow list
-dl workflow show my-flow
-dl workflow update my-flow --description "..." --tags a,b
-dl workflow delete my-flow          # soft — version history survives
+dl workflow recover find bowl --kind claude
+dl workflow recover show "$SESSION_ID" --namespace acme --dry-run
 ```
 
-With a server that includes the dreamlake-workspace #1343 fix (not yet
-released), `workflow delete` also removes the workflow from every project it
-was filed in. There is no restore; a new workflow with the same name can then
-take its place.
+Keys and passwords are hidden, but other private text can remain. If the preview is fine,
+repeat the last command without `--dry-run` to send it.
 
-`workflow create` and `workflow update --file` handle a separate,
-script-based workflow format. They are unrelated to `push` and do not share
-its versioning.
+## Report from your program
 
-## Run traces
+Use this when you write the program yourself. Add a few lines of Python or TypeScript,
+and choose what to show. Python uses your `dl login`. TypeScript reads an API key.
 
-These are for the process executing a workflow, not for day-to-day use.
+```python file="grasp.py"
+import dreamlake.workflow as wf
+
+with wf.session("grasp-bowl", namespace="acme") as s:
+    print(s.url)
+    grip = s.agent("Compare grips")
+    grip.data({"rim": 18, "base": 11}, title="Tries that held, of 20")
+    grip.done()
+```
+
+```ts file="grasp.ts"
+import { session } from "@dreamlake/dreamlake-cli/workflow"
+
+const token = process.env.DREAMLAKE_API_KEY!
+const run = session("grasp-bowl", { namespace: "acme", token })
+console.log(run.id)
+const grip = run.agent("Compare grips")
+grip.data({ rim: 18, base: 11 }, "Tries that held, of 20")
+grip.done()
+await run.close()
+```
+
+If the program uses embr, one line shows its agents:
+
+```python file="robot.py"
+from dreamlake.workflow.embr import workflow_sink
+
+kernel.use(workflow_sink(namespace="acme", workflow="grasp-bowl"))
+```
+
+## Stream from a script
+
+In a shell script or another language, start a session and send each change as JSON.
 
 ```bash file="terminal"
-dl workflow push-run my-flow ./wf_abc123.json
-dl workflow watch-run my-flow ./wf_abc123.json --interval 5
+dl workflow live start grasp-bowl --namespace acme --session live_12345678
+dl workflow live append grasp-bowl --namespace acme \
+  --session live_12345678 --file events.json
 ```
 
-`push-run` sends one snapshot. `watch-run` keeps sending them until the run
-leaves the `running` state, then sends a final one.
+## Push a graph that runs again
 
-Snapshots are reduced to fit the server's body limit. When a run is large,
-free-text previews are capped and older log lines are dropped first; the
-status, the phase and agent skeleton, and the run totals always survive.
+Sometimes you know the steps before the work starts. Write them in one file and publish
+it. You can then run the same steps as often as you like.
 
-> **Note:** Like `artifact push`, `workflow push` brokers scoped credentials and writes
-> the spec to object storage itself. The spec never passes through the API
-> server.
-
-## Project ownership-transfer boundary
-
-Project sharing and attachment support do not make a Workflow transferable.
-Workflow references still block the entire [`project move`](cli-projects.md#move-a-whole-project-and-its-supported-resources)
-request. That workflow includes owned Memos, Artifacts and Envs with the matching
-client/backend; Source, Workflow, Annotation and structural content remain
-unsupported. Do not omit a Workflow from a mixed manifest, silently detach it,
-or copy/delete it to report a partial transfer as complete. No standalone
-Workflow transfer is added.
-
-## Saved URLs
-
-Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
-covers list, add, read, update and remove commands, immutable resource IDs,
-creation recovery, version conflicts, and the TypeScript API.
-
-### Shared ribbon clips
-
-A v1 document can include `presentation.clips`. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
-
-```json
-{
-  "presentation": {
-    "clips": [
-      {"id": "summary-wires", "edgeIds": ["counts", "totals"], "x": 220, "y": 96, "expanded": true}
-    ]
-  }
-}
+```bash file="terminal"
+dl workflow push ./grasp-pipeline.workflow.json --namespace acme
 ```
 
-A clip ID is unique within a document. An edge may pass through several clips. Duplicate or unknown edge IDs within a clip fail validation. Existing v1 documents can omit the entire presentation object.
+## Let your agent do it
+
+Install the workflow skill in Claude Code and Codex:
+
+```bash file="terminal"
+dl init
+dl skill install dreamlake-workflows --agent all --global
+```
+
+Start a new agent session, because an open one may not see the skill. Then ask, for
+example: "Show this session on a DreamLake canvas in the namespace acme."
+
+<span id="live-workflows" />
+<span id="recover-a-local-run" />
+<span id="pushing-a-spec" />
+<span id="validation" />
+<span id="managing-workflows" />
+<span id="run-traces" />
+<span id="shared-ribbon-clips" />
+
+## More information
+
+- [Key concepts](https://cli.dreamlake.ai/workflows/concepts) for addresses, nodes and links to a workflow.
+- [Install the workflow skill](https://cli.dreamlake.ai/workflows/skill) for Claude Code and Codex.
+- [Permission and privacy](https://cli.dreamlake.ai/workflows/privacy) for what is sent.
+- [Workflow reference](https://cli.dreamlake.ai/workflows/reference) for all commands and limits.

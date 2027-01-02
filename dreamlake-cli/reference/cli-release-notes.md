@@ -1,11 +1,11 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.229.0 ddaf09d2; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.229.0 ca54989a; do not edit -->
 
 # Release notes
 
 ## 0.229.0 — Say which Project a session works under
 
 - A repository can name its Project with `under: project:<namespace>/<project>` in `.dreamrc`.
-  [`dl workflow attach`](https://cli.dreamlake.ai/workflows/live#show-an-agent-session-while-it-works) then prints a line with the
+  [`dl workflow attach`](https://cli.dreamlake.ai/workflows/attach) then prints a line with the
   path and the link for the agent to show. `--under` comes before the file.
 - `attach` uses the effective CLI namespace when you omit `--namespace`.
 - The [agent instructions](https://cli.dreamlake.ai/agent-rules) that `dl init` adds now ask Claude Code and Codex to do this at the
@@ -15,7 +15,7 @@
 
 ## 0.228.0 — Show an agent session while it works
 
-- [`dl workflow attach`](https://cli.dreamlake.ai/workflows/live#show-an-agent-session-while-it-works) shows a Claude Code or Codex
+- [`dl workflow attach`](https://cli.dreamlake.ai/workflows/attach) shows a Claude Code or Codex
   session on a canvas while it works. An agent can attach its own session with `attach current`. Use
   `dl workflow find` to look for a session, `status` to see whether it still reports, and `detach` to stop.
 - Nothing is sent before a person agrees with `dl workflow allow`. `dl workflow disallow` takes this back and
@@ -29,7 +29,7 @@
 
 ## 0.227.0 — Ask a person to review a result
 
-- Use [`dl workflow live review`](https://cli.dreamlake.ai/workflows/live#request-an-output-review) or
+- Use [`dl workflow live review`](https://cli.dreamlake.ai/workflows/review) or
   `agent.review` in TypeScript to ask for a decision on an output. Wait for the
   answer or read it later. A timeout leaves the request open.
 - A person with write access can approve the result on the canvas or reject it
@@ -51,7 +51,7 @@
   and `dl artifact bundle-access` chooses which readers may open them.
 - Interactive chat can offer the provider's own terminal interface and new conversations at full access.
   Both are off until you [turn them on](cli-sessions-control.md#full-access-and-the-native-console) for a runner.
-- A live workflow can record a [function call](https://cli.dreamlake.ai/workflows/live#record-a-function), with its bundle, its
+- A live workflow can record a [function call](https://cli.dreamlake.ai/workflows/reference#record-a-function), with its bundle, its
   method and one image as the result.
 - A new [interactive chat](cli-sessions-control.md) reserves its session before the first message is sent, and
   Claude Code may hold itself to its stricter `default` mode. `dl sessions serve --sandbox-host` accepts
@@ -87,7 +87,7 @@
 
 ## 0.223.0 — Stages of one session
 
-- TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/live#stages-of-one-session).
+- TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/reference#stages-of-one-session).
 - `dl agents suggest-tools <agent>` compares an agent's tool list with your recent chats and the agent's instructions, and says what to add or check. It saves only with `--apply`. See [Suggest tools from past chats](cli-agents.md#suggest-tools-from-past-chats).
 
 ## 0.222.0 — Chat with one of your agents
@@ -97,7 +97,7 @@
 
 ## 0.221.0 — Live workflows
 
-- [Live commands](cli-workflows.md#live-workflows) stream changes to a canvas. Watch a session in the terminal or export its history.
+- [Live commands](https://cli.dreamlake.ai/workflows/follow) stream changes to a canvas. Watch a session in the terminal or export its history.
 - Preview a local Claude Code or Codex run with `dl workflow recover show --dry-run` before sending it.
 - TypeScript programs can use `@dreamlake/dreamlake-cli/workflow` or `client.workflow(namespace)` in the API.
 

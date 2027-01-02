@@ -12,7 +12,14 @@
     "https://docs.dreamlake.ai/workflows/cjs-vs-python",
     "https://docs.dreamlake.ai/api/project-queries",
     "https://cli.dreamlake.ai/workflows",
-    "https://cli.dreamlake.ai/workflows/live"
+    "https://cli.dreamlake.ai/workflows/live",
+    "https://cli.dreamlake.ai/workflows/attach",
+    "https://cli.dreamlake.ai/workflows/recover",
+    "https://cli.dreamlake.ai/workflows/program",
+    "https://cli.dreamlake.ai/workflows/follow",
+    "https://cli.dreamlake.ai/workflows/review",
+    "https://cli.dreamlake.ai/workflows/reference",
+    "https://cli.dreamlake.ai/workflows/push"
   ],
   "tools": null
 }

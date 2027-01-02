@@ -20,7 +20,7 @@ unchanged. A successful push of an existing workflow name creates the next
 version; the first successful push is version 1. The constraints behind each
 message: [`assets/spec-reference.md`](../assets/spec-reference.md) and
 [`assets/schema.json`](../assets/schema.json); the two validation layers:
-[reference/cli-workflows.md](../reference/cli-workflows.md).
+[reference/cli-workflows-push.md](../reference/cli-workflows-push.md).
 
 ## Pushing again
 
@@ -31,7 +31,7 @@ picker on the page can pin an older successful version.
 ## Memos
 
 - Where the workflow name comes from and how `--name` interacts with the
-  spec's `name` field: [Pushing a spec](../reference/cli-workflows.md#pushing-a-spec).
+  spec's `name` field: [Push a spec](../reference/cli-workflows-push.md#push-a-spec).
 - A run's DATASET lands in the workflow's namespace, beside the workflow. It
   used to follow the caller's token instead, so a workflow published to an org
   produced annotations in the personal namespace of whoever pressed Run — findable
