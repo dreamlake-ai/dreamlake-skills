@@ -95,6 +95,9 @@ dl artifact bundle-access revoke <id> <grant-id>             # end one grant
 - Removing a bundle from the page does not end its grants: old versions still use them.
   Revoke grants that `list` shows as `active in other versions` if access should end.
 - After a page version adds entries, grant again: old grants do not include them.
+- Python (0.78.0 or newer): `client.artifacts.grant_bundle_access(namespace, id, team="org/team")`
+  or `user="username"`, then `bundle_access(namespace, id)` to list and
+  `revoke_bundle_access(namespace, id, grant_id)` to end a grant.
 - Check `dl artifact bundle-access --help` first. An older CLI or server has no such
   command; report that instead of choosing another way to share the data.
 
