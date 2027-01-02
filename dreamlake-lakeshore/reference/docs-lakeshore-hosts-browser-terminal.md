@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Browser terminal
 
@@ -1898,12 +1898,7 @@ accumulate connected time. Older clients and disabled analytics can leave gaps.
 
 The separate [Files tab](https://docs.dreamlake.ai/lakeshore/hosts/files) browses explicit Nymph directory exports. It is owner-only and shows metadata; sharing a terminal does not share files.
 
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.
-
-### Browser viewer limit
+## Browser viewer limit
 
 Each account can have up to twelve browser terminal viewers, including viewers
 in other windows. Disconnect an unused viewer and retry. A detached managed tmux

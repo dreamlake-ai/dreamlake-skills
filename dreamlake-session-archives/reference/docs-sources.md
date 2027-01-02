@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/sources.md at 0.1.472 bb8f1b056; do not edit -->
 
 {/* The FigSrc* tags come from the site-wide mdxComponents map in
     site.config.ts — no import needed. */}
@@ -1139,8 +1139,3 @@ manual names remain unchanged, and neither path needs to revalidate unused prior
 The total registration
 payload is bounded to 30 KiB (32 KiB signed HTTP envelope). This never infers provenance
 from a generic-looking name or re-reads historical transcripts.
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/workflows/live.md at 0.228.0 f6bdc488; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/workflows/live.md at 0.229.0 ddaf09d2; do not edit -->
 
 # Live workflows
 
@@ -142,7 +142,8 @@ dl workflow live export "$name" --namespace "$ns" --session "$run" --json
 
 `dl workflow attach` shows a Claude Code or Codex session on a canvas. You change
 nothing in the session. Run it on the computer where the agent works, with
-Python 3.11 or later and `dreamlake` 0.82.0 or later (`pip install -U dreamlake`).
+Python 3.11 or later and `dreamlake` 0.84.0 or later (`pip install -U dreamlake`). Older
+versions can show a finished subagent as waiting, or leave out its result.
 This feature is provisional. Its options can still change.
 
 First a person allows it, one time for each namespace:
@@ -158,7 +159,7 @@ Secrets are hidden on your computer before anything is sent. The answers of the
 main agent and tool inputs and outputs are sent only with `--calls`, and that
 needs its own `dl workflow allow "$ns" --calls`.
 
-The reporter is tested on Linux. macOS is not tested yet, and Windows is not
+The reporter is tested on Linux and macOS. Windows is not
 supported. It needs a direct connection: `HTTP_PROXY` and `HTTPS_PROXY` are not
 supported, because data that waits in a proxy could still go out after
 `disallow`.
@@ -183,6 +184,23 @@ dl workflow find towel --provider claude
 dl workflow attach "$SESSION_ID" --namespace "$ns"
 ```
 
+To show which Project the work belongs to, add one line to the `.dreamrc` of the
+repository, or use `--under`. This needs `dreamlake` 0.82.1 or later for Python:
+
+```yaml file=".dreamrc"
+under: project:acme/grasp-bowl
+```
+
+`attach` checks that the Project exists and that you can open it. Then it prints a
+line with the path and the link for the agent to show. The
+[agent instructions of `dl init`](https://cli.dreamlake.ai/agent-rules) ask Claude Code and Codex to do this
+at the start. For a stronger reminder in Claude Code, use this command as a
+`SessionStart` hook. It prints nothing in a repository without `under`:
+
+```bash file="terminal"
+dl workflow attach --remind
+```
+
 The canvas follows until you detach. A second `attach` of the same session gives
 the same link. To see what still reports, and to stop it:
 
@@ -205,10 +223,11 @@ With `--json` an error is `{"error": {"code", "message"}}` and the exit code is 
 | `already_attached` | The session is at `url`. Detach it to change the target. |
 | `not_signed_in` | Run `dl login`. |
 | `no_write_access` | Choose a namespace where you can write. |
+| `path_unsupported`, `path_not_found` | Correct `under`. Do not guess a path. |
 | `record_unsupported` | This session cannot be shown. |
 | `session_too_large` | The session is over the limit. Attach a new, shorter session. |
 | `busy`, `unavailable` | Try again. |
-| `python_missing` | Run `command`. |
+| `python_missing`, `python_outdated` | Run `command`. |
 
 `detach` and `disallow` also work without a network and after a logout. They stop
 new data. They cannot take back what the server already received.

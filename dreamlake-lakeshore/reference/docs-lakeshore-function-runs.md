@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Function runs
 
@@ -341,6 +341,47 @@ runs finish out of order. Up to 100 runs can be open at once.
 By default the first failure ends the batch. Pass `return_exceptions=True`
 to keep going. The exception takes the place of that file’s result.
 Pressing Ctrl-C or leaving the loop with `break` cancels the remaining runs.
+
+### Many async calls
+
+For an `async def` function, `.map()` is an async iterator. The limit of 100 runs stays:
+
+```python
+import asyncio
+
+@dls.udf(config=dls.RunConfig(resources={"cpu": 1}))
+async def score(episode: int) -> float: ...
+
+async def main():
+    async for value in score.map(range(10_000), return_exceptions=True):
+        print(value)
+
+asyncio.run(main())
+```
+
+`asyncio.gather` with `.remote()` has **no limit**. It submits every call at once. With thousands of calls:
+
+- **Your computer** can run out of threads and connections. Each waiting call holds about two threads and
+  three connections or files. When connections run out, the SDK keeps trying, and everything takes longer.
+- **Your team** waits. Runs with the same priority start in the order they were submitted, so a run that
+  somebody submits later usually starts after all of yours.
+
+So use `.map()` for many inputs of one function, and `gather` for a few calls, such as different functions
+at the same time. If you need `gather` for many, set the limit yourself:
+
+```python
+async def main():
+    gate = asyncio.Semaphore(100)
+
+    async def one(episode):
+        async with gate:
+            return await score.remote(episode)
+
+    scores = await asyncio.gather(*(one(e) for e in range(10_000)), return_exceptions=True)
+```
+
+If each input takes only seconds, give one run a list of them. Starting a run takes a few
+seconds by itself.
 
 ## One run for each key
 

@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.228.0 f6bdc488; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/notes/getting-started.md at 0.229.0 ddaf09d2; do not edit -->
 
 # Create and find memos
 

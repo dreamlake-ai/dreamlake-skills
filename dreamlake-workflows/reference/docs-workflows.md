@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.472 bb8f1b056; do not edit -->
 
 {/* FigWf* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}
@@ -144,14 +144,10 @@ A mount/reference of this resource blocks
 the entire transfer rather than silently excluding it. Its existing independent
 sharing and released Project-derived content access remain available.
 
-## Saved URLs
+## Hold wires together
 
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.
-
-### Shared ribbon clips
-
-A v1 document can include `presentation.clips`. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
+When many edges run side by side, a clip holds them together as one ribbon.
+Put clips in `presentation.clips` of the spec. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
 
 ```json
 {

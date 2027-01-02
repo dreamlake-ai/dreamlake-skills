@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Profiles and workspaces
 
@@ -385,8 +385,3 @@ the organization's full catalog and displays the six most recent entries.
 
 [Project names and addresses](https://docs.dreamlake.ai/workspaces/project-addresses) explains automatic
 slugs, separate custom settings, preserved old links, and rename conflicts.
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.

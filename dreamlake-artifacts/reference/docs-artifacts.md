@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/artifacts.md at 0.1.472 bb8f1b056; do not edit -->
 
 {/* FigWhat/FigPush/FigVersions/FigTrash come from the site-wide
     mdxComponents map in site.config.ts — no import needed. */}
@@ -1162,8 +1162,3 @@ the Artifact body. Opening the Artifact itself still uses its interactive viewer
 Neither a scan interval, a view nor successful publication guarantees a
 thumbnail completion time. Prefer generating and inspecting an explicit cover
 with `--cover`; cloud generation is the fallback.
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.

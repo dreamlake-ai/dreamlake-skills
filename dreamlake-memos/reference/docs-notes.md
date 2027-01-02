@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/notes.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Memos
 
@@ -150,8 +150,3 @@ Correct a fact here first and a step there; see [Skills](https://docs.dreamlake.
 A memo can carry an optional GitHub source (repository, directory and commit).
 The CLI attaches it automatically from your checkout; you can add, change or
 clear it by hand. It is never required. See [Memo source](https://docs.dreamlake.ai/memos/activity#memo-source).
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.

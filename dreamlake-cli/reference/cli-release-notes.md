@@ -1,6 +1,17 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.228.0 f6bdc488; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.229.0 ddaf09d2; do not edit -->
 
 # Release notes
+
+## 0.229.0 — Say which Project a session works under
+
+- A repository can name its Project with `under: project:<namespace>/<project>` in `.dreamrc`.
+  [`dl workflow attach`](https://cli.dreamlake.ai/workflows/live#show-an-agent-session-while-it-works) then prints a line with the
+  path and the link for the agent to show. `--under` comes before the file.
+- `attach` uses the effective CLI namespace when you omit `--namespace`.
+- The [agent instructions](https://cli.dreamlake.ai/agent-rules) that `dl init` adds now ask Claude Code and Codex to do this at the
+  start of a session. `dl workflow attach --remind` prints the same reminder for a `SessionStart` hook.
+- This needs `pip install -U dreamlake` with version 0.82.1 or newer. Sources and Dash paths are not
+  supported yet. In its default sandbox, Codex can ask you before it runs the command with network access.
 
 ## 0.228.0 — Show an agent session while it works
 

@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.470 31d8346eb; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows/live.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Live Workflows
 
@@ -340,7 +340,30 @@ the wire shows a color only if one of its ends has that state.
 
 ## People at the canvas
 
-Select an agent and use its message box to send it a question. The **Pause**,
+If a run only mirrors a session, stopping it on the canvas cannot stop
+the agent. On servers that support `control`, a writer can disable requests
+to the program by sending this event to the run.
+
+```json
+{"op":"session","at":1780000000000,"control":false}
+```
+
+While the snapshot has `control: false`, the server refuses the whole batch
+if it includes a control such as Stop, a message or an answer to an agent's
+question. HTTP returns 409 `not_controllable`. The socket returns `refused`.
+
+Only `approve` and `reject` acts targeting an output with an open review can
+still succeed. The program that opened the review waits for the answer.
+The usual review permissions and rejection comment requirement apply.
+Answered and withdrawn reviews keep their existing errors. Canvas comments
+are unaffected.
+
+Send a session event with `control: true` to remove the field and allow acts
+again. A snapshot without the field allows acts. Omitting `control` from a
+session event leaves the setting unchanged. History records both changes.
+
+On a controllable run, select an agent and use its message box to send it a
+question. The **Pause**,
 **Resume** and **Stop** buttons apply to the whole run. **Sent** means the
 server recorded the request. **Seen** means the program has acknowledged it.
 **Done** requires confirmation from the program. A handler can also refuse a request.
