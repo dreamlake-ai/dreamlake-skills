@@ -6,6 +6,28 @@ support development, terminals and one or more queue-consuming worker processes.
 [Function runs](function-runs.md) go only to
 [compute nodes](#compute-nodes-machines-that-run-functions).
 
+## Inspect queues and capacity before changing anything
+
+1. Check `dl queues list --help`. If the prefix is optional and the user wants
+   an overview, omit it. On older versions, enumerate `dl lakeshore list` and
+   query each connection separately. Keep the namespace and connection with
+   every result, including empty groups and any failures. Do not change the
+   user's saved compute target to inspect another connection.
+2. For a specific run, use the explicit connection and read the queue, worker
+   and job views from the [queue guide](../reference/cli-queues.md). With MCP,
+   use the read-only `lakeshore_list` if available. In automation pass explicit
+   IDs and JSON output. Never feed an interactive picker from a script.
+   For "my jobs", verify the server confirms personal scope. If it cannot,
+   report that gap. Never infer ownership from hostnames or substitute a team
+   listing. Use the [team view](../reference/cli-queues.md) only for an explicit
+   team request and check installed help first.
+3. Check worker freshness, compute eligibility and free CPU, RAM, disk and
+   GPUs for that queue. Separate membership counts from runnable capacity.
+   Give a timestamp and the requested job shape when estimating concurrency.
+4. List provider declarations separately. Only associate a provider with a
+   queue when the live settings or operator confirm it. A missing result or
+   permission error is no reason to create, reassign or remove a worker.
+
 ## Fabric: Add Host for machine identity, connectivity and management
 
 For Add Host, SSH, browser terminals or remote commands, follow

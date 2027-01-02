@@ -76,6 +76,15 @@ sign-in command or steps exactly as written. After signing in, the user starts
 a new Claude Code or Codex session so the tools load. For other clients, see
 [MCP](https://docs.dreamlake.ai/mcp).
 
+## Resolve an existing resource
+
+Use the target command's help to check whether it offers terminal search.
+When guiding a person, use the picker for an unknown ID. If a newly created
+item is absent, refresh once and verify the namespace and selected ID. For
+scripts and agents, use the scoped list API or JSON output and supply the
+resolved identifier explicitly. Do not infer a target from the first name
+match. Keep the connection name with resources from different servers.
+
 ## Commands, deployments and accounts
 
 Use `dl` for new commands. If the command is missing or conflicts with another
