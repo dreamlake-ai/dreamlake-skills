@@ -52,3 +52,21 @@ If the person wants no session of this computer in a namespace any more, run
 - `busy`, `unavailable`: try once more, then report it.
 
 The code table is on the live workflow page of https://cli.dreamlake.ai.
+
+## Check a long conversation
+
+After attaching, inspect the requested run with [live](live.md). Count the
+requests and agents separately. Check the endpoints of the links. A chain of
+follow-up questions can look like a sequence of jobs.
+
+When asked to organize the run, read the requests in order. Start a phase
+when the intended result changes. Keep corrections with the work they refine.
+For example, improving the viewer and planning a trajectory are two goals.
+Name each phase for the work. Keep repeated visits to a goal in time order.
+
+Use the [workflow reference](https://cli.dreamlake.ai/workflows/reference)
+to check which updates the target supports. Before writing, verify the run,
+the request IDs and permission to edit that run. Label the existing requests
+only. Keep their timestamps, text and connections. Read the run back and
+check the labels and branches. If you cannot write, give the proposed ranges.
+Never invent a phase flag or promise automatic topic detection.
